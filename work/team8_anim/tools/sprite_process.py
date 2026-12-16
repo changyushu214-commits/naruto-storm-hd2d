@@ -21,6 +21,17 @@ def load_img(uri):
     return Image.open(io.BytesIO(base64.b64decode(uri.split(',', 1)[1]))).convert('RGBA')
 
 
+PROMOTE_FROM_BATCH = {
+    'itachi': 'edo_itachi',
+    'kakashi': 'dms_kakashi',
+    'madara': 'valley_madara',
+    'hashirama': 'sage_hashirama',
+    'minato': 'edo_minato',
+    'rocklee': 'gate6_lee',
+    'boruto': 'karma_boruto',
+}
+
+
 def load_sources():
     import glob
     base = json.load(open(UP))['sprites']
@@ -39,8 +50,197 @@ def load_sources():
             ids.append(fid)
     out = {}
     for fid in ids:
-        out[fid] = (load_img(b[fid]), 'batch') if fid in b else (load_img(base[fid]), 'base')
+        if fid in b:
+            out[fid] = (load_img(b[fid]), 'batch')
+        elif fid in PROMOTE_FROM_BATCH and PROMOTE_FROM_BATCH[fid] in b:
+            out[fid] = (load_img(b[PROMOTE_FROM_BATCH[fid]]), 'batch')
+        else:
+            out[fid] = (load_img(base[fid]), 'base')
     return ids, out
+
+
+def _remove_small_disconnected(cell, min_frac=0.06):
+    m = (cell[..., 3] > 32).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    if n <= 2:
+        return cell
+    main_area = int(st[1:, 4].max())
+    out = cell.copy()
+    for i in range(1, n):
+        if st[i, 4] < main_area * min_frac:
+            out[lab == i] = 0
+    return out
+
+
+def _strip_aura_by_mask(cell, aura_mask):
+    out = cell.copy()
+    out[aura_mask] = 0
+    m = (out[..., 3] > 32).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    if n > 2:
+        main_area = int(st[1:, 4].max())
+        for i in range(1, n):
+            if st[i, 4] < max(18, main_area * 0.03):
+                out[lab == i] = 0
+    return out
+
+
+def apply_promoted_or_awakened_style(fid, cells):
+    """Apply clean aura-strip / canon palette styling for the 7 promoted 96x96 base forms
+    and Edo-Tensei burgundy cloak styling for awakened edo_itachi."""
+    if fid == 'itachi':
+        # Clean ground orange flames at feet in idle f0 -> crisp Akatsuki Itachi
+        out = [c.copy() for c in cells]
+        c0 = out[0]
+        r, g, bl, a = c0[..., 0].astype(int), c0[..., 1].astype(int), c0[..., 2].astype(int), c0[..., 3]
+        yy = np.arange(c0.shape[0])[:, None]
+        flame = (a > 20) & (yy >= 66) & (r > 145) & (g > 68) & (r - bl > 55)
+        fdil = cv2.dilate(flame.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        fcore = (a > 20) & (yy >= 68) & fdil & (r > 180) & (g > 130)
+        out[0] = _strip_aura_by_mask(c0, flame | fcore)
+        return out
+
+    if fid == 'edo_itachi':
+        # Edo-Tensei burgundy/dark-crimson cloak + bright fiery Susanoo rim
+        out = []
+        for fi, c in enumerate(cells):
+            arr = c.copy()
+            r, g, bl, a = arr[..., 0].astype(np.float32), arr[..., 1].astype(np.float32), arr[..., 2].astype(np.float32), arr[..., 3]
+            op = a > 32
+            hsv = cv2.cvtColor(arr[..., :3], cv2.COLOR_RGB2HSV)
+            S, V = hsv[..., 1], hsv[..., 2]
+            yy = np.arange(arr.shape[0])[:, None]
+            cloak = op & (yy >= 27) & (V >= 28) & (V <= 105) & (S < 80)
+            arr[..., 0] = np.where(cloak, np.clip(r * 1.45 + 32, 0, 255), arr[..., 0]).astype(np.uint8)
+            arr[..., 1] = np.where(cloak, np.clip(g * 0.65 + 4, 0, 255), arr[..., 1]).astype(np.uint8)
+            arr[..., 2] = np.where(cloak, np.clip(bl * 0.72 + 10, 0, 255), arr[..., 2]).astype(np.uint8)
+            flame = op & (r > 150) & (g > 65) & (r - bl > 50)
+            arr[..., 0] = np.where(flame, np.clip(r * 1.15 + 15, 0, 255), arr[..., 0]).astype(np.uint8)
+            arr[..., 1] = np.where(flame, np.clip(g * 1.18 + 10, 0, 255), arr[..., 1]).astype(np.uint8)
+            if fi in (0, 5, 6):
+                er = cv2.erode(op.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+                rim = op & (~er) & (yy >= 24) & (V < 140)
+                arr[..., 0] = np.where(rim, np.clip(arr[..., 0].astype(float) * 0.55 + 240 * 0.45, 0, 255), arr[..., 0]).astype(np.uint8)
+                arr[..., 1] = np.where(rim, np.clip(arr[..., 1].astype(float) * 0.55 + 125 * 0.45, 0, 255), arr[..., 1]).astype(np.uint8)
+                arr[..., 2] = np.where(rim, np.clip(arr[..., 2].astype(float) * 0.55 + 30 * 0.45, 0, 255), arr[..., 2]).astype(np.uint8)
+            out.append(arr)
+        return out
+
+    if fid == 'kakashi':
+        # Strip cyan Susanoo aura wisps on idle/run/jump (keep Chidori on atk frames!)
+        out = [c.copy() for c in cells]
+        for fi in (0, 1, 4):
+            c = out[fi]
+            r, g, bl, a = c[..., 0].astype(int), c[..., 1].astype(int), c[..., 2].astype(int), c[..., 3]
+            op = a > 20
+            cyan = op & (bl - r > (18 if fi == 1 else 22)) & (g - r > 10) & (bl > (115 if fi == 1 else 130))
+            cdil = cv2.dilate(cyan.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+            core = op & cdil & (bl > 185) & (g > 175) & (r > 140) & (bl >= r)
+            c_clean = _strip_aura_by_mask(c, cyan | core)
+            out[fi] = _remove_small_disconnected(c_clean, min_frac=0.08)
+        return out
+
+    if fid == 'madara':
+        # Strip electric blue Susanoo flames on base Armor Madara
+        out = [c.copy() for c in cells]
+        for fi in (0, 1, 3, 4, 5):
+            c = out[fi]
+            r, g, bl, a = c[..., 0].astype(int), c[..., 1].astype(int), c[..., 2].astype(int), c[..., 3]
+            op = a > 20
+            blue = op & (bl - r > 24) & (bl > 95)
+            bdil = cv2.dilate(blue.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+            core = op & bdil & (bl > 160) & (g > 140) & (bl > r + 10)
+            c_clean = _strip_aura_by_mask(c, blue | core)
+            out[fi] = _remove_small_disconnected(c_clean, min_frac=0.05)
+        return out
+
+    if fid == 'hashirama':
+        # Strip golden Sage ground/aura swirls on idle/run/jump
+        out = [c.copy() for c in cells]
+        for fi in (0, 1, 4):
+            c = out[fi]
+            r, g, bl, a = c[..., 0].astype(int), c[..., 1].astype(int), c[..., 2].astype(int), c[..., 3]
+            op = a > 20
+            yy = np.arange(c.shape[0])[:, None]
+            gold = op & (yy >= 36) & (g > 105) & (r > 110) & (((r + g) // 2) - bl > 28) & (r - g < 55)
+            gdil = cv2.dilate(gold.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+            olive = op & (yy >= 54) & gdil & (g > 45) & (r > 45) & (bl < 85) & (r - g < 35)
+            c_clean = _strip_aura_by_mask(c, gold | olive)
+            out[fi] = _remove_small_disconnected(c_clean, min_frac=0.07)
+        return out
+
+    if fid == 'minato':
+        # Strip floating KCM sparks & shift golden KCM cloak to crisp Hokage White + Red flame hem
+        out = []
+        for fi, c in enumerate(cells):
+            arr = c.copy()
+            if fi in (0, 1, 4, 7):
+                arr = _remove_small_disconnected(arr, min_frac=0.05)
+            r, g, bl, a = arr[..., 0].astype(np.float32), arr[..., 1].astype(np.float32), arr[..., 2].astype(np.float32), arr[..., 3]
+            op = a > 20
+            ys = np.where(op)[0]
+            top_y = int(ys.min()) if len(ys) else 0
+            bot_y = int(ys.max()) if len(ys) else 95
+            h_body = max(1, bot_y - top_y)
+            yy = np.arange(arr.shape[0])[:, None]
+            in_cloak_y = yy > (top_y + 0.30 * h_body)
+            cloak_white = op & in_cloak_y & (r > 165) & (g > 130) & (bl > 55) & (r - g < 65)
+            luma = 0.299 * r + 0.587 * g + 0.114 * bl
+            w_val = np.clip(luma * 1.06 + 14, 175, 248)
+            arr[..., 0] = np.where(cloak_white, w_val, arr[..., 0]).astype(np.uint8)
+            arr[..., 1] = np.where(cloak_white, np.clip(w_val * 0.99, 0, 248), arr[..., 1]).astype(np.uint8)
+            arr[..., 2] = np.where(cloak_white, np.clip(w_val * 1.02, 0, 252), arr[..., 2]).astype(np.uint8)
+            if fi in (0, 1, 4, 7):
+                hem_flame = op & in_cloak_y & (r > 155) & (g > 65) & (g < 175) & (bl < 95) & (r - bl > 85) & (~cloak_white)
+                arr[..., 0] = np.where(hem_flame, np.clip(r * 0.95 + 10, 140, 235), arr[..., 0]).astype(np.uint8)
+                arr[..., 1] = np.where(hem_flame, np.clip(g * 0.32, 15, 75), arr[..., 1]).astype(np.uint8)
+                arr[..., 2] = np.where(hem_flame, np.clip(bl * 0.45 + 10, 15, 75), arr[..., 2]).astype(np.uint8)
+            out.append(arr)
+        return out
+
+    if fid == 'rocklee':
+        # Strip bright mint-green 6th-Gate steam aura while preserving emerald jumpsuit & white bandages
+        out = []
+        for fi, c in enumerate(cells):
+            arr = c.copy()
+            r, g, bl, a = arr[..., 0].astype(int), arr[..., 1].astype(int), arr[..., 2].astype(int), arr[..., 3]
+            op = a > 20
+            steam = op & (g > 155) & (r > 95) & (g - r >= 6) & (g - bl >= 4)
+            glow = op & (g > 135) & (r > 80) & (g - r > 22) & (bl < 145)
+            sdil = cv2.dilate((steam | glow).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+            core = op & sdil & (g > 180) & (r > 150) & (bl > 140) & (g >= r - 2)
+            c_clean = _strip_aura_by_mask(arr, steam | glow | core)
+            out.append(_remove_small_disconnected(c_clean, min_frac=0.08))
+        return out
+
+    if fid == 'boruto':
+        # Neutralize cyan Karma seal markings + blend Karma forehead horn into blonde hair
+        out = []
+        for fi, c in enumerate(cells):
+            arr = c.copy()
+            r, g, bl, a = arr[..., 0].astype(int), arr[..., 1].astype(int), arr[..., 2].astype(int), arr[..., 3]
+            op = a > 20
+            ys = np.where(op)[0]
+            top_y = int(ys.min()) if len(ys) else 0
+            bot_y = int(ys.max()) if len(ys) else 95
+            h_body = max(1, bot_y - top_y)
+            yy = np.arange(arr.shape[0])[:, None]
+            if fi in (0, 1, 4, 5, 7):
+                cyan = op & (bl - r > 20) & (g - r > 10) & (bl > 110)
+                in_face = yy < (top_y + 0.42 * h_body)
+                arr[..., 0] = np.where(cyan & in_face, 232, np.where(cyan, 42, arr[..., 0])).astype(np.uint8)
+                arr[..., 1] = np.where(cyan & in_face, 186, np.where(cyan, 40, arr[..., 1])).astype(np.uint8)
+                arr[..., 2] = np.where(cyan & in_face, 152, np.where(cyan, 48, arr[..., 2])).astype(np.uint8)
+            # Tint pale-grey/white Momoshiki horn in top hair band to warm blonde hair
+            hsv = cv2.cvtColor(arr[..., :3], cv2.COLOR_RGB2HSV)
+            horn = op & (yy < top_y + 0.23 * h_body) & (hsv[..., 1] < 46) & (hsv[..., 2] > 145)
+            arr[..., 0] = np.where(horn, 236, arr[..., 0]).astype(np.uint8)
+            arr[..., 1] = np.where(horn, 202, arr[..., 1]).astype(np.uint8)
+            arr[..., 2] = np.where(horn, 92, arr[..., 2]).astype(np.uint8)
+            out.append(arr)
+        return out
+
+    return cells
 
 
 def clean_alpha(a, thr=16):
@@ -71,6 +271,9 @@ def split_and_stitch(fid, img, kind):
         c = arr[:, i * cw:(i + 1) * cw].copy()
         c[..., 3] = clean_alpha(c[..., 3], thr=16 if kind == 'base' else 24)
         cells.append(c)
+
+    if kind == 'batch':
+        cells = apply_promoted_or_awakened_style(fid, cells)
 
     if kind == 'base':
         # 1) Remove small stray right-edge bleed in cell 0 (e.g. gaara c0 sand speck)
@@ -191,8 +394,8 @@ def harden_source(c, kind='base'):
     arr[..., 3] = np.where(mask, 255, 0).astype(np.uint8)
     arr[~mask, :3] = 0
 
-    # Subtle contrast + vibrancy lift on opaque pixels (adaptive pivot so dark cloaks don't crush)
-    if mask.any():
+    # Subtle contrast + vibrancy lift on opaque pixels (batch only; base uses form-wide cel pass)
+    if kind != 'base' and mask.any():
         rgb = arr[..., :3].astype(np.float32)
         mean_luma = float(rgb[mask].mean())
         pivot = min(124.0, max(72.0, mean_luma))
@@ -203,26 +406,132 @@ def harden_source(c, kind='base'):
     return arr
 
 
+def enhance_base_form_cells(cells):
+    """Form-wide adaptive toe-preserving shadow-lift, HSV vibrancy boost, and clean 22-color
+    cel quantization across all 8 cells of a 50x44 base sprite BEFORE 2-pass EPX upscaling."""
+    hard = [harden_source(c, kind='base') for c in cells]
+    masks = [c[..., 3] > 127 for c in hard]
+    all_pix = [c[..., :3][m] for c, m in zip(hard, masks) if m.any()]
+    if not all_pix:
+        return hard
+    all_rgb = np.concatenate(all_pix, axis=0)
+    rgb_f = all_rgb.astype(np.float32)
+    luma = 0.299 * rgb_f[:, 0] + 0.587 * rgb_f[:, 1] + 0.114 * rgb_f[:, 2]
+    med_l = float(np.median(luma))
+    p90_l = float(np.percentile(luma, 90))
+    p10_l = float(np.percentile(luma, 10))
+
+    # Toe-preserving shadow-lift: keep deep blacks anchored so dark cloaks don't turn dusty grey,
+    # while lifting muddy midtones & highlights brightly!
+    black_floor = min(p10_l * 0.65, 22.0)
+    if med_l < 115.0:
+        gamma = float(np.clip(0.70 + 0.28 * (med_l / 115.0), 0.70, 0.96))
+    else:
+        gamma = 0.98
+    span = max(255.0 - black_floor, 180.0)
+    p90_post = black_floor + span * (max(0.0, (p90_l - black_floor) / span) ** gamma)
+    gain = float(np.clip(204.0 / max(p90_post, 95.0), 1.0, 1.24)) if p90_post < 192.0 else 1.0
+
+    hsv_all = cv2.cvtColor(all_rgb.reshape(-1, 1, 3), cv2.COLOR_RGB2HSV).reshape(-1, 3)
+    med_sat = float(np.median(hsv_all[:, 1]))
+    sat_boost = float(np.clip(1.40 - 0.22 * (med_sat / 140.0), 1.16, 1.40))
+
+    lifted = []
+    for c, mask in zip(hard, masks):
+        arr = c.copy()
+        if mask.any():
+            rgb = arr[..., :3].astype(np.float32)
+            norm = np.clip((rgb - black_floor) / span, 0.0, 1.0)
+            rgb = black_floor + span * np.power(norm, gamma)
+            if gain > 1.01:
+                rgb = np.clip(black_floor + (rgb - black_floor) * gain, 0.0, 255.0)
+            ml = float((0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])[mask].mean())
+            pivot = min(130.0, max(78.0, ml))
+            rgb = np.clip((rgb - pivot) * 1.16 + pivot, 0.0, 255.0)
+            rgb_u8 = rgb.astype(np.uint8)
+            hsv = cv2.cvtColor(rgb_u8, cv2.COLOR_RGB2HSV).astype(np.float32)
+            hsv[..., 1] = np.clip(hsv[..., 1] * sat_boost, 0.0, 255.0)
+            rgb_u8 = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+            arr[..., :3] = np.where(mask[..., None], rgb_u8, 0)
+        lifted.append(arr)
+
+    # Form-wide clean cel-palette quantization (22 crisp cel tones, ZERO dither)
+    pix_list = [c[..., :3][m] for c, m in zip(lifted, masks) if m.any()]
+    flat = np.concatenate(pix_list, axis=0)
+    uniq = np.unique(flat.reshape(-1, 3), axis=0)
+    K = min(22, len(uniq))
+    if K >= 4:
+        rng = np.random.default_rng(42)
+        sample = flat if len(flat) <= 4000 else flat[rng.choice(len(flat), 4000, replace=False)]
+        criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 15, 1.0)
+        cv2.setRNGSeed(42)
+        _, _, centers = cv2.kmeans(sample.astype(np.float32), K, None, criteria, 2, cv2.KMEANS_PP_CENTERS)
+        centers = np.clip(np.round(centers), 0, 255).astype(np.float32)
+        for c, mask in zip(lifted, masks):
+            if not mask.any():
+                continue
+            pts = c[..., :3][mask].astype(np.float32)
+            d2 = np.sum((pts[:, None, :] - centers[None, :, :]) ** 2, axis=2)
+            c[..., :3][mask] = centers[np.argmin(d2, axis=1)].astype(np.uint8)
+    return lifted
+
+
+def interior_cel_accent(rgba):
+    """Subtle 1px dark interior cel-line accent ONLY along high-gradient seams on the darker side."""
+    out = rgba.copy()
+    op = out[..., 3] > 127
+    if not op.any():
+        return out
+    rgb = out[..., :3].astype(np.float32)
+    luma = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+    seam = np.zeros(luma.shape, dtype=bool)
+    op_h = op[:, :-1] & op[:, 1:]
+    strong_h = op_h & ((np.max(np.abs(rgb[:, :-1] - rgb[:, 1:]), axis=2) > 58) | (np.abs(luma[:, :-1] - luma[:, 1:]) > 44))
+    seam[:, :-1] |= strong_h & (luma[:, :-1] <= luma[:, 1:]) & (luma[:, :-1] > 36)
+    seam[:, 1:] |= strong_h & (luma[:, 1:] < luma[:, :-1]) & (luma[:, 1:] > 36)
+    op_v = op[:-1, :] & op[1:, :]
+    strong_v = op_v & ((np.max(np.abs(rgb[:-1, :] - rgb[1:, :]), axis=2) > 58) | (np.abs(luma[:-1, :] - luma[1:, :]) > 44))
+    seam[:-1, :] |= strong_v & (luma[:-1, :] <= luma[1:, :]) & (luma[:-1, :] > 36)
+    seam[1:, :] |= strong_v & (luma[1:, :] < luma[:-1, :]) & (luma[1:, :] > 36)
+    if seam.any():
+        out[seam, 0] = np.clip(rgb[seam, 0] * 0.58 + OUTLINE[0] * 0.42, 0, 255).astype(np.uint8)
+        out[seam, 1] = np.clip(rgb[seam, 1] * 0.58 + OUTLINE[1] * 0.42, 0, 255).astype(np.uint8)
+        out[seam, 2] = np.clip(rgb[seam, 2] * 0.58 + OUTLINE[2] * 0.42, 0, 255).astype(np.uint8)
+    return out
+
+
 def upscale(c, s, kind='base'):
-    """Pixel-crisp HD-2D upscaler: hard alpha -> Tolerance-EPX (2x) -> crisp integer/nearest scale."""
+    """Pixel-crisp HD-2D upscaler:
+    - batch (96x96): hard alpha -> 1-pass Tolerance-EPX (2x) -> zero mixels, razor sharp!
+    - base (50x44, already cel-enhanced): 2-pass Tolerance-EPX (4x) -> crisp nearest -> subtle interior cel accent.
+    """
+    if kind == 'base':
+        ep1 = scale2x_tol(c, tol=18)
+        ep = scale2x_tol(ep1, tol=14)
+        eh, ew = ep.shape[:2]
+        s_rem = s / 4.0
+        W, H = max(1, int(round(ew * s_rem))), max(1, int(round(eh * s_rem)))
+        up = ep if (W == ew and H == eh) else cv2.resize(ep, (W, H), interpolation=cv2.INTER_NEAREST)
+        m = up[..., 3] > 127
+        up[..., 3] = np.where(m, 255, 0).astype(np.uint8)
+        up[~m, :3] = 0
+        up = interior_cel_accent(up)
+        return up
+
     arr = harden_source(c, kind=kind)
     ep = scale2x_tol(arr, tol=22)
     eh, ew = ep.shape[:2]
     s_rem = s / 2.0
-    if kind == 'batch' and s_rem <= 1.48 and eh <= CELL - 8 and ew <= CELL - 8:
+    if s_rem <= 1.48 and eh <= CELL - 8 and ew <= CELL - 8:
         # Exact 2x EPX for 96x96 batch sprites -> zero mixels, razor sharp!
         up = ep
     else:
-        # Prefer exact integer nearest-neighbor scale when it fits cleanly in cell
         si = max(1, int(round(s_rem)))
         if abs(s_rem - si) <= 0.42 and eh * si <= CELL - 10 and ew * si <= CELL - 10:
             W, H = ew * si, eh * si
         else:
             W, H = max(1, int(round(ew * s_rem))), max(1, int(round(eh * s_rem)))
-        if W == ew and H == eh:
-            up = ep
-        else:
-            up = cv2.resize(ep, (W, H), interpolation=cv2.INTER_NEAREST)
+        up = ep if (W == ew and H == eh) else cv2.resize(ep, (W, H), interpolation=cv2.INTER_NEAREST)
     # Enforce hard alpha {0, 255}
     m = up[..., 3] > 127
     up[..., 3] = np.where(m, 255, 0).astype(np.uint8)
@@ -283,6 +592,10 @@ def process(fid, img, kind):
             cells[i] = cells[src].copy()
             bbs[i] = bbs[src]
             qa['frames'][i]['fixed_from'] = src
+
+    if kind == 'base':
+        cells = enhance_base_form_cells(cells)
+        bbs = [bbox(c[..., 3], thr=127) or bbs[i] for i, c in enumerate(cells)]
 
     # Global scale from idle body height, capped ONLY by idle width
     ib = bbs[ref]

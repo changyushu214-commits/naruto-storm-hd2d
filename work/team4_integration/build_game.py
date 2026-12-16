@@ -1354,6 +1354,73 @@ def build_html(assets_json_str: str):
         'updateStageGimmicks hook'
     )
     html = must_replace(html, "spawnText(640, GROUND_Y - 35, '彈簧起飛！', '#fde047', 13);", "spawnMangaSfx(640, GROUND_Y - 40, 'シュン!!', '#fde047', 20);", 'clean trampoline text')
+    html = must_replace(
+        html,
+        """    } else if (gm === 'updraft') {
+      const zones = battle.stage.id === 'valley' ? [WORLD_W * 0.5] : [180, WORLD_W - 180];
+      [battle.p1, battle.p2].forEach(f => {
+        zones.forEach(zx => {
+          if (Math.abs(f.x - zx) < 62 && f.y > 190) { f.vy = Math.max(-10, f.vy - 0.95); }
+        });
+      });""",
+        """    } else if (gm === 'updraft') {
+      const zones = battle.stage.id === 'valley' ? [WORLD_W * 0.5] : [180, WORLD_W - 180];
+      [battle.p1, battle.p2].forEach(f => {
+        zones.forEach(zx => {
+          if (Math.abs(f.x - zx) < 58 && f.y >= GROUND_Y - 36 && (f.updraftCd || 0) <= 0 && !f.fastFall && f.state !== 'knockdown' && f.state !== 'guard') {
+            f.vy = -15.2;
+            f.updraftCd = 78;
+            f.visSx = 0.84; f.visSy = 1.22;
+            sfx.play('jump');
+            spawnParticles(zx, GROUND_Y - 14, 14, '#bae6fd', 5.5, 4.5, -0.14, 22);
+            spawnMangaSfx(f.x, f.y - 82, 'ビュォッ!!', '#7dd3fc', 24);
+          }
+        });
+      });""",
+        'v12.5 updraft crisp takeoff launch'
+    )
+    html = must_replace(
+        html,
+        """    } else if (stage.gimmick === 'updraft') {
+      const zones = stage.id === 'valley' ? [WORLD_W * 0.5] : [180, WORLD_W - 180];
+      c.save(); c.strokeStyle = 'rgba(186,230,253,0.42)'; c.lineWidth = 2.5;
+      zones.forEach(zx => {
+        for (let k = 0; k < 4; k++) {
+          const yy = GROUND_Y - ((tick * 5 + k * 65) % 260);
+          c.beginPath(); c.moveTo(zx - 32 + k * 20, yy); c.lineTo(zx - 32 + k * 20, yy - 32); c.stroke();
+        }
+      });
+      c.restore();""",
+        """    } else if (stage.gimmick === 'updraft') {
+      const zones = stage.id === 'valley' ? [WORLD_W * 0.5] : [180, WORLD_W - 180];
+      c.save();
+      zones.forEach(zx => {
+        const colGrd = c.createLinearGradient(zx, GROUND_Y, zx, GROUND_Y - 260);
+        colGrd.addColorStop(0, 'rgba(125,211,252,0.22)');
+        colGrd.addColorStop(0.55, 'rgba(186,230,253,0.10)');
+        colGrd.addColorStop(1, 'rgba(186,230,253,0)');
+        c.fillStyle = colGrd;
+        c.fillRect(zx - 54, GROUND_Y - 260, 108, 260);
+        c.strokeStyle = 'rgba(125,211,252,0.52)'; c.lineWidth = 2;
+        c.beginPath(); c.ellipse(zx, GROUND_Y - 3, 54, 10, 0, 0, Math.PI * 2); c.stroke();
+        for (let r = 0; r < 3; r++) {
+          const prog = ((tick * 4 + r * 86) % 258) / 258;
+          const ry = GROUND_Y - prog * 250;
+          const rx = 48 - prog * 14;
+          c.strokeStyle = `rgba(186,230,253,${(0.55 * (1 - prog)).toFixed(2)})`;
+          c.lineWidth = 2.2;
+          c.beginPath(); c.ellipse(zx, ry, rx, rx * 0.22, 0, 0, Math.PI * 2); c.stroke();
+        }
+        c.strokeStyle = 'rgba(224,242,254,0.58)'; c.lineWidth = 2.2;
+        for (let k = 0; k < 5; k++) {
+          const yy = GROUND_Y - ((tick * 6 + k * 52) % 250);
+          const xx = zx - 40 + k * 20 + Math.sin((tick * 0.12) + k) * 5;
+          c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx, yy - 36); c.stroke();
+        }
+      });
+      c.restore();""",
+        'v12.5 updraft wind-column visuals'
+    )
     html = must_replace(html, "if (h.active === 48) spawnText(f.x, f.y - 90, '轉生眼氣流 +氣！', '#2dd4bf', 13);", "if (h.active === 48) spawnMangaSfx(f.x, f.y - 90, 'シュン!!', '#2dd4bf', 20);", 'clean geyser text')
     html = must_replace(html, "f.state = 'hurt'; f.stateTimer = 24; spawnText(f.x, f.y - 92, '場地機關命中！', '#f97316', 13);", "f.state = 'hurt'; f.stateTimer = 24; spawnMangaSfx(f.x, f.y - 92, 'ドカッ!!', '#f97316', 22);", 'clean hazard text')
     html = must_replace(html, "spawnText(f.x, f.y - 102, '🍎 神樹果實 +120氣！', '#f43f5e', 15);", "spawnMangaSfx(f.x, f.y - 102, 'ゴゴゴ!!', '#f43f5e', 22);", 'clean fruit text')
@@ -2471,6 +2538,8 @@ def build_html(assets_json_str: str):
       p2StateTimer: battle && battle.p2 ? (battle.p2.stateTimer || 0) : 0,
       p1StateDur: battle && battle.p1 ? (battle.p1.stateDur || 0) : 0,
       p2StateDur: battle && battle.p2 ? (battle.p2.stateDur || 0) : 0,
+      p1UpdraftCd: battle && battle.p1 ? (battle.p1.updraftCd || 0) : 0,
+      p2UpdraftCd: battle && battle.p2 ? (battle.p2.updraftCd || 0) : 0,
       p1SubGauge: battle && battle.p1 ? Math.round(battle.p1.subGauge || 0) : 0,
       p2SubGauge: battle && battle.p2 ? Math.round(battle.p2.subGauge || 0) : 0,
       p1MoveFeed: battle && battle.p1 && battle.p1.moveFeed ? {{ text: battle.p1.moveFeed.text, tag: battle.p1.moveFeed.tag }} : null,

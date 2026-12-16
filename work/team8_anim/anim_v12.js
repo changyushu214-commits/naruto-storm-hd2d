@@ -130,21 +130,24 @@
   P('j4_c', 5, { sy: 0.84, sx: 1.11, x: -10, r: -7, t: -6, af: 10, ab: -5, w: 10 });
   P('j4_s', 6, { x: 19, r: 10, sx: 1.18, sy: 0.91, t: 6, af: -9, w: -10 });
   P('j4_r', 2, { x: 7, t: 2 });
-  P('fj_w', 1, { x: -9, r: -9, sx: 0.94, sy: 0.95, af: 7 });
-  P('fj_s', 2, { x: 20, r: 15, sx: 1.2, sy: 0.88, af: -8, ab: -10, lb: 8 });
-  P('fj_r', 1, { x: 7, r: 4 });
-  P('wj_w', 5, { sy: 0.86, sx: 1.1, t: 4, af: 6 });
-  P('wj_s', 2, { r: -18, y: -11, sy: 1.12, sx: 0.93, af: -10, t: -5, w: -8 });
-  P('wj_r', 4, { y: -5, r: -5 });
-  P('wj2_w', 4, { r: 6, sy: 0.94, af: 6 });
-  P('wj2_s', 3, { r: -22, y: -14, sy: 1.13, af: -10, w: -9 });
-  P('wj3_s', 6, { r: -16, y: -16, sy: 1.15, ab: -10, af: -10 });
-  P('sj_w', 1, { sy: 0.9, x: -5, t: -3 });
-  P('sj_s', 3, { sy: 0.82, sx: 1.18, y: 6, r: 9, lf: -10, af: 6 });
-  P('sj_r', 5, { sy: 0.92 });
-  P('sj2_w', 5, { sy: 0.87, sx: 1.07 });
-  P('sj2_s', 2, { sy: 0.84, sx: 1.16, y: 6, r: 12, af: 6 });
-  P('sj3_s', 6, { sy: 0.86, sx: 1.18, y: 5, t: 5 });
+  P('fj_w', 1, { x: -10, y: 2, r: -10, sx: 0.94, sy: 0.92, af: 7 });
+  P('fj_s', 2, { x: 26, r: 20, sx: 1.24, sy: 0.86, af: -9, ab: -10, lb: 8 });
+  P('fj_r', 1, { x: 10, r: 6 });
+  P('wj_w', 5, { y: 5, sy: 0.84, sx: 1.14, r: 6, t: 5, af: 6 });
+  P('wj_s', 2, { x: 4, y: -22, r: -24, sy: 1.16, sx: 0.9, af: -10, t: -6, w: -9 });
+  P('wj_r', 4, { y: -10, r: -8, sy: 1.04 });
+  P('wj2_w', 4, { y: -14, r: 10, sy: 0.92, sx: 1.08, af: 6 });
+  P('wj2_s', 3, { x: 6, y: -28, r: -30, sy: 1.15, sx: 0.92, af: -10, lf: -10, w: -10 });
+  P('wj2_r', 4, { y: -18, r: -10, sy: 1.04 });
+  P('wj3_w', 4, { y: -24, r: -18, sy: 1.1, sx: 0.94, ab: -8, af: -8 });
+  P('wj3_s', 6, { x: 10, y: -34, r: 18, sy: 1.14, sx: 0.96, ab: -10, af: -10 });
+  P('sj_w', 1, { y: 4, sy: 0.88, sx: 1.08, x: -6, r: -4, t: -3 });
+  P('sj_s', 3, { x: 10, y: 8, sy: 0.78, sx: 1.22, r: 14, lf: -10, af: 6 });
+  P('sj_r', 5, { y: 3, sy: 0.9, sx: 1.04 });
+  P('sj2_w', 5, { y: 5, sy: 0.84, sx: 1.1, x: -4, r: -6 });
+  P('sj2_s', 2, { x: 14, y: 6, r: 16, sy: 0.82, sx: 1.2, af: 6 });
+  P('sj3_w', 4, { x: 4, y: -18, r: -14, sy: 1.1, sx: 0.92, ab: -8, af: -8 });
+  P('sj3_s', 6, { x: 10, y: 7, r: 10, sx: 1.28, sy: 0.78, t: 6 });
   // air combo (distinct horizontal -> reverse diagonal -> overhead finisher) vs steep diving slam
   P('air_w', 4, { r: -10, y: -2, af: 7, sy: 1.04 });
   P('air_s', 2, { x: 6, r: 10, sx: 1.1, sy: 0.96, af: -7, w: -7 });
@@ -152,8 +155,8 @@
   P('air2_s', 3, { x: 8, y: -5, r: -12, sx: 1.08, sy: 1.04, lf: -8, af: -6 });
   P('air3_w', 4, { y: -10, r: -20, sy: 1.1, sx: 0.94, ab: -8, af: -8 });
   P('air3_s', 3, { x: 14, y: 4, r: 24, sx: 1.16, sy: 0.9, af: -9 });
-  P('slam_w', 4, { y: -16, r: -28, sy: 1.14, sx: 0.9, af: -10, ab: -10 });
-  P('slam_s', 6, { x: 10, y: 8, r: 46, sy: 0.86, sx: 1.16, af: 8 });
+  P('slam_w', 4, { y: -8, r: -28, sy: 1.14, sx: 0.9, af: -10, ab: -10 });
+  P('slam_s', 6, { x: 14, y: 10, r: 48, sy: 0.88, sx: 1.18, af: 8 });
   // ninjutsu (U) / supers (I) — unmistakably distinct 3-way directional choreography (horizontal lunge / skyward anti-air leap / aerial-hop ground slam)
   // Neutral U / I: crouch gather -> horizontal forward lunge thrust
   P('u_w', 5, { x: -5, y: 3, r: -4, sy: 0.86, sx: 1.09, t: 4, h: 3, af: 6, ab: -5 });
@@ -215,11 +218,11 @@
     atk4: [W(0, 'j3_r'), W(0.14, 'j4_w', 'out'), W(0.28, 'j4_c', 'sine', 'kg'), W(0.44, 'j4_s', 'expo', 'sa'), W(0.74, 'j4_s', 'lin', 'sa'), W(0.9, 'j4_r', 'io'), W(1, 'idle_a')],
     fwdAtk: [W(0, 'idle_a'), W(0.18, 'fj_w', 'out'), W(0.26, 'fj_w', 'sine', 'k'), W(0.42, 'fj_s', 'expo', 'sa'), W(0.76, 'fj_s', 'lin', 'sa'), W(1, 'fj_r', 'io')],
     upAtk: [W(0, 'idle_a'), W(0.18, 'wj_w', 'out'), W(0.25, 'wj_w', 'sine'), W(0.4, 'wj_s', 'back', 's'), W(0.74, 'wj_s', 'lin', 's'), W(1, 'wj_r', 'io')],
-    upAtk2: [W(0, 'wj_r'), W(0.16, 'wj2_w', 'out'), W(0.38, 'wj2_s', 'back', 's'), W(0.74, 'wj2_s', 'lin', 's'), W(1, 'wj_r', 'io')],
-    upAtk3: [W(0, 'wj_r'), W(0.2, 'wj2_w', 'out', 'g'), W(0.42, 'wj3_s', 'expo', 'sa'), W(0.78, 'wj3_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
-    downAtk: [W(0, 'idle_a'), W(0.16, 'sj_w', 'out'), W(0.38, 'sj_s', 'back', 's'), W(0.72, 'sj_s', 'lin', 's'), W(1, 'sj_r', 'io')],
-    downAtk2: [W(0, 'sj_r'), W(0.16, 'sj2_w', 'out'), W(0.38, 'sj2_s', 'back', 's'), W(0.72, 'sj2_s', 'lin', 's'), W(1, 'run_1', 'io')],
-    downAtk3: [W(0, 'sj2_w'), W(0.22, 'sj2_w', 'sine', 'kg'), W(0.44, 'sj3_s', 'expo', 'sa'), W(0.78, 'sj3_s', 'lin', 's'), W(1, 'idle_a', 'io')],
+    upAtk2: [W(0, 'wj_r'), W(0.16, 'wj2_w', 'out'), W(0.36, 'wj2_s', 'back', 's'), W(0.74, 'wj2_s', 'lin', 's'), W(1, 'wj2_r', 'io')],
+    upAtk3: [W(0, 'wj2_r'), W(0.2, 'wj3_w', 'out', 'g'), W(0.4, 'wj3_s', 'expo', 'sa'), W(0.78, 'wj3_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
+    downAtk: [W(0, 'idle_a'), W(0.16, 'sj_w', 'out'), W(0.36, 'sj_s', 'back', 's'), W(0.74, 'sj_s', 'lin', 's'), W(1, 'sj_r', 'io')],
+    downAtk2: [W(0, 'sj_r'), W(0.16, 'sj2_w', 'out'), W(0.36, 'sj2_s', 'back', 's'), W(0.74, 'sj2_s', 'lin', 's'), W(1, 'run_1', 'io')],
+    downAtk3: [W(0, 'sj2_w'), W(0.24, 'sj3_w', 'out', 'kg'), W(0.42, 'sj3_s', 'expo', 'sak'), W(0.78, 'sj3_s', 'lin', 's'), W(1, 'idle_a', 'io')],
     airAtk: [W(0, 'jump_apex'), W(0.18, 'air_w', 'out'), W(0.4, 'air_s', 'back', 's'), W(0.82, 'air_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
     airAtk2: [W(0, 'air_s'), W(0.16, 'air2_w', 'out'), W(0.38, 'air2_s', 'back', 's'), W(0.84, 'air2_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
     airAtk3: [W(0, 'air2_s'), W(0.2, 'air3_w', 'out', 'g'), W(0.42, 'air3_s', 'expo', 'sa'), W(0.84, 'air3_s', 'lin', 's'), W(1, 'fall', 'io')],
@@ -416,17 +419,17 @@
     atk2: [68, -60, 48, 15, -54, 10, -1],
     atk3: [-96, 70, 54, 17, -52, 12, 1],
     atk4: [-122, 86, 64, 21, -56, 14, 1],
-    fwdAtk: [-62, 52, 56, 18, -50, 18, 1],
-    upAtk: [76, -112, 52, 16, -58, 10, -1],
-    upAtk2: [82, -120, 56, 17, -64, 10, -1],
-    upAtk3: [92, -130, 64, 20, -70, 12, -1],
-    downAtk: [-22, 92, 48, 15, -28, 12, 1],
-    downAtk2: [88, -28, 52, 16, -30, 12, -1],
-    downAtk3: [-34, 100, 60, 19, -32, 16, 1],
+    fwdAtk: [-52, 48, 60, 19, -48, 22, 1],
+    upAtk: [82, -118, 56, 17, -70, 10, -1],
+    upAtk2: [90, -135, 60, 18, -80, 10, -1],
+    upAtk3: [-115, 78, 66, 21, -86, 14, 1],
+    downAtk: [-12, 82, 54, 15, -18, 16, 1],
+    downAtk2: [76, -24, 54, 16, -26, 16, -1],
+    downAtk3: [-128, 88, 64, 20, -24, 16, 1],
     airAtk: [-72, 56, 48, 14, -52, 10, 1],
     airAtk2: [74, -76, 52, 15, -58, 10, -1],
     airAtk3: [-128, 92, 62, 20, -54, 14, 1],
-    airDownAtk: [-148, 104, 68, 22, -42, 12, 1],
+    airDownAtk: [-148, 104, 68, 22, -40, 14, 1],
   };
   // Directional special/super crescent smear arcs (active during release phase p: 0.48..0.86)
   const SPECIAL_ARCS = {
@@ -838,6 +841,230 @@
     ctx.restore();
   }
 
+  // Crisp anime directional melee FX (v12.5: zero sprite blur/ghosting, high-readability silhouettes)
+  function drawDirectionalMeleeFX(ctx, st, sp, scale, facing, alpha, fxCol, fxCore, fxInk) {
+    if (st === 'upAtk' && sp >= 0.32 && sp <= 0.84) {
+      // Ascending spiral wind-vortex + tall vertical slash pillar + ground launch dust
+      const t = (sp - 0.32) / 0.52;
+      const fade = t < 0.18 ? t / 0.18 : Math.max(0, 1 - (t - 0.18) / 0.82);
+      ctx.save();
+      ctx.scale(facing, 1);
+      // Tall vertical slash pillar
+      const pw = 24 * scale * (0.75 + 0.35 * fade);
+      const ph = 148 * scale * Math.min(1, t * 2.5);
+      ctx.globalAlpha = alpha * fade * 0.38;
+      ctx.fillStyle = fxCol;
+      ctx.fillRect(6 * scale - pw * 0.5, -ph, pw, ph + 4 * scale);
+      ctx.globalAlpha = alpha * fade * 0.78;
+      ctx.fillStyle = fxCore;
+      ctx.fillRect(6 * scale - pw * 0.18, -ph * 0.96, pw * 0.36, ph * 0.96);
+      // Ascending spiral wind-vortex (3 helical rings)
+      for (let i = 0; i < 3; i++) {
+        const yOff = (-18 - i * 32 - t * 34) * scale;
+        const rx = (28 - i * 4 + t * 10) * scale;
+        const ry = (7 + i * 1.2) * scale;
+        ctx.strokeStyle = fxInk; ctx.lineWidth = 4 * scale; ctx.globalAlpha = alpha * fade * 0.65;
+        ctx.beginPath(); ctx.ellipse(4 * scale, yOff, rx, ry, -0.18, 0.15 * Math.PI, 1.35 * Math.PI); ctx.stroke();
+        ctx.strokeStyle = i === 1 ? fxCore : fxCol; ctx.lineWidth = 2.4 * scale; ctx.globalAlpha = alpha * fade * 0.92;
+        ctx.beginPath(); ctx.ellipse(4 * scale, yOff, rx, ry, -0.18, 0.15 * Math.PI, 1.35 * Math.PI); ctx.stroke();
+      }
+      // Ground launch dust puffs left & right
+      ctx.fillStyle = '#e2e8f0';
+      for (let sgn = -1; sgn <= 1; sgn += 2) {
+        const dx = sgn * (16 + t * 28) * scale;
+        const r = (9 + t * 6) * scale * fade;
+        ctx.globalAlpha = alpha * fade * 0.55;
+        ctx.beginPath(); ctx.arc(dx, -r * 0.45, r, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(dx * 0.65, -r * 0.8, r * 0.68, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    } else if (st === 'upAtk2' && sp >= 0.30 && sp <= 0.84) {
+      // 360-degree kinetic flash spin arc + double ribbon trail
+      const t = (sp - 0.30) / 0.54;
+      const fade = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
+      const cy = -82 * scale;
+      const a0 = -Math.PI * 0.85 + t * Math.PI * 2.1;
+      ctx.save();
+      ctx.scale(facing, 1);
+      // 360° kinetic flash spin ring
+      ctx.strokeStyle = fxInk; ctx.lineWidth = 7 * scale; ctx.globalAlpha = alpha * fade * 0.68;
+      ctx.beginPath(); ctx.ellipse(6 * scale, cy, 48 * scale, 34 * scale, -0.22, a0, a0 + Math.PI * 1.85); ctx.stroke();
+      ctx.strokeStyle = fxCol; ctx.lineWidth = 4.5 * scale; ctx.globalAlpha = alpha * fade * 0.92;
+      ctx.beginPath(); ctx.ellipse(6 * scale, cy, 48 * scale, 34 * scale, -0.22, a0, a0 + Math.PI * 1.85); ctx.stroke();
+      ctx.strokeStyle = fxCore; ctx.lineWidth = 2.2 * scale; ctx.globalAlpha = alpha * fade * 0.95;
+      ctx.beginPath(); ctx.ellipse(6 * scale, cy, 48 * scale, 34 * scale, -0.22, a0 + Math.PI * 0.65, a0 + Math.PI * 1.85); ctx.stroke();
+      // Double ribbon trail
+      for (let k = 0; k < 2; k++) {
+        const rr = (36 + k * 20) * scale;
+        ctx.strokeStyle = k === 0 ? fxCore : fxCol;
+        ctx.lineWidth = (2.6 - k * 0.6) * scale;
+        ctx.globalAlpha = alpha * fade * (0.85 - k * 0.18);
+        ctx.beginPath();
+        ctx.ellipse(6 * scale, cy + (k ? -6 : 6) * scale, rr, rr * 0.62, 0.28 - k * 0.5, a0 - 0.5, a0 + Math.PI * 1.25);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (st === 'upAtk3' && sp >= 0.34 && sp <= 0.86) {
+      // High-altitude starburst impact ring
+      const t = (sp - 0.34) / 0.52;
+      const fade = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
+      const cx = 16 * scale, cy = -90 * scale;
+      const R = (22 + t * 44) * scale;
+      ctx.save();
+      ctx.scale(facing, 1);
+      // Expanding kinetic shock ring
+      ctx.strokeStyle = fxInk; ctx.lineWidth = 6 * scale; ctx.globalAlpha = alpha * fade * 0.68;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = fxCol; ctx.lineWidth = 3.5 * scale; ctx.globalAlpha = alpha * fade * 0.94;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = fxCore; ctx.lineWidth = 1.8 * scale;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2); ctx.stroke();
+      // 8-point starburst rays
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI) / 4 + t * 0.35;
+        const r0 = R * 0.45;
+        const r1 = R * (i % 2 === 0 ? 1.55 : 1.18);
+        ctx.strokeStyle = i % 2 === 0 ? fxCore : fxCol;
+        ctx.lineWidth = (i % 2 === 0 ? 3 : 2) * scale;
+        ctx.globalAlpha = alpha * fade * 0.92;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+        ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (st === 'downAtk' && sp >= 0.30 && sp <= 0.82) {
+      // Kicking dust plumes + razor low-angle ground arc
+      const t = (sp - 0.30) / 0.52;
+      const fade = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
+      ctx.save();
+      ctx.scale(facing, 1);
+      // Kicking dust plumes behind sliding heel
+      ctx.fillStyle = '#e2e8f0';
+      for (let i = 0; i < 4; i++) {
+        const dx = (-10 - i * 13 - t * 18) * scale;
+        const dy = (-4 - (i % 2) * 6 - t * 6) * scale;
+        const r = (10 - i * 1.4 + t * 4) * scale * fade;
+        if (r > 0.8) {
+          ctx.globalAlpha = alpha * fade * (0.58 - i * 0.1);
+          ctx.beginPath(); ctx.arc(dx, dy, r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      // Razor low-angle ground arc skimming floor
+      const rx = (46 + t * 24) * scale, ry = 13 * scale;
+      ctx.strokeStyle = fxInk; ctx.lineWidth = 7 * scale; ctx.globalAlpha = alpha * fade * 0.72;
+      ctx.beginPath(); ctx.ellipse(16 * scale, -10 * scale, rx, ry, -0.05, -0.25 * Math.PI, 0.32 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = fxCol; ctx.lineWidth = 4.4 * scale; ctx.globalAlpha = alpha * fade * 0.94;
+      ctx.beginPath(); ctx.ellipse(16 * scale, -10 * scale, rx, ry, -0.05, -0.25 * Math.PI, 0.32 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = fxCore; ctx.lineWidth = 2.0 * scale;
+      ctx.beginPath(); ctx.ellipse(18 * scale, -10 * scale, rx * 0.96, ry * 0.82, -0.05, -0.18 * Math.PI, 0.26 * Math.PI); ctx.stroke();
+      ctx.restore();
+    } else if (st === 'downAtk2' && sp >= 0.30 && sp <= 0.82) {
+      // Low horizontal shock-cone
+      const t = (sp - 0.30) / 0.52;
+      const fade = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
+      const cy = -24 * scale;
+      const tipX = (54 + t * 26) * scale;
+      const baseX = (-14 + t * 10) * scale;
+      ctx.save();
+      ctx.scale(facing, 1);
+      // Translucent cone body
+      ctx.fillStyle = fxCol; ctx.globalAlpha = alpha * fade * 0.32;
+      ctx.beginPath(); ctx.moveTo(tipX, cy); ctx.lineTo(baseX, cy - 22 * scale); ctx.lineTo(baseX, cy + 20 * scale); ctx.closePath(); ctx.fill();
+      // Crisp cone edges
+      ctx.strokeStyle = fxCore; ctx.lineWidth = 2.6 * scale; ctx.globalAlpha = alpha * fade * 0.92;
+      ctx.beginPath(); ctx.moveTo(baseX, cy - 22 * scale); ctx.lineTo(tipX, cy); ctx.lineTo(baseX, cy + 20 * scale); ctx.stroke();
+      // Nested pressure rings
+      for (let i = 0; i < 2; i++) {
+        const rx = (6 + i * 3) * scale, ry = (14 + i * 8) * scale;
+        const px = (24 - i * 16 + t * 14) * scale;
+        ctx.strokeStyle = i === 0 ? fxCore : fxCol; ctx.lineWidth = 2.2 * scale; ctx.globalAlpha = alpha * fade * 0.88;
+        ctx.beginPath(); ctx.ellipse(px, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (st === 'downAtk3' && sp >= 0.38 && sp <= 0.88) {
+      // Heavy ground-breaker stomp: radiating double floor shockwave ring + debris sparks
+      const t = (sp - 0.38) / 0.50;
+      const fade = t < 0.14 ? t / 0.14 : Math.max(0, 1 - (t - 0.14) / 0.86);
+      const rx1 = (28 + t * 68) * scale, ry1 = (8 + t * 15) * scale;
+      const rx2 = (16 + t * 44) * scale, ry2 = (5 + t * 10) * scale;
+      ctx.save();
+      // Outer shockwave ring
+      ctx.strokeStyle = fxInk; ctx.lineWidth = 6 * scale; ctx.globalAlpha = alpha * fade * 0.72;
+      ctx.beginPath(); ctx.ellipse(4 * scale, 2 * scale, rx1, ry1, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = fxCol; ctx.lineWidth = 3.6 * scale; ctx.globalAlpha = alpha * fade * 0.94;
+      ctx.beginPath(); ctx.ellipse(4 * scale, 2 * scale, rx1, ry1, 0, 0, Math.PI * 2); ctx.stroke();
+      // Inner shockwave ring
+      ctx.strokeStyle = fxCore; ctx.lineWidth = 2.2 * scale; ctx.globalAlpha = alpha * fade * 0.92;
+      ctx.beginPath(); ctx.ellipse(4 * scale, 2 * scale, rx2, ry2, 0, 0, Math.PI * 2); ctx.stroke();
+      // Radiating debris sparks / shards
+      for (let i = -3; i <= 3; i++) {
+        if (i === 0) continue;
+        const sx = (i * 12 + i * t * 14) * scale;
+        const sy = (-4 - (4 - Math.abs(i)) * 8 * Math.sin(Math.min(1, t * 1.4) * Math.PI * 0.85)) * scale;
+        const sz = (3.5 + (Math.abs(i) % 2) * 1.8) * scale * fade;
+        ctx.fillStyle = Math.abs(i) % 2 === 1 ? fxCore : fxCol;
+        ctx.globalAlpha = alpha * fade * 0.92;
+        ctx.fillRect(sx - sz * 0.5, sy - sz * 0.5, sz, sz * 1.4);
+      }
+      ctx.restore();
+    } else if (st === 'fwdAtk' && sp >= 0.34 && sp <= 0.82) {
+      // Conical Mach wind-cone + sonic boom rings
+      const t = (sp - 0.34) / 0.48;
+      const fade = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
+      const cy = -48 * scale;
+      const tipX = (66 + t * 22) * scale;
+      const backX = (-34 + t * 14) * scale;
+      ctx.save();
+      ctx.scale(facing, 1);
+      // Translucent Mach cone
+      ctx.fillStyle = fxCol; ctx.globalAlpha = alpha * fade * 0.28;
+      ctx.beginPath(); ctx.moveTo(tipX, cy); ctx.lineTo(backX, cy - 34 * scale); ctx.lineTo(backX, cy + 32 * scale); ctx.closePath(); ctx.fill();
+      // Sharp outer Mach lines
+      ctx.strokeStyle = fxInk; ctx.lineWidth = 4.5 * scale; ctx.globalAlpha = alpha * fade * 0.65;
+      ctx.beginPath(); ctx.moveTo(backX, cy - 34 * scale); ctx.lineTo(tipX, cy); ctx.lineTo(backX, cy + 32 * scale); ctx.stroke();
+      ctx.strokeStyle = fxCore; ctx.lineWidth = 2.4 * scale; ctx.globalAlpha = alpha * fade * 0.95;
+      ctx.beginPath(); ctx.moveTo(backX, cy - 34 * scale); ctx.lineTo(tipX, cy); ctx.lineTo(backX, cy + 32 * scale); ctx.stroke();
+      // 2 sonic-boom oval rings
+      for (let i = 0; i < 2; i++) {
+        const px = (34 - i * 24 + t * 12) * scale;
+        ctx.strokeStyle = i === 0 ? fxCore : fxCol; ctx.lineWidth = 2.4 * scale; ctx.globalAlpha = alpha * fade * 0.88;
+        ctx.beginPath(); ctx.ellipse(px, cy, (7 + i * 4) * scale, (20 + i * 10) * scale, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (st === 'airDownAtk' && sp >= 0.34 && sp <= 0.94) {
+      // Meteoric diagonal dive: blazing speed-lines + landing crater shockwave ring
+      const t = (sp - 0.34) / 0.60;
+      const fade = t < 0.14 ? t / 0.14 : Math.max(0, 1 - (t - 0.14) / 0.86);
+      ctx.save();
+      ctx.scale(facing, 1);
+      // Blazing diagonal dive speed-lines (5 streaks along 48° dive vector)
+      for (let i = -2; i <= 2; i++) {
+        const ox = i * 13 * scale;
+        ctx.strokeStyle = i % 2 === 0 ? fxCore : fxCol;
+        ctx.lineWidth = (i === 0 ? 3.2 : 2.2) * scale;
+        ctx.globalAlpha = alpha * fade * (i === 0 ? 0.95 : 0.78);
+        ctx.beginPath();
+        ctx.moveTo(ox - 34 * scale, -124 * scale);
+        ctx.lineTo(ox + 26 * scale, -10 * scale);
+        ctx.stroke();
+      }
+      // Landing crater shockwave ring (activates on impact half of dive)
+      if (sp >= 0.56) {
+        const ct = Math.min(1, (sp - 0.56) / 0.38);
+        const cf = 1 - ct * 0.72;
+        const rx = (22 + ct * 56) * scale, ry = (7 + ct * 13) * scale;
+        ctx.strokeStyle = fxInk; ctx.lineWidth = 5.5 * scale; ctx.globalAlpha = alpha * cf * 0.7;
+        ctx.beginPath(); ctx.ellipse(12 * scale, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fxCol; ctx.lineWidth = 3.2 * scale; ctx.globalAlpha = alpha * cf * 0.92;
+        ctx.beginPath(); ctx.ellipse(12 * scale, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fxCore; ctx.lineWidth = 1.8 * scale;
+        ctx.beginPath(); ctx.ellipse(12 * scale, 2 * scale, rx * 0.68, ry * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
   const INTACT_STATES = { victory: 1, idle: 1, guard: 1, charge: 1, hurt: 1, guardBreak: 1, knockdown: 1, awaken: 1 };
 
   A.drawFighter = function (ctx, f, x, y, scale, opts) {
@@ -1001,20 +1228,8 @@
           ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(x1, ly); ctx.stroke();
         }
         ctx.restore();
-      } else if (st === 'airDownAtk' && sp >= 0.36 && sp <= 0.88) {
-        // Steep diving slam speed-streaks
-        const t = (sp - 0.36) / 0.52;
-        const fade = 1 - t * 0.7;
-        ctx.save();
-        ctx.scale(facing, 1);
-        ctx.strokeStyle = fxCore;
-        ctx.lineWidth = 2.2 * scale;
-        ctx.globalAlpha = alpha * fade * 0.8;
-        for (let i = -1; i <= 1; i++) {
-          const ox = i * 16 * scale;
-          ctx.beginPath(); ctx.moveTo(ox - 18 * scale, -110 * scale); ctx.lineTo(ox + 12 * scale, -18 * scale); ctx.stroke();
-        }
-        ctx.restore();
+      } else {
+        drawDirectionalMeleeFX(ctx, st, sp, scale, facing, alpha, fxCol, fxCore, fs.ink || '#111827');
       }
     }
     // --- body (100% single-cell, pixel-crisp, zero crossfade, zero blurry offset halo)

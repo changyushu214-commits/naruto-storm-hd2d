@@ -179,7 +179,7 @@ def run_playwright_checks(html_path: Path) -> None:
                 for (const h of holds) send('keyup', h);
                 const kinds = new Set();
                 let feed = null;
-                for (let f = 0; f < 30; f++) {
+                for (let f = 0; f < 60; f++) {
                     api.stepFrames(1);
                     for (const pr of api.getProjectiles()) kinds.add(pr.kind);
                     const st = api.getV124State();

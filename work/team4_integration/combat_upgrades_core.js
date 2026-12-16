@@ -27,7 +27,7 @@
     CHAKRA_HIT_DEF: 2.2, CHAKRA_HEAVY_DEF: 3.5,
     CHAKRA_GUARD_ATK: 1.3, CHAKRA_GUARD_DEF: 2.0,
     REGEN_MULT: 0.25,           // passive role regen multiplier (~4x slower)
-    SUPER_FLASH_FRAMES: 16,
+    SUPER_FLASH_FRAMES: 34,
     SHIELD_FLASH_FRAMES: 9,
     VICTORY_FRAMES: 120,
     VICTORY_DELAY: 36,
@@ -43,7 +43,7 @@
     AIR_ATK_CD: 12,
     AIR_HOVER_VY: -1.5,
     COUNTER_PUNISH_DMG_MULT: 1.12,
-    MOVE_FEED_FRAMES: 75
+    MOVE_FEED_FRAMES: 115
   };
   const V12_MELEE_HITSTUN_MIN = {
     atk1: 24, atk2: 26, atk3: 28, atk4: 35,
@@ -79,6 +79,7 @@
     f.whiffPenaltyApplied = false;
     f.moveFeed = null;
     f.lastExchangeTag = '';
+    f.updraftCd = 0;
     f.overTired = 0; f.rampage = 0;
     return f;
   }
@@ -89,6 +90,7 @@
     if (f.shieldFlash > 0) f.shieldFlash--;
     if (f.noChakraFlash > 0) f.noChakraFlash--;
     if ((f.airAtkCd || 0) > 0) f.airAtkCd--;
+    if ((f.updraftCd || 0) > 0) f.updraftCd--;
     if (f.moveFeed) {
       f.moveFeed.timer--;
       if (f.moveFeed.timer <= 0) f.moveFeed = null;
@@ -266,7 +268,7 @@
     const sf = battle && battle.superFlash;
     if (!sf) return;
     const t = 1 - sf.timer / sf.max;            // 0 -> 1
-    const inP = Math.min(1, t / 0.28), outP = t > 0.8 ? (t - 0.8) / 0.2 : 0;
+    const inP = Math.min(1, t / 0.20), outP = t > 0.82 ? (t - 0.82) / 0.18 : 0;
     const side = sf.side;
     const isUp = sf.moveSlot === 'upSuper';
     const isDown = sf.moveSlot === 'downSuper';

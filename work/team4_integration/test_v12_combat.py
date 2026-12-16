@@ -176,8 +176,8 @@ def main():
           sendKey('keydown', 'KeyJ'); api.stepFrames(4); sendKey('keyup', 'KeyJ'); api.stepFrames(15); log.push(['atk', ins().p1Facing]);
           // Spec U
           sendKey('keydown', 'KeyU'); api.stepFrames(4); sendKey('keyup', 'KeyU'); api.stepFrames(22); log.push(['spec', ins().p1Facing]);
-          // Super I
-          sendKey('keydown', 'KeyI'); api.stepFrames(4); sendKey('keyup', 'KeyI'); api.stepFrames(45); log.push(['sup', ins().p1Facing]);
+          // Super I (34f Super Flash + super recovery)
+          sendKey('keydown', 'KeyI'); api.stepFrames(4); sendKey('keyup', 'KeyI'); api.stepFrames(80); log.push(['sup', ins().p1Facing]);
           // Now press Left (KeyA) -> SHOULD turn to -1!
           sendKey('keydown', 'KeyA'); api.stepFrames(3); sendKey('keyup', 'KeyA'); log.push(['inputLeft', ins().p1Facing]);
           return log;
@@ -784,6 +784,58 @@ def main():
             all(r['koSeen'] and r['koDur'] == 38 and not r['koOscillated'] and r['finalT'] == 0 and r['stayedZero'] >= 20
                 for r in res_kd['koResults']),
             f"KO knockdown stays flat at stateTimer=0 with 0 oscillation across fighters ({res_kd['koResults']})",
+            failures,
+        )
+
+        # ------------------------------------------------------------------
+        # 19. V12.5 SUPER FLASH 34f, MOVE FEED 115f & UPDRAFT CRISP LAUNCH
+        # ------------------------------------------------------------------
+        res_v125 = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          const tuning = window.V12_TUNING || {};
+          // Test crisp updraft takeoff launch on Final Valley ('valley', zone at WORLD_W * 0.5 = 640)
+          api.setupMatch('2p', 'naruto', 'sasuke', 'valley');
+          api.forceFightState(300, 1000, 1000, 220);
+          api.setPositions(640, 472, 920, 472, 1, -1);
+          api.stepFrames(2);
+          const afterLaunch = ins();
+          // Verify no infinite mid-air bobbing: vy monotonically increases under gravity (never yanked back up)
+          let prevVy = afterLaunch.p1Vy;
+          let yankedMidAir = false;
+          let maxAirHeight = 472 - afterLaunch.p1Y;
+          for (let f = 0; f < 14; f++) {
+            api.stepFrames(1);
+            const s = ins();
+            if (s.p1Vy < prevVy - 0.1) yankedMidAir = true;
+            prevVy = s.p1Vy;
+            maxAirHeight = Math.max(maxAirHeight, 472 - s.p1Y);
+          }
+          // Fast-fall escape immediately overrides updraft arc
+          sendKey('keydown', 'KeyS'); api.stepFrames(2); sendKey('keyup', 'KeyS');
+          const afterFF = ins();
+          return {
+            superFlashFrames: tuning.SUPER_FLASH_FRAMES,
+            moveFeedFrames: tuning.MOVE_FEED_FRAMES,
+            launchVy: afterLaunch.p1Vy,
+            updraftCd: afterLaunch.p1UpdraftCd,
+            yankedMidAir,
+            maxAirHeight: Math.round(maxAirHeight),
+            ffActive: afterFF.p1FastFall,
+            ffVy: afterFF.p1Vy
+          };
+        }""")
+        assert_ok(
+            res_v125['superFlashFrames'] == 34 and res_v125['moveFeedFrames'] >= 110,
+            f"V12.5 Super Flash (34f) & Move Feed (>=110f) durations OK ({res_v125})",
+            failures,
+        )
+        assert_ok(
+            res_v125['launchVy'] <= -13.0 and res_v125['updraftCd'] >= 70
+            and not res_v125['yankedMidAir'] and res_v125['maxAirHeight'] >= 80
+            and res_v125['ffActive'] and res_v125['ffVy'] >= 14.0,
+            f"V12.5 Updraft crisp takeoff launch, cooldown, zero mid-air bobbing & fast-fall escape OK ({res_v125})",
             failures,
         )
 
