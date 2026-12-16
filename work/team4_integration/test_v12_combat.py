@@ -57,7 +57,7 @@ def main():
         # 1. ALL 80 CHARACTERS: U, W+U, S+U, air U, I, W+I, S+I
         # ------------------------------------------------------------------
         char_ids = page.evaluate('() => window.__STORM_TEST_API__.getCharIds()')
-        assert_ok(len(char_ids) == 80, f"Roster has 80 playable characters (got {len(char_ids)})", failures)
+        assert_ok(len(char_ids) >= 80, f"Roster has >=80 playable characters (got {len(char_ids)})", failures)
 
         ui_result = page.evaluate("""() => {
           const api = window.__STORM_TEST_API__;
@@ -123,9 +123,9 @@ def main():
           }
           return { totalTested, stuck, noFire, tiredSeen };
         }""")
-        assert_ok(ui_result['totalTested'] == 560, f"Tested all 80x7 = {ui_result['totalTested']} U/I moves", failures)
-        assert_ok(len(ui_result['stuck']) == 0, f"Zero stuck U/I states across all 80 chars (stuck={ui_result['stuck'][:10]})", failures)
-        assert_ok(len(ui_result['noFire']) == 0, f"All 80x7 U/I moves fired/spawned effect (noFire={ui_result['noFire'][:10]})", failures)
+        assert_ok(ui_result['totalTested'] == len(char_ids) * 7, f"Tested all {len(char_ids)}x7 = {ui_result['totalTested']} U/I moves", failures)
+        assert_ok(len(ui_result['stuck']) == 0, f"Zero stuck U/I states across all {len(char_ids)} chars (stuck={ui_result['stuck'][:10]})", failures)
+        assert_ok(len(ui_result['noFire']) == 0, f"All {len(char_ids)}x7 U/I moves fired/spawned effect (noFire={ui_result['noFire'][:10]})", failures)
         assert_ok(len(ui_result['tiredSeen']) == 0, f"Zero 'tired' states seen (tired={ui_result['tiredSeen']})", failures)
 
         # ------------------------------------------------------------------
@@ -706,6 +706,84 @@ def main():
             and res_counter['ctrFeed'] is not None and 'カウンター' in res_counter['ctrFeed']['text']
             and res_counter['specFeed'] is not None and res_counter['specFeed']['tag'] == 'U' and bool(res_counter['specFeed']['text']),
             f"COUNTER (+12% dmg) & HUD Move Feed work cleanly ({res_counter})",
+            failures,
+        )
+
+        # ------------------------------------------------------------------
+        # 18. V12.4 KNOCKDOWN REGRESSION: No re-knockdown loop while down &
+        #     KO knockdown stays flat at stateTimer === 0 (never loops 10->0->10)
+        # ------------------------------------------------------------------
+        res_kd = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          // (A) Live knockdown on Sasuke: full J1->J4 knockdown, then keep pressing J while P2 is down
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 68);
+          let kdEntered = false, kdDur = 0, hpOnKd = 1000;
+          for (let step = 0; step < 8 && !kdEntered; step++) {
+            sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+            for (let f = 0; f < 16; f++) {
+              api.stepFrames(1);
+              const s = ins();
+              if (s.p2State === 'knockdown') {
+                kdEntered = true; kdDur = s.p2StateDur; hpOnKd = s.p2Hp; break;
+              }
+            }
+          }
+          let prevTimer = ins().p2StateTimer;
+          let timerIncreased = false, dmgWhileDown = false, roseOnce = false, wakeupInvuln = 0;
+          for (let f = 0; f < 65; f++) {
+            // Try hitting Sasuke while he is already knocked down
+            if (f % 8 === 0) { sendKey('keydown', 'KeyJ'); api.stepFrames(1); sendKey('keyup', 'KeyJ'); }
+            else api.stepFrames(1);
+            const s = ins();
+            if (s.p2State === 'knockdown') {
+              if (s.p2StateTimer > prevTimer) timerIncreased = true;
+              if (s.p2Hp < hpOnKd) dmgWhileDown = true;
+              prevTimer = s.p2StateTimer;
+            } else {
+              roseOnce = true;
+              wakeupInvuln = s.p2Invuln;
+              break;
+            }
+          }
+          // (B) KO knockdown across multiple fighters (incl. Sasuke & Danzo if present)
+          const testLosers = ['sasuke', 'naruto', 'hokage_naruto'];
+          if (api.getCharIds().includes('danzo')) testLosers.push('danzo');
+          const koResults = [];
+          for (const lid of testLosers) {
+            api.setupMatch('2p', 'naruto', lid, 'chunin');
+            api.forceFightState(300, 1000, 10, 68);
+            sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+            let koSeen = false, koDur = 0, prevT = 999, koOscillated = false, stayedZero = 0;
+            for (let f = 0; f < 140; f++) {
+              api.stepFrames(1);
+              const s = ins();
+              if (s.p2Hp <= 0 && s.p2State === 'knockdown') {
+                if (!koSeen) { koSeen = true; koDur = s.p2StateDur; prevT = s.p2StateTimer; }
+                else {
+                  if (s.p2StateTimer > prevT) koOscillated = true;
+                  prevT = s.p2StateTimer;
+                }
+                if (s.p2StateTimer === 0) stayedZero++;
+              }
+            }
+            koResults.push({ id: lid, koSeen, koDur, finalT: prevT, koOscillated, stayedZero });
+          }
+          return { kdEntered, kdDur, timerIncreased, dmgWhileDown, roseOnce, wakeupInvuln, koResults };
+        }""")
+        assert_ok(
+            res_kd['kdEntered'] and res_kd['kdDur'] == 38
+            and not res_kd['timerIncreased'] and not res_kd['dmgWhileDown']
+            and res_kd['roseOnce'] and res_kd['wakeupInvuln'] >= 20,
+            f"Live knockdown monotonic 38->0 with 0 re-hit loop & wakeup invuln ({res_kd})",
+            failures,
+        )
+        assert_ok(
+            all(r['koSeen'] and r['koDur'] == 38 and not r['koOscillated'] and r['finalT'] == 0 and r['stayedZero'] >= 20
+                for r in res_kd['koResults']),
+            f"KO knockdown stays flat at stateTimer=0 with 0 oscillation across fighters ({res_kd['koResults']})",
             failures,
         )
 

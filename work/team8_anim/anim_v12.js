@@ -447,7 +447,52 @@
   };
   const SMOKE_KIND_RE = /clone|summon|shadow|toad|snake|slug|puppet|crow|kage|wood|dog|beast|reaper|kamui|ftg|raijin/i;
 
-  A.POSES = POSES; A.MOVES = MOVES; A.LOOPS = LOOPS; A.FORM_STYLE = FORM_STYLE;
+  // Canon age & stature visual scale table (v12.4: visual-only around feet origin, zero hitbox impact)
+  // Covers all 96 rig forms + danzo / danzo_izanagi
+  const FORM_SCALE = {
+    // Part-1 Kids (0.81 - 0.85)
+    naruto_kid: 0.82, sasuke_kid: 0.83, sakura_kid: 0.81, kakashi_kid: 0.82, obito_kid: 0.82,
+    hinata_kid: 0.81, ino_kid: 0.82, kiba_kid: 0.83, shino_kid: 0.84, shikamaru_kid: 0.83,
+    choji_kid: 0.85, rocklee_kid: 0.82, neji_kid: 0.84, tenten_kid: 0.82, gaara_kid: 0.82,
+    // New Gen / Young Teens (0.86 - 0.88)
+    boruto: 0.86, karma_boruto: 0.87, sarada: 0.86, mitsuki: 0.87, kawaki: 0.88,
+    // Shippuden Teens (0.95 - 0.98, choji 1.04)
+    naruto: 0.96, sage_naruto: 0.96, kcm_naruto: 0.97, sixpaths_naruto: 0.98,
+    sasuke: 0.96, taka_sasuke: 0.97, cm2_sasuke: 0.98,
+    sakura: 0.95, hinata: 0.95, ino: 0.95, tenten: 0.95, kiba: 0.96, shino: 0.98,
+    shikamaru: 0.97, choji: 1.04, rocklee: 0.97, gate6_lee: 0.98, neji: 0.97, sai: 0.97,
+    gaara: 0.96, temari: 0.96, kankuro: 0.97, suigetsu: 0.98, haku: 0.95, kimimaro: 0.97,
+    // Standard Adults & Short Elders (1.00 - 1.03; onoki 0.78, hiruzen 0.94)
+    onoki: 0.78, hiruzen: 0.94,
+    hokage_naruto: 1.02, adult_sasuke: 1.02, rinne_sasuke: 1.01,
+    kakashi: 1.01, anbu_kakashi: 1.00, dms_kakashi: 1.02,
+    guy: 1.03, guy_gate8: 1.03, asuma: 1.03, yamato: 1.01, tsunade: 1.00,
+    minato: 1.01, edo_minato: 1.01, itachi: 1.01, edo_itachi: 1.01, shisui: 1.00,
+    kabuto: 1.00, mei: 1.00, konan: 1.00, deidara: 1.00, hidan: 1.02, sasori: 1.00,
+    obito: 1.01, war_obito: 1.02, pain: 1.02, edo_nagato: 1.02, toneri: 1.01,
+    danzo: 1.00, danzo_izanagi: 1.02,
+    // Tall / Imposing Adults, Bosses & Tailed-Beast Forms (1.06 - 1.12)
+    kurama_naruto: 1.06, sixtails_naruto: 1.06, baryon: 1.06,
+    orochimaru: 1.06, tobirama: 1.07, hashirama: 1.08, sage_hashirama: 1.09,
+    jiraiya: 1.08, zabuza: 1.08, kakuzu: 1.08, killerbee: 1.09,
+    madara: 1.07, valley_madara: 1.08, juubidara: 1.09, juubito: 1.08,
+    kaguya: 1.08, indra: 1.07, ashura: 1.07, momoshiki: 1.08,
+    isshiki: 1.10, kisame: 1.10, raikage: 1.12,
+  };
+  const BASE_FORM_H = 114;
+  function formScaleOf(id, form) {
+    const target = FORM_SCALE[id] || 1;
+    if (!form || !form.cells || !form.cells[0]) return target;
+    const c0 = form.cells[0];
+    const top = c0.j && c0.j._top != null ? -c0.j._top : 0;
+    if (top <= 0) return target;
+    const rawH = top * form.ds;
+    const norm = Math.max(0.92, Math.min(1.08, BASE_FORM_H / rawH));
+    return target * norm;
+  }
+
+  A.POSES = POSES; A.MOVES = MOVES; A.LOOPS = LOOPS; A.FORM_STYLE = FORM_STYLE; A.FORM_SCALE = FORM_SCALE;
+  A.getFormScale = function (id) { return formScaleOf(id, RIG && RIG.forms && RIG.forms[id]); };
   const THROW_KINDS = ['kunai3', 'paper', 'clay', 'rod3', 'ashbone', 'arrow'];
 
   function hashStr(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
@@ -501,6 +546,12 @@
     if (st === 'dash' && f.airDash) return sampleTimeline(MOVES.airdash, p, dur);
     if (st === 'victory') return sampleTimeline(victoryTimeline(f.def ? (f.def.awakenSpriteId && f.awakened ? f.def.awakenSpriteId : f.def.id) : 'x'), dur ? p : 1, dur || 120);
     if (st === 'spec' && f.def && THROW_KINDS.includes(f.def.uKind)) return sampleTimeline(MOVES.specThrow, p, dur);
+    if (st === 'knockdown') {
+      const kdDur = Math.max(dur || 38, f.stateTimer || 38);
+      let kp = Math.max(0, Math.min(1, 1 - ((f.stateTimer || 0) - sub) / kdDur));
+      if (f.hp != null && f.hp <= 0) kp = Math.min(kp, 0.78);
+      return sampleTimeline(MOVES.knockdown, kp, kdDur);
+    }
     if (MOVES[st]) return sampleTimeline(MOVES[st], p, dur || 30);
     if (LOOPS[st]) {
       if (st === 'guard' && f.guardHitT > 0) return { pa: POSES.guard_hit, pb: POSES.guard, e: 1 - f.guardHitT, cf: 1, c: POSES.guard_hit.c, fx: 'k', lt: 0, p: 0 };
@@ -799,7 +850,7 @@
     const img = formImg(id);
     if (!img) return false;
     opts = opts || {};
-    scale = scale || 1;
+    scale = (scale || 1) * formScaleOf(id, form);
     const m = mem(f);
     const reflect = !!opts.reflect;
     const sub = reflect ? 0 : subframe(m, f);
@@ -1079,7 +1130,8 @@
     const f = RIG.forms[id], c = f.cells[0];
     const top = c.j && c.j._top != null ? -c.j._top : 200;
     let w = 0; for (const k in c.parts) { const r = c.parts[k]; w = Math.max(w, Math.abs(r[4]), Math.abs(r[4] + r[2])); }
-    return { w: 2 * w * f.ds, h: top * f.ds };
+    const fs = formScaleOf(id, f);
+    return { w: 2 * w * f.ds * fs, h: top * f.ds * fs };
   };
   A.stats = function (id) {
     // distinct rendered poses reachable for a form: keyframe poses + loop poses + victory

@@ -93,7 +93,7 @@ def test_built_html(html_path: Path):
             page = browser.new_page(viewport={'width': 1280, 'height': 720})
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(f'http://127.0.0.1:{port}/{html_path.name}', wait_until='domcontentloaded')
-            page.wait_for_function('() => window.ANIM_V12 && window.ANIM_V12.formIds().length === 96', timeout=15000)
+            page.wait_for_function('() => window.ANIM_V12 && window.ANIM_V12.formIds().length >= 96', timeout=15000)
             res = page.evaluate("""async () => {
               const A = window.ANIM_V12;
               A.preload(['naruto', 'sasuke']);
@@ -126,7 +126,7 @@ def test_built_html(html_path: Path):
 
     print(f"[built] ok={res.get('ok')} forms={res.get('forms')} poses={res.get('poses')} avg={res.get('avg', 99):.2f}ms errors={len(errors)}")
     assert res.get('ok'), f"Built HTML anim test failed: {res}"
-    assert res['forms'] == 96
+    assert res['forms'] >= 96
     assert res['poses'] >= 45
     assert res['hasVictory']
     assert res['anc'] and isinstance(res['anc']['x'], (int, float))

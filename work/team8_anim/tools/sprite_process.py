@@ -22,11 +22,21 @@ def load_img(uri):
 
 
 def load_sources():
+    import glob
     base = json.load(open(UP))['sprites']
     b = {}
-    for i in range(1, 5):
-        b.update(json.load(open(os.path.join(REPO, 'work/hd2d_sprites/batch%d.json' % i))))
+    batch_dir = os.path.join(REPO, 'work', 'hd2d_sprites')
+    batch_files = sorted(glob.glob(os.path.join(batch_dir, 'batch*.json')))
+    custom_path = os.path.join(batch_dir, 'batch_custom.json')
+    batch_files = [p for p in batch_files if os.path.abspath(p) != os.path.abspath(custom_path)]
+    if os.path.exists(custom_path):
+        batch_files.append(custom_path)
+    for bp in batch_files:
+        b.update(json.load(open(bp)))
     ids = list(json.load(open(os.path.join(REPO, 'work/team7_portraits/portraits_96_hd.json'))).keys())
+    for fid in b:
+        if fid not in ids:
+            ids.append(fid)
     out = {}
     for fid in ids:
         out[fid] = (load_img(b[fid]), 'batch') if fid in b else (load_img(base[fid]), 'base')

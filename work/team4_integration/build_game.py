@@ -987,11 +987,11 @@ def build_html(assets_json_str: str):
   }
   function triggerUltimateFinish(winner, loser, ultColor) {
     if (!loser || !(loser.hp <= 0)) return; // KO-only Ultimate Finish guard (hp <= 0 && isUlt)
-    if (typeof triggerUltimateFinishV2 === 'function') { triggerUltimateFinishV2(winner, loser, ultColor); if (window.V12_VICTORY) V12_VICTORY(winner); return; }
+    if (typeof triggerUltimateFinishV2 === 'function') { triggerUltimateFinishV2(winner, loser, ultColor); loser.state = 'knockdown'; loser.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES; loser.stateDur = V12_TUNING.KNOCKDOWN_FRAMES; if (window.V12_VICTORY) V12_VICTORY(winner); return; }
     if (battle.phase !== 'fight') return;
     battle.phase = 'ko'; battle.phaseTimer = 132; battle.slowMo = 56; battle.shake = 26;
     battle.flashAlpha = 0.85; battle.flashColor = '#ffffff'; battle.camPunch = 0.24;
-    loser.state = 'knockdown'; loser.vx = (loser.x >= winner.x ? 1 : -1) * 18; loser.vy = -14;
+    loser.state = 'knockdown'; loser.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES; loser.stateDur = V12_TUNING.KNOCKDOWN_FRAMES; loser.vx = (loser.x >= winner.x ? 1 : -1) * 18; loser.vy = -14;
     battle.ultFinish = { winner, loser, color: ultColor || winner.def.themeColor, timer: 120, maxTimer: 120 };
     sfx.play('ult_finish'); sfx.play('ko');
     spawnVfxBurst('fire', 2, loser.x, loser.y - 45, 290, 28);
@@ -1001,7 +1001,7 @@ def build_html(assets_json_str: str):
     if (window.V12_VICTORY) V12_VICTORY(winner);
   }
   function applyHit(attacker, defender, dmg, kbX, kbY, hitstun, options = {}) {
-    if (defender.invuln > 0 || battle.phase !== 'fight') return false;
+    if (defender.invuln > 0 || defender.state === 'knockdown' || battle.phase !== 'fight') return false;
     const rm = ROLE_META[attacker.def.role] || ROLE_META.ninjutsu;
     let dmgMult = (attacker.awakened ? (attacker.def.id === 'guy' ? 1.36 : 1.2) : 1.0) * (options.chip ? rm.jutsuM : rm.meleeM);
     const finalDmg = Math.round(dmg * dmgMult);
@@ -1109,6 +1109,7 @@ def build_html(assets_json_str: str):
         defender.vy = options.downwardKnockdown ? Math.max(kbY, 9.5) : Math.min(kbY, -6.5);
         defender.hitstun = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES;
+        defender.stateDur = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.comboTaken = 0;
         defender.hurtGraceTimer = 0;
       } else {
@@ -1116,6 +1117,7 @@ def build_html(assets_json_str: str):
         defender.vy = kbY;
         defender.hitstun = effHitstun;
         defender.stateTimer = effHitstun;
+        defender.stateDur = effHitstun;
       }
       defender.visSx = 0.76; defender.visSy = 1.26;
       if (options.freeze) defender.freezeTimer = Math.max(defender.freezeTimer, options.freeze);
@@ -1166,7 +1168,7 @@ def build_html(assets_json_str: str):
   function triggerKO(winner, loser) {
     if (battle.phase !== 'fight') return;
     battle.phase = 'ko'; battle.phaseTimer = 156; battle.slowMo = 38; battle.shake = 18; battle.flashAlpha = 0.7; battle.flashColor = '#ffffff';
-    loser.state = 'knockdown'; loser.vx = (loser.x >= winner.x ? 1 : -1) * 12; loser.vy = -11;
+    loser.state = 'knockdown'; loser.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES; loser.stateDur = V12_TUNING.KNOCKDOWN_FRAMES; loser.vx = (loser.x >= winner.x ? 1 : -1) * 12; loser.vy = -11;
     sfx.play('ko'); battle.bannerText = 'K.O.!'; battle.bannerSub = `${winner.def.name} WIN!`; battle.bannerTimer = 108;
     if (window.V12_VICTORY) V12_VICTORY(winner);
   }
@@ -1765,7 +1767,7 @@ def build_html(assets_json_str: str):
           f.stateTimer = V12_TUNING.WHIFF_RECOVERY_EXTRA;
           f.stateDur += V12_TUNING.WHIFF_RECOVERY_EXTRA;
         } else if (f.state === 'knockdown' && f.hp <= 0) {
-          f.stateTimer = 10;
+          f.stateTimer = 0;
         } else {
           if (['airAtk','airAtk2','airAtk3','airDownAtk','airSpec'].includes(f.state) && !onGround) {
             f.airComboUsed = true;
@@ -2467,6 +2469,8 @@ def build_html(assets_json_str: str):
       p2HitConnected: !!(battle && battle.p2 && battle.p2.hitConnected),
       p1StateTimer: battle && battle.p1 ? (battle.p1.stateTimer || 0) : 0,
       p2StateTimer: battle && battle.p2 ? (battle.p2.stateTimer || 0) : 0,
+      p1StateDur: battle && battle.p1 ? (battle.p1.stateDur || 0) : 0,
+      p2StateDur: battle && battle.p2 ? (battle.p2.stateDur || 0) : 0,
       p1SubGauge: battle && battle.p1 ? Math.round(battle.p1.subGauge || 0) : 0,
       p2SubGauge: battle && battle.p2 ? Math.round(battle.p2.subGauge || 0) : 0,
       p1MoveFeed: battle && battle.p1 && battle.p1.moveFeed ? {{ text: battle.p1.moveFeed.text, tag: battle.p1.moveFeed.tag }} : null,

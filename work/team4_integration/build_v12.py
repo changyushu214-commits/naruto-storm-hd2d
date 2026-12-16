@@ -50,8 +50,8 @@ BASE_HTML = BUILD_DIR / 'base.html'
 DIST_PAGES = REPO_DIR / 'dist' / 'pages'
 SINGLE_OUT = WORK_DIR / 'NARUTO_STORM_HD2D_85人連線版.html'
 
-# Order matters: anim first (exposes ANIM_V12 anchors), audio, stages, then vfx (uses anchors).
-TEAM_ORDER = ['team8_anim', 'team11_audio', 'team10_stages', 'team9_vfx']
+# Order matters: anim first (exposes ANIM_V12 anchors), audio, stages, vfx (uses anchors), then v12.4 roster expansion.
+TEAM_ORDER = ['team8_anim', 'team11_audio', 'team10_stages', 'team9_vfx', 'team13_v124_roster']
 
 
 def run_core() -> None:
