@@ -497,6 +497,33 @@
   }
   .rival-btn:hover { background: linear-gradient(135deg, #ea580c, #dc2626); border-color: #fff; color: #fff; transform: translateY(-1px); }
 </style>
+
+<style id="v124-roster-style">
+  .assist-bar {
+    display: flex; align-items: center; gap: 6px; padding: 3px 7px; min-height: 42px;
+    overflow: hidden; max-width: 100%; box-sizing: border-box;
+  }
+  #assistGrid {
+    display: flex; gap: 4px; flex-wrap: nowrap; align-items: center;
+    overflow-x: auto; overflow-y: hidden; flex: 1 1 auto; min-width: 0; max-width: 100%;
+    padding: 2px 2px 3px 2px;
+    scrollbar-width: thin; scrollbar-color: #facc15 rgba(15,23,42,0.75);
+  }
+  #assistGrid::-webkit-scrollbar { height: 5px; }
+  #assistGrid::-webkit-scrollbar-track { background: rgba(15,23,42,0.65); border-radius: 3px; }
+  #assistGrid::-webkit-scrollbar-thumb { background: #facc15; border-radius: 3px; }
+  #assistGrid .as-chip.as-portrait {
+    width: 32px; height: 32px; flex-shrink: 0;
+  }
+  #assistGrid .as-chip.as-portrait img {
+    image-rendering: pixelated;
+  }
+  #stageGimmickInfo {
+    flex-shrink: 0; max-width: 215px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; font-size: 11px;
+  }
+</style>
+
 </head>
 <body>
 <div class="topbar">
@@ -776,7 +803,7 @@
   </div>
 </div>
 <script>/* v12:boot */
-window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sasuke.webp":{"u":"assets/v12/anim/adult_sasuke.webp?v=1d4422845831","m":"image/webp","b":48432},"anim/anbu_kakashi.webp":{"u":"assets/v12/anim/anbu_kakashi.webp?v=d22522cffe33","m":"image/webp","b":33718},"anim/ashura.webp":{"u":"assets/v12/anim/ashura.webp?v=beedc9afe792","m":"image/webp","b":32984},"anim/asuma.webp":{"u":"assets/v12/anim/asuma.webp?v=b3d006985738","m":"image/webp","b":29620},"anim/baryon.webp":{"u":"assets/v12/anim/baryon.webp?v=27b4eee5308a","m":"image/webp","b":36602},"anim/boruto.webp":{"u":"assets/v12/anim/boruto.webp?v=a7dc57a985a3","m":"image/webp","b":24778},"anim/choji.webp":{"u":"assets/v12/anim/choji.webp?v=caa099ef0cab","m":"image/webp","b":32330},"anim/choji_kid.webp":{"u":"assets/v12/anim/choji_kid.webp?v=5980e0efa7f6","m":"image/webp","b":54008},"anim/cm2_sasuke.webp":{"u":"assets/v12/anim/cm2_sasuke.webp?v=7b65d40701c4","m":"image/webp","b":37360},"anim/deidara.webp":{"u":"assets/v12/anim/deidara.webp?v=10912309fe19","m":"image/webp","b":29058},"anim/dms_kakashi.webp":{"u":"assets/v12/anim/dms_kakashi.webp?v=0f9a80bfeda4","m":"image/webp","b":54244},"anim/edo_itachi.webp":{"u":"assets/v12/anim/edo_itachi.webp?v=aca76fa9b577","m":"image/webp","b":51966},"anim/edo_minato.webp":{"u":"assets/v12/anim/edo_minato.webp?v=20255d5418da","m":"image/webp","b":64016},"anim/edo_nagato.webp":{"u":"assets/v12/anim/edo_nagato.webp?v=30e03f963c8e","m":"image/webp","b":61172},"anim/gaara.webp":{"u":"assets/v12/anim/gaara.webp?v=8ae1cd952398","m":"image/webp","b":36184},"anim/gaara_kid.webp":{"u":"assets/v12/anim/gaara_kid.webp?v=92c76e7b585c","m":"image/webp","b":56202},"anim/gate6_lee.webp":{"u":"assets/v12/anim/gate6_lee.webp?v=333c71c461d7","m":"image/webp","b":54414},"anim/guy.webp":{"u":"assets/v12/anim/guy.webp?v=972a1574517b","m":"image/webp","b":29632},"anim/guy_gate8.webp":{"u":"assets/v12/anim/guy_gate8.webp?v=f6d78ff30c8e","m":"image/webp","b":30326},"anim/haku.webp":{"u":"assets/v12/anim/haku.webp?v=2e77e2dff2c9","m":"image/webp","b":34332},"anim/hashirama.webp":{"u":"assets/v12/anim/hashirama.webp?v=61b0162017fd","m":"image/webp","b":26420},"anim/hidan.webp":{"u":"assets/v12/anim/hidan.webp?v=02fabbbe33bb","m":"image/webp","b":35932},"anim/hinata.webp":{"u":"assets/v12/anim/hinata.webp?v=afdc06bbaa40","m":"image/webp","b":26388},"anim/hinata_kid.webp":{"u":"assets/v12/anim/hinata_kid.webp?v=eef99ae95273","m":"image/webp","b":44756},"anim/hiruzen.webp":{"u":"assets/v12/anim/hiruzen.webp?v=51fe588078a4","m":"image/webp","b":32942},"anim/hokage_naruto.webp":{"u":"assets/v12/anim/hokage_naruto.webp?v=aa7255eabdc7","m":"image/webp","b":35148},"anim/indra.webp":{"u":"assets/v12/anim/indra.webp?v=6e5ed1756d0f","m":"image/webp","b":32996},"anim/ino.webp":{"u":"assets/v12/anim/ino.webp?v=6572935d5f1b","m":"image/webp","b":28788},"anim/ino_kid.webp":{"u":"assets/v12/anim/ino_kid.webp?v=2426f6b01364","m":"image/webp","b":51216},"anim/isshiki.webp":{"u":"assets/v12/anim/isshiki.webp?v=526fc68c60f9","m":"image/webp","b":26684},"anim/itachi.webp":{"u":"assets/v12/anim/itachi.webp?v=17953cd9f4f3","m":"image/webp","b":25696},"anim/jiraiya.webp":{"u":"assets/v12/anim/jiraiya.webp?v=70549f4eff42","m":"image/webp","b":33522},"anim/juubidara.webp":{"u":"assets/v12/anim/juubidara.webp?v=b66bf7e56cb1","m":"image/webp","b":52772},"anim/juubito.webp":{"u":"assets/v12/anim/juubito.webp?v=2531ed92e4b7","m":"image/webp","b":35040},"anim/kabuto.webp":{"u":"assets/v12/anim/kabuto.webp?v=a06b16a79a87","m":"image/webp","b":30054},"anim/kaguya.webp":{"u":"assets/v12/anim/kaguya.webp?v=28c2e87b6a6a","m":"image/webp","b":32068},"anim/kakashi.webp":{"u":"assets/v12/anim/kakashi.webp?v=88a1b63501a7","m":"image/webp","b":24684},"anim/kakashi_kid.webp":{"u":"assets/v12/anim/kakashi_kid.webp?v=813a2e63fb3a","m":"image/webp","b":47762},"anim/kakuzu.webp":{"u":"assets/v12/anim/kakuzu.webp?v=ad0dfbe3d1bf","m":"image/webp","b":28062},"anim/kankuro.webp":{"u":"assets/v12/anim/kankuro.webp?v=0a67ed23df7e","m":"image/webp","b":30972},"anim/karma_boruto.webp":{"u":"assets/v12/anim/karma_boruto.webp?v=c73a4371b7bd","m":"image/webp","b":44422},"anim/kawaki.webp":{"u":"assets/v12/anim/kawaki.webp?v=6b32ca0ccb01","m":"image/webp","b":31256},"anim/kcm_naruto.webp":{"u":"assets/v12/anim/kcm_naruto.webp?v=7a3a526151d0","m":"image/webp","b":38738},"anim/kiba.webp":{"u":"assets/v12/anim/kiba.webp?v=769cafa0f51b","m":"image/webp","b":34162},"anim/kiba_kid.webp":{"u":"assets/v12/anim/kiba_kid.webp?v=e4c4eae8a2c5","m":"image/webp","b":51536},"anim/killerbee.webp":{"u":"assets/v12/anim/killerbee.webp?v=a62b4b01a95f","m":"image/webp","b":36286},"anim/kimimaro.webp":{"u":"assets/v12/anim/kimimaro.webp?v=44941905b469","m":"image/webp","b":30218},"anim/kisame.webp":{"u":"assets/v12/anim/kisame.webp?v=77266384ad0f","m":"image/webp","b":29410},"anim/konan.webp":{"u":"assets/v12/anim/konan.webp?v=53773a15056f","m":"image/webp","b":28934},"anim/kurama_naruto.webp":{"u":"assets/v12/anim/kurama_naruto.webp?v=af108e5aa03b","m":"image/webp","b":27594},"anim/madara.webp":{"u":"assets/v12/anim/madara.webp?v=c30020a3830c","m":"image/webp","b":30760},"anim/mei.webp":{"u":"assets/v12/anim/mei.webp?v=894d763fe4d8","m":"image/webp","b":33646},"anim/minato.webp":{"u":"assets/v12/anim/minato.webp?v=249970dfce44","m":"image/webp","b":32124},"anim/mitsuki.webp":{"u":"assets/v12/anim/mitsuki.webp?v=b6ce4049f1c2","m":"image/webp","b":27314},"anim/momoshiki.webp":{"u":"assets/v12/anim/momoshiki.webp?v=2b8313e4d871","m":"image/webp","b":30244},"anim/naruto.webp":{"u":"assets/v12/anim/naruto.webp?v=0fabb5ce0478","m":"image/webp","b":46830},"anim/naruto_kid.webp":{"u":"assets/v12/anim/naruto_kid.webp?v=43d7f033a315","m":"image/webp","b":26362},"anim/neji.webp":{"u":"assets/v12/anim/neji.webp?v=db2237b5a7d8","m":"image/webp","b":34798},"anim/neji_kid.webp":{"u":"assets/v12/anim/neji_kid.webp?v=14489d9e6bf0","m":"image/webp","b":47148},"anim/obito.webp":{"u":"assets/v12/anim/obito.webp?v=01904cf16b98","m":"image/webp","b":25386},"anim/obito_kid.webp":{"u":"assets/v12/anim/obito_kid.webp?v=c89b5a4beee5","m":"image/webp","b":47018},"anim/onoki.webp":{"u":"assets/v12/anim/onoki.webp?v=34f182cf7751","m":"image/webp","b":33624},"anim/orochimaru.webp":{"u":"assets/v12/anim/orochimaru.webp?v=35e0f195855c","m":"image/webp","b":26910},"anim/pain.webp":{"u":"assets/v12/anim/pain.webp?v=0345745b2f88","m":"image/webp","b":24150},"anim/raikage.webp":{"u":"assets/v12/anim/raikage.webp?v=92fecb4d1ba8","m":"image/webp","b":37052},"anim/rig.json":{"u":"assets/v12/anim/rig.json?v=2fad937305a4","m":"application/json","b":528745},"anim/rinne_sasuke.webp":{"u":"assets/v12/anim/rinne_sasuke.webp?v=65e29499294d","m":"image/webp","b":31192},"anim/rocklee.webp":{"u":"assets/v12/anim/rocklee.webp?v=fed380bc7fe3","m":"image/webp","b":29976},"anim/rocklee_kid.webp":{"u":"assets/v12/anim/rocklee_kid.webp?v=22419848430b","m":"image/webp","b":48308},"anim/sage_hashirama.webp":{"u":"assets/v12/anim/sage_hashirama.webp?v=af52d08f8fba","m":"image/webp","b":61578},"anim/sage_naruto.webp":{"u":"assets/v12/anim/sage_naruto.webp?v=35ef21422e45","m":"image/webp","b":36992},"anim/sai.webp":{"u":"assets/v12/anim/sai.webp?v=2df99499251f","m":"image/webp","b":27680},"anim/sakura.webp":{"u":"assets/v12/anim/sakura.webp?v=8b906fb2f14d","m":"image/webp","b":26902},"anim/sakura_kid.webp":{"u":"assets/v12/anim/sakura_kid.webp?v=5f6b774be21b","m":"image/webp","b":26146},"anim/sarada.webp":{"u":"assets/v12/anim/sarada.webp?v=f71d0128c12d","m":"image/webp","b":22916},"anim/sasori.webp":{"u":"assets/v12/anim/sasori.webp?v=870c20863b84","m":"image/webp","b":25128},"anim/sasuke.webp":{"u":"assets/v12/anim/sasuke.webp?v=8c998eede867","m":"image/webp","b":47126},"anim/sasuke_kid.webp":{"u":"assets/v12/anim/sasuke_kid.webp?v=404cdadc467f","m":"image/webp","b":25388},"anim/shikamaru.webp":{"u":"assets/v12/anim/shikamaru.webp?v=78b9c9452b71","m":"image/webp","b":23784},"anim/shikamaru_kid.webp":{"u":"assets/v12/anim/shikamaru_kid.webp?v=88e3f517ff19","m":"image/webp","b":39044},"anim/shino.webp":{"u":"assets/v12/anim/shino.webp?v=4ca9fecaabc2","m":"image/webp","b":29962},"anim/shino_kid.webp":{"u":"assets/v12/anim/shino_kid.webp?v=57d3a11cecf6","m":"image/webp","b":42968},"anim/shisui.webp":{"u":"assets/v12/anim/shisui.webp?v=958057351449","m":"image/webp","b":31162},"anim/sixpaths_naruto.webp":{"u":"assets/v12/anim/sixpaths_naruto.webp?v=3e81d7a6fa1f","m":"image/webp","b":35888},"anim/sixtails_naruto.webp":{"u":"assets/v12/anim/sixtails_naruto.webp?v=4b2352d64eb3","m":"image/webp","b":51128},"anim/suigetsu.webp":{"u":"assets/v12/anim/suigetsu.webp?v=bff3eec4cb2f","m":"image/webp","b":31794},"anim/taka_sasuke.webp":{"u":"assets/v12/anim/taka_sasuke.webp?v=e3945cb58daf","m":"image/webp","b":30772},"anim/temari.webp":{"u":"assets/v12/anim/temari.webp?v=95ac400f8370","m":"image/webp","b":35426},"anim/tenten.webp":{"u":"assets/v12/anim/tenten.webp?v=d3d20106f9bd","m":"image/webp","b":29946},"anim/tenten_kid.webp":{"u":"assets/v12/anim/tenten_kid.webp?v=07c820438f94","m":"image/webp","b":50726},"anim/tobirama.webp":{"u":"assets/v12/anim/tobirama.webp?v=3874fe444209","m":"image/webp","b":29346},"anim/toneri.webp":{"u":"assets/v12/anim/toneri.webp?v=8247988c2cf3","m":"image/webp","b":30036},"anim/tsunade.webp":{"u":"assets/v12/anim/tsunade.webp?v=02d62c0e76fa","m":"image/webp","b":33052},"anim/valley_madara.webp":{"u":"assets/v12/anim/valley_madara.webp?v=6717fe5b340e","m":"image/webp","b":71344},"anim/war_obito.webp":{"u":"assets/v12/anim/war_obito.webp?v=bdf57812e91f","m":"image/webp","b":59886},"anim/yamato.webp":{"u":"assets/v12/anim/yamato.webp?v=250bd7ed030e","m":"image/webp","b":29400},"anim/zabuza.webp":{"u":"assets/v12/anim/zabuza.webp?v=6642786b0cbc","m":"image/webp","b":29262},"stages/bridge.webp":{"u":"assets/v12/stages/bridge.webp?v=a0993cda5760","m":"image/webp","b":304680},"stages/chunin.webp":{"u":"assets/v12/stages/chunin.webp?v=15c0a4b1e0b7","m":"image/webp","b":348168},"stages/cloud.webp":{"u":"assets/v12/stages/cloud.webp?v=febc45d0f78a","m":"image/webp","b":244226},"stages/forest_death.webp":{"u":"assets/v12/stages/forest_death.webp?v=47fab91671f6","m":"image/webp","b":220478},"stages/godtree.webp":{"u":"assets/v12/stages/godtree.webp?v=cf78c92698f8","m":"image/webp","b":174316},"stages/hideout.webp":{"u":"assets/v12/stages/hideout.webp?v=6918aeed4ffb","m":"image/webp","b":178144},"stages/hokage_rock.webp":{"u":"assets/v12/stages/hokage_rock.webp?v=29ace1b39745","m":"image/webp","b":248992},"stages/ice.webp":{"u":"assets/v12/stages/ice.webp?v=7f43f0cff92e","m":"image/webp","b":203942},"stages/konoha.webp":{"u":"assets/v12/stages/konoha.webp?v=f292018d46f7","m":"image/webp","b":237654},"stages/moon.webp":{"u":"assets/v12/stages/moon.webp?v=71eecf1ea3ff","m":"image/webp","b":262996},"stages/myoboku.webp":{"u":"assets/v12/stages/myoboku.webp?v=a3a0ec82f2b5","m":"image/webp","b":357428},"stages/naruto_bridge.webp":{"u":"assets/v12/stages/naruto_bridge.webp?v=262a9b9ec1bf","m":"image/webp","b":288284},"stages/otsutsuki.webp":{"u":"assets/v12/stages/otsutsuki.webp?v=3aaeb8cb1f70","m":"image/webp","b":178068},"stages/rain.webp":{"u":"assets/v12/stages/rain.webp?v=07c6117fcec2","m":"image/webp","b":188832},"stages/suna_arena.webp":{"u":"assets/v12/stages/suna_arena.webp?v=c690198e82f8","m":"image/webp","b":244456},"stages/uchiha_shrine.webp":{"u":"assets/v12/stages/uchiha_shrine.webp?v=73db57fa4794","m":"image/webp","b":274368},"stages/valley.webp":{"u":"assets/v12/stages/valley.webp?v=f2c4310dcb24","m":"image/webp","b":243994},"stages/war.webp":{"u":"assets/v12/stages/war.webp?v=9b61f5ae6237","m":"image/webp","b":199718}}};
+window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sasuke.webp":{"u":"assets/v12/anim/adult_sasuke.webp?v=1d4422845831","m":"image/webp","b":48432},"anim/anbu_kakashi.webp":{"u":"assets/v12/anim/anbu_kakashi.webp?v=d22522cffe33","m":"image/webp","b":33718},"anim/anko.webp":{"u":"assets/v12/anim/anko.webp?v=4839b39843cd","m":"image/webp","b":974},"anim/ashura.webp":{"u":"assets/v12/anim/ashura.webp?v=beedc9afe792","m":"image/webp","b":32984},"anim/asuma.webp":{"u":"assets/v12/anim/asuma.webp?v=b3d006985738","m":"image/webp","b":29620},"anim/baryon.webp":{"u":"assets/v12/anim/baryon.webp?v=27b4eee5308a","m":"image/webp","b":36602},"anim/boruto.webp":{"u":"assets/v12/anim/boruto.webp?v=a7dc57a985a3","m":"image/webp","b":24778},"anim/choji.webp":{"u":"assets/v12/anim/choji.webp?v=caa099ef0cab","m":"image/webp","b":32330},"anim/choji_kid.webp":{"u":"assets/v12/anim/choji_kid.webp?v=5980e0efa7f6","m":"image/webp","b":54008},"anim/chojuro.webp":{"u":"assets/v12/anim/chojuro.webp?v=86bd33ee413a","m":"image/webp","b":1000},"anim/cm2_sasuke.webp":{"u":"assets/v12/anim/cm2_sasuke.webp?v=7b65d40701c4","m":"image/webp","b":37360},"anim/danzo.webp":{"u":"assets/v12/anim/danzo.webp?v=e05be58a3171","m":"image/webp","b":1108},"anim/danzo_izanagi.webp":{"u":"assets/v12/anim/danzo_izanagi.webp?v=30a3885dc150","m":"image/webp","b":1270},"anim/darui.webp":{"u":"assets/v12/anim/darui.webp?v=38cf9690ec54","m":"image/webp","b":942},"anim/deidara.webp":{"u":"assets/v12/anim/deidara.webp?v=10912309fe19","m":"image/webp","b":29058},"anim/dms_kakashi.webp":{"u":"assets/v12/anim/dms_kakashi.webp?v=0f9a80bfeda4","m":"image/webp","b":54244},"anim/edo_itachi.webp":{"u":"assets/v12/anim/edo_itachi.webp?v=aca76fa9b577","m":"image/webp","b":51966},"anim/edo_minato.webp":{"u":"assets/v12/anim/edo_minato.webp?v=20255d5418da","m":"image/webp","b":64016},"anim/edo_nagato.webp":{"u":"assets/v12/anim/edo_nagato.webp?v=30e03f963c8e","m":"image/webp","b":61172},"anim/fu.webp":{"u":"assets/v12/anim/fu.webp?v=27a1af98227a","m":"image/webp","b":1234},"anim/gaara.webp":{"u":"assets/v12/anim/gaara.webp?v=8ae1cd952398","m":"image/webp","b":36184},"anim/gaara_kid.webp":{"u":"assets/v12/anim/gaara_kid.webp?v=92c76e7b585c","m":"image/webp","b":56202},"anim/gamabunta.webp":{"u":"assets/v12/anim/gamabunta.webp?v=a0fa20688fc6","m":"image/webp","b":1028},"anim/gate6_lee.webp":{"u":"assets/v12/anim/gate6_lee.webp?v=333c71c461d7","m":"image/webp","b":54414},"anim/guy.webp":{"u":"assets/v12/anim/guy.webp?v=972a1574517b","m":"image/webp","b":29632},"anim/guy_gate8.webp":{"u":"assets/v12/anim/guy_gate8.webp?v=f6d78ff30c8e","m":"image/webp","b":30326},"anim/haku.webp":{"u":"assets/v12/anim/haku.webp?v=2e77e2dff2c9","m":"image/webp","b":34332},"anim/hanzo.webp":{"u":"assets/v12/anim/hanzo.webp?v=14631d9c8f00","m":"image/webp","b":938},"anim/hashirama.webp":{"u":"assets/v12/anim/hashirama.webp?v=61b0162017fd","m":"image/webp","b":26420},"anim/hidan.webp":{"u":"assets/v12/anim/hidan.webp?v=02fabbbe33bb","m":"image/webp","b":35932},"anim/hinata.webp":{"u":"assets/v12/anim/hinata.webp?v=afdc06bbaa40","m":"image/webp","b":26388},"anim/hinata_kid.webp":{"u":"assets/v12/anim/hinata_kid.webp?v=eef99ae95273","m":"image/webp","b":44756},"anim/hiruzen.webp":{"u":"assets/v12/anim/hiruzen.webp?v=51fe588078a4","m":"image/webp","b":32942},"anim/hokage_naruto.webp":{"u":"assets/v12/anim/hokage_naruto.webp?v=aa7255eabdc7","m":"image/webp","b":35148},"anim/ibiki.webp":{"u":"assets/v12/anim/ibiki.webp?v=cdf88c4f022e","m":"image/webp","b":940},"anim/indra.webp":{"u":"assets/v12/anim/indra.webp?v=6e5ed1756d0f","m":"image/webp","b":32996},"anim/ino.webp":{"u":"assets/v12/anim/ino.webp?v=6572935d5f1b","m":"image/webp","b":28788},"anim/ino_kid.webp":{"u":"assets/v12/anim/ino_kid.webp?v=2426f6b01364","m":"image/webp","b":51216},"anim/iruka.webp":{"u":"assets/v12/anim/iruka.webp?v=c88f89c1487e","m":"image/webp","b":1040},"anim/isshiki.webp":{"u":"assets/v12/anim/isshiki.webp?v=526fc68c60f9","m":"image/webp","b":26684},"anim/itachi.webp":{"u":"assets/v12/anim/itachi.webp?v=17953cd9f4f3","m":"image/webp","b":25696},"anim/jiraiya.webp":{"u":"assets/v12/anim/jiraiya.webp?v=70549f4eff42","m":"image/webp","b":33522},"anim/jugo.webp":{"u":"assets/v12/anim/jugo.webp?v=c201b98c5b17","m":"image/webp","b":832},"anim/juubidara.webp":{"u":"assets/v12/anim/juubidara.webp?v=b66bf7e56cb1","m":"image/webp","b":52772},"anim/juubito.webp":{"u":"assets/v12/anim/juubito.webp?v=2531ed92e4b7","m":"image/webp","b":35040},"anim/kabuto.webp":{"u":"assets/v12/anim/kabuto.webp?v=a06b16a79a87","m":"image/webp","b":30054},"anim/kaguya.webp":{"u":"assets/v12/anim/kaguya.webp?v=28c2e87b6a6a","m":"image/webp","b":32068},"anim/kakashi.webp":{"u":"assets/v12/anim/kakashi.webp?v=88a1b63501a7","m":"image/webp","b":24684},"anim/kakashi_kid.webp":{"u":"assets/v12/anim/kakashi_kid.webp?v=813a2e63fb3a","m":"image/webp","b":47762},"anim/kakuzu.webp":{"u":"assets/v12/anim/kakuzu.webp?v=ad0dfbe3d1bf","m":"image/webp","b":28062},"anim/kankuro.webp":{"u":"assets/v12/anim/kankuro.webp?v=0a67ed23df7e","m":"image/webp","b":30972},"anim/karin.webp":{"u":"assets/v12/anim/karin.webp?v=d4dda4a2190a","m":"image/webp","b":1020},"anim/karma_boruto.webp":{"u":"assets/v12/anim/karma_boruto.webp?v=c73a4371b7bd","m":"image/webp","b":44422},"anim/kawaki.webp":{"u":"assets/v12/anim/kawaki.webp?v=6b32ca0ccb01","m":"image/webp","b":31256},"anim/kcm_naruto.webp":{"u":"assets/v12/anim/kcm_naruto.webp?v=7a3a526151d0","m":"image/webp","b":38738},"anim/kiba.webp":{"u":"assets/v12/anim/kiba.webp?v=769cafa0f51b","m":"image/webp","b":34162},"anim/kiba_kid.webp":{"u":"assets/v12/anim/kiba_kid.webp?v=e4c4eae8a2c5","m":"image/webp","b":51536},"anim/killerbee.webp":{"u":"assets/v12/anim/killerbee.webp?v=a62b4b01a95f","m":"image/webp","b":36286},"anim/kimimaro.webp":{"u":"assets/v12/anim/kimimaro.webp?v=44941905b469","m":"image/webp","b":30218},"anim/kisame.webp":{"u":"assets/v12/anim/kisame.webp?v=77266384ad0f","m":"image/webp","b":29410},"anim/konan.webp":{"u":"assets/v12/anim/konan.webp?v=53773a15056f","m":"image/webp","b":28934},"anim/kurama_naruto.webp":{"u":"assets/v12/anim/kurama_naruto.webp?v=af108e5aa03b","m":"image/webp","b":27594},"anim/kurenai.webp":{"u":"assets/v12/anim/kurenai.webp?v=e10eace2eadb","m":"image/webp","b":906},"anim/kurotsuchi.webp":{"u":"assets/v12/anim/kurotsuchi.webp?v=61bd58b05f46","m":"image/webp","b":966},"anim/madara.webp":{"u":"assets/v12/anim/madara.webp?v=c30020a3830c","m":"image/webp","b":30760},"anim/mei.webp":{"u":"assets/v12/anim/mei.webp?v=894d763fe4d8","m":"image/webp","b":33646},"anim/minato.webp":{"u":"assets/v12/anim/minato.webp?v=249970dfce44","m":"image/webp","b":32124},"anim/mitsuki.webp":{"u":"assets/v12/anim/mitsuki.webp?v=b6ce4049f1c2","m":"image/webp","b":27314},"anim/momoshiki.webp":{"u":"assets/v12/anim/momoshiki.webp?v=2b8313e4d871","m":"image/webp","b":30244},"anim/naruto.webp":{"u":"assets/v12/anim/naruto.webp?v=0fabb5ce0478","m":"image/webp","b":46830},"anim/naruto_kid.webp":{"u":"assets/v12/anim/naruto_kid.webp?v=43d7f033a315","m":"image/webp","b":26362},"anim/neji.webp":{"u":"assets/v12/anim/neji.webp?v=db2237b5a7d8","m":"image/webp","b":34798},"anim/neji_kid.webp":{"u":"assets/v12/anim/neji_kid.webp?v=14489d9e6bf0","m":"image/webp","b":47148},"anim/obito.webp":{"u":"assets/v12/anim/obito.webp?v=01904cf16b98","m":"image/webp","b":25386},"anim/obito_kid.webp":{"u":"assets/v12/anim/obito_kid.webp?v=c89b5a4beee5","m":"image/webp","b":47018},"anim/onoki.webp":{"u":"assets/v12/anim/onoki.webp?v=34f182cf7751","m":"image/webp","b":33624},"anim/orochimaru.webp":{"u":"assets/v12/anim/orochimaru.webp?v=35e0f195855c","m":"image/webp","b":26910},"anim/pain.webp":{"u":"assets/v12/anim/pain.webp?v=0345745b2f88","m":"image/webp","b":24150},"anim/raikage.webp":{"u":"assets/v12/anim/raikage.webp?v=92fecb4d1ba8","m":"image/webp","b":37052},"anim/rig.json":{"u":"assets/v12/anim/rig.json?v=2fad937305a4","m":"application/json","b":528745},"anim/rinne_sasuke.webp":{"u":"assets/v12/anim/rinne_sasuke.webp?v=65e29499294d","m":"image/webp","b":31192},"anim/rocklee.webp":{"u":"assets/v12/anim/rocklee.webp?v=fed380bc7fe3","m":"image/webp","b":29976},"anim/rocklee_kid.webp":{"u":"assets/v12/anim/rocklee_kid.webp?v=22419848430b","m":"image/webp","b":48308},"anim/sage_hashirama.webp":{"u":"assets/v12/anim/sage_hashirama.webp?v=af52d08f8fba","m":"image/webp","b":61578},"anim/sage_naruto.webp":{"u":"assets/v12/anim/sage_naruto.webp?v=35ef21422e45","m":"image/webp","b":36992},"anim/sai.webp":{"u":"assets/v12/anim/sai.webp?v=2df99499251f","m":"image/webp","b":27680},"anim/sakura.webp":{"u":"assets/v12/anim/sakura.webp?v=8b906fb2f14d","m":"image/webp","b":26902},"anim/sakura_kid.webp":{"u":"assets/v12/anim/sakura_kid.webp?v=5f6b774be21b","m":"image/webp","b":26146},"anim/sarada.webp":{"u":"assets/v12/anim/sarada.webp?v=f71d0128c12d","m":"image/webp","b":22916},"anim/sasori.webp":{"u":"assets/v12/anim/sasori.webp?v=870c20863b84","m":"image/webp","b":25128},"anim/sasuke.webp":{"u":"assets/v12/anim/sasuke.webp?v=8c998eede867","m":"image/webp","b":47126},"anim/sasuke_kid.webp":{"u":"assets/v12/anim/sasuke_kid.webp?v=404cdadc467f","m":"image/webp","b":25388},"anim/shikamaru.webp":{"u":"assets/v12/anim/shikamaru.webp?v=78b9c9452b71","m":"image/webp","b":23784},"anim/shikamaru_kid.webp":{"u":"assets/v12/anim/shikamaru_kid.webp?v=88e3f517ff19","m":"image/webp","b":39044},"anim/shino.webp":{"u":"assets/v12/anim/shino.webp?v=4ca9fecaabc2","m":"image/webp","b":29962},"anim/shino_kid.webp":{"u":"assets/v12/anim/shino_kid.webp?v=57d3a11cecf6","m":"image/webp","b":42968},"anim/shisui.webp":{"u":"assets/v12/anim/shisui.webp?v=958057351449","m":"image/webp","b":31162},"anim/sixpaths_naruto.webp":{"u":"assets/v12/anim/sixpaths_naruto.webp?v=3e81d7a6fa1f","m":"image/webp","b":35888},"anim/sixtails_naruto.webp":{"u":"assets/v12/anim/sixtails_naruto.webp?v=4b2352d64eb3","m":"image/webp","b":51128},"anim/suigetsu.webp":{"u":"assets/v12/anim/suigetsu.webp?v=bff3eec4cb2f","m":"image/webp","b":31794},"anim/taka_sasuke.webp":{"u":"assets/v12/anim/taka_sasuke.webp?v=e3945cb58daf","m":"image/webp","b":30772},"anim/tayuya.webp":{"u":"assets/v12/anim/tayuya.webp?v=909d4562659a","m":"image/webp","b":972},"anim/temari.webp":{"u":"assets/v12/anim/temari.webp?v=95ac400f8370","m":"image/webp","b":35426},"anim/tenten.webp":{"u":"assets/v12/anim/tenten.webp?v=d3d20106f9bd","m":"image/webp","b":29946},"anim/tenten_kid.webp":{"u":"assets/v12/anim/tenten_kid.webp?v=07c820438f94","m":"image/webp","b":50726},"anim/tobirama.webp":{"u":"assets/v12/anim/tobirama.webp?v=3874fe444209","m":"image/webp","b":29346},"anim/toneri.webp":{"u":"assets/v12/anim/toneri.webp?v=8247988c2cf3","m":"image/webp","b":30036},"anim/tsunade.webp":{"u":"assets/v12/anim/tsunade.webp?v=02d62c0e76fa","m":"image/webp","b":33052},"anim/utakata.webp":{"u":"assets/v12/anim/utakata.webp?v=93d4af7b4091","m":"image/webp","b":790},"anim/valley_madara.webp":{"u":"assets/v12/anim/valley_madara.webp?v=6717fe5b340e","m":"image/webp","b":71344},"anim/war_obito.webp":{"u":"assets/v12/anim/war_obito.webp?v=bdf57812e91f","m":"image/webp","b":59886},"anim/yamato.webp":{"u":"assets/v12/anim/yamato.webp?v=250bd7ed030e","m":"image/webp","b":29400},"anim/yugito.webp":{"u":"assets/v12/anim/yugito.webp?v=c3c820820c3f","m":"image/webp","b":974},"anim/zabuza.webp":{"u":"assets/v12/anim/zabuza.webp?v=6642786b0cbc","m":"image/webp","b":29262},"anim/zetsu.webp":{"u":"assets/v12/anim/zetsu.webp?v=263feb3e60cd","m":"image/webp","b":834},"stages/bridge.webp":{"u":"assets/v12/stages/bridge.webp?v=a0993cda5760","m":"image/webp","b":304680},"stages/chunin.webp":{"u":"assets/v12/stages/chunin.webp?v=15c0a4b1e0b7","m":"image/webp","b":348168},"stages/cloud.webp":{"u":"assets/v12/stages/cloud.webp?v=febc45d0f78a","m":"image/webp","b":244226},"stages/forest_death.webp":{"u":"assets/v12/stages/forest_death.webp?v=47fab91671f6","m":"image/webp","b":220478},"stages/godtree.webp":{"u":"assets/v12/stages/godtree.webp?v=cf78c92698f8","m":"image/webp","b":174316},"stages/hideout.webp":{"u":"assets/v12/stages/hideout.webp?v=6918aeed4ffb","m":"image/webp","b":178144},"stages/hokage_rock.webp":{"u":"assets/v12/stages/hokage_rock.webp?v=29ace1b39745","m":"image/webp","b":248992},"stages/ice.webp":{"u":"assets/v12/stages/ice.webp?v=7f43f0cff92e","m":"image/webp","b":203942},"stages/konoha.webp":{"u":"assets/v12/stages/konoha.webp?v=f292018d46f7","m":"image/webp","b":237654},"stages/moon.webp":{"u":"assets/v12/stages/moon.webp?v=71eecf1ea3ff","m":"image/webp","b":262996},"stages/myoboku.webp":{"u":"assets/v12/stages/myoboku.webp?v=a3a0ec82f2b5","m":"image/webp","b":357428},"stages/naruto_bridge.webp":{"u":"assets/v12/stages/naruto_bridge.webp?v=262a9b9ec1bf","m":"image/webp","b":288284},"stages/otsutsuki.webp":{"u":"assets/v12/stages/otsutsuki.webp?v=3aaeb8cb1f70","m":"image/webp","b":178068},"stages/rain.webp":{"u":"assets/v12/stages/rain.webp?v=07c6117fcec2","m":"image/webp","b":188832},"stages/suna_arena.webp":{"u":"assets/v12/stages/suna_arena.webp?v=c690198e82f8","m":"image/webp","b":244456},"stages/uchiha_shrine.webp":{"u":"assets/v12/stages/uchiha_shrine.webp?v=73db57fa4794","m":"image/webp","b":274368},"stages/valley.webp":{"u":"assets/v12/stages/valley.webp?v=f2c4310dcb24","m":"image/webp","b":243994},"stages/war.webp":{"u":"assets/v12/stages/war.webp?v=9b61f5ae6237","m":"image/webp","b":199718},"v124/portraits/anko.webp":{"u":"assets/v12/v124/portraits/anko.webp?v=06eb8e9d324c","m":"image/webp","b":424},"v124/portraits/chojuro.webp":{"u":"assets/v12/v124/portraits/chojuro.webp?v=b5b2b91ed544","m":"image/webp","b":418},"v124/portraits/danzo.webp":{"u":"assets/v12/v124/portraits/danzo.webp?v=53d35a601db7","m":"image/webp","b":404},"v124/portraits/danzo_izanagi.webp":{"u":"assets/v12/v124/portraits/danzo_izanagi.webp?v=28ee71fc524e","m":"image/webp","b":406},"v124/portraits/darui.webp":{"u":"assets/v12/v124/portraits/darui.webp?v=b9b6593cad43","m":"image/webp","b":396},"v124/portraits/fu.webp":{"u":"assets/v12/v124/portraits/fu.webp?v=5ca8f41066a3","m":"image/webp","b":406},"v124/portraits/gamabunta.webp":{"u":"assets/v12/v124/portraits/gamabunta.webp?v=56754084dac3","m":"image/webp","b":402},"v124/portraits/hanzo.webp":{"u":"assets/v12/v124/portraits/hanzo.webp?v=3b7f8f5ee2cd","m":"image/webp","b":414},"v124/portraits/ibiki.webp":{"u":"assets/v12/v124/portraits/ibiki.webp?v=87e99d18daaf","m":"image/webp","b":410},"v124/portraits/iruka.webp":{"u":"assets/v12/v124/portraits/iruka.webp?v=6d0421acf1ea","m":"image/webp","b":420},"v124/portraits/jugo.webp":{"u":"assets/v12/v124/portraits/jugo.webp?v=135ffd01d6d7","m":"image/webp","b":400},"v124/portraits/karin.webp":{"u":"assets/v12/v124/portraits/karin.webp?v=1df67409f1f0","m":"image/webp","b":416},"v124/portraits/kurenai.webp":{"u":"assets/v12/v124/portraits/kurenai.webp?v=eb9cd6fb649e","m":"image/webp","b":396},"v124/portraits/kurotsuchi.webp":{"u":"assets/v12/v124/portraits/kurotsuchi.webp?v=3bcbac35ba9f","m":"image/webp","b":414},"v124/portraits/tayuya.webp":{"u":"assets/v12/v124/portraits/tayuya.webp?v=3072324597d8","m":"image/webp","b":400},"v124/portraits/utakata.webp":{"u":"assets/v12/v124/portraits/utakata.webp?v=1ff2736cad8d","m":"image/webp","b":408},"v124/portraits/yugito.webp":{"u":"assets/v12/v124/portraits/yugito.webp?v=e7dffbd3067f","m":"image/webp","b":414},"v124/portraits/zetsu.webp":{"u":"assets/v12/v124/portraits/zetsu.webp?v=7b0a9c94ba09","m":"image/webp","b":406}}};
 </script>
 <script>/* v12:runtime */
 
@@ -1340,7 +1367,52 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
   };
   const SMOKE_KIND_RE = /clone|summon|shadow|toad|snake|slug|puppet|crow|kage|wood|dog|beast|reaper|kamui|ftg|raijin/i;
 
-  A.POSES = POSES; A.MOVES = MOVES; A.LOOPS = LOOPS; A.FORM_STYLE = FORM_STYLE;
+  // Canon age & stature visual scale table (v12.4: visual-only around feet origin, zero hitbox impact)
+  // Covers all 96 rig forms + danzo / danzo_izanagi
+  const FORM_SCALE = {
+    // Part-1 Kids (0.81 - 0.85)
+    naruto_kid: 0.82, sasuke_kid: 0.83, sakura_kid: 0.81, kakashi_kid: 0.82, obito_kid: 0.82,
+    hinata_kid: 0.81, ino_kid: 0.82, kiba_kid: 0.83, shino_kid: 0.84, shikamaru_kid: 0.83,
+    choji_kid: 0.85, rocklee_kid: 0.82, neji_kid: 0.84, tenten_kid: 0.82, gaara_kid: 0.82,
+    // New Gen / Young Teens (0.86 - 0.88)
+    boruto: 0.86, karma_boruto: 0.87, sarada: 0.86, mitsuki: 0.87, kawaki: 0.88,
+    // Shippuden Teens (0.95 - 0.98, choji 1.04)
+    naruto: 0.96, sage_naruto: 0.96, kcm_naruto: 0.97, sixpaths_naruto: 0.98,
+    sasuke: 0.96, taka_sasuke: 0.97, cm2_sasuke: 0.98,
+    sakura: 0.95, hinata: 0.95, ino: 0.95, tenten: 0.95, kiba: 0.96, shino: 0.98,
+    shikamaru: 0.97, choji: 1.04, rocklee: 0.97, gate6_lee: 0.98, neji: 0.97, sai: 0.97,
+    gaara: 0.96, temari: 0.96, kankuro: 0.97, suigetsu: 0.98, haku: 0.95, kimimaro: 0.97,
+    // Standard Adults & Short Elders (1.00 - 1.03; onoki 0.78, hiruzen 0.94)
+    onoki: 0.78, hiruzen: 0.94,
+    hokage_naruto: 1.02, adult_sasuke: 1.02, rinne_sasuke: 1.01,
+    kakashi: 1.01, anbu_kakashi: 1.00, dms_kakashi: 1.02,
+    guy: 1.03, guy_gate8: 1.03, asuma: 1.03, yamato: 1.01, tsunade: 1.00,
+    minato: 1.01, edo_minato: 1.01, itachi: 1.01, edo_itachi: 1.01, shisui: 1.00,
+    kabuto: 1.00, mei: 1.00, konan: 1.00, deidara: 1.00, hidan: 1.02, sasori: 1.00,
+    obito: 1.01, war_obito: 1.02, pain: 1.02, edo_nagato: 1.02, toneri: 1.01,
+    danzo: 1.00, danzo_izanagi: 1.02,
+    // Tall / Imposing Adults, Bosses & Tailed-Beast Forms (1.06 - 1.12)
+    kurama_naruto: 1.06, sixtails_naruto: 1.06, baryon: 1.06,
+    orochimaru: 1.06, tobirama: 1.07, hashirama: 1.08, sage_hashirama: 1.09,
+    jiraiya: 1.08, zabuza: 1.08, kakuzu: 1.08, killerbee: 1.09,
+    madara: 1.07, valley_madara: 1.08, juubidara: 1.09, juubito: 1.08,
+    kaguya: 1.08, indra: 1.07, ashura: 1.07, momoshiki: 1.08,
+    isshiki: 1.10, kisame: 1.10, raikage: 1.12,
+  };
+  const BASE_FORM_H = 114;
+  function formScaleOf(id, form) {
+    const target = FORM_SCALE[id] || 1;
+    if (!form || !form.cells || !form.cells[0]) return target;
+    const c0 = form.cells[0];
+    const top = c0.j && c0.j._top != null ? -c0.j._top : 0;
+    if (top <= 0) return target;
+    const rawH = top * form.ds;
+    const norm = Math.max(0.92, Math.min(1.08, BASE_FORM_H / rawH));
+    return target * norm;
+  }
+
+  A.POSES = POSES; A.MOVES = MOVES; A.LOOPS = LOOPS; A.FORM_STYLE = FORM_STYLE; A.FORM_SCALE = FORM_SCALE;
+  A.getFormScale = function (id) { return formScaleOf(id, RIG && RIG.forms && RIG.forms[id]); };
   const THROW_KINDS = ['kunai3', 'paper', 'clay', 'rod3', 'ashbone', 'arrow'];
 
   function hashStr(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
@@ -1394,6 +1466,12 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
     if (st === 'dash' && f.airDash) return sampleTimeline(MOVES.airdash, p, dur);
     if (st === 'victory') return sampleTimeline(victoryTimeline(f.def ? (f.def.awakenSpriteId && f.awakened ? f.def.awakenSpriteId : f.def.id) : 'x'), dur ? p : 1, dur || 120);
     if (st === 'spec' && f.def && THROW_KINDS.includes(f.def.uKind)) return sampleTimeline(MOVES.specThrow, p, dur);
+    if (st === 'knockdown') {
+      const kdDur = Math.max(dur || 38, f.stateTimer || 38);
+      let kp = Math.max(0, Math.min(1, 1 - ((f.stateTimer || 0) - sub) / kdDur));
+      if (f.hp != null && f.hp <= 0) kp = Math.min(kp, 0.78);
+      return sampleTimeline(MOVES.knockdown, kp, kdDur);
+    }
     if (MOVES[st]) return sampleTimeline(MOVES[st], p, dur || 30);
     if (LOOPS[st]) {
       if (st === 'guard' && f.guardHitT > 0) return { pa: POSES.guard_hit, pb: POSES.guard, e: 1 - f.guardHitT, cf: 1, c: POSES.guard_hit.c, fx: 'k', lt: 0, p: 0 };
@@ -1692,7 +1770,7 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
     const img = formImg(id);
     if (!img) return false;
     opts = opts || {};
-    scale = scale || 1;
+    scale = (scale || 1) * formScaleOf(id, form);
     const m = mem(f);
     const reflect = !!opts.reflect;
     const sub = reflect ? 0 : subframe(m, f);
@@ -1972,7 +2050,8 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
     const f = RIG.forms[id], c = f.cells[0];
     const top = c.j && c.j._top != null ? -c.j._top : 200;
     let w = 0; for (const k in c.parts) { const r = c.parts[k]; w = Math.max(w, Math.abs(r[4]), Math.abs(r[4] + r[2])); }
-    return { w: 2 * w * f.ds, h: top * f.ds };
+    const fs = formScaleOf(id, f);
+    return { w: 2 * w * f.ds * fs, h: top * f.ds * fs };
   };
   A.stats = function (id) {
     // distinct rendered poses reachable for a form: keyframe poses + loop poses + victory
@@ -4640,6 +4719,428 @@ if (typeof window !== 'undefined') { window.SFX_V12 = SFX_V12; window.SoundEngin
     register: function (alias, id) { if (D[id]) REG[alias] = id; },
     fighters: function (fn) { root.__fighters = fn; }, palette: PAL, charStyle: getCharStyle,
     activeCount: function () { var n = 0; for (var k = 0; k < MAX_FX; k++) n += fx[k].on; return n; }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* v12:team13_v124_roster/v124_roster_data */
+// ============================================================================
+// Naruto Storm HD-2D v12.4 — Roster & Assist Expansion Data + Custom VFX
+// Playable #81: Shimura Danzo (`danzo`, awakened `danzo_izanagi`)
+// 16 Brand-New Non-Duplicate Assist Characters (22 total with existing 6)
+// ============================================================================
+(function (root) {
+  'use strict';
+
+  const DANZO_CHAR = {
+    id: 'danzo',
+    name: '志村團藏',
+    shortName: '團藏',
+    group: 'konoha',
+    faction: '木葉暗部・根的首領',
+    era: '疾風傳',
+    title: '風遁・真空玉／裏四象封印',
+    awakenTitle: '伊邪那岐・寫輪眼之腕！！',
+    awakenedName: '伊邪那岐・志村團藏',
+    awakenSpriteId: 'danzo_izanagi',
+    themeColor: '#38bdf8',
+    awakenColor: '#dc2626',
+    speed: 5.7,
+    jumpPower: 14.0,
+    maxHp: 980,
+    role: 'ninjutsu',
+    subFx: 'wood',
+    uKind: 'windVacuumBullets',
+    wuKind: 'windVacuumBarrage',
+    suKind: 'windVacuumSword',
+    iKind: 'danzoVacuumCannon',
+    wiKind: 'danzoBakuSummon',
+    cineType: 'shadow_bomb',
+    cineQuote: '為了木葉的根基…伊邪那岐・裏四象封印術！！',
+    moves: {
+      i: '風遁・真空大玉',
+      wi: '口寄せ・夢貘',
+      si: '裏四象封印術',
+      awkI: '伊邪那岐・木遁樹界'
+    },
+    tip: '忍術控場：極銳風遁真空彈連射＋夢貘吸引牽制，覺醒伊邪那岐觸發木遁爆發與寫輪眼減傷反制！',
+    comboProfile: 'shinobi_ninjutsu',
+    rangeProfile: {
+      meleeReach: 112,
+      meleeH: 82,
+      tier: 'mid',
+      specialTier: 'wide',
+      ultTier: 'cataclysm'
+    }
+  };
+
+  // Pure Japanese battle move names (100% distinct across all 6 slots + awaken)
+  const V124_JP_MOVES = {
+    danzo: {
+      spec: '風遁・真空玉!!',
+      upSpec: '風遁・真空連波!!',
+      subSpec: '風遁・真空刃!!',
+      super: '風遁・真空大玉!!',
+      upSuper: '口寄せ・夢貘!!',
+      downSuper: '裏四象封印術!!',
+      awaken: '伊邪那岐!!'
+    },
+    danzo_izanagi: {
+      spec: '風遁・真空玉・極!!',
+      upSpec: '風遁・真空連波・極!!',
+      subSpec: '木遁・樹界壁!!',
+      super: '風遁・真空大玉・極!!',
+      upSuper: '口寄せ・夢貘・極!!',
+      downSuper: '裏四象封印術・極!!',
+      awaken: '伊邪那岐!!'
+    }
+  };
+
+  // V12_MOVES definitions for danzo (base) & danzo* (awakened danzo_izanagi)
+  const DANZO_V12_MOVES = {
+    danzo: {
+      U:  ['windVacuumBullets', 'sh', { n: 3, sp: 0.7, sy: 18, w: 54, h: 30, spd: 16, dm: 0.44, manga: 'シュバッ!!' }],
+      WU: ['windVacuumBarrage', 'ri', { w: 120, h: 114, rv: 12.2, ds: 7, md: 6, manga: 'ザシュッ!!' }],
+      SU: ['windVacuumSword',   'gr', { w: 132, h: 48, spd: 15.5, manga: 'ズバッ!!' }],
+      I:  ['danzoVacuumCannon', 'bm', { w: 410, h: 108, life: 24, md: 6, gb: 1, manga: 'ドォォン!!' }],
+      WI: ['danzoBakuSummon',   'su', { w: 220, h: 185, spd: 5.5, life: 58, md: 8, pull: 1, manga: 'ゴォォォ!!' }],
+      SI: ['danzoReverseTetragram', 'bu', { w: 265, h: 245, life: 36, md: 7, ex: 240, tel: 8, unb: 1, manga: 'フウイン!!' }]
+    },
+    'danzo*': {
+      U:  ['windVacuumBullets', 'sh', { n: 4, sp: 0.9, sy: 16, w: 62, h: 34, spd: 17, dm: 0.38, col: '#dc2626', manga: 'シュバッ!!' }],
+      WU: ['windVacuumBarrage', 'ri', { w: 136, h: 124, rv: 13.0, ds: 8, md: 6, col: '#dc2626', manga: 'ザシュッ!!' }],
+      SU: ['danzoIzanagiWood',  'bu', { w: 190, h: 150, life: 26, fz: 44, md: 8, manga: 'バリバリ!!' }],
+      I:  ['danzoVacuumCannon', 'bm', { w: 460, h: 124, life: 26, md: 6, gb: 1, col: '#dc2626', manga: 'ドォォン!!' }],
+      WI: ['danzoBakuSummon',   'su', { w: 245, h: 200, spd: 6.2, life: 64, md: 7, pull: 1, manga: 'ゴォォォ!!' }],
+      SI: ['danzoReverseTetragram', 'bu', { w: 295, h: 270, life: 42, md: 6, ex: 265, tel: 8, unb: 1, manga: 'イザナギ!!' }]
+    }
+  };
+
+  // 16 Brand-New Non-Duplicate Assist Characters (zero overlap with 81 playable roster!)
+  const NEW_16_ASSISTS = [
+    { id: 'iruka',      name: '海野伊魯卡', jpMove: '結界符陣!!',       color: '#facc15', desc: '封印減速＋牽制陷阱' },
+    { id: 'kurenai',    name: '夕日紅',     jpMove: '魔幻・樹縛殺!!',   color: '#fb7185', desc: '花瓣幻術・樹縛定身' },
+    { id: 'anko',       name: '御手洗紅豆', jpMove: '潜影多蛇手!!',     color: '#a855f7', desc: '蛇群拉近＋毒炎灼傷' },
+    { id: 'karin',      name: '香燐',       jpMove: '神楽心眼!!',       color: '#4ade80', desc: '治療+120HP＋回復+28氣' },
+    { id: 'jugo',       name: '重吾',       jpMove: '呪印衝撞!!',       color: '#f97316', desc: '霸體咒印突進・重破防' },
+    { id: 'darui',      name: '達魯伊',     jpMove: '嵐遁・励挫鎖苛素!!', color: '#e879f9', desc: '多束嵐遁雷射齊射' },
+    { id: 'kurotsuchi', name: '黑土',       jpMove: '熔遁・石灰凝の術!!', color: '#cbd5e1', desc: '貼地石灰波・大幅減速' },
+    { id: 'chojuro',    name: '長十郎',     jpMove: 'ヒラメカレイ解放!!', color: '#38bdf8', desc: '巨型雙刀劈斬・超大擊飛' },
+    { id: 'tayuya',     name: '多由也',     jpMove: '魔笛・夢幻音鎖!!', color: '#c084fc', desc: '笛音波減速＋吸取查克拉' },
+    { id: 'zetsu',      name: '黑白絕',     jpMove: '胞子の術!!',       color: '#22c55e', desc: '胞子吸氣並轉移給本體' },
+    { id: 'hanzo',      name: '山椒魚半藏', jpMove: '口寄せ・井伏!!',   color: '#9333ea', desc: '巨型山椒魚劇毒霧控場' },
+    { id: 'yugito',     name: '二尾・由木人', jpMove: '鼠毛玉!!',       color: '#38bdf8', desc: '蒼炎貓火球四連爆射' },
+    { id: 'utakata',    name: '六尾・羽高', jpMove: '水遁・泡沫爆破!!', color: '#7dd3fc', desc: '浮空爆破泡沫地雷陣' },
+    { id: 'fu',         name: '七尾・楓',   jpMove: '鱗粉隠れの術!!',   color: '#a3e635', desc: '炫目鱗粉閃光・硬直干擾' },
+    { id: 'gamabunta',  name: '蛤蟆文太',   jpMove: '水遁・鉄砲玉!!',   color: '#0ea5e9', desc: '天降巨型水鐵砲・重破防' },
+    { id: 'ibiki',      name: '森乃伊比喜', jpMove: '口寄せ・拷問屋!!', color: '#94a3b8', desc: '鐵處女通靈・強力鎖定' }
+  ];
+
+  // Existing 6 assists JP move callouts (for consistent HUD feed on all 22 assists)
+  const LEGACY_ASSIST_JP = {
+    hinata: '八卦空掌!!',
+    neji: '八卦掌回天!!',
+    gaara: '流砂瀑流!!',
+    sai: '超獣偽画・獅子!!',
+    suigetsu: '水遁・水龍弾!!',
+    orochimaru: '潜影多蛇手!!'
+  };
+
+  const V124_KIND_STYLE = {
+    // Danzo 6 moves + awakened wood burst
+    windVacuumBullets:     ['shard', 'wind'],
+    windVacuumBarrage:     ['crescent', 'wind'],
+    windVacuumSword:       ['crescent', 'wind'],
+    danzoVacuumCannon:     ['beam', 'wind'],
+    danzoBakuSummon:       ['beast', 'wind'],
+    danzoReverseTetragram: ['ring', 'black'],
+    danzoIzanagiWood:      ['leaves', 'wood'],
+    // 16 new assist projectile kinds
+    assistIrukaSeal:       ['tag', 'gold'],
+    assistKurenaiTree:     ['leaves', 'pink'],
+    assistAnkoSnakes:      ['serpent', 'poison'],
+    assistKarinHeal:       ['ring', 'green'],
+    assistJugoCharge:      ['fist', 'fire'],
+    assistDaruiLaser:      ['beam', 'purple'],
+    assistKurotsuchiLime:  ['gwave', 'white'],
+    assistChojuroBlade:    ['sword', 'chakra'],
+    assistTayuyaFlute:     ['ring', 'purple'],
+    assistZetsuSpore:      ['bubble', 'green'],
+    assistHanzoPoison:     ['bubble', 'poison'],
+    assistYugitoFire:      ['orb', 'chakra'],
+    assistUtakataBubble:   ['bubble', 'water'],
+    assistFuPowder:        ['burst', 'green'],
+    assistGamabuntaBall:   ['orb', 'water'],
+    assistIbikiMaiden:     ['wall', 'steel']
+  };
+
+  const ASSIST_BY_ID = Object.fromEntries(NEW_16_ASSISTS.map(a => [a.id, a]));
+
+  // Custom motion updates (Baku vacuum pull, Anko snake pull, Utakata floating bubbles, Darui laser curves)
+  function updateCustomV124Motion(p, atk, def) {
+    if (!p) return false;
+    if (p.kind === 'danzoBakuSummon') {
+      p.x += p.vx;
+      p.y += p.vy;
+      // Vacuum suction pulling opponent toward Baku!
+      if (def && def.invuln <= 0 && Math.abs(def.x - p.x) < 420) {
+        const pullDir = p.x >= def.x ? 1 : -1;
+        def.x += pullDir * 3.4;
+      }
+      return true;
+    }
+    if (p.kind === 'assistAnkoSnakes') {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.hasHit && def && atk && def.invuln <= 0) {
+        const pullDir = atk.x >= def.x ? 1 : -1;
+        def.vx = pullDir * 11.5;
+        def.vy = -3.2;
+      }
+      return true;
+    }
+    if (p.kind === 'assistUtakataBubble') {
+      p.x += p.vx;
+      p.y += Math.sin((p.life || 0) * 0.16 + (p.phase || 0)) * 1.4;
+      p.vx *= 0.96;
+      return true;
+    }
+    if (p.kind === 'assistZetsuSpore' && p.hasHit && !p._zetsuTransferred && atk) {
+      p._zetsuTransferred = true;
+      atk.energy = Math.min(300, (atk.energy || 0) + 32);
+    }
+    return false;
+  }
+
+  // Custom high-impact canvas VFX for signature v12.4 moves
+  function drawCustomV124Projectile(c, p, tk) {
+    if (!p) return false;
+    const w = p.w || 100, h = p.h || 90;
+    const t = tk * 0.2;
+    if (p.kind === 'danzoBakuSummon') {
+      const dir = p.vx < 0 ? -1 : 1;
+      c.save();
+      c.translate(Math.round(p.x), Math.round(p.y));
+      c.scale(dir, 1);
+      // Swirling vacuum intake lines
+      c.strokeStyle = 'rgba(186,230,253,0.75)';
+      c.lineWidth = 3;
+      for (let i = 0; i < 6; i++) {
+        const a = (i - 2.5) * 0.22;
+        const len = 75 + ((tk * 9 + i * 23) % 70);
+        c.beginPath();
+        c.moveTo(w * 0.35 + Math.cos(a) * len, Math.sin(a) * len * 0.6);
+        c.lineTo(w * 0.18, 0);
+        c.stroke();
+      }
+      // Baku tapir-elephant silhouette
+      c.fillStyle = 'rgba(15,23,42,0.88)';
+      c.strokeStyle = '#7dd3fc';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(-10, 6, w * 0.34, h * 0.34, 0, 0, Math.PI * 2);
+      c.fill(); c.stroke();
+      // Trunk + tusks + fierce golden eye
+      c.beginPath();
+      c.moveTo(w * 0.12, -16);
+      c.quadraticCurveTo(w * 0.44, -22 + Math.sin(t) * 6, w * 0.46, 12);
+      c.lineTo(w * 0.24, 18);
+      c.closePath();
+      c.fill(); c.stroke();
+      c.fillStyle = '#fde047';
+      c.beginPath(); c.arc(w * 0.1, -10, 6, 0, Math.PI * 2); c.fill();
+      c.restore();
+      return true;
+    }
+    if (p.kind === 'danzoReverseTetragram') {
+      const prog = Math.min(1, 1 - (p.life || 1) / 42);
+      const rad = Math.max(40, Math.min(w, h) * (0.35 + prog * 0.24));
+      c.save();
+      c.translate(Math.round(p.x), Math.round(p.y));
+      // Expanding dark ink-seal dome
+      const g = c.createRadialGradient(0, 0, rad * 0.15, 0, 0, rad);
+      g.addColorStop(0, 'rgba(15,23,42,0.88)');
+      g.addColorStop(0.75, 'rgba(30,27,75,0.68)');
+      g.addColorStop(1, 'rgba(220,38,38,0.0)');
+      c.fillStyle = g;
+      c.beginPath(); c.arc(0, 0, rad, 0, Math.PI * 2); c.fill();
+      // Outer tetragram seal rings & geometric runes
+      c.strokeStyle = '#f8fafc';
+      c.lineWidth = 3;
+      c.beginPath(); c.arc(0, 0, rad * 0.92, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = '#dc2626';
+      c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, rad * 0.68, 0, Math.PI * 2); c.stroke();
+      c.rotate(t * 0.6);
+      c.strokeStyle = '#e2e8f0';
+      for (let i = 0; i < 4; i++) {
+        c.rotate(Math.PI * 0.5);
+        c.strokeRect(-rad * 0.35, -rad * 0.35, rad * 0.7, rad * 0.7);
+      }
+      c.restore();
+      return true;
+    }
+    if (p.kind === 'assistIbikiMaiden') {
+      c.save();
+      c.translate(Math.round(p.x), Math.round(p.y));
+      // Iron maiden steel cage + chains
+      c.fillStyle = 'rgba(51,65,85,0.86)';
+      c.strokeStyle = '#cbd5e1';
+      c.lineWidth = 3;
+      c.fillRect(-w * 0.36, -h * 0.48, w * 0.72, h * 0.96);
+      c.strokeRect(-w * 0.36, -h * 0.48, w * 0.72, h * 0.96);
+      c.strokeStyle = '#94a3b8';
+      c.lineWidth = 4;
+      for (let i = -1; i <= 1; i++) {
+        c.beginPath();
+        c.moveTo(-w * 0.42, i * h * 0.26);
+        c.lineTo(w * 0.42, i * h * 0.26);
+        c.stroke();
+      }
+      c.restore();
+      return true;
+    }
+    if (p.kind === 'assistUtakataBubble') {
+      c.save();
+      c.translate(Math.round(p.x), Math.round(p.y));
+      const r = Math.min(w, h) * 0.48;
+      const g = c.createRadialGradient(-r * 0.25, -r * 0.25, 2, 0, 0, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.85)');
+      g.addColorStop(0.55, 'rgba(125,211,252,0.45)');
+      g.addColorStop(1, 'rgba(192,132,252,0.75)');
+      c.fillStyle = g;
+      c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#e0f2fe';
+      c.lineWidth = 2;
+      c.stroke();
+      c.restore();
+      return true;
+    }
+    return false;
+  }
+
+  // Unique gameplay effects for all 16 new assists!
+  function fireAssistEffect(a, owner, opp, api) {
+    const id = a && a.def && a.def.id;
+    const meta = ASSIST_BY_ID[id];
+    if (!meta) return false;
+    const { battle, sfx, spawnParticles, spawnMangaSfx, v12PushMoveFeed, GROUND_Y } = api;
+    const GY = GROUND_Y || 472;
+    const dir = a.facing || 1;
+
+    try { sfx.play('super'); } catch (e) {}
+    if (typeof v12PushMoveFeed === 'function' && owner) {
+      v12PushMoveFeed(owner, meta.jpMove, 'ASSIST', meta.color);
+    }
+    if (typeof spawnMangaSfx === 'function') {
+      spawnMangaSfx(a.x, a.y - 102, 'ドォン!!', meta.color, 24);
+    }
+
+    const push = (proj) => battle.projectiles.push(Object.assign({
+      owner: a.owner, color: meta.color, charId: id
+    }, proj));
+
+    switch (id) {
+      case 'iruka':
+        // Sealing talisman barrier at enemy: slows + light hitstun trap
+        push({ kind: 'assistIrukaSeal', x: opp.x, y: opp.y - 46, vx: 0, vy: 0, w: 120, h: 112, dmg: 44, kbX: 2, kbY: -2, hitstun: 34, freeze: 75, life: 42, pierce: true });
+        break;
+      case 'kurenai':
+        // Petal genjutsu tree bind / stun
+        push({ kind: 'assistKurenaiTree', x: opp.x, y: opp.y - 52, vx: 0, vy: 0, w: 118, h: 128, dmg: 48, kbX: 1, kbY: -2, hitstun: 44, freeze: 95, life: 40, pierce: true });
+        spawnParticles(opp.x, opp.y - 50, 18, '#fb7185', 5, 4, -0.05, 26);
+        break;
+      case 'anko':
+        // Mid-range snake grab pulling enemy closer + poison burn
+        push({ kind: 'assistAnkoSnakes', x: a.x + dir * 48, y: a.y - 46, vx: dir * 13.5, vy: 0, w: 116, h: 58, dmg: 52, kbX: -9, kbY: -3, hitstun: 32, burn: 110, life: 44, pierce: false });
+        break;
+      case 'karin':
+        // Heals summoner +120 HP and restores +28 chakra (energy)!
+        if (owner) {
+          owner.hp = Math.min(owner.maxHp || 1000, owner.hp + 120);
+          owner.energy = Math.min(300, (owner.energy || 0) + 28);
+          spawnParticles(owner.x, owner.y - 48, 26, '#4ade80', 6.5, 5, -0.09, 30);
+          push({ kind: 'assistKarinHeal', followOwner: owner, offsetX: 0, offsetY: -48, x: owner.x, y: owner.y - 48, vx: 0, vy: 0, w: 130, h: 120, dmg: 0, kbX: 0, kbY: 0, hitstun: 0, life: 24, pierce: true, hasHit: true });
+        }
+        break;
+      case 'jugo':
+        // Armored dash charge with heavy guard-break pressure
+        push({ kind: 'assistJugoCharge', x: a.x + dir * 40, y: a.y - 50, vx: dir * 15.5, vy: 0, w: 120, h: 96, dmg: 76, kbX: 14, kbY: -7, hitstun: 34, heavy: true, guardBreak: true, life: 44, pierce: true });
+        break;
+      case 'darui':
+        // Multi-beam Storm Release laser barrage
+        for (let k = -1.5; k <= 1.5; k += 1) {
+          push({ kind: 'assistDaruiLaser', x: a.x + dir * 46, y: a.y - 56 + k * 14, vx: dir * 16.5, vy: k * 1.4, w: 96, h: 24, dmg: 24, kbX: 7, kbY: -3, hitstun: 22, life: 44, pierce: true });
+        }
+        break;
+      case 'kurotsuchi':
+        // Quicklime ground wave that slows enemy movement
+        push({ kind: 'assistKurotsuchiLime', x: a.x + dir * 50, y: GY - 34, vx: dir * 11.5, vy: 0, w: 136, h: 68, dmg: 54, kbX: 7, kbY: -3, hitstun: 30, freeze: 90, life: 54, pierce: true });
+        break;
+      case 'chojuro':
+        // Giant glowing Hiramekarei twin-blade cleave with huge knockback
+        push({ kind: 'assistChojuroBlade', x: a.x + dir * 70, y: a.y - 54, vx: dir * 12, vy: 0, w: 164, h: 122, dmg: 82, kbX: 19, kbY: -10, hitstun: 36, heavy: true, life: 34, pierce: true });
+        break;
+      case 'tayuya':
+        // Flute soundwave that slows enemy & drains chakra
+        push({ kind: 'assistTayuyaFlute', x: a.x + dir * 54, y: a.y - 50, vx: dir * 10.5, vy: 0, w: 138, h: 112, dmg: 46, kbX: 5, kbY: -3, hitstun: 30, freeze: 80, drainChakra: 35, life: 56, pierce: true });
+        break;
+      case 'zetsu':
+        // Spore attach that drains enemy chakra and transfers it to summoner
+        push({ kind: 'assistZetsuSpore', x: opp.x, y: opp.y - 48, vx: 0, vy: 0, w: 116, h: 108, dmg: 38, kbX: 2, kbY: -2, hitstun: 28, drainChakra: 40, life: 38, pierce: true });
+        break;
+      case 'hanzo':
+        // Giant salamander Ibuse poison cloud zone control
+        push({ kind: 'assistHanzoPoison', x: a.x + dir * 150, y: GY - 58, vx: dir * 1.4, vy: 0, w: 190, h: 124, dmg: 52, kbX: 4, kbY: -3, hitstun: 26, burn: 120, life: 95, pierce: true, multiHitCd: 18 });
+        break;
+      case 'yugito':
+        // Blue flame cat-fireball multi-burst
+        for (let i = 0; i < 4; i++) {
+          const ang = (i - 1.5) * 1.6;
+          push({ kind: 'assistYugitoFire', x: a.x + dir * 42, y: a.y - 54, vx: dir * (12.5 + i * 0.8), vy: ang, w: 56, h: 56, dmg: 26, kbX: 7, kbY: -4, hitstun: 22, burn: 80, explodeRadius: 72, life: 52 });
+        }
+        break;
+      case 'utakata':
+        // Floating explosive soap-bubble minefield
+        for (let i = 0; i < 4; i++) {
+          push({ kind: 'assistUtakataBubble', x: a.x + dir * (64 + i * 48), y: a.y - 44 - (i % 2) * 34, vx: dir * (3.2 + i * 0.5), vy: 0, w: 48, h: 48, dmg: 34, kbX: 8, kbY: -6, hitstun: 26, explodeRadius: 90, life: 96, phase: i * 1.5 });
+        }
+        break;
+      case 'fu':
+        // Shimmering scale-powder flash that stuns/disrupts
+        push({ kind: 'assistFuPowder', x: opp.x, y: opp.y - 50, vx: 0, vy: 0, w: 170, h: 140, dmg: 44, kbX: 4, kbY: -4, hitstun: 46, freeze: 70, life: 34, pierce: true });
+        spawnParticles(opp.x, opp.y - 50, 22, '#a3e635', 7, 4.5, -0.04, 24);
+        break;
+      case 'gamabunta':
+        // Massive falling water-cannonball heavy guard-break
+        push({ kind: 'assistGamabuntaBall', x: opp.x, y: 56, vx: 0, vy: 12.5, w: 132, h: 132, dmg: 88, kbX: 14, kbY: -10, hitstun: 36, heavy: true, guardBreak: true, explodeRadius: 135, life: 56 });
+        break;
+      case 'ibiki':
+        // Iron-maiden summon bind locking enemy in place
+        push({ kind: 'assistIbikiMaiden', x: opp.x, y: opp.y - 56, vx: 0, vy: 0, w: 112, h: 132, dmg: 58, kbX: 0, kbY: 0, hitstun: 42, freeze: 110, life: 48, pierce: true });
+        break;
+      default:
+        return false;
+    }
+    return true;
+  }
+
+  root.V124_ROSTER = {
+    DANZO_CHAR,
+    V124_JP_MOVES,
+    DANZO_V12_MOVES,
+    NEW_16_ASSISTS,
+    LEGACY_ASSIST_JP,
+    ASSIST_BY_ID,
+    V124_KIND_STYLE,
+    ALL_18_IDS: [
+      'danzo', 'danzo_izanagi',
+      'iruka', 'kurenai', 'anko', 'karin', 'jugo', 'darui', 'kurotsuchi', 'chojuro',
+      'tayuya', 'zetsu', 'hanzo', 'yugito', 'utakata', 'fu', 'gamabunta', 'ibiki'
+    ],
+    updateCustomV124Motion,
+    drawCustomV124Projectile,
+    fireAssistEffect
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -17608,11 +18109,11 @@ if (typeof module !== 'undefined' && module.exports) {
   }
   function triggerUltimateFinish(winner, loser, ultColor) {
     if (!loser || !(loser.hp <= 0)) return; // KO-only Ultimate Finish guard (hp <= 0 && isUlt)
-    if (typeof triggerUltimateFinishV2 === 'function') { triggerUltimateFinishV2(winner, loser, ultColor); if (window.V12_VICTORY) V12_VICTORY(winner); return; }
+    if (typeof triggerUltimateFinishV2 === 'function') { triggerUltimateFinishV2(winner, loser, ultColor); loser.state = 'knockdown'; loser.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES; loser.stateDur = V12_TUNING.KNOCKDOWN_FRAMES; if (window.V12_VICTORY) V12_VICTORY(winner); return; }
     if (battle.phase !== 'fight') return;
     battle.phase = 'ko'; battle.phaseTimer = 132; battle.slowMo = 56; battle.shake = 26;
     battle.flashAlpha = 0.85; battle.flashColor = '#ffffff'; battle.camPunch = 0.24;
-    loser.state = 'knockdown'; loser.vx = (loser.x >= winner.x ? 1 : -1) * 18; loser.vy = -14;
+    loser.state = 'knockdown'; loser.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES; loser.stateDur = V12_TUNING.KNOCKDOWN_FRAMES; loser.vx = (loser.x >= winner.x ? 1 : -1) * 18; loser.vy = -14;
     battle.ultFinish = { winner, loser, color: ultColor || winner.def.themeColor, timer: 120, maxTimer: 120 };
     sfx.play('ult_finish'); sfx.play('ko');
     spawnVfxBurst('fire', 2, loser.x, loser.y - 45, 290, 28);
@@ -17622,7 +18123,7 @@ if (typeof module !== 'undefined' && module.exports) {
     if (window.V12_VICTORY) V12_VICTORY(winner);
   }
   function applyHit(attacker, defender, dmg, kbX, kbY, hitstun, options = {}) {
-    if (defender.invuln > 0 || battle.phase !== 'fight') return false;
+    if (defender.invuln > 0 || defender.state === 'knockdown' || battle.phase !== 'fight') return false;
     const rm = ROLE_META[attacker.def.role] || ROLE_META.ninjutsu;
     let dmgMult = (attacker.awakened ? (attacker.def.id === 'guy' ? 1.36 : 1.2) : 1.0) * (options.chip ? rm.jutsuM : rm.meleeM);
     const finalDmg = Math.round(dmg * dmgMult);
@@ -17730,6 +18231,7 @@ if (typeof module !== 'undefined' && module.exports) {
         defender.vy = options.downwardKnockdown ? Math.max(kbY, 9.5) : Math.min(kbY, -6.5);
         defender.hitstun = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES;
+        defender.stateDur = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.comboTaken = 0;
         defender.hurtGraceTimer = 0;
       } else {
@@ -17737,6 +18239,7 @@ if (typeof module !== 'undefined' && module.exports) {
         defender.vy = kbY;
         defender.hitstun = effHitstun;
         defender.stateTimer = effHitstun;
+        defender.stateDur = effHitstun;
       }
       defender.visSx = 0.76; defender.visSy = 1.26;
       if (options.freeze) defender.freezeTimer = Math.max(defender.freezeTimer, options.freeze);
@@ -17787,7 +18290,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function triggerKO(winner, loser) {
     if (battle.phase !== 'fight') return;
     battle.phase = 'ko'; battle.phaseTimer = 156; battle.slowMo = 38; battle.shake = 18; battle.flashAlpha = 0.7; battle.flashColor = '#ffffff';
-    loser.state = 'knockdown'; loser.vx = (loser.x >= winner.x ? 1 : -1) * 12; loser.vy = -11;
+    loser.state = 'knockdown'; loser.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES; loser.stateDur = V12_TUNING.KNOCKDOWN_FRAMES; loser.vx = (loser.x >= winner.x ? 1 : -1) * 12; loser.vy = -11;
     sfx.play('ko'); battle.bannerText = 'K.O.!'; battle.bannerSub = `${winner.def.name} WIN!`; battle.bannerTimer = 108;
     if (window.V12_VICTORY) V12_VICTORY(winner);
   }
@@ -18631,7 +19134,7 @@ if (typeof module !== 'undefined' && module.exports) {
           f.stateTimer = V12_TUNING.WHIFF_RECOVERY_EXTRA;
           f.stateDur += V12_TUNING.WHIFF_RECOVERY_EXTRA;
         } else if (f.state === 'knockdown' && f.hp <= 0) {
-          f.stateTimer = 10;
+          f.stateTimer = 0;
         } else {
           if (['airAtk','airAtk2','airAtk3','airDownAtk','airSpec'].includes(f.state) && !onGround) {
             f.airComboUsed = true;
@@ -19790,6 +20293,8 @@ if (typeof module !== 'undefined' && module.exports) {
       p2HitConnected: !!(battle && battle.p2 && battle.p2.hitConnected),
       p1StateTimer: battle && battle.p1 ? (battle.p1.stateTimer || 0) : 0,
       p2StateTimer: battle && battle.p2 ? (battle.p2.stateTimer || 0) : 0,
+      p1StateDur: battle && battle.p1 ? (battle.p1.stateDur || 0) : 0,
+      p2StateDur: battle && battle.p2 ? (battle.p2.stateDur || 0) : 0,
       p1SubGauge: battle && battle.p1 ? Math.round(battle.p1.subGauge || 0) : 0,
       p2SubGauge: battle && battle.p2 ? Math.round(battle.p2.subGauge || 0) : 0,
       p1MoveFeed: battle && battle.p1 && battle.p1.moveFeed ? { text: battle.p1.moveFeed.text, tag: battle.p1.moveFeed.tag } : null,
@@ -20092,6 +20597,413 @@ if (typeof module !== 'undefined' && module.exports) {
   }());
 
   } catch (e) { console.warn('[V12] tail team9_vfx/vfx_glue', e); }
+
+  /* v12-tail:team13_v124_roster/v124_roster_glue */
+  try {
+
+  (function () {
+    const R = window.V124_ROSTER;
+    if (!R) return;
+
+    // 1. Register Danzo (#81) into CHARACTERS & global lookup tables
+    if (typeof CHARACTERS !== 'undefined' && Array.isArray(CHARACTERS)) {
+      if (!CHARACTERS.some(c => c && c.id === 'danzo')) {
+        CHARACTERS.push(R.DANZO_CHAR);
+      }
+    }
+    if (window.ERA_MAP) {
+      window.ERA_MAP.danzo = '疾風傳';
+      window.ERA_MAP.danzo_izanagi = '疾風傳';
+    }
+    if (window.AWAKEN_SPRITE_MAP) {
+      window.AWAKEN_SPRITE_MAP.danzo = 'danzo_izanagi';
+    }
+    if (window.ROSTER_80_MODULE) {
+      if (window.ROSTER_80_MODULE.ERA_MAP) {
+        window.ROSTER_80_MODULE.ERA_MAP.danzo = '疾風傳';
+        window.ROSTER_80_MODULE.ERA_MAP.danzo_izanagi = '疾風傳';
+      }
+      if (window.ROSTER_80_MODULE.AWAKEN_SPRITE_MAP) {
+        window.ROSTER_80_MODULE.AWAKEN_SPRITE_MAP.danzo = 'danzo_izanagi';
+      }
+      if (window.ROSTER_80_MODULE.CHAR_ARCHETYPE_MAP) {
+        window.ROSTER_80_MODULE.CHAR_ARCHETYPE_MAP.danzo = 'shinobi_ninjutsu';
+        window.ROSTER_80_MODULE.CHAR_ARCHETYPE_MAP.danzo_izanagi = 'shinobi_ninjutsu';
+      }
+      if (window.ROSTER_80_MODULE.CHAR_RANGE_PROFILE) {
+        window.ROSTER_80_MODULE.CHAR_RANGE_PROFILE.danzo = R.DANZO_CHAR.rangeProfile;
+        window.ROSTER_80_MODULE.CHAR_RANGE_PROFILE.danzo_izanagi = R.DANZO_CHAR.rangeProfile;
+      }
+    }
+    if (window.V12_JP_MOVES) {
+      Object.assign(window.V12_JP_MOVES, R.V124_JP_MOVES);
+    }
+    if (window.V12_MOVES) {
+      Object.assign(window.V12_MOVES, R.DANZO_V12_MOVES);
+    }
+    if (window.V12_KIND_STYLE) {
+      Object.assign(window.V12_KIND_STYLE, R.V124_KIND_STYLE);
+    }
+
+    // 2. Register 16 brand-new non-duplicate assists (22 total)
+    if (typeof ASSISTS !== 'undefined' && Array.isArray(ASSISTS)) {
+      const existingIds = new Set(ASSISTS.map(a => a && a.id));
+      for (const a of R.NEW_16_ASSISTS) {
+        if (!existingIds.has(a.id)) {
+          ASSISTS.push(a);
+          existingIds.add(a.id);
+        }
+      }
+    }
+
+    // 3. Load sprites (anim/<id>.webp) & portraits (v124/portraits/<id>.webp) via V12 loader
+    function buildV124RigForms() {
+      const forms = {};
+      for (const id of R.ALL_18_IDS) {
+        const isToad = (id === 'gamabunta');
+        const cells = [];
+        for (let i = 0; i < 8; i++) {
+          const x0 = i * 96;
+          cells.push({
+            full: [x0, 0, 96, 96, -48, -92],
+            parts: { torso: [x0, 0, 96, 96, -48, -92] },
+            j: isToad
+              ? { _top: -84, hips: [0, -34], chest: [0, -52], head: [0, -70], hand_L: [-24, -44], hand_R: [26, -44], weapon_tip: [38, -52], feet: [0, -2] }
+              : { _top: -88, hips: [0, -38], chest: [0, -56], head: [0, -74], hand_L: [-16, -50], hand_R: [18, -50], weapon_tip: [30, -52], feet: [0, -2] }
+          });
+        }
+        forms[id] = { id, src: 'hd', aw: 768, ah: 96, ds: isToad ? 1.38 : 1.24, cells };
+      }
+      return forms;
+    }
+
+    function loadV124Assets() {
+      if (!window.V12) return;
+      for (const id of R.ALL_18_IDS) {
+        const sKey = 'anim/' + id + '.webp';
+        const pKey = 'v124/portraits/' + id + '.webp';
+        if (window.V12.has && window.V12.has(pKey)) {
+          const u = window.V12.url(pKey);
+          if (u) {
+            if (typeof PORTRAIT_URLS !== 'undefined') PORTRAIT_URLS[id] = u;
+            if (typeof ASSETS !== 'undefined' && ASSETS && ASSETS.portraits) ASSETS.portraits[id] = u;
+            const pi = new Image();
+            pi.onload = () => {
+              document.querySelectorAll('img[data-pid="' + id + '"]').forEach(el => {
+                if (!el.src || el.src !== u) el.src = u;
+              });
+            };
+            pi.src = u;
+            if (typeof IMG_PORTRAITS !== 'undefined') IMG_PORTRAITS[id] = pi;
+          }
+          window.V12.imageAsync(pKey).then(im => {
+            if (typeof IMG_PORTRAITS !== 'undefined') IMG_PORTRAITS[id] = im;
+          }).catch(() => {});
+        }
+        if (window.V12.has && window.V12.has(sKey)) {
+          const su = window.V12.url(sKey);
+          if (su) {
+            const si = new Image();
+            si.src = su;
+            if (typeof IMG_SPRITES !== 'undefined') IMG_SPRITES[id] = si;
+          }
+          window.V12.imageAsync(sKey).then(im => {
+            if (typeof IMG_SPRITES !== 'undefined') IMG_SPRITES[id] = im;
+          }).catch(() => {});
+        }
+      }
+      // Merge 18 new forms into ANIM_V12 rig once anim/rig.json resolves
+      if (window.ANIM_V12 && window.V12.has && window.V12.has('anim/rig.json')) {
+        const extraForms = buildV124RigForms();
+        window.V12.json('anim/rig.json').then(rig => {
+          if (rig && rig.forms) {
+            Object.assign(rig.forms, extraForms);
+            window.ANIM_V12.setRig(rig);
+          }
+        }).catch(() => {});
+      }
+    }
+    loadV124Assets();
+
+    // 4. Clean 5-page pagination for 81 characters (Page 5 displays 17 chars -> 1 '?' + 17 = 18 exact 6x3 slots!)
+    //    and 22-assist picker tooltips & crisp pixel portraits
+    if (typeof renderSelectUI === 'function') {
+      const _v124_renderSelectUI = renderSelectUI;
+      renderSelectUI = function () {
+        const totalPages = 5;
+        if (typeof appState !== 'undefined') {
+          appState.rosterPage = ((appState.rosterPage % totalPages) + totalPages) % totalPages;
+        }
+        _v124_renderSelectUI.apply(this, arguments);
+        if (typeof appState === 'undefined' || typeof CHARACTERS === 'undefined') return;
+
+        // Fix title to reflect 5 pages cleanly (instead of orphan 6th page)
+        const titleEl = document.getElementById('selectTitle');
+        if (titleEl && CHARACTERS.length === 81) {
+          titleEl.textContent = titleEl.textContent.replace(/第\d+\/6頁/, '第' + (appState.rosterPage + 1) + '/5頁');
+        }
+        for (let p = 0; p < totalPages; p++) {
+          const tb = document.getElementById('pgTab' + p);
+          if (tb) tb.classList.toggle('active', appState.rosterPage === p);
+        }
+
+        // On Page 5 (rosterPage === 4), render 17th character (idx 80 = Danzo) into the 18th slot!
+        if (appState.rosterPage === 4 && CHARACTERS.length > 80) {
+          const grid = document.getElementById('rosterGrid');
+          if (grid) {
+            const emptySlot = grid.querySelector('.p-empty-slot');
+            const idx = 80;
+            const ch = CHARACTERS[idx];
+            if (emptySlot && ch && !grid.querySelector('img[data-pid="' + ch.id + '"]')) {
+              const isTurns = appState.mode === 'turns' || (appState.mode === 'online' && !!appState.onlineIsTurns);
+              const is1 = isTurns ? appState.p1Team.includes(idx) : appState.p1Team[0] === idx;
+              const is2 = isTurns ? appState.p2Team.includes(idx) : appState.p2Team[0] === idx;
+              const eraTxt = ch.era || '疾風傳';
+              const dotCol = '#fdba74';
+              const awkHtml = ch.awakenSpriteId ? '<span class="awk-dot" title="覺醒換圖變身">★</span>' : '';
+              const card = document.createElement('div');
+              card.className = 'p-slot' + (is1 && is2 ? ' both-pick' : is1 ? ' p1-pick' : is2 ? ' p2-pick' : '');
+              card.title = `${ch.name} (${eraTxt}${ch.awakenSpriteId ? '・覺醒變身' : ''})`;
+              const pUrl = (typeof PORTRAIT_URLS !== 'undefined' && PORTRAIT_URLS[ch.id]) || '';
+              card.innerHTML = `${is1 ? '<span class="p-badge b1">P1</span>' : ''}${is2 ? '<span class="p-badge b2">P2</span>' : ''}<span class="era-badge era-dot" style="background:${dotCol};" title="${eraTxt}"></span>${awkHtml}<div class="p-img-wrap"><img class="hd-portrait" data-pid="${ch.id}" src="${pUrl}" alt="${ch.name}" style="image-rendering:pixelated;" /></div>`;
+              card.onmouseenter = () => {
+                if (appState.hoverCharIdx !== idx) {
+                  appState.hoverCharIdx = idx;
+                  if (typeof updateSidePreviewText === 'function') updateSidePreviewText();
+                }
+              };
+              card.onclick = () => {
+                try { sfx.play('select'); } catch (e) {}
+                appState.hoverCharIdx = -1;
+                const slot = isTurns ? appState.activeTeamSlot : 0;
+                const isOnlineLive = (appState.mode === 'online' && typeof net !== 'undefined' && net.connected);
+                const targetSide = isOnlineLive ? (net.role === 'guest' ? 2 : 1) : appState.pickTarget;
+                if (targetSide === 1) {
+                  appState.p1Team[slot] = idx;
+                  if (isOnlineLive) { if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; appState.pickTarget = 1; }
+                  else if (!isTurns) appState.pickTarget = 2;
+                  else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; if (appState.activeTeamSlot === 0) appState.pickTarget = 2; }
+                } else {
+                  appState.p2Team[slot] = idx;
+                  if (isOnlineLive) { if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; appState.pickTarget = 2; }
+                  else if (!isTurns) appState.pickTarget = 1;
+                  else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; if (appState.activeTeamSlot === 0) appState.pickTarget = 1; }
+                }
+                if (isOnlineLive && typeof netApi !== 'undefined' && netApi) netApi.sendSelectSync();
+                renderSelectUI();
+              };
+              grid.replaceChild(card, emptySlot);
+            }
+          }
+        }
+
+        // Enrich 22-assist chips with Japanese move tooltip + crisp portrait src
+        const aGrid = document.getElementById('assistGrid');
+        if (aGrid && typeof ASSISTS !== 'undefined') {
+          const chips = aGrid.querySelectorAll('.as-chip');
+          chips.forEach((chip, i) => {
+            const a = ASSISTS[i];
+            if (!a) return;
+            if (a.desc) chip.title = `援護忍者：${a.name} — ${a.jpMove || ''}（${a.desc}）`;
+            const img = chip.querySelector('img');
+            if (img && (!img.getAttribute('src') || img.getAttribute('src') === '') && typeof PORTRAIT_URLS !== 'undefined' && PORTRAIT_URLS[a.id]) {
+              img.src = PORTRAIT_URLS[a.id];
+            }
+          });
+        }
+      };
+
+      // Ensure prev/next page buttons wrap within 5 pages (0..4) cleanly
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          try { sfx.play('select'); } catch (e) {}
+          appState.hoverCharIdx = -1;
+          appState.rosterPage = (appState.rosterPage + 4) % 5;
+          renderSelectUI();
+        };
+      }
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          try { sfx.play('select'); } catch (e) {}
+          appState.hoverCharIdx = -1;
+          appState.rosterPage = (appState.rosterPage + 1) % 5;
+          renderSelectUI();
+        };
+      }
+      // Refresh select UI once after patching so Page 5 & 22 assists are immediately live
+      try { if (appState && appState.screen === 'select') renderSelectUI(); } catch (e) {}
+    }
+
+    // 5. Danzo Awakening (Izanagi Wood Release burst + Sharingan damage-mitigation charges)
+    if (typeof triggerAwakening === 'function') {
+      const _v124_awk = triggerAwakening;
+      triggerAwakening = function (f) {
+        _v124_awk.apply(this, arguments);
+        if (f && f.def && f.def.id === 'danzo' && f.awakened && typeof battle !== 'undefined' && battle) {
+          f.izanagiCharges = 2;
+          // Wood Release burst around Danzo!
+          battle.projectiles.push({
+            owner: f.slot, kind: 'danzoIzanagiWood', charId: 'danzo_izanagi',
+            followOwner: f, offsetX: 0, offsetY: -48,
+            x: f.x, y: f.y - 48, vx: 0, vy: 0,
+            w: 196, h: 150, dmg: 54, kbX: 11, kbY: -7, hitstun: 30,
+            color: '#15803d', life: 28, pierce: true, freeze: 40
+          });
+          if (typeof v12PushMoveFeed === 'function') {
+            v12PushMoveFeed(f, '伊邪那岐!!', 'AWAKEN', '#dc2626');
+          }
+          if (typeof spawnParticles === 'function') {
+            spawnParticles(f.x, f.y - 52, 26, '#dc2626', 8, 5, -0.05, 28);
+          }
+        }
+      };
+    }
+
+    if (typeof applyHit === 'function') {
+      const _v124_applyHit = applyHit;
+      applyHit = function (attacker, defender, dmg, kbX, kbY, hitstun, options) {
+        if (defender && defender.awakened && defender.def && defender.def.id === 'danzo' && defender.izanagiCharges > 0 && dmg > 0) {
+          defender.izanagiCharges--;
+          dmg = Math.max(1, Math.round(dmg * 0.55));
+          defender.invuln = Math.max(defender.invuln || 0, 16);
+          if (typeof spawnParticles === 'function') {
+            spawnParticles(defender.x, defender.y - 50, 18, '#dc2626', 6, 4.5, -0.04, 22);
+          }
+          if (typeof spawnMangaSfx === 'function') {
+            spawnMangaSfx(defender.x, defender.y - 108, 'イザナギ!!', '#dc2626', 24);
+          }
+          if (typeof v12PushMoveFeed === 'function') {
+            v12PushMoveFeed(defender, '伊邪那岐・転象!!', 'IZANAGI', '#dc2626');
+          }
+        }
+        return _v124_applyHit.call(this, attacker, defender, dmg, kbX, kbY, hitstun, options);
+      };
+    }
+
+    // 6. 16 New Assists execution + Japanese HUD callouts for all 22 assists
+    if (typeof updateAssists === 'function') {
+      const _v124_updateAssists = updateAssists;
+      updateAssists = function () {
+        if (typeof battle !== 'undefined' && battle && Array.isArray(battle.assists)) {
+          for (let i = 0; i < battle.assists.length; i++) {
+            const a = battle.assists[i];
+            if (!a || a.fired || a.timer !== 33) continue;
+            const owner = a.owner === 1 ? battle.p1 : battle.p2;
+            const opp = a.owner === 1 ? battle.p2 : battle.p1;
+            const id = a.def && a.def.id;
+            if (R.ASSIST_BY_ID[id]) {
+              a.fired = true;
+              R.fireAssistEffect(a, owner, opp, {
+                battle, sfx,
+                spawnParticles: typeof spawnParticles === 'function' ? spawnParticles : () => {},
+                spawnMangaSfx: typeof spawnMangaSfx === 'function' ? spawnMangaSfx : () => {},
+                v12PushMoveFeed: typeof v12PushMoveFeed === 'function' ? v12PushMoveFeed : () => {},
+                GROUND_Y: typeof GROUND_Y !== 'undefined' ? GROUND_Y : 472
+              });
+            } else if (R.LEGACY_ASSIST_JP[id] && typeof v12PushMoveFeed === 'function' && owner) {
+              v12PushMoveFeed(owner, R.LEGACY_ASSIST_JP[id], 'ASSIST', (a.def && a.def.color) || '#fde047');
+            }
+          }
+        }
+        return _v124_updateAssists.apply(this, arguments);
+      };
+    }
+
+    if (typeof drawAssistEntity === 'function') {
+      const _v124_drawAssistEntity = drawAssistEntity;
+      drawAssistEntity = function (c, a) {
+        if (a && a.def && R.ASSIST_BY_ID[a.def.id]) {
+          const sh = (typeof IMG_SPRITES !== 'undefined') ? IMG_SPRITES[a.def.id] : null;
+          if (sh && sh.complete && sh.naturalWidth > 0) {
+            c.save();
+            c.translate(Math.round(a.x), Math.round(a.y));
+            c.scale(a.facing || 1, 1);
+            c.globalAlpha = Math.min(1, (a.timer || 1) / 12);
+            c.imageSmoothingEnabled = false;
+            const fw = 96, fh = 96;
+            const ah = a.def.id === 'gamabunta' ? 128 : 104;
+            const aw = ah;
+            c.drawImage(sh, (a.fired ? 6 : 0) * fw, 0, fw, fh, -aw * 0.5, -ah + 4, aw, ah);
+            c.restore();
+            return;
+          }
+        }
+        return _v124_drawAssistEntity.apply(this, arguments);
+      };
+    }
+
+    // 7. Custom projectile motion & VFX rendering for Danzo & new assists
+    if (typeof updateCustomProjectileMotion === 'function') {
+      const _v124_motion = updateCustomProjectileMotion;
+      updateCustomProjectileMotion = function (p, atk, def) {
+        if (R.updateCustomV124Motion(p, atk, def)) return true;
+        return _v124_motion.apply(this, arguments);
+      };
+    }
+    if (typeof drawCustomProjectiles === 'function') {
+      const _v124_drawProj = drawCustomProjectiles;
+      drawCustomProjectiles = function (c, p, tk) {
+        if (p && !(p.telegraph > 0) && R.drawCustomV124Projectile(c, p, tk)) return true;
+        return _v124_drawProj.apply(this, arguments);
+      };
+    }
+
+    // 8. Extend __STORM_TEST_API__ with v12.4 helpers for automated verification
+    if (window.__STORM_TEST_API__) {
+      Object.assign(window.__STORM_TEST_API__, {
+        getAssistIds() { return typeof ASSISTS !== 'undefined' ? ASSISTS.map(a => a.id) : []; },
+        setP1Assist(assistId) {
+          if (typeof ASSISTS === 'undefined' || typeof appState === 'undefined') return false;
+          const idx = ASSISTS.findIndex(a => a.id === assistId);
+          if (idx < 0) return false;
+          appState.p1AssistIdx = idx;
+          if (typeof battle !== 'undefined' && battle && battle.p1) {
+            battle.p1.assistDef = ASSISTS[idx];
+            battle.p1.assistCd = 0;
+          }
+          return true;
+        },
+        triggerP1Assist() {
+          if (typeof battle === 'undefined' || !battle || !battle.p1 || !battle.p2) return false;
+          battle.p1.assistCd = 0;
+          callAssist(battle.p1, battle.p2);
+          return true;
+        },
+        getV124State() {
+          return {
+            rosterCount: typeof CHARACTERS !== 'undefined' ? CHARACTERS.length : 0,
+            assistCount: typeof ASSISTS !== 'undefined' ? ASSISTS.length : 0,
+            p1: (typeof battle !== 'undefined' && battle && battle.p1) ? {
+              id: battle.p1.def.id,
+              hp: battle.p1.hp,
+              maxHp: battle.p1.maxHp,
+              energy: battle.p1.energy,
+              awakened: battle.p1.awakened,
+              izanagiCharges: battle.p1.izanagiCharges || 0,
+              moveFeed: battle.p1.moveFeed ? battle.p1.moveFeed.text : null,
+              assistId: battle.p1.assistDef ? battle.p1.assistDef.id : null
+            } : null,
+            p2: (typeof battle !== 'undefined' && battle && battle.p2) ? {
+              id: battle.p2.def.id,
+              hp: battle.p2.hp,
+              maxHp: battle.p2.maxHp,
+              energy: battle.p2.energy,
+              x: Math.round(battle.p2.x),
+              freezeTimer: battle.p2.freezeTimer || 0,
+              burnTimer: battle.p2.burnTimer || 0,
+              hitstun: battle.p2.hitstun || 0,
+              guardMeter: battle.p2.guardMeter
+            } : null,
+            activeAssists: (typeof battle !== 'undefined' && battle && battle.assists) ? battle.assists.map(a => ({ id: a.def.id, fired: a.fired, timer: a.timer })) : []
+          };
+        }
+      });
+    }
+  }());
+
+  } catch (e) { console.warn('[V12] tail team13_v124_roster/v124_roster_glue', e); }
 
   /* v12-tail:team4_integration/glue */
   try {
