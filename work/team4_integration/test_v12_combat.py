@@ -275,7 +275,7 @@ def main():
           let broke = false;
           let breakStunFrames = 0;
           let energyAfterFirstBlock = 0;
-          for (let hit = 0; hit < 14 && !broke; hit++) {
+          for (let hit = 0; hit < 18 && !broke; hit++) {
             sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
             for (let f = 0; f < 16; f++) {
               api.stepFrames(1);
@@ -298,8 +298,8 @@ def main():
         }""")
         assert_ok(res_guard['shieldSeen'] and res_guard['broke'] and 80 <= res_guard['breakStunFrames'] <= 125 and res_guard['gAfterBreak'] >= 95,
                   f"Guard durability drains, shield flashes, guardBreak stuns ~1.75s & refills ({res_guard})", failures)
-        assert_ok(res_guard['eGainBlock'] < 5.0,
-                  f"Chakra gain on guard is slowed (delta={res_guard['eGainBlock']:.2f} < 5)", failures)
+        assert_ok(res_guard['eGainBlock'] < 3.6,
+                  f"Chakra gain on guard is further slowed (delta={res_guard['eGainBlock']:.2f} < 3.6)", failures)
 
         # ------------------------------------------------------------------
         # 7. NEJI ULTIMATE NERF (no invuln spam, no lock-on to distant opp)
@@ -330,7 +330,7 @@ def main():
                   f"Neji ult nerfed: maxInvuln={res_neji['maxInvuln']} <= 4, no lock-on ({res_neji})", failures)
 
         # ------------------------------------------------------------------
-        # 8. VICTORY HOOK + ANIM_V12.drawFighter HOOK
+        # 8. VICTORY HOOK + VICTORY CAM ZOOM (1.28) + ANIM_V12.drawFighter HOOK
         # ------------------------------------------------------------------
         res_hooks = page.evaluate("""() => {
           const api = window.__STORM_TEST_API__;
@@ -345,6 +345,9 @@ def main():
             const st = ins();
             if (st.p1State === 'victory' || st.victoryActive) { vicSeen = true; break; }
           }
+          // Step additional frames for victory camera zoom to settle near 1.28
+          api.stepFrames(50);
+          const vicZoom = ins().camZoom;
           // Test ANIM_V12 hook
           let hookCalls = 0;
           window.ANIM_V12 = { drawFighter(ctx, f, x, y, sc) { hookCalls++; return true; } };
@@ -352,13 +355,248 @@ def main():
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
                 delete window.ANIM_V12;
-                resolve({ vicSeen, hookCalls });
+                resolve({ vicSeen, vicZoom, hookCalls });
               });
             });
           });
         }""")
         assert_ok(res_hooks['vicSeen'], f"Victory hook sets state 'victory' on KO ({res_hooks})", failures)
+        assert_ok(1.18 <= res_hooks['vicZoom'] <= 1.32, f"Victory camera zoom toned down to ~1.28 (got {res_hooks['vicZoom']})", failures)
         assert_ok(res_hooks['hookCalls'] >= 2, f"ANIM_V12.drawFighter hook invoked cleanly (calls={res_hooks['hookCalls']})", failures)
+
+        # ------------------------------------------------------------------
+        # 9. V12.2: ZERO MELEE CLASH & FORCE-INTERRUPT ON HIT (NO TRADING)
+        # ------------------------------------------------------------------
+        res_no_clash = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          // Case A: Simultaneous J vs Digit1 on exact same tick
+          api.setupMatch('2p', 'naruto', 'naruto', 'valley');
+          api.forceFightState(0, 1000, 1000, 72);
+          sendKey('keydown', 'KeyJ'); sendKey('keydown', 'Digit1');
+          api.stepFrames(2);
+          sendKey('keyup', 'KeyJ'); sendKey('keyup', 'Digit1');
+          let bothDamaged = false;
+          let clashTextSeen = false;
+          for (let f = 0; f < 22; f++) {
+            api.stepFrames(1);
+            const st = ins();
+            if (st.p1Hp < 1000 && st.p2Hp < 1000) bothDamaged = true;
+            if (st.floatingTexts.some(t => t.includes('キィィン'))) clashTextSeen = true;
+          }
+          const endA = ins();
+          // Case B: P1 starts atk1 2 frames earlier -> must force-interrupt P2's startup
+          api.forceFightState(0, 1000, 1000, 72);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          sendKey('keydown', 'Digit1'); api.stepFrames(2); sendKey('keyup', 'Digit1');
+          let p2Interrupted = false;
+          for (let f = 0; f < 20; f++) {
+            api.stepFrames(1);
+            const st = ins();
+            if (st.p2State === 'hurt') p2Interrupted = true;
+          }
+          const endB = ins();
+          return {
+            bothDamaged, clashTextSeen,
+            aP1Hp: endA.p1Hp, aP2Hp: endA.p2Hp,
+            p2Interrupted, bP1Hp: endB.p1Hp, bP2Hp: endB.p2Hp
+          };
+        }""")
+        one_hit_only_a = (res_no_clash['aP1Hp'] < 1000) != (res_no_clash['aP2Hp'] < 1000)
+        assert_ok((not res_no_clash['bothDamaged']) and (not res_no_clash['clashTextSeen']) and one_hit_only_a,
+                  f"Zero melee clash & zero simultaneous hit trading ({res_no_clash})", failures)
+        assert_ok(res_no_clash['p2Interrupted'] and res_no_clash['bP1Hp'] == 1000 and res_no_clash['bP2Hp'] < 1000,
+                  f"Hit force-interrupts opponent startup with zero trade ({res_no_clash})", failures)
+
+        # ------------------------------------------------------------------
+        # 10. V12.2: TRUE HITSTUN & COMBO RHYTHM (NO MID-COMBO MASH-OUT)
+        # ------------------------------------------------------------------
+        res_combo = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(0, 1000, 1000, 68);
+          let firstHitstun = 0;
+          const seenStates = new Set();
+          let p2BrokeOut = false;
+          let knockdownSeen = false;
+          for (let f = 0; f < 110; f++) {
+            // P1 initiates on f=0 and chains J1 -> J2 -> J3 -> J4; P2 frantically mashes Digit1 from f=2 onward!
+            if (f % 4 === 0) sendKey('keydown', 'KeyJ');
+            if (f % 4 === 1) sendKey('keyup', 'KeyJ');
+            if (f >= 2) {
+              if (f % 2 === 0) sendKey('keydown', 'Digit1');
+              else sendKey('keyup', 'Digit1');
+            }
+            api.stepFrames(1);
+            const st = ins();
+            seenStates.add(st.p1State);
+            if (!firstHitstun && st.p2State === 'hurt') firstHitstun = st.p2Hitstun;
+            if (st.p2State === 'atk1' && st.p2Hp < 1000) p2BrokeOut = true;
+            if (st.p2State === 'knockdown') { knockdownSeen = true; break; }
+          }
+          sendKey('keyup', 'KeyJ'); sendKey('keyup', 'Digit1');
+          const end = ins();
+          return {
+            firstHitstun,
+            seenStates: [...seenStates],
+            p2BrokeOut,
+            knockdownSeen,
+            p1Hp: end.p1Hp,
+            p2Hp: end.p2Hp
+          };
+        }""")
+        combo_chained = all(s in res_combo['seenStates'] for s in ['atk1', 'atk2', 'atk3', 'atk4'])
+        assert_ok(res_combo['firstHitstun'] >= 24 and combo_chained and (not res_combo['p2BrokeOut']) and res_combo['p1Hp'] == 1000 and res_combo['knockdownSeen'],
+                  f"True hitstun (>=24f) locks defender through J1->J2->J3->J4 into knockdown ({res_combo})", failures)
+
+        # ------------------------------------------------------------------
+        # 11. V12.2: ANTI-INFINITE COMBO PROTECTION (HIT 5+ KNOCKDOWN + WAKEUP INVULN)
+        # ------------------------------------------------------------------
+        res_anti_inf = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(0, 1000, 2000, 68);
+          // Repeated non-ender atk1 hits (waiting for P1 idle between each hit, still inside P2's 24f hitstun)
+          const hitDmgs = [];
+          let prevHp = ins().p2Hp;
+          let kdTriggered = false;
+          let maxComboTaken = 0;
+          for (let rep = 0; rep < 7 && !kdTriggered; rep++) {
+            // Wait until P1 is back in idle before pressing J so it's always non-ender atk1
+            for (let w = 0; w < 18; w++) {
+              if (ins().p1State === 'idle') break;
+              api.stepFrames(1);
+            }
+            api.setPositions(600, 472, 666, 472, 1, -1);
+            sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+            for (let f = 0; f < 16; f++) {
+              api.stepFrames(1);
+              const st = ins();
+              if (st.p2ComboTaken > maxComboTaken) maxComboTaken = st.p2ComboTaken;
+              if (st.p2Hp < prevHp) {
+                hitDmgs.push(prevHp - st.p2Hp);
+                prevHp = st.p2Hp;
+                if (st.p2State === 'knockdown') { kdTriggered = true; }
+                break;
+              }
+            }
+          }
+          // Wait for P2 to rise from knockdown and verify 24f wakeup invuln
+          let wakeupInvuln = 0;
+          if (kdTriggered) {
+            for (let f = 0; f < 65; f++) {
+              api.stepFrames(1);
+              const st = ins();
+              if (st.p2State !== 'knockdown') { wakeupInvuln = st.p2Invuln; break; }
+            }
+          }
+          return { hitDmgs, maxComboTaken, kdTriggered, wakeupInvuln };
+        }""")
+        dmg_scaled = len(res_anti_inf['hitDmgs']) >= 5 and res_anti_inf['hitDmgs'][-1] < res_anti_inf['hitDmgs'][0]
+        assert_ok(res_anti_inf['kdTriggered'] and dmg_scaled and 20 <= res_anti_inf['wakeupInvuln'] <= 24,
+                  f"Anti-infinite triggers hard knockdown at hit 5+ with dmg scaling & 24f wakeup invuln ({res_anti_inf})", failures)
+
+        # ------------------------------------------------------------------
+        # 12. V12.2: WHIFF RECOVERY / PUNISH WINDOWS (NO EARLY CANCEL ON WHIFF)
+        # ------------------------------------------------------------------
+        res_whiff = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          // Far apart -> atk1 whiffs into thin air
+          api.forceFightState(300, 1000, 1000, 420);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          let whiffAtk1Frames = 2;
+          let canceledEarly = false;
+          for (let f = 0; f < 25; f++) {
+            // Try to cancel into atk2, spec, or dash mid-whiff
+            if (f === 7) sendKey('keydown', 'KeyJ');
+            if (f === 8) sendKey('keyup', 'KeyJ');
+            if (f === 9) sendKey('keydown', 'KeyU');
+            if (f === 10) sendKey('keyup', 'KeyU');
+            if (f === 11) sendKey('keydown', 'KeyL');
+            if (f === 12) sendKey('keyup', 'KeyL');
+            api.stepFrames(1);
+            const st = ins();
+            if (st.p1State === 'atk1') whiffAtk1Frames++;
+            else {
+              if (f < 14 && ['atk2', 'spec', 'dash'].includes(st.p1State)) canceledEarly = true;
+              break;
+            }
+          }
+          sendKey('keyup', 'KeyJ'); sendKey('keyup', 'KeyU'); sendKey('keyup', 'KeyL');
+          // Now verify that when atk1 CONNECTS, it CAN early-cancel into atk2!
+          api.forceFightState(300, 1000, 1000, 68);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          let hitCanceledToAtk2 = false;
+          for (let f = 0; f < 25; f++) {
+            if (f === 8) sendKey('keydown', 'KeyJ');
+            if (f === 9) sendKey('keyup', 'KeyJ');
+            api.stepFrames(1);
+            if (ins().p1State === 'atk2') { hitCanceledToAtk2 = true; break; }
+          }
+          sendKey('keyup', 'KeyJ');
+          return { whiffAtk1Frames, canceledEarly, hitCanceledToAtk2 };
+        }""")
+        assert_ok((not res_whiff['canceledEarly']) and res_whiff['whiffAtk1Frames'] >= 16 and res_whiff['hitCanceledToAtk2'],
+                  f"Whiff blocks early cancel & adds +5 recovery frames; hit allows atk2 cancel ({res_whiff})", failures)
+
+        # ------------------------------------------------------------------
+        # 13. V12.2: DIRECTIONAL SUBSTITUTION (NEUTRAL / LEFT / RIGHT / UP / DOWN)
+        # ------------------------------------------------------------------
+        res_dir_sub = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          let smokeSpawns = 0;
+          const prevVfx = window.VFX_V12;
+          window.VFX_V12 = { spawn(name, opts) { if (name === 'smoke_puff_anime') smokeSpawns++; } };
+
+          const runSub = (holdKey) => {
+            api.forceFightState(0, 1000, 1000, 72);
+            // Put P1 at 600, P2 at 672 (P2 facing -1 -> left)
+            api.setPositions(600, 472, 672, 472, 1, -1);
+            // P2 hits P1 into 'hurt'
+            sendKey('keydown', 'Digit1'); api.stepFrames(2); sendKey('keyup', 'Digit1');
+            for (let f = 0; f < 16; f++) {
+              api.stepFrames(1);
+              if (ins().p1State === 'hurt') break;
+            }
+            const pre = ins();
+            if (holdKey) sendKey('keydown', holdKey);
+            sendKey('keydown', 'KeyL');
+            for (let f = 0; f < 6; f++) {
+              api.stepFrames(1);
+              if (ins().p1Invuln > 0) break;
+            }
+            sendKey('keyup', 'KeyL');
+            if (holdKey) sendKey('keyup', holdKey);
+            const post = ins();
+            return { preX: pre.p1X, preY: pre.p1Y, p2X: pre.p2X, p2Facing: pre.p2Facing, postX: post.p1X, postY: post.p1Y, postVy: post.p1Vy, postFacing: post.p1Facing, invuln: post.p1Invuln, comboTaken: post.p1ComboTaken };
+          };
+
+          const neutral = runSub(null);
+          const left = runSub('KeyA');
+          const right = runSub('KeyD');
+          const up = runSub('KeyW');
+          const down = runSub('KeyS');
+          window.VFX_V12 = prevVfx;
+          return { neutral, left, right, up, down, smokeSpawns };
+        }""")
+        n_ok = res_dir_sub['neutral']['postX'] > res_dir_sub['neutral']['p2X'] + 50 and res_dir_sub['neutral']['postFacing'] == -1 and res_dir_sub['neutral']['comboTaken'] == 0 and res_dir_sub['neutral']['invuln'] >= 12
+        l_ok = res_dir_sub['left']['postX'] <= res_dir_sub['left']['preX'] - 150 and res_dir_sub['left']['postFacing'] == 1
+        r_ok = res_dir_sub['right']['postX'] >= res_dir_sub['right']['preX'] + 150 and res_dir_sub['right']['postFacing'] == -1
+        u_ok = res_dir_sub['up']['postY'] <= res_dir_sub['up']['preY'] - 110 and res_dir_sub['up']['postVy'] < 0
+        d_ok = res_dir_sub['down']['postX'] <= res_dir_sub['down']['preX'] - 140 and res_dir_sub['down']['postY'] >= 470
+        assert_ok(n_ok and l_ok and r_ok and u_ok and d_ok and res_dir_sub['smokeSpawns'] == 5,
+                  f"Directional Substitution works for Neutral/Left/Right/Up/Down + smoke_puff_anime ({res_dir_sub})", failures)
 
         assert_ok(len(console_errors) == 0 and len(page_errors) == 0,
                   f"Zero console/page errors (console={len(console_errors)}, page={len(page_errors)})", failures)

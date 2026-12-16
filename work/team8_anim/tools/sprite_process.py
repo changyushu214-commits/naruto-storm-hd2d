@@ -114,10 +114,10 @@ def split_and_stitch(fid, img, kind):
         # 3) Repair known mangled raw frame: sakura c3 is a broken blob in v10 source
         if fid == 'sakura':
             src_c = cells[2].copy()
-            # synthesize a clean forward-lunge strike2 from c2 (slight horizontal shear + scale)
+            # synthesize a clean forward-lunge strike2 from c2 using crisp NEAREST (no cubic blur)
             sh, sw = src_c.shape[:2]
             M = np.float32([[1.06, -0.10, 1.5], [0.0, 1.0, 0.0]])
-            cells[3] = cv2.warpAffine(src_c, M, (sw, sh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+            cells[3] = cv2.warpAffine(src_c, M, (sw, sh), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
             notes[3].append('repaired_from_c2')
 
     return cells, notes
@@ -130,81 +130,119 @@ def bbox(a, thr=24):
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
 
 
+def scale2x_tol(a, tol=22):
+    """Edge-preserving EPX/Scale2x with RGB tolerance on RGBA uint8 array.
+    Rounds diagonal pixel stairs without blurring eyes, hair spikes, outlines, or colors.
+    """
+    h, w, _ = a.shape
+    p = np.pad(a, ((1, 1), (1, 1), (0, 0)), mode='edge')
+    B = p[0:h, 1:w + 1].astype(np.int16)
+    D = p[1:h + 1, 0:w].astype(np.int16)
+    E = p[1:h + 1, 1:w + 1].astype(np.int16)
+    F = p[1:h + 1, 2:w + 2].astype(np.int16)
+    H = p[2:h + 2, 1:w + 1].astype(np.int16)
+    if tol <= 0:
+        eq = lambda x, y: np.all(x == y, axis=2)
+    else:
+        eq = lambda x, y: ((x[..., 3] > 127) == (y[..., 3] > 127)) & (np.max(np.abs(x[..., :3] - y[..., :3]), axis=2) <= tol)
+    cond = (~eq(B, H)) & (~eq(D, F))
+    E0 = np.where((cond & eq(D, B))[..., None], D, E)
+    E1 = np.where((cond & eq(B, F))[..., None], F, E)
+    E2 = np.where((cond & eq(D, H))[..., None], D, E)
+    E3 = np.where((cond & eq(H, F))[..., None], F, E)
+    out = np.zeros((h * 2, w * 2, 4), np.uint8)
+    out[0::2, 0::2] = E0.astype(np.uint8)
+    out[0::2, 1::2] = E1.astype(np.uint8)
+    out[1::2, 0::2] = E2.astype(np.uint8)
+    out[1::2, 1::2] = E3.astype(np.uint8)
+    return out
+
+
+def harden_source(c, kind='base'):
+    """Faint-alpha recovery + hard binary alpha (0 or 255) + subtle contrast/vibrancy lift."""
+    arr = c.copy()
+    a = arr[..., 3]
+    if kind == 'base':
+        nz = a[a > 8]
+        if len(nz) > 20 and float(np.percentile(nz, 50)) < 140.0:
+            # Faint-alpha recovery for washed-out 50x44 cells (e.g. ino c6)
+            thr = max(10, int(np.percentile(nz, 10)))
+        else:
+            thr = 28
+    else:
+        thr = 96
+    m = (a > thr).astype(np.uint8)
+    # Remove isolated 1px stray speckles
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    for i in range(1, n):
+        if st[i, 4] < 2:
+            m[lab == i] = 0
+    mask = m > 0
+    arr[..., 3] = np.where(mask, 255, 0).astype(np.uint8)
+    arr[~mask, :3] = 0
+
+    # Subtle contrast + vibrancy lift on opaque pixels (adaptive pivot so dark cloaks don't crush)
+    if mask.any():
+        rgb = arr[..., :3].astype(np.float32)
+        mean_luma = float(rgb[mask].mean())
+        pivot = min(124.0, max(72.0, mean_luma))
+        rgb = np.clip((rgb - pivot) * 1.10 + pivot, 0.0, 255.0)
+        gray = rgb.mean(axis=2, keepdims=True)
+        rgb = np.clip(gray + (rgb - gray) * 1.12, 0.0, 255.0)
+        arr[..., :3] = np.where(mask[..., None], rgb.astype(np.uint8), 0)
+    return arr
+
+
 def upscale(c, s, kind='base'):
-    """premultiplied-alpha Lanczos upscale, faint-alpha recovery, crisp smoothed alpha, decontaminated colour, unsharp"""
-    h, w = c.shape[:2]
-    H, W = max(1, int(round(h * s))), max(1, int(round(w * s)))
-    f = c.astype(np.float32) / 255.
-    a0 = f[..., 3]
-    # Faint-alpha recovery for washed-out 50x44 cells (e.g. ino c6)
-    if kind == 'base':
-        nz = a0[a0 > 0.03]
-        if len(nz) > 20:
-            p50 = float(np.percentile(nz, 50))
-            p80 = float(np.percentile(nz, 80))
-            if p50 < 0.45:
-                a0 = np.where(a0 > 0.03, np.power(np.clip(a0, 0.0, 1.0), 0.45), 0.0)
-            elif p80 < 0.78:
-                boost = min(2.4, 0.92 / max(p80, 0.25))
-                a0 = np.clip(a0 * boost, 0.0, 1.0)
-    a = a0[..., None]
-    pm = f[..., :3] * a
-    inter = cv2.INTER_LANCZOS4
-    pmu = cv2.resize(pm, (W, H), interpolation=inter)
-    au_raw = np.clip(cv2.resize(a0, (W, H), interpolation=inter), 0, 1)
-    # Smooth + sharpen alpha edge: gentler cutoff for 50x44 so thin limbs never dissolve
-    au = cv2.GaussianBlur(au_raw, (0, 0), max(0.55, s * 0.14))
-    lo = 0.20 if kind == 'base' else 0.32
-    au = np.clip((au - lo) / 0.30, 0, 1)
-    au = au * au * (3 - 2 * au)
-    # Gentle morphological closing on 50x44 alpha to bridge tiny 1-2px pinholes in thin limbs
-    if kind == 'base':
-        k_close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
-        closed = cv2.morphologyEx((au > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, k_close)
-        # blend closed interior smoothly
-        closed_f = cv2.GaussianBlur(closed.astype(np.float32), (0, 0), 0.7)
-        au = np.maximum(au, np.clip(closed_f, 0, 1))
-    # Un-premultiply using linear-resized alpha weight so edges take interior colour (no halo)
-    wgt = np.clip(cv2.resize(a0, (W, H), interpolation=cv2.INTER_LINEAR), 0, 1)
-    col = np.zeros_like(pmu)
-    ok = wgt > 0.05
-    col[ok] = pmu[ok] / wgt[ok][:, None]
-    col = np.clip(col, 0, 1)
-    # Dilate solid interior colour outward to eliminate halo/fringing
-    solid_thr = 0.55 if kind == 'base' else 0.80
-    solid = (wgt > solid_thr).astype(np.uint8)
-    if solid.sum() < 20:
-        solid = (wgt > 0.20).astype(np.uint8)
-    k = np.ones((3, 3), np.uint8)
-    cur = col.copy(); m = solid.copy()
-    for _ in range(max(4, int(s * 1.5))):
-        d = cv2.dilate(m, k)
-        new = (d > 0) & (m == 0)
-        if not new.any():
-            break
-        blur = cv2.blur(cur * m[..., None], (3, 3))
-        cnt = cv2.blur(m.astype(np.float32), (3, 3))
-        cur[new] = blur[new] / np.maximum(cnt[new], 1e-4)[:, None]
-        m = d
-    col = np.where(solid[..., None] > 0, col, cur)
-    # Edge-aware sharpen (unsharp)
-    bl = cv2.GaussianBlur(col, (0, 0), 1.6)
-    col = np.clip(col + 0.85 * (col - bl), 0, 1)
-    return col, au
+    """Pixel-crisp HD-2D upscaler: hard alpha -> Tolerance-EPX (2x) -> crisp integer/nearest scale."""
+    arr = harden_source(c, kind=kind)
+    ep = scale2x_tol(arr, tol=22)
+    eh, ew = ep.shape[:2]
+    s_rem = s / 2.0
+    if kind == 'batch' and s_rem <= 1.48 and eh <= CELL - 8 and ew <= CELL - 8:
+        # Exact 2x EPX for 96x96 batch sprites -> zero mixels, razor sharp!
+        up = ep
+    else:
+        # Prefer exact integer nearest-neighbor scale when it fits cleanly in cell
+        si = max(1, int(round(s_rem)))
+        if abs(s_rem - si) <= 0.42 and eh * si <= CELL - 10 and ew * si <= CELL - 10:
+            W, H = ew * si, eh * si
+        else:
+            W, H = max(1, int(round(ew * s_rem))), max(1, int(round(eh * s_rem)))
+        if W == ew and H == eh:
+            up = ep
+        else:
+            up = cv2.resize(ep, (W, H), interpolation=cv2.INTER_NEAREST)
+    # Enforce hard alpha {0, 255}
+    m = up[..., 3] > 127
+    up[..., 3] = np.where(m, 255, 0).astype(np.uint8)
+    up[~m, :3] = 0
+    return up
 
 
-def outline(col, a, px=2):
-    """consistent dark outline of px pixels"""
-    m = (a > 0.5).astype(np.uint8)
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * px + 1, 2 * px + 1))
+def outline(rgba, px=2):
+    """Crisp hard-alpha dark ink outline (#121018) with ZERO Gaussian blur."""
+    pad = px + 1
+    out = np.pad(rgba, ((pad, pad), (pad, pad), (0, 0)), mode='constant', constant_values=0)
+    m = (out[..., 3] > 127).astype(np.uint8)
+    if px <= 1:
+        k = np.ones((3, 3), np.uint8)
+    else:
+        k = np.array([
+            [0, 1, 1, 1, 0],
+            [1, 1, 1, 1, 1],
+            [1, 1, 1, 1, 1],
+            [1, 1, 1, 1, 1],
+            [0, 1, 1, 1, 0],
+        ], np.uint8)
     d = cv2.dilate(m, k)
-    ring_a = cv2.GaussianBlur(d.astype(np.float32), (0, 0), 0.6)
-    ring_a = np.clip(ring_a, 0, 1) * (1 - a)
-    o = np.array(OUTLINE, np.float32) / 255.
-    outc = col * a[..., None] + o * ring_a[..., None]
-    outa = np.clip(a + ring_a, 0, 1)
-    rgb = np.where(outa[..., None] > 0, outc / np.maximum(outa[..., None], 1e-4), 0)
-    return np.clip(rgb, 0, 1), outa
+    ring = (d > 0) & (m == 0)
+    out[ring, 0] = OUTLINE[0]
+    out[ring, 1] = OUTLINE[1]
+    out[ring, 2] = OUTLINE[2]
+    out[ring, 3] = 255
+    out[m > 0, 3] = 255
+    return out
 
 
 def process(fid, img, kind):
@@ -217,7 +255,6 @@ def process(fid, img, kind):
     for i in range(NF):
         issues = list(stitch_notes[i])
         bb = bbs[i]
-        ch, cw = cells[i].shape[:2]
         if bb is None or areas[i] < 0.25 * med:
             issues.append('broken_or_empty')
         else:
@@ -237,7 +274,7 @@ def process(fid, img, kind):
             bbs[i] = bbs[src]
             qa['frames'][i]['fixed_from'] = src
 
-    # Global scale from idle body height, capped ONLY by idle width (so wide jutsu frames don't shrink the fighter!)
+    # Global scale from idle body height, capped ONLY by idle width
     ib = bbs[ref]
     idle_w = ib[2] - ib[0]
     idle_h = ib[3] - ib[1]
@@ -245,32 +282,31 @@ def process(fid, img, kind):
     s = min(s, (CELL - 16) / max(idle_w, 1))
     qa['scale'] = round(float(s), 3)
 
+    out_px = 1 if kind == 'batch' else 2
     out = []
     for i in range(NF):
         c = cells[i]
         bb_src = bbs[i]
-        # Crop tightly around source content with 2px pad so stitched wider cells work cleanly
         ch, cw = c.shape[:2]
         if bb_src:
-            x0, y0, x1, y1 = max(0, bb_src[0] - 2), max(0, bb_src[1] - 2), min(cw, bb_src[2] + 2), min(ch, bb_src[3] + 2)
+            x0, y0, x1, y1 = max(0, bb_src[0] - 1), max(0, bb_src[1] - 1), min(cw, bb_src[2] + 1), min(ch, bb_src[3] + 1)
             c_crop = c[y0:y1, x0:x1]
             fw, fh = bb_src[2] - bb_src[0], bb_src[3] - bb_src[1]
         else:
             c_crop = c
             fw, fh = cw, ch
         # Per-frame overflow cap (only if an attack/jutsu effect exceeds cell bounds)
-        s_i = min(s, (CELL - 16) / max(fw, 1), (CELL - 16) / max(fh, 1))
-        col, a = upscale(c_crop, s_i, kind=kind)
-        col, a = outline(col, a, 2)
-        H, W = a.shape
-        canvas = np.zeros((CELL, CELL, 4), np.float32)
-        bb = bbox((a * 255).astype(np.uint8), 16)
+        s_i = min(s, (CELL - 14) / max(fw, 1), (CELL - 14) / max(fh, 1))
+        up = upscale(c_crop, s_i, kind=kind)
+        up = outline(up, px=out_px)
+        H, W = up.shape[:2]
+        canvas = np.zeros((CELL, CELL, 4), np.uint8)
+        bb = bbox(up[..., 3], 127)
         if bb:
             bx0, by0, bx1, by1 = bb
             # Center horizontally on x=128, feet/bottom on BASELINE=248 (contract #12)
             ox = int(round(CELL / 2.0 - (bx0 + bx1) / 2.0))
             oy = int(BASELINE - (by1 - 1))
-            # Clamp inside [2, CELL-2] so no cell ever touches cell boundary
             if bx0 + ox < 2: ox = 2 - bx0
             if bx1 + ox > CELL - 2: ox = (CELL - 2) - bx1
             if by0 + oy < 2: oy = 2 - by0
@@ -280,31 +316,30 @@ def process(fid, img, kind):
         ys0, xs0 = max(0, oy), max(0, ox)
         ys1, xs1 = min(CELL, oy + H), min(CELL, ox + W)
         if ys1 > ys0 and xs1 > xs0:
-            canvas[ys0:ys1, xs0:xs1, :3] = col[ys0 - oy:ys1 - oy, xs0 - ox:xs1 - ox]
-            canvas[ys0:ys1, xs0:xs1, 3] = a[ys0 - oy:ys1 - oy, xs0 - ox:xs1 - ox]
-        al = canvas[..., 3]
-        al[al < 0.05] = 0.0
-        al[al > 0.95] = 1.0
-        out.append((canvas * 255).astype(np.uint8))
+            canvas[ys0:ys1, xs0:xs1] = up[ys0 - oy:ys1 - oy, xs0 - ox:xs1 - ox]
+        out.append(canvas)
 
-    # Consistent shading across frames of form
+    # Consistent shading across frames of form (only on interior non-outline pixels)
     lums = []
     for f in out:
-        m = f[..., 3] > 128
-        lums.append(f[..., :3][m].mean() if m.any() else 0)
-    target = np.median(lums)
+        m = (f[..., 3] > 128) & ((f[..., 0] != OUTLINE[0]) | (f[..., 1] != OUTLINE[1]) | (f[..., 2] != OUTLINE[2]))
+        lums.append(float(f[..., :3][m].mean()) if m.any() else 0.0)
+    valid_lums = [v for v in lums if v > 0]
+    target = float(np.median(valid_lums)) if valid_lums else 0.0
     for i, f in enumerate(out):
-        if lums[i] > 0:
-            g = np.clip(target / lums[i], 0.85, 1.15)
-            f[..., :3] = np.clip(f[..., :3].astype(np.float32) * g, 0, 255).astype(np.uint8)
+        if lums[i] > 0 and target > 0:
+            g = float(np.clip(target / lums[i], 0.88, 1.12))
+            if abs(g - 1.0) > 0.02:
+                m = (f[..., 3] > 128) & ((f[..., 0] != OUTLINE[0]) | (f[..., 1] != OUTLINE[1]) | (f[..., 2] != OUTLINE[2]))
+                f[..., :3][m] = np.clip(f[..., :3][m].astype(np.float32) * g, 0, 255).astype(np.uint8)
 
     # Post QA
     for i, f in enumerate(out):
-        bb = bbox(f[..., 3], 16)
+        bb = bbox(f[..., 3], 127)
         qa['frames'][i]['out_bbox'] = [int(v) for v in bb] if bb else None
         qa['frames'][i]['cropped_out'] = bool(bb and (bb[0] <= 0 or bb[2] >= CELL or bb[1] <= 0 or bb[3] >= CELL))
         a = f[..., 3]
-        qa['frames'][i]['halo_px'] = int(((a > 0) & (a < 25)).sum())
+        qa['frames'][i]['halo_px'] = int(((a > 0) & (a < 255)).sum())
     return out, qa
 
 

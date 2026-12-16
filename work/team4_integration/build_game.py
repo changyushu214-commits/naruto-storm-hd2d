@@ -777,7 +777,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0\n    };",
-        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0\n    };",
+        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,\n      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false\n    };",
         'createFighter extra fields'
     )
     new_start_match = """  function startBattleMatch() {
@@ -1033,7 +1033,17 @@ def build_html(assets_json_str: str):
     // Check Awakening Super Armor (Bijuu / Eight Gates / Expansion resist light hits!)
     const hasArmor = !options.heavy && !options.guardBreak && !options.unblockable && !options.isUlt
       && (typeof hasAwakenSuperArmor === 'function' ? hasAwakenSuperArmor(defender) : false);
-    const appliedDmg = hasArmor ? Math.round(finalDmg * 0.65) : finalDmg;
+    // V12.2 Anti-Infinite Combo Protection: track comboTaken, damage scaling, hitstun decay, and hit-5+ hard knockdown
+    const wasInCombo = (defender.state === 'hurt' || defender.state === 'guardBreak' || (defender.hurtGraceTimer || 0) > 0);
+    const prevComboTaken = wasInCombo ? (defender.comboTaken || 0) : 0;
+    const nextComboTaken = hasArmor ? prevComboTaken : (prevComboTaken + 1);
+    if (!hasArmor) {
+      defender.comboTaken = nextComboTaken;
+      defender.hurtGraceTimer = V12_TUNING.ANTI_INFINITE_GRACE_FRAMES;
+    }
+    const comboScale = Math.max(V12_TUNING.COMBO_DMG_SCALE_MIN, 1 - prevComboTaken * V12_TUNING.COMBO_DMG_SCALE_STEP);
+    const scaledDmg = Math.max(1, Math.round(finalDmg * comboScale));
+    const appliedDmg = hasArmor ? Math.round(scaledDmg * 0.65) : scaledDmg;
     defender.hp = appState.mode === 'train' ? Math.max(1, defender.hp - appliedDmg) : Math.max(0, defender.hp - appliedDmg);
     attacker.totalDamage += appliedDmg;
     if (defender.awakened && (defender.def.id === 'sakura' || defender.def.id === 'tsunade') && defender.hp > 0 && defender.energy >= 24) {
@@ -1068,8 +1078,35 @@ def build_html(assets_json_str: str):
       spawnVfxBurst('impact_storm', 1, defender.x, defender.y - 46, 95, 9);
       spawnMangaSfx(defender.x, defender.y - 88, 'ガキィン!!', '#facc15', 22);
     } else {
-      defender.vx = pushDir * kbX; defender.vy = kbY; defender.hitstun = hitstun;
-      defender.state = options.knockdown ? 'knockdown' : 'hurt'; defender.stateTimer = options.knockdown ? 38 : hitstun; defender.comboStep = 0;
+      // Hitstun decay after hit 4, and forced hard knockdown at hit 5+ or on atk4 / heavy combo ender
+      let effHitstun = hitstun;
+      if (nextComboTaken >= 4) {
+        effHitstun = Math.max(12, Math.round(hitstun * Math.max(0.55, 1 - (nextComboTaken - 3) * 0.15)));
+      }
+      const isComboEnder = !!(options.knockdown || options.isComboEnder || attacker.state === 'atk4');
+      const forceKnockdown = isComboEnder || (!options.multiHitUlt && nextComboTaken >= V12_TUNING.ANTI_INFINITE_KNOCKDOWN_HIT);
+      // Force-interrupt defender immediately so they CANNOT trade hits on the same tick!
+      defender.state = forceKnockdown ? 'knockdown' : 'hurt';
+      defender.hitChecked = true;
+      defender.hitConnected = false;
+      defender.comboStep = 0;
+      defender.multiHitDone = {};
+      if (defender.buf && typeof defender.buf === 'object') {
+        for (const k in defender.buf) defender.buf[k] = 0;
+      }
+      if (forceKnockdown) {
+        defender.vx = pushDir * Math.max(Math.abs(kbX), 9.5);
+        defender.vy = Math.min(kbY, -6.5);
+        defender.hitstun = V12_TUNING.KNOCKDOWN_FRAMES;
+        defender.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES;
+        defender.comboTaken = 0;
+        defender.hurtGraceTimer = 0;
+      } else {
+        defender.vx = pushDir * kbX;
+        defender.vy = kbY;
+        defender.hitstun = effHitstun;
+        defender.stateTimer = effHitstun;
+      }
       defender.visSx = 0.76; defender.visSy = 1.26;
       if (options.freeze) defender.freezeTimer = Math.max(defender.freezeTimer, options.freeze);
       if (options.burn) defender.burnTimer = Math.max(defender.burnTimer, options.burn);
@@ -1125,6 +1162,7 @@ def build_html(assets_json_str: str):
   }
   function startAttack(f, s, dur, rc = 0) {
     f.state = s; f.stateTimer = dur; f.stateDur = dur; f.hitChecked = false; f.hitConnected = false; f.comboWindow = 0; f.multiHitDone = {};
+    f.whiffPenaltyApplied = false;
     f.fastFall = false;
     f.visSx = 1.18; f.visSy = 0.86;
   }
@@ -1132,12 +1170,44 @@ def build_html(assets_json_str: str):
     if (typeof spawnEnhancedSubVfx === 'function') { spawnEnhancedSubVfx(f); return; }
     spawnSmokeLog(f.x, f.y);
   }
-  function performSubstitution(f, opp) {
+  function performSubstitution(f, opp, inpOverride) {
+    const oldX = f.x, oldY = f.y;
+    const inp = inpOverride || getFighterInput(f) || {};
     f.subGauge = Math.max(0, f.subGauge - 100);
-    spawnCustomSubVfx(f); sfx.play('sub_wood'); spawnMangaSfx(f.x, f.y - 72, 'ボフッ!!', '#e2e8f0', 22);
-    f.x = Math.max(60, Math.min(WORLD_W - 60, opp.x - opp.facing * 115));
-    f.y = Math.min(GROUND_Y, opp.y); f.vx = 0; f.vy = 0;
-    f.state = 'idle'; f.hitstun = 0; f.invuln = 30;
+    spawnSmokeLog(oldX, oldY);
+    spawnCustomSubVfx(f);
+    if (window.VFX_V12 && typeof VFX_V12.spawn === 'function') {
+      try { VFX_V12.spawn('smoke_puff_anime', { x: oldX, y: oldY - 35, facing: f.facing, scale: 1.15 }); } catch (e) {}
+    }
+    sfx.play('sub_wood'); spawnMangaSfx(oldX, oldY - 72, 'ボフッ!!', '#e2e8f0', 22);
+    const clampX = (x) => Math.max(64, Math.min(WORLD_W - 64, x));
+    const awayDir = (oldX >= opp.x) ? 1 : -1;
+    let newX = oldX, newY = Math.min(GROUND_Y, opp.y), newVy = 0, newState = 'idle';
+    if (inp.up) {
+      const hOff = (inp.left && !inp.right) ? -65 : ((inp.right && !inp.left) ? 65 : awayDir * 55);
+      newX = clampX(oldX + hOff);
+      newY = Math.max(150, oldY - 135);
+      newVy = -3;
+      newState = 'fall';
+    } else if (inp.down) {
+      newX = clampX(oldX + awayDir * 155);
+      newY = GROUND_Y;
+    } else if (inp.left && !inp.right) {
+      newX = clampX(oldX - 165);
+      newY = Math.min(GROUND_Y, oldY);
+    } else if (inp.right && !inp.left) {
+      newX = clampX(oldX + 165);
+      newY = Math.min(GROUND_Y, oldY);
+    } else {
+      newX = clampX(opp.x - opp.facing * 92);
+      newY = Math.min(GROUND_Y, opp.y);
+    }
+    f.x = newX; f.y = newY; f.prevY = newY; f.vx = 0; f.vy = newVy;
+    f.facing = (opp.x >= f.x) ? 1 : -1;
+    f.state = newState; f.stateTimer = 0; f.hitstun = 0;
+    f.comboTaken = 0; f.hurtGraceTimer = 0;
+    f.invuln = V12_TUNING.SUB_INVULN_FRAMES;
+    f.hitChecked = false; f.hitConnected = false;
     f.visSx = 0.8; f.visSy = 1.2;
     spawnParticles(f.x, f.y - 44, 12, f.def.themeColor, 4.5, 4, 0, 16);
   }
@@ -1286,7 +1356,16 @@ def build_html(assets_json_str: str):
     if (battle.flashAlpha > 0) battle.flashAlpha = Math.max(0, battle.flashAlpha - 0.045);
     if (battle.shake > 0) battle.shake = Math.max(0, battle.shake - 0.9);
     if (battle.impactFrame > 0) battle.impactFrame--;
-    if (battle.hitstop > 0) { battle.hitstop--; return; }
+    if (battle.hitstop > 0) {
+      battle.hitstop--;
+      if (battle.phase === 'fight') {
+        [battle.p1, battle.p2].forEach(f => {
+          const bi = getFighterInput(f);
+          ['atk','spec','sup','jump','dash'].forEach(k => { if (bi[k]) f.buf[k] = 8; });
+        });
+      }
+      return;
+    }
     if (battle.slowMo > 0) { battle.slowMo--; if (battle.slowMo % 3 !== 0) return; }
     if (battle.bannerTimer > 0) battle.bannerTimer--;
     if (battle.phase === 'intro') { battle.phaseTimer--; if (battle.phaseTimer === 24) { battle.bannerText = 'FIGHT!'; battle.bannerSub = 'BATTLE START'; battle.bannerTimer = 34; sfx.play('super'); } if (battle.phaseTimer <= 0) battle.phase = 'fight'; }
@@ -1302,8 +1381,13 @@ def build_html(assets_json_str: str):
     } else if (battle.phase === 'ko') { v12VictoryTick(); battle.phaseTimer--; if (battle.phaseTimer <= 0) { nextRoundOrTurn((battle.p1.hp/battle.p1.maxHp)>=(battle.p2.hp/battle.p2.maxHp)?1:2); return; } }
     updateStageGimmicks();
     updateTeam3v3Tick(battle);
-    updateFighter(battle.p1, battle.p2); updateFighter(battle.p2, battle.p1);
-    if (typeof resolveMeleeClash === 'function') resolveMeleeClash(battle.p1, battle.p2, battle);
+    if (battle.ambientTick & 1) {
+      updateFighter(battle.p2, battle.p1);
+      updateFighter(battle.p1, battle.p2);
+    } else {
+      updateFighter(battle.p1, battle.p2);
+      updateFighter(battle.p2, battle.p1);
+    }
     const dx = battle.p2.x - battle.p1.x, dy = Math.abs(battle.p2.y - battle.p1.y);
     if (Math.abs(dx) < 38 && dy < 66 && battle.p1.state !== 'dash' && battle.p2.state !== 'dash') {
       const push = (38 - Math.abs(dx)) * 0.3, s = dx >= 0 ? 1 : -1;
@@ -1384,7 +1468,7 @@ def build_html(assets_json_str: str):
 
     if (inp.assist && f.assistCd <= 0 && f.state !== 'knockdown' && f.state !== 'guardBreak') callAssist(f, opp);
     if (f.state === 'hurt' && inp.awakenTap && !f.awakened && f.hp < opp.hp && f.energy >= 100 && f.hp > 0) { triggerAwakening(f, opp, true); return; }
-    if (f.state === 'hurt' && useBuf('dash') && f.subGauge >= 100 && f.hp > 0) { performSubstitution(f, opp); return; }
+    if (f.state === 'hurt' && useBuf('dash') && f.subGauge >= 100 && f.hp > 0) { performSubstitution(f, opp, inp); return; }
 
     const isMeleeState = ['atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3','downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3'].includes(f.state);
     const isSpecState = ['spec','upSpec','subSpec','airSpec'].includes(f.state);
@@ -1545,33 +1629,35 @@ def build_html(assets_json_str: str):
     }
     if (!canAct) {
       f.stateTimer--;
-      // Silky combo step transitions
-      if (f.state === 'atk1' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
-        else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
-        else if (holdingFwd) launchMove('fwdAtk', 17, 0, 15, null);
-        else { launchMove('atk2', 14, 0, 6.5, null); f.comboStep = 2; }
-      } else if (f.state === 'atk2' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
-        else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
-        else if (holdingFwd) launchMove('fwdAtk', 17, 0, 15, null);
-        else { launchMove('atk3', 15, 0, 7.5, null); f.comboStep = 3; }
-      } else if (f.state === 'atk3' && f.stateTimer <= 10 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
-        else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
-        else { launchMove('atk4', 20, 0, 10.5, null); f.comboStep = 4; if (f.slot === 1) completeTut('combo4'); }
-      } else if (f.state === 'upAtk' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('downAtk2', 16, 0, 8, 8); else launchMove('upAtk2', 16, 0, 5.2, -6.8);
-      } else if (f.state === 'upAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('airDownAtk', 20, 0, 7, 16); else launchMove('upAtk3', 20, 0, 6.5, -4.5);
-      } else if (f.state === 'downAtk' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6); else launchMove('downAtk2', 16, 0, 8.5, null);
-      } else if (f.state === 'downAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6); else launchMove('downAtk3', 22, 0, 10, null);
-      } else if (f.state === 'airAtk' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5); else launchMove('airAtk2', 15, 0, 5.5, -3.4);
-      } else if (f.state === 'airAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5); else launchMove('airAtk3', 20, 0, 7.5, -1.5);
+      // V12.2 Whiff Recovery Rule: combo step transitions require f.hitConnected (hit OR blocked)!
+      if (f.hitConnected) {
+        if (f.state === 'atk1' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
+          else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+          else if (holdingFwd) launchMove('fwdAtk', 17, 0, 15, null);
+          else { launchMove('atk2', 14, 0, 6.5, null); f.comboStep = 2; }
+        } else if (f.state === 'atk2' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
+          else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+          else if (holdingFwd) launchMove('fwdAtk', 17, 0, 15, null);
+          else { launchMove('atk3', 15, 0, 7.5, null); f.comboStep = 3; }
+        } else if (f.state === 'atk3' && f.stateTimer <= 10 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
+          else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+          else { launchMove('atk4', 20, 0, 10.5, null); f.comboStep = 4; if (f.slot === 1) completeTut('combo4'); }
+        } else if (f.state === 'upAtk' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.down) launchMove('downAtk2', 16, 0, 8, 8); else launchMove('upAtk2', 16, 0, 5.2, -6.8);
+        } else if (f.state === 'upAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.down) launchMove('airDownAtk', 20, 0, 7, 16); else launchMove('upAtk3', 20, 0, 6.5, -4.5);
+        } else if (f.state === 'downAtk' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6); else launchMove('downAtk2', 16, 0, 8.5, null);
+        } else if (f.state === 'downAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6); else launchMove('downAtk3', 22, 0, 10, null);
+        } else if (f.state === 'airAtk' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5); else launchMove('airAtk2', 15, 0, 5.5, -3.4);
+        } else if (f.state === 'airAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
+          if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5); else launchMove('airAtk3', 20, 0, 7.5, -1.5);
+        }
       }
 
       // Data-driven melee hitboxes + multi-hit + hitbox-exact Weapon Arcs + Character Combo Hooks!
@@ -1592,6 +1678,8 @@ def build_html(assets_json_str: str):
             const perHitDmg = Math.max(12, Math.round((spec ? spec.dmg : 42) / hitFrames.length));
             const isFinisher = (hi === hitFrames.length - 1);
             const heavy = isFinisher && !!(spec ? spec.heavy : ['atk4','fwdAtk','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state));
+            const isComboEnder = isFinisher && ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state);
+            const meleeHitstun = v12GetMeleeHitstun(f.state, spec ? spec.hitstun : 22);
             f.visOx = f.facing * (heavy ? 22 : 12);
             if (hi === 0 && SILKY_MOD && SILKY_MOD.spawnWeaponArc) SILKY_MOD.spawnWeaponArc(battle, f, f.state, rx, ry);
             if (spec && spec.vfxSheet) {
@@ -1606,7 +1694,8 @@ def build_html(assets_json_str: str):
             checkMeleeHit(f, opp, rx, ry, perHitDmg,
               isFinisher ? (spec ? spec.kbX : 7) : 2.2,
               isFinisher ? (spec ? spec.kbY : -4) : -1.8,
-              spec ? spec.hitstun : 22, heavy, {
+              meleeHitstun, heavy, {
+                isComboEnder,
                 guardBreak: !!(spec && spec.guardBreak),
                 drainChakra: (spec && spec.drainChakra) ? spec.drainChakra : 0,
                 burn: (spec && spec.burn) ? spec.burn : 0,
@@ -1632,8 +1721,22 @@ def build_html(assets_json_str: str):
       else if (f.state !== 'super' && f.state !== 'downSuper') f.vx *= 0.82;
       else f.vx *= 0.92;
       if (f.stateTimer <= 0) {
-        if (f.state === 'knockdown' && f.hp <= 0) f.stateTimer = 10;
-        else { if (f.state === 'knockdown') f.invuln = 26; if (f.state === 'dash') f.airDash = false; f.state = onGround ? 'idle' : 'fall'; }
+        if ((isMeleeHitState || isSpecState) && !f.hitConnected && !f.whiffPenaltyApplied) {
+          // V12.2 Whiff Recovery Penalty: +5 extra recovery frames on whiffed melee/specials!
+          f.whiffPenaltyApplied = true;
+          f.stateTimer = V12_TUNING.WHIFF_RECOVERY_EXTRA;
+          f.stateDur += V12_TUNING.WHIFF_RECOVERY_EXTRA;
+        } else if (f.state === 'knockdown' && f.hp <= 0) {
+          f.stateTimer = 10;
+        } else {
+          if (f.state === 'knockdown') {
+            f.invuln = V12_TUNING.WAKEUP_INVULN_FRAMES;
+            f.comboTaken = 0;
+            f.hurtGraceTimer = 0;
+          }
+          if (f.state === 'dash') f.airDash = false;
+          f.state = onGround ? 'idle' : 'fall';
+        }
       }
     }
     applyPhysicsAndPlatforms(f);
@@ -1683,7 +1786,7 @@ def build_html(assets_json_str: str):
       if (hit && (!p.hasHit || (p.multiHitCd && !p.hitTick))) {
         p.hasHit = true; if (p.multiHitCd) p.hitTick = p.multiHitCd;
         const hd = p.multiHitCd ? Math.round(p.dmg * 0.34) : p.dmg, dir = p.vx !== 0 ? Math.sign(p.vx) : (def.x >= atk.x ? 1 : -1);
-        applyHit(atk, def, hd, p.kbX, p.kbY, p.hitstun, { heavy: !!p.heavy, knockdown: !!p.heavy && !p.multiHitCd, dir, color: p.color, chip: true, unblockable: !!p.unblockable, freeze: p.freeze || 0, burn: p.burn || 0, drainChakra: p.drainChakra || 0, isUlt: !!p.isUlt });
+        applyHit(atk, def, hd, p.kbX, p.kbY, p.hitstun, { heavy: !!p.heavy, knockdown: !!p.heavy && !p.multiHitCd, dir, color: p.color, chip: true, unblockable: !!p.unblockable, freeze: p.freeze || 0, burn: p.burn || 0, drainChakra: p.drainChakra || 0, isUlt: !!p.isUlt, multiHitUlt: !!(p.isUlt && p.multiHitCd) });
         if (p.explodeRadius) { explodeProjectile(p, atk, def, false); p.life = 0; } else if (!p.pierce) p.life = 0;
       }
       if (p.y >= GROUND_Y && p.explodeRadius && p.life > 0) { explodeProjectile(p, atk, def, true); p.life = 0; }
@@ -2310,7 +2413,20 @@ def build_html(assets_json_str: str):
       p1AirDashesUsed: battle && battle.p1 ? (battle.p1.airDashesUsed || 0) : 0,
       p1FastFall: !!(battle && battle.p1 && battle.p1.fastFall),
       p1Vy: battle && battle.p1 ? Math.round(battle.p1.vy * 10) / 10 : 0,
+      p2Vy: battle && battle.p2 ? Math.round(battle.p2.vy * 10) / 10 : 0,
       p1Invuln: battle && battle.p1 ? (battle.p1.invuln || 0) : 0,
+      p2Invuln: battle && battle.p2 ? (battle.p2.invuln || 0) : 0,
+      p1ComboTaken: battle && battle.p1 ? (battle.p1.comboTaken || 0) : 0,
+      p2ComboTaken: battle && battle.p2 ? (battle.p2.comboTaken || 0) : 0,
+      p1Hitstun: battle && battle.p1 ? (battle.p1.hitstun || 0) : 0,
+      p2Hitstun: battle && battle.p2 ? (battle.p2.hitstun || 0) : 0,
+      p1HitConnected: !!(battle && battle.p1 && battle.p1.hitConnected),
+      p2HitConnected: !!(battle && battle.p2 && battle.p2.hitConnected),
+      p1StateTimer: battle && battle.p1 ? (battle.p1.stateTimer || 0) : 0,
+      p2StateTimer: battle && battle.p2 ? (battle.p2.stateTimer || 0) : 0,
+      p1SubGauge: battle && battle.p1 ? Math.round(battle.p1.subGauge || 0) : 0,
+      p2SubGauge: battle && battle.p2 ? Math.round(battle.p2.subGauge || 0) : 0,
+      camZoom: battle ? Math.round(battle.camZoom * 1000) / 1000 : 1,
       superFlashActive: !!(battle && battle.superFlash),
       victoryActive: !!(battle && battle.v12Victory && battle.v12Victory.started),
       p1Awakened: !!(battle && battle.p1 && battle.p1.awakened),
@@ -2348,7 +2464,8 @@ def build_html(assets_json_str: str):
       [battle.p1, battle.p2].forEach(f => {{
         f.state = 'idle'; f.stateTimer = 0; f.stateDur = 0; f.hitChecked = false; f.hitConnected = false;
         f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.fastFall = false;
-        f.guardMeter = 100; f.shieldFlash = 0; f.buf = {{ atk:0, spec:0, sup:0, jump:0, dash:0 }};
+        f.guardMeter = 100; f.shieldFlash = 0; f.comboTaken = 0; f.hurtGraceTimer = 0; f.whiffPenaltyApplied = false; f.subGauge = 400;
+        f.buf = {{ atk:0, spec:0, sup:0, jump:0, dash:0 }};
       }});
       if (typeof p1Energy === 'number') {{ battle.p1.energy = p1Energy; if (appState.mode === 'online') battle.p2.energy = p1Energy; }}
       battle.p1.awakenGauge = 100;

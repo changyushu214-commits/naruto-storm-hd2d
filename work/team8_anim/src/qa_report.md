@@ -52,7 +52,7 @@ Contact sheet per form: top row = processed cells on checkerboard-free grey, bot
 | karma_boruto | batch | 2.54 | - | clean | ![](contact/karma_boruto.png) |
 | kawaki | base | 5.62 | - | fringing×8 | ![](contact/kawaki.png) |
 | kcm_naruto | base | 5.78 | - | clean | ![](contact/kcm_naruto.png) |
-| kiba | base | 5.59 | - | fringing×8 | ![](contact/kiba.png) |
+| kiba | base | 5.46 | - | fringing×8 | ![](contact/kiba.png) |
 | kiba_kid | batch | 2.48 | - | clean | ![](contact/kiba_kid.png) |
 | killerbee | base | 5.62 | - | fringing×7 | ![](contact/killerbee.png) |
 | kimimaro | base | 5.62 | - | fringing×7, detached_right_bleed×1, stitched_from_prev×1 | ![](contact/kimimaro.png) |
@@ -92,7 +92,7 @@ Contact sheet per form: top row = processed cells on checkerboard-free grey, bot
 | shino_kid | batch | 2.60 | - | clean | ![](contact/shino_kid.png) |
 | shisui | base | 5.62 | - | fringing×8 | ![](contact/shisui.png) |
 | sixpaths_naruto | base | 5.78 | - | clean | ![](contact/sixpaths_naruto.png) |
-| sixtails_naruto | batch | 2.79 | - | clean | ![](contact/sixtails_naruto.png) |
+| sixtails_naruto | batch | 2.73 | - | clean | ![](contact/sixtails_naruto.png) |
 | suigetsu | base | 5.62 | - | fringing×8 | ![](contact/suigetsu.png) |
 | taka_sasuke | base | 5.78 | - | clean | ![](contact/taka_sasuke.png) |
 | temari | base | 5.62 | - | fringing×8 | ![](contact/temari.png) |

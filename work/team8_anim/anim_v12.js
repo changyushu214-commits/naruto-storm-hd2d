@@ -69,6 +69,7 @@
     c = document.createElement('canvas');
     c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
     const x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'source-in';
     x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
@@ -84,108 +85,107 @@
   const Z = { c: 0, x: 0, y: 0, r: 0, sx: 1, sy: 1, t: 0, h: 0, ab: 0, af: 0, lb: 0, lf: 0, w: 0 };
   const POSES = {};
   function P(name, c, o) { const p = Object.assign({}, Z, o || {}); p.c = c; p.n = name; POSES[name] = p; return p; }
-  // idle / locomotion (v12.1: crisp 8-frame ninja run cycle)
-  P('idle_a', 0, {}); P('idle_b', 0, { sy: 0.972, sx: 1.015, t: 2.5, h: -2, af: -4, ab: 3 }); P('idle_c', 0, { sy: 0.992, t: -1.5, h: 2, af: 3, ab: -2 });
-  // 8-phase ninja run: strong forward lean, wide alternating knee-drive/back-kick, opposite arm swing, footfall bounce
-  P('run_1', 1, { r: 15, t: 7, h: -6, y: 1, sx: 1.04, sy: 0.95, lf: -34, lb: 28, af: 24, ab: -34, w: -10 });   // L contact
-  P('run_2', 1, { r: 17, t: 9, h: -7, y: 2, sx: 1.06, sy: 0.93, lf: -14, lb: 34, af: 14, ab: -38, w: -14 });   // L down/push
-  P('run_3', 1, { r: 16, t: 8, h: -6, y: -3, sx: 0.96, sy: 1.05, lf: 10, lb: -8, af: -6, ab: -22, w: -8 });    // L passing/drive
-  P('run_4', 1, { r: 14, t: 6, h: -5, y: -7, sx: 0.94, sy: 1.07, lf: 30, lb: -32, af: -28, ab: 18, w: 6 });    // L flight/high-point
-  P('run_5', 1, { r: 15, t: 7, h: -6, y: 1, sx: 1.04, sy: 0.95, lf: 28, lb: -34, af: -32, ab: 24, w: 8 });     // R contact
-  P('run_6', 1, { r: 17, t: 9, h: -7, y: 2, sx: 1.06, sy: 0.93, lf: 34, lb: -14, af: -36, ab: 14, w: 12 });    // R down/push
-  P('run_7', 1, { r: 16, t: 8, h: -6, y: -3, sx: 0.96, sy: 1.05, lf: -8, lb: 10, af: -20, ab: -6, w: 4 });     // R passing/drive
-  P('run_8', 1, { r: 14, t: 6, h: -5, y: -7, sx: 0.94, sy: 1.07, lf: -32, lb: 30, af: 18, ab: -28, w: -8 });   // R flight/high-point
+  // idle / locomotion (v12.2: crisp, tear-free whole-body rhythm + cohesive bounded limb motion)
+  P('idle_a', 0, {}); P('idle_b', 0, { sy: 0.978, sx: 1.014, t: 1.5, h: -1, af: -2, ab: 2 }); P('idle_c', 0, { sy: 0.994, t: -1, h: 1, af: 2, ab: -1 });
+  // 8-phase ninja run: crisp forward lean, punchy footfall bounce & squash/stretch, cohesive tight limb bounds
+  P('run_1', 1, { r: 10, t: 4, h: -3, y: 1, sx: 1.04, sy: 0.95, lf: -10, lb: 9, af: 8, ab: -10, w: -4 });    // L contact
+  P('run_2', 1, { r: 12, t: 5, h: -4, y: 2, sx: 1.06, sy: 0.93, lf: -5, lb: 10, af: 5, ab: -10, w: -5 });    // L down/push
+  P('run_3', 1, { r: 10, t: 4, h: -3, y: -3, sx: 0.97, sy: 1.04, lf: 4, lb: -4, af: -3, ab: -7, w: -3 });    // L passing/drive
+  P('run_4', 1, { r: 8, t: 3, h: -2, y: -6, sx: 0.95, sy: 1.06, lf: 10, lb: -10, af: -9, ab: 7, w: 3 });     // L flight/high-point
+  P('run_5', 1, { r: 10, t: 4, h: -3, y: 1, sx: 1.04, sy: 0.95, lf: 9, lb: -10, af: -10, ab: 8, w: 4 });     // R contact
+  P('run_6', 1, { r: 12, t: 5, h: -4, y: 2, sx: 1.06, sy: 0.93, lf: 10, lb: -5, af: -10, ab: 5, w: 5 });     // R down/push
+  P('run_7', 1, { r: 10, t: 4, h: -3, y: -3, sx: 0.97, sy: 1.04, lf: -4, lb: 4, af: -7, ab: -3, w: 2 });     // R passing/drive
+  P('run_8', 1, { r: 8, t: 3, h: -2, y: -6, sx: 0.95, sy: 1.06, lf: -10, lb: 10, af: 7, ab: -9, w: -3 });    // R flight/high-point
   // legacy aliases
-  P('run_a', 1, { r: 15, t: 7, lf: -32, lb: 26, af: 22, ab: -32 }); P('run_b', 1, { r: 14, y: -6, sy: 1.06, sx: 0.95 });
-  P('run_c', 1, { r: 15, t: 7, lf: 26, lb: -32, af: -30, ab: 22 }); P('run_d', 1, { r: 14, y: -5, sy: 1.05, sx: 0.96, t: 6 });
-  P('dash_in', 1, { r: 18, x: -5, sx: 1.15, sy: 0.87, ab: -28, af: -16 }); P('dash_mid', 1, { r: 24, sx: 1.25, sy: 0.83, ab: -44, af: -30, lb: 28, lf: -14 });
-  P('dash_out', 0, { r: 6, x: 4, sx: 0.95, sy: 1.05 });
-  P('airdash', 4, { r: 28, sx: 1.26, sy: 0.82, ab: -46, af: -34, lb: 30, lf: 12 });
-  P('jump_crouch', 5, { sy: 0.82, sx: 1.12, y: 2 }); P('jump_up', 4, { sy: 1.14, sx: 0.91, lb: -12, lf: -22, af: -12 });
-  P('jump_apex', 4, { r: -4, lb: 12, lf: -8, af: -18, ab: -14 }); P('fall', 4, { lf: 16, lb: -8, af: -26, ab: -34, r: 4 });
-  P('fastfall', 4, { sy: 1.2, sx: 0.85, af: -62, ab: -66, lf: 4, lb: -4, r: 0, y: 0 });
-  P('land', 5, { sy: 0.82, sx: 1.16, y: 2 });
+  P('run_a', 1, { r: 10, t: 4, lf: -10, lb: 9, af: 8, ab: -10 }); P('run_b', 1, { r: 8, y: -5, sy: 1.05, sx: 0.96 });
+  P('run_c', 1, { r: 10, t: 4, lf: 9, lb: -10, af: -10, ab: 8 }); P('run_d', 1, { r: 8, y: -4, sy: 1.04, sx: 0.96, t: 3 });
+  P('dash_in', 1, { r: 13, x: -4, sx: 1.12, sy: 0.9, ab: -8, af: -6 }); P('dash_mid', 1, { r: 18, sx: 1.18, sy: 0.87, ab: -10, af: -8, lb: 8, lf: -6 });
+  P('dash_out', 0, { r: 5, x: 4, sx: 0.96, sy: 1.04 });
+  P('airdash', 4, { r: 20, sx: 1.18, sy: 0.87, ab: -10, af: -8, lb: 8, lf: 4 });
+  P('jump_crouch', 5, { sy: 0.86, sx: 1.1, y: 2 }); P('jump_up', 4, { sy: 1.1, sx: 0.93, lb: -5, lf: -8, af: -5 });
+  P('jump_apex', 4, { r: -3, lb: 4, lf: -4, af: -6, ab: -5 }); P('fall', 4, { lf: 6, lb: -4, af: -8, ab: -10, r: 3 });
+  P('fastfall', 4, { sy: 1.14, sx: 0.89, af: -10, ab: -10, lf: 2, lb: -2, r: 0, y: 0 });
+  P('land', 5, { sy: 0.86, sx: 1.12, y: 2 });
   // defense / damage
-  P('guard', 5, { x: -2, t: -6, h: -4, af: -10, sx: 0.98 }); P('guard_hit', 5, { x: -8, t: -13, h: -10, af: -18, sx: 0.94, sy: 0.96 });
-  P('hurt_a', 7, { r: -14, x: -8, t: -14, h: -18, af: 20, ab: 24 }); P('hurt_b', 7, { r: -5, x: -2, t: -4, h: -6 });
-  P('kd_fly', 7, { r: -44, y: -16, t: -10, h: -14, af: 32, ab: 38, lf: -22 }); P('kd_ground', 7, { r: -86, y: -7, x: -10, sx: 1, sy: 1, h: -6, af: 10 });
-  P('kd_rise', 5, { sy: 0.8, sx: 1.1, y: 2, t: 10 });
-  P('gb_a', 7, { r: -9, x: -4, h: -18, t: -6, af: 26, ab: 30, sy: 0.96 }); P('gb_b', 7, { r: 7, x: 3, h: 14, t: 6, af: 30, ab: 24, sy: 0.95 });
-  P('gb_c', 7, { r: -2, sy: 0.9, sx: 1.05, h: -24, t: 10, af: 34, ab: 36 });
-  P('charge_a', 6, { sy: 0.94, sx: 1.05, t: 5, af: -8, ab: -8 }); P('charge_b', 5, { sy: 0.9, sx: 1.08, t: 9, af: -18, ab: -18 });
-  P('aw_crouch', 5, { sy: 0.78, sx: 1.14, y: 3, t: 15, h: 9 }); P('aw_burst', 6, { sy: 1.16, sx: 0.88, y: -8, ab: -44, af: -44, h: -12 });
-  P('aw_hold', 6, { sy: 1.04, ab: -18, af: -18 });
-  // melee strings (v12.1: snappy anticipation windup -> explosive snap strike -> impact hold -> follow-through)
-  P('j1_w', 0, { x: -5, t: -11, af: 24, ab: -12, sx: 0.94, sy: 0.96, w: 18 });
-  P('j1_s', 2, { x: 10, t: 12, af: -20, ab: -16, sx: 1.12, sy: 0.95, w: -24 });
-  P('j1_r', 2, { x: 4, t: 3, af: -6 });
-  P('j2_w', 2, { x: -4, t: -13, af: 28, lf: 10, sx: 0.95, w: 22 });
-  P('j2_s', 3, { x: 12, t: 13, af: -22, lf: -16, sx: 1.12, sy: 0.95, w: -26 });
-  P('j2_r', 1, { x: 4, r: 5 });
-  P('j3_w', 1, { x: -7, r: -10, af: 20, ab: 16, sx: 0.94, sy: 0.95 });
-  P('j3_s', 3, { x: 15, r: 14, af: -24, lf: -22, sx: 1.16, sy: 0.92, w: -28 });
-  P('j3_r', 2, { x: 5, r: 4 });
-  P('j4_w', 5, { sy: 0.84, sx: 1.11, x: -8, t: -18, af: 22, w: 28 });
-  P('j4_c', 5, { sy: 0.81, sx: 1.13, x: -10, t: -20, af: 28, ab: -14, w: 32 });
-  P('j4_s', 6, { x: 20, r: 12, sx: 1.22, sy: 0.9, t: 18, af: -24, w: -34 });
-  P('j4_r', 2, { x: 7, t: 5 });
-  P('fj_w', 1, { x: -10, r: -12, sx: 0.92, sy: 0.94, af: 20 });
-  P('fj_s', 2, { x: 22, r: 20, sx: 1.26, sy: 0.86, af: -22, ab: -30, lb: 22 });
-  P('fj_r', 1, { x: 7, r: 5 });
-  P('wj_w', 5, { sy: 0.82, sx: 1.12, t: 10, af: 18 });
-  P('wj_s', 2, { r: -26, y: -12, sy: 1.16, sx: 0.92, af: -54, t: -12, w: -24 });
-  P('wj_r', 4, { y: -5, r: -7 });
-  P('wj2_w', 4, { r: 8, sy: 0.92, af: 16 });
-  P('wj2_s', 3, { r: -32, y: -16, sy: 1.16, af: -48, w: -28 });
-  P('wj3_s', 6, { r: -22, y: -18, sy: 1.2, ab: -44, af: -58 });
-  P('sj_w', 1, { sy: 0.88, x: -5, t: -8 });
-  P('sj_s', 3, { sy: 0.76, sx: 1.22, y: 7, r: 11, lf: -34, af: 16 });
-  P('sj_r', 5, { sy: 0.9 });
-  P('sj2_w', 5, { sy: 0.84, sx: 1.08 });
-  P('sj2_s', 2, { sy: 0.78, sx: 1.2, y: 7, r: 15, af: 14 });
-  P('sj3_s', 6, { sy: 0.84, sx: 1.24, y: 5, t: 14 });
-  P('air_w', 4, { r: -12, af: 20, sy: 1.05 });
-  P('air_s', 2, { r: 14, sx: 1.14, af: -18, w: -20 });
-  P('air2_s', 3, { r: 20, sx: 1.12, lf: -22, af: -14 });
-  P('air3_w', 4, { r: -16, ab: -24, af: -24 });
-  P('air3_s', 6, { r: 24, sx: 1.16, sy: 0.92, af: -26 });
-  P('slam_w', 4, { r: -26, y: -8, sy: 1.14, af: -56, ab: -46 });
-  P('slam_s', 3, { r: 52, sy: 0.88, sx: 1.15, af: 26 });
-  // ninjutsu (U) / supers (I) — v12.1 4-phase Chidori/Rasengan choreography:
-  // (a) crouch/hand-seal windup -> (b) vibrating low-hand chakra gather -> (c) extreme horizontal forward lunge -> (d) dramatic follow-through
-  P('u_w', 5, { sy: 0.84, sx: 1.1, y: 2, t: 10, h: 6, af: 18, ab: -14 });
-  P('u_c', 6, { sy: 0.87, sx: 1.08, y: 2, r: 6, t: 12, h: -4, af: 22, ab: -28 });
-  P('u_s', 6, { x: 18, r: 20, sx: 1.22, sy: 0.88, t: 12, h: -8, af: -22, ab: -38, lb: 24, lf: -14 });
-  P('u_throw', 2, { x: 10, r: 10, t: 12, af: -24, ab: -16, sx: 1.12 });
-  P('u_r', 2, { x: 6, r: 6, t: 4, af: -10 });
-  P('wu_s', 6, { r: -20, y: -14, af: -56, ab: -42, sy: 1.16, sx: 0.92 });
-  P('su_w', 5, { sy: 0.82, sx: 1.12, y: 3, t: 12, af: 16 });
-  P('su_c', 6, { sy: 0.8, sx: 1.14, y: 4, t: 15, af: 24, ab: -24 });
-  P('su_s', 6, { x: 12, sy: 0.84, sx: 1.22, y: 5, r: 16, t: 18, af: -18, ab: -34 });
-  P('airu_w', 4, { r: -14, sy: 1.04, af: 18, ab: -18 });
-  P('airu_c', 6, { r: -6, sy: 0.96, sx: 1.06, af: 22, ab: -26 });
-  P('airu_s', 6, { r: 22, x: 16, sx: 1.22, sy: 0.86, af: -24, ab: -38, lf: -18, lb: 22 });
-  P('i_w', 5, { sy: 0.8, sx: 1.14, y: 3, t: 12, h: 8, af: 20, ab: -16 });
-  P('i_c', 6, { sy: 0.84, sx: 1.12, y: 3, r: 9, t: 14, h: -5, af: 28, ab: -34, lf: -12, lb: 16 });
-  P('i_s', 6, { x: 24, r: 26, sx: 1.28, sy: 0.84, t: 14, h: -12, af: -28, ab: -46, lb: 30, lf: -18 });
-  P('i_h', 2, { x: 12, r: 10, t: 8, af: -18, sx: 1.06 });
-  P('wi_s', 6, { r: -24, y: -18, sy: 1.22, sx: 0.88, ab: -56, af: -66 });
-  P('si_w', 5, { sy: 0.78, sx: 1.16, y: 4, t: 14, af: 20 });
-  P('si_c', 6, { sy: 0.76, sx: 1.18, y: 5, t: 18, af: 26, ab: -28 });
-  P('si_s', 6, { x: 14, sy: 0.8, sx: 1.28, y: 6, r: 22, t: 20, af: -22, ab: -38 });
-  // victory poses (v12.1: 6 canon archetype timelines)
-  P('v_turn', 0, { r: 0, h: 5, t: -2 });
-  P('v_crouch', 5, { sy: 0.86, sx: 1.08, y: 2, h: 6, t: 9 });
-  P('v_rise', 4, { y: -24, sy: 1.12, sx: 0.93, ab: -32, af: -44 });
-  P('v_pose', 6, { sy: 1.06, af: -52, ab: -12, h: -6, t: -4 });
-  P('v_cool', 0, { t: -4, h: -9, af: 8, ab: -6, sx: 0.99 });
-  P('v_strike', 2, { x: 6, t: 8, af: -26, w: -22, sx: 1.06 });
-  P('v_fold', 0, { t: -3, h: -7, af: 14, ab: 12, sy: 1.02 });
-  P('v_float', 6, { y: -26, sy: 1.05, sx: 0.97, af: -38, ab: -38, h: -8, lf: 8, lb: -6 });
-  P('v_float_b', 6, { y: -22, sy: 1.04, sx: 0.98, af: -34, ab: -34, h: -6, lf: 6, lb: -4 });
-  P('v_bow', 5, { sy: 0.94, sx: 1.03, t: 14, h: 12, af: 10, ab: -8 });
-  P('v_salute', 6, { sy: 1.03, t: -3, h: -4, af: -36, ab: 10 });
-  P('v_flex', 6, { sy: 1.08, sx: 1.06, t: -6, h: -10, af: -48, ab: -46 });
+  P('guard', 5, { x: -2, t: -3, h: -2, af: -4, sx: 0.98 }); P('guard_hit', 5, { x: -7, t: -5, h: -4, af: -6, sx: 0.95, sy: 0.96 });
+  P('hurt_a', 7, { r: -11, x: -8, t: -5, h: -6, af: 7, ab: 8 }); P('hurt_b', 7, { r: -4, x: -2, t: -2, h: -3 });
+  P('kd_fly', 7, { r: -40, y: -14, t: -4, h: -5, af: 8, ab: 10, lf: -8 }); P('kd_ground', 7, { r: -84, y: -7, x: -10, sx: 1, sy: 1, h: -3, af: 4 });
+  P('kd_rise', 5, { sy: 0.84, sx: 1.08, y: 2, t: 4 });
+  P('gb_a', 7, { r: -7, x: -4, h: -6, t: -3, af: 8, ab: 9, sy: 0.96 }); P('gb_b', 7, { r: 6, x: 3, h: 5, t: 3, af: 9, ab: 7, sy: 0.95 });
+  P('gb_c', 7, { r: -2, sy: 0.92, sx: 1.05, h: -6, t: 4, af: 10, ab: 10 });
+  P('charge_a', 6, { sy: 0.95, sx: 1.04, t: 2, af: -4, ab: -4 }); P('charge_b', 5, { sy: 0.92, sx: 1.06, t: 4, af: -6, ab: -6 });
+  P('aw_crouch', 5, { sy: 0.84, sx: 1.1, y: 3, t: 5, h: 4 }); P('aw_burst', 6, { sy: 1.12, sx: 0.91, y: -7, ab: -10, af: -10, h: -5 });
+  P('aw_hold', 6, { sy: 1.03, ab: -6, af: -6 });
+  // melee strings (v12.2: snappy anticipation windup -> explosive lunge -> impact hold -> follow-through)
+  P('j1_w', 0, { x: -5, r: -4, t: -4, af: 8, ab: -4, sx: 0.95, sy: 0.97, w: 6 });
+  P('j1_s', 2, { x: 10, r: 6, t: 5, af: -8, ab: -6, sx: 1.1, sy: 0.95, w: -8 });
+  P('j1_r', 2, { x: 4, t: 2, af: -3 });
+  P('j2_w', 2, { x: -4, r: -4, t: -5, af: 9, lf: 4, sx: 0.96, w: 7 });
+  P('j2_s', 3, { x: 12, r: 7, t: 5, af: -8, lf: -6, sx: 1.1, sy: 0.95, w: -9 });
+  P('j2_r', 1, { x: 4, r: 4 });
+  P('j3_w', 1, { x: -7, r: -8, af: 7, ab: 6, sx: 0.95, sy: 0.96 });
+  P('j3_s', 3, { x: 15, r: 11, af: -9, lf: -8, sx: 1.14, sy: 0.93, w: -10 });
+  P('j3_r', 2, { x: 5, r: 3 });
+  P('j4_w', 5, { sy: 0.87, sx: 1.09, x: -8, r: -6, t: -6, af: 8, w: 9 });
+  P('j4_c', 5, { sy: 0.84, sx: 1.11, x: -10, r: -7, t: -6, af: 10, ab: -5, w: 10 });
+  P('j4_s', 6, { x: 19, r: 10, sx: 1.18, sy: 0.91, t: 6, af: -9, w: -10 });
+  P('j4_r', 2, { x: 7, t: 2 });
+  P('fj_w', 1, { x: -9, r: -9, sx: 0.94, sy: 0.95, af: 7 });
+  P('fj_s', 2, { x: 20, r: 15, sx: 1.2, sy: 0.88, af: -8, ab: -10, lb: 8 });
+  P('fj_r', 1, { x: 7, r: 4 });
+  P('wj_w', 5, { sy: 0.86, sx: 1.1, t: 4, af: 6 });
+  P('wj_s', 2, { r: -18, y: -11, sy: 1.12, sx: 0.93, af: -10, t: -5, w: -8 });
+  P('wj_r', 4, { y: -5, r: -5 });
+  P('wj2_w', 4, { r: 6, sy: 0.94, af: 6 });
+  P('wj2_s', 3, { r: -22, y: -14, sy: 1.13, af: -10, w: -9 });
+  P('wj3_s', 6, { r: -16, y: -16, sy: 1.15, ab: -10, af: -10 });
+  P('sj_w', 1, { sy: 0.9, x: -5, t: -3 });
+  P('sj_s', 3, { sy: 0.82, sx: 1.18, y: 6, r: 9, lf: -10, af: 6 });
+  P('sj_r', 5, { sy: 0.92 });
+  P('sj2_w', 5, { sy: 0.87, sx: 1.07 });
+  P('sj2_s', 2, { sy: 0.84, sx: 1.16, y: 6, r: 12, af: 6 });
+  P('sj3_s', 6, { sy: 0.86, sx: 1.18, y: 5, t: 5 });
+  P('air_w', 4, { r: -10, af: 7, sy: 1.04 });
+  P('air_s', 2, { r: 12, sx: 1.12, af: -7, w: -7 });
+  P('air2_s', 3, { r: 16, sx: 1.1, lf: -8, af: -6 });
+  P('air3_w', 4, { r: -12, ab: -8, af: -8 });
+  P('air3_s', 6, { r: 18, sx: 1.14, sy: 0.93, af: -9 });
+  P('slam_w', 4, { r: -18, y: -8, sy: 1.1, af: -10, ab: -10 });
+  P('slam_s', 3, { r: 36, sy: 0.9, sx: 1.13, af: 8 });
+  // ninjutsu (U) / supers (I) — 4-phase choreography with tear-free whole-body dynamics
+  P('u_w', 5, { sy: 0.87, sx: 1.08, y: 2, t: 4, h: 3, af: 6, ab: -5 });
+  P('u_c', 6, { sy: 0.89, sx: 1.07, y: 2, r: 5, t: 5, h: -2, af: 8, ab: -9 });
+  P('u_s', 6, { x: 16, r: 15, sx: 1.18, sy: 0.89, t: 5, h: -4, af: -8, ab: -10, lb: 8, lf: -6 });
+  P('u_throw', 2, { x: 10, r: 8, t: 5, af: -8, ab: -6, sx: 1.1 });
+  P('u_r', 2, { x: 6, r: 5, t: 2, af: -4 });
+  P('wu_s', 6, { r: -15, y: -12, af: -10, ab: -10, sy: 1.12, sx: 0.93 });
+  P('su_w', 5, { sy: 0.85, sx: 1.1, y: 3, t: 5, af: 6 });
+  P('su_c', 6, { sy: 0.84, sx: 1.11, y: 4, t: 6, af: 8, ab: -8 });
+  P('su_s', 6, { x: 11, sy: 0.86, sx: 1.18, y: 5, r: 12, t: 6, af: -7, ab: -10 });
+  P('airu_w', 4, { r: -11, sy: 1.04, af: 6, ab: -6 });
+  P('airu_c', 6, { r: -5, sy: 0.96, sx: 1.05, af: 8, ab: -9 });
+  P('airu_s', 6, { r: 16, x: 14, sx: 1.18, sy: 0.88, af: -8, ab: -10, lf: -7, lb: 8 });
+  P('i_w', 5, { sy: 0.84, sx: 1.11, y: 3, t: 5, h: 3, af: 7, ab: -6 });
+  P('i_c', 6, { sy: 0.87, sx: 1.1, y: 3, r: 7, t: 6, h: -3, af: 9, ab: -10, lf: -5, lb: 6 });
+  P('i_s', 6, { x: 20, r: 18, sx: 1.22, sy: 0.86, t: 6, h: -5, af: -10, ab: -10, lb: 10, lf: -7 });
+  P('i_h', 2, { x: 11, r: 8, t: 3, af: -6, sx: 1.06 });
+  P('wi_s', 6, { r: -18, y: -15, sy: 1.16, sx: 0.9, ab: -10, af: -10 });
+  P('si_w', 5, { sy: 0.82, sx: 1.13, y: 4, t: 5, af: 7 });
+  P('si_c', 6, { sy: 0.8, sx: 1.14, y: 5, t: 6, af: 9, ab: -9 });
+  P('si_s', 6, { x: 13, sy: 0.83, sx: 1.22, y: 6, r: 16, t: 6, af: -8, ab: -10 });
+  // victory poses (v12.2: 100% intact full-body cells 0/5/2/4 ONLY, ZERO cell 6 clutter, ZERO limb rotation!)
+  P('v_turn', 0, { sy: 0.98, sx: 1.02 });
+  P('v_crouch', 5, { sy: 0.91, sx: 1.06, y: 2 });
+  P('v_rise', 4, { y: -18, sy: 1.07, sx: 0.95 });
+  P('v_pose', 5, { sy: 1.03, sx: 0.99 });
+  P('v_cool', 0, { sy: 1.02, sx: 0.99 });
+  P('v_strike', 2, { x: 5, sx: 1.05, sy: 0.97 });
+  P('v_fold', 0, { sy: 1.03, sx: 0.99 });
+  P('v_float', 4, { y: -20, sy: 1.03, sx: 0.98 });
+  P('v_float_b', 4, { y: -15, sy: 1.01, sx: 0.99 });
+  P('v_bow', 5, { sy: 0.94, sx: 1.04, y: 1 });
+  P('v_salute', 0, { sy: 1.03, sx: 0.99 });
+  P('v_flex', 5, { sy: 1.04, sx: 1.02 });
 
   // easing
   const E = {
@@ -237,17 +237,17 @@
     guardBreak: [34, ['gb_a', 'gb_c', 'gb_b', 'gb_c']],
   };
 
-  // Canon victory pose variants + 96-form profile wiring
+  // Canon victory pose variants + 96-form profile wiring (v12.2: zero afterimages, zero cell-6 clutter, crisp heroic settle)
   const VIC_VARIANTS = {
-    hype: [W(0, 'idle_a'), W(0.14, 'v_crouch', 'out'), W(0.32, 'v_rise', 'expo', 'a'), W(0.48, 'v_rise', 'sine'), W(0.64, 'v_crouch', 'in'), W(0.82, 'v_pose', 'back', 'g'), W(1, 'v_pose', 'lin', 'g')],
-    blade_cool: [W(0, 'idle_a'), W(0.18, 'v_turn', 'io'), W(0.36, 'v_crouch', 'out'), W(0.56, 'v_strike', 'expo', 's'), W(0.74, 'v_strike', 'lin'), W(0.9, 'v_cool', 'io'), W(1, 'v_cool', 'lin')],
-    stoic_fold: [W(0, 'idle_a'), W(0.22, 'v_turn', 'io'), W(0.52, 'v_fold', 'out', 'g'), W(0.8, 'v_fold', 'sine', 'g'), W(1, 'v_fold', 'lin')],
-    celestial_float: [W(0, 'idle_a'), W(0.2, 'u_w', 'out'), W(0.46, 'v_float', 'expo', 'ag'), W(0.74, 'v_float_b', 'sine', 'g'), W(1, 'v_float', 'sine', 'g')],
-    martial_salute: [W(0, 'idle_a'), W(0.2, 'v_bow', 'out'), W(0.46, 'v_bow', 'sine'), W(0.72, 'v_salute', 'back', 'g'), W(1, 'v_salute', 'lin')],
-    casual_rogue: [W(0, 'idle_a'), W(0.18, 'v_turn', 'io'), W(0.42, 'v_crouch', 'out'), W(0.66, 'v_flex', 'back', 'g'), W(0.86, 'v_cool', 'io'), W(1, 'v_cool', 'lin')],
+    hype: [W(0, 'idle_a'), W(0.14, 'v_crouch', 'out'), W(0.32, 'v_rise', 'expo'), W(0.48, 'v_rise', 'sine'), W(0.64, 'v_crouch', 'in'), W(0.82, 'v_pose', 'back', 'g'), W(1, 'v_pose', 'lin', 'g')],
+    blade_cool: [W(0, 'idle_a'), W(0.18, 'v_turn', 'io'), W(0.36, 'v_crouch', 'out'), W(0.56, 'v_strike', 'expo'), W(0.74, 'v_strike', 'lin'), W(0.9, 'v_cool', 'io', 'g'), W(1, 'v_cool', 'lin', 'g')],
+    stoic_fold: [W(0, 'idle_a'), W(0.22, 'v_crouch', 'io'), W(0.52, 'v_fold', 'out', 'g'), W(0.8, 'v_fold', 'sine', 'g'), W(1, 'v_fold', 'lin', 'g')],
+    celestial_float: [W(0, 'idle_a'), W(0.2, 'v_crouch', 'out'), W(0.46, 'v_float', 'expo', 'g'), W(0.74, 'v_float_b', 'sine', 'g'), W(1, 'v_float', 'sine', 'g')],
+    martial_salute: [W(0, 'idle_a'), W(0.2, 'v_bow', 'out'), W(0.46, 'v_bow', 'sine'), W(0.72, 'v_salute', 'back', 'g'), W(1, 'v_salute', 'lin', 'g')],
+    casual_rogue: [W(0, 'idle_a'), W(0.18, 'v_turn', 'io'), W(0.42, 'v_crouch', 'out'), W(0.66, 'v_flex', 'back', 'g'), W(0.86, 'v_cool', 'io', 'g'), W(1, 'v_cool', 'lin', 'g')],
     // legacy aliases
-    cool: [W(0, 'idle_a'), W(0.2, 'v_turn', 'io'), W(0.42, 'v_crouch', 'io'), W(0.62, 'v_strike', 'back', 's'), W(0.8, 'v_strike', 'lin'), W(1, 'v_cool', 'io')],
-    jutsu: [W(0, 'idle_a'), W(0.18, 'u_w', 'out'), W(0.4, 'charge_a', 'sine', 'g'), W(0.58, 'v_pose', 'expo', 'a'), W(0.8, 'v_pose', 'lin', 'g'), W(1, 'aw_hold', 'io', 'g')],
+    cool: [W(0, 'idle_a'), W(0.2, 'v_turn', 'io'), W(0.42, 'v_crouch', 'io'), W(0.62, 'v_strike', 'back'), W(0.8, 'v_strike', 'lin'), W(1, 'v_cool', 'io', 'g')],
+    jutsu: [W(0, 'idle_a'), W(0.18, 'v_crouch', 'out'), W(0.4, 'v_bow', 'sine', 'g'), W(0.58, 'v_pose', 'expo', 'g'), W(0.8, 'v_pose', 'lin', 'g'), W(1, 'v_cool', 'io', 'g')],
   };
   const VIC_CALLOUT_MAP = {
     vic_believe_it: 'hype', vic_youth_burn: 'hype', vic_youth_salute: 'hype', vic_wolf_howl: 'hype',
@@ -446,7 +446,7 @@
     for (const key in Z) out[key] = a[key] + (b[key] - a[key]) * k;
     out.c = a.c; return out;
   }
-  // returns {A: pose(cell a), B: pose(cell b)|null, mix, fx, pose(blended transforms)}
+  // returns {pa, pb, e, cf:1, c(active cell), fx, lt, p} — ZERO cell-to-cell crossfade (no ghosting!)
   function sampleTimeline(tl, p, segFramesTotal) {
     p = Math.max(0, Math.min(1, p));
     let i = 1; while (i < tl.length - 1 && tl[i][0] < p) i++;
@@ -455,17 +455,17 @@
     const lt = Math.max(0, Math.min(1, (p - k0[0]) / span));
     const e = (E[k1[2]] || E.io)(lt);
     const pa = POSES[k0[1]] || POSES.idle_a, pb = POSES[k1[1]] || POSES.idle_a;
-    // cell crossfade window: ~4 frames into the segment for crisp GBA/DS snap
-    const segFrames = Math.max(1, span * (segFramesTotal || 30));
-    const cf = Math.min(1, lt * segFrames / 4);
-    return { pa, pb, e, cf: pa.c === pb.c ? 1 : cf, fx: k1[3] || '', lt, p };
+    // Crisp single-cell snap (classic GBA/DS/BvN fighter feel — NEVER blend two cells semi-transparently)
+    const c = (pa.c === pb.c || lt >= 0.25) ? pb.c : pa.c;
+    return { pa, pb, e, cf: 1, c, fx: k1[3] || '', lt, p };
   }
   function sampleLoop(loop, tick) {
     const per = loop[0], arr = loop[1];
     const ph = ((tick % per) + per) % per / per * arr.length;
     const i = Math.floor(ph), lt = ph - i;
     const pa = POSES[arr[i % arr.length]], pb = POSES[arr[(i + 1) % arr.length]];
-    return { pa, pb, e: E.sine(lt), cf: pa.c === pb.c ? 1 : Math.min(1, lt * 4), fx: '', lt, p: (ph / arr.length) };
+    const c = (pa.c === pb.c || lt >= 0.5) ? pb.c : pa.c;
+    return { pa, pb, e: E.sine(lt), cf: 1, c, fx: '', lt, p: (ph / arr.length) };
   }
 
   // Resolve fighter state -> sample
@@ -475,18 +475,18 @@
     const p = dur ? Math.max(0, Math.min(1, 1 - (f.stateTimer - sub) / dur)) : 0;
     const tick = (f.animTick || 0) + sub;
     if (st === 'jump' || st === 'fall') {
-      if (f.fastFall) return { pa: POSES.fastfall, pb: POSES.fastfall, e: 1, cf: 1, fx: 'a', lt: 1, p: 1 };
+      if (f.fastFall) return { pa: POSES.fastfall, pb: POSES.fastfall, e: 1, cf: 1, c: POSES.fastfall.c, fx: 'a', lt: 1, p: 1 };
       const vy = f.vy || 0;
-      if (vy < -3) { const k = Math.min(1, (-vy - 3) / 8); return { pa: POSES.jump_apex, pb: POSES.jump_up, e: k, cf: 1, fx: '', lt: k, p: k }; }
+      if (vy < -3) { const k = Math.min(1, (-vy - 3) / 8); return { pa: POSES.jump_apex, pb: POSES.jump_up, e: k, cf: 1, c: POSES.jump_up.c, fx: '', lt: k, p: k }; }
       const k = Math.max(0, Math.min(1, (vy + 3) / 9));
-      return { pa: POSES.jump_apex, pb: POSES.fall, e: E.io(k), cf: 1, fx: '', lt: k, p: k };
+      return { pa: POSES.jump_apex, pb: POSES.fall, e: E.io(k), cf: 1, c: POSES.fall.c, fx: '', lt: k, p: k };
     }
     if (st === 'dash' && f.airDash) return sampleTimeline(MOVES.airdash, p, dur);
     if (st === 'victory') return sampleTimeline(victoryTimeline(f.def ? (f.def.awakenSpriteId && f.awakened ? f.def.awakenSpriteId : f.def.id) : 'x'), dur ? p : 1, dur || 120);
     if (st === 'spec' && f.def && THROW_KINDS.includes(f.def.uKind)) return sampleTimeline(MOVES.specThrow, p, dur);
     if (MOVES[st]) return sampleTimeline(MOVES[st], p, dur || 30);
     if (LOOPS[st]) {
-      if (st === 'guard' && f.guardHitT > 0) return { pa: POSES.guard_hit, pb: POSES.guard, e: 1 - f.guardHitT, cf: 1, fx: 'k', lt: 0, p: 0 };
+      if (st === 'guard' && f.guardHitT > 0) return { pa: POSES.guard_hit, pb: POSES.guard, e: 1 - f.guardHitT, cf: 1, c: POSES.guard_hit.c, fx: 'k', lt: 0, p: 0 };
       return sampleLoop(LOOPS[st], tick);
     }
     return sampleLoop(LOOPS.idle, tick);
@@ -527,30 +527,39 @@
     for (let i = ch.length - 1; i >= 0; i--) p = rot(p[0], p[1], ch[i][0], ch[i][1], ch[i][2]);
     return p;
   }
-  function drawCell(ctx, img, cell, P, alpha, lag) {
+  const ZERO_PARTS = { c: 0, x: 0, y: 0, r: 0, sx: 1, sy: 1, t: 0, h: 0, ab: 0, af: 0, lb: 0, lf: 0, w: 0 };
+  function drawCell(ctx, img, cell, P, alpha, lag, intact) {
     if (alpha <= 0.003) return;
     const ga = ctx.globalAlpha; ctx.globalAlpha = ga * alpha;
+    // Prefer intact full-body cell (100% tear-free, 0 limb seams, 1 drawImage call!)
+    if (cell.full) {
+      const f = cell.full;
+      ctx.drawImage(img, f[0], f[1], f[2], f[3], f[4], f[5], f[2], f[3]);
+      ctx.globalAlpha = ga;
+      return;
+    }
+    const useP = intact ? ZERO_PARTS : P;
+    const useLag = intact ? 0 : lag;
     for (let i = 0; i < ORDER.length; i++) {
       const part = ORDER[i], r = cell.parts[part];
       if (!r) continue;
-      const ch = chain(cell, part, P, lag);
+      const ch = chain(cell, part, useP, useLag);
       ctx.save(); applyChain(ctx, ch);
       ctx.drawImage(img, r[0], r[1], r[2], r[3], r[4], r[5], r[2], r[3]);
       ctx.restore();
     }
     ctx.globalAlpha = ga;
   }
-  const scratch = Object.assign({}, Z);
+  function activeCellIndex(s) {
+    return s.c != null ? s.c : (s.cf >= 0.5 ? s.pb.c : s.pa.c);
+  }
   function renderSample(ctx, id, form, img, s, P, opts) {
-    // P = blended transforms; s.pa/s.pb cells; dominant-cell crossfade
-    const ca = form.cells[s.pa.c] || form.cells[0], cb = form.cells[s.pb.c] || form.cells[0];
-    const lag = opts.lag || 0;
-    if (s.cf >= 1 || ca === cb) drawCell(ctx, img, s.cf >= 1 ? cb : ca, P, 1, lag);
-    else if (s.cf < 0.5) { drawCell(ctx, img, ca, P, 1, lag); drawCell(ctx, img, cb, P, s.cf * 2, lag); }
-    else { drawCell(ctx, img, cb, P, 1, lag); drawCell(ctx, img, ca, P, (1 - s.cf) * 2, lag); }
+    // Draw ONLY the single active cell cleanly — ZERO double-image crossfading!
+    const cell = form.cells[activeCellIndex(s)] || form.cells[0];
+    drawCell(ctx, img, cell, P, 1, (opts && opts.lag) || 0, !!(opts && opts.intact));
   }
   function blended(s, out) {
-    lerpPose(s.pa, s.pb, s.e, out); out.c = (s.cf >= 0.5 ? s.pb.c : s.pa.c); return out;
+    lerpPose(s.pa, s.pb, s.e, out); out.c = activeCellIndex(s); return out;
   }
   function rootTransform(ctx, P, ds, scale, facing, extraRot) {
     ctx.scale(facing, 1);
@@ -634,7 +643,7 @@
     const part = isLow ? 'leg_front' : (cell.j.weapon_tip ? 'weapon' : 'arm_front');
     let cx = spec[5] * scale, cy = spec[4] * scale;
     if (pt) {
-      const q = pointThrough(pt, chain(cell, part, P, 0));
+      const q = cell.full ? pt : pointThrough(pt, chain(cell, part, P, 0));
       const k = form.ds * scale;
       const px = q[0] * P.sx * k, py = q[1] * P.sy * k;
       const rr = P.r * D2R, cs = Math.cos(rr), sn = Math.sin(rr);
@@ -724,6 +733,43 @@
     }
   }
 
+  // Crisp non-overlapping ground aura ring + rising 4-point anime sparkles (never ghosts or blurs the sprite!)
+  function drawAuraAndSparkles(ctx, tick, scale, color, isVictory) {
+    const pulse = 0.5 + 0.5 * Math.sin(tick * 0.16);
+    ctx.save();
+    // Subtle crisp ground chakra ring
+    ctx.globalAlpha *= (isVictory ? 0.42 : 0.32) + 0.16 * pulse;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = (isVictory ? 2.4 : 2.0) * scale;
+    const rx = (34 + 5 * pulse) * scale;
+    const ry = (8 + 1.5 * pulse) * scale;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // Rising crisp 4-point sparkles around the periphery (outside sprite core)
+    const count = isVictory ? 5 : 3;
+    ctx.fillStyle = '#ffffff';
+    for (let i = 0; i < count; i++) {
+      const ph = ((tick * 0.025 + i / count) % 1);
+      const ang = i * 2.1 + tick * 0.02;
+      const sx = Math.cos(ang) * (32 + 12 * Math.sin(i * 1.7)) * scale;
+      const sy = (-12 - ph * 95) * scale;
+      const r = (4.5 * Math.sin(Math.PI * ph)) * scale;
+      if (r < 0.6) continue;
+      ctx.globalAlpha = 0.85 * Math.sin(Math.PI * ph);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - r); ctx.lineTo(sx + r * 0.28, sy - r * 0.28);
+      ctx.lineTo(sx + r, sy); ctx.lineTo(sx + r * 0.28, sy + r * 0.28);
+      ctx.lineTo(sx, sy + r); ctx.lineTo(sx - r * 0.28, sy + r * 0.28);
+      ctx.lineTo(sx - r, sy); ctx.lineTo(sx - r * 0.28, sy - r * 0.28);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  const INTACT_STATES = { victory: 1, idle: 1, guard: 1, charge: 1, hurt: 1, guardBreak: 1, knockdown: 1, awaken: 1 };
+
   A.drawFighter = function (ctx, f, x, y, scale, opts) {
     if (!A.enabled || !f || !f.def) return false;
     loadRig();
@@ -742,106 +788,100 @@
     if (!reflect && !opts.noTrail && m.entered) maybeSpawnSmoke(f, id, x, y, facing);
     const s = fighterSample(f, sub);
     const P = blended(s, m.P || (m.P = Object.assign({}, Z)));
+    const isVictory = f.state === 'victory';
+    const intact = !!INTACT_STATES[f.state];
     // procedural layers
     if (m.land > 0 && (f.state === 'idle' || f.state === 'walk')) {
-      const k = m.land / 9; P.sy *= 1 - 0.14 * k; P.sx *= 1 + 0.12 * k;
+      const k = m.land / 9; P.sy *= 1 - 0.12 * k; P.sx *= 1 + 0.1 * k;
+    }
+    // subtle celebratory breath on victory settle
+    if (isVictory && s.p >= 0.78) {
+      const br = Math.sin((f.animTick + sub) * 0.1) * 0.015;
+      P.sy += br; P.sx -= br * 0.5;
     }
     let shake = 0;
-    if (s.fx.indexOf('k') >= 0) shake = Math.sin((f.animTick + sub) * 2.8) * 1.9;
+    if (!isVictory && s.fx.indexOf('k') >= 0) shake = Math.sin((f.animTick + sub) * 2.8) * 1.9;
     const alpha = opts.alpha == null ? 1 : opts.alpha;
-    // Cloth / headband ribbon whip lag with velocity + run-stride flutter
+    // Cloth / headband ribbon whip lag (tightened for fallback parts)
     let spd = (f.vx || 0) * facing;
     if (f.state === 'walk' && Math.abs(spd) < 1) spd = 4.5;
     else if (f.state === 'dash' && Math.abs(spd) < 1) spd = 9.5;
-    const flutter = (f.state === 'walk' || f.state === 'dash') ? Math.sin((f.animTick + sub) * 0.68) * (f.state === 'dash' ? 7 : 5.5) : 0;
-    const targetLag = Math.max(-30, Math.min(34, -spd * 2.4 + flutter)) * D2R;
+    const flutter = (f.state === 'walk' || f.state === 'dash') ? Math.sin((f.animTick + sub) * 0.68) * (f.state === 'dash' ? 5 : 4) : 0;
+    const targetLag = Math.max(-14, Math.min(16, -spd * 1.4 + flutter)) * D2R;
     m.lag += (targetLag - m.lag) * 0.24;
     const ds = form.ds;
+    const activeC = activeCellIndex(s);
+    const activeCell = form.cells[activeC] || form.cells[0];
     ctx.save();
+    // Keep pixel-crisp sprites razor-sharp at ALL zooms (battle, victory zoom, preview)
+    ctx.imageSmoothingEnabled = false;
     ctx.globalAlpha *= alpha;
     ctx.translate(x + shake, y);
     if (reflect) { ctx.scale(1, -0.5); ctx.translate(0, -10); }
     const awk = !!f.awakened;
-    const col = (awk && f.def.awakenColor) || (m.rim && m.rim.frames > 0 && m.rim.color) || null;
+    const extRim = !isVictory && m.rim && m.rim.frames > 0 ? m.rim.color : null;
+    const col = (awk && f.def.awakenColor) || extRim || null;
+    const styleCol = (FORM_STYLE[id] && FORM_STYLE[id].col) || f.def.color || '#facc15';
     const glow = s.fx.indexOf('g') >= 0 || awk;
-    // --- afterimage trail (own snapshots)
-    if (!reflect && !opts.noTrail) {
+    // --- discrete afterimage trail (ONLY on dash / fastfall / heavy lunge with real movement; NEVER on victory/idle/guard!)
+    if (intact) {
+      m.trail.length = 0;
+    } else if (!reflect && !opts.noTrail) {
       const wantTrail = s.fx.indexOf('a') >= 0 || f.state === 'dash' || (f.fastFall && f.state === 'fall');
       if (wantTrail) {
-        m.trail.push({ x, y, P: Object.assign({}, P), pa: s.pa, pb: s.pb, cf: s.cf, e: s.e, facing, life: 1 });
-        if (m.trail.length > 6) m.trail.shift();
+        const prev = m.trail.length ? m.trail[m.trail.length - 1] : null;
+        if (!prev || Math.hypot(x - prev.x, y - prev.y) >= 10) {
+          m.trail.push({ x, y, P: Object.assign({}, P), pa: s.pa, pb: s.pb, cf: 1, c: activeC, e: s.e, facing, life: 1 });
+          if (m.trail.length > 4) m.trail.shift();
+        }
       }
-      const tcol = col || (FORM_STYLE[id] && FORM_STYLE[id].col) || (f.def.color || '#9ad7ff');
-      const timg = tinted(id, img, tcol);
-      for (let i = 0; i < m.trail.length; i++) {
-        const tr = m.trail[i];
-        tr.life -= wantTrail ? 0.1 : 0.2;
-        if (tr.life <= 0) continue;
-        ctx.save();
-        ctx.translate(tr.x - x, tr.y - y);
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = alpha * tr.life * 0.35 * ((i + 1) / m.trail.length);
-        rootTransform(ctx, tr.P, ds, scale, tr.facing);
-        renderSample(ctx, id, form, timg, tr, tr.P, { lag: 0 });
-        ctx.restore();
-      }
-      m.trail = m.trail.filter(t => t.life > 0);
-    }
-    // --- body motion smear ghosts during fast strike segments
-    if (!reflect && s.fx.indexOf('s') >= 0 && s.lt < 0.5 && MOVES[f.state]) {
-      const dur = f.stateDur || 30;
-      const p = 1 - (f.stateTimer - sub) / dur;
-      const simg = tinted(id, img, col || (FORM_STYLE[id] && FORM_STYLE[id].col) || '#ffffff');
-      for (let k = 2; k >= 1; k--) {
-        const ps = sampleTimeline(MOVES[f.state], p - k * 0.025, dur);
-        const PP = blended(ps, Object.assign({}, Z));
-        PP.sx *= 1 + 0.05 * k;
-        ctx.save();
-        ctx.globalAlpha = alpha * (0.28 - k * 0.09) * (1 - s.lt / 0.5);
-        rootTransform(ctx, PP, ds, scale, facing);
-        drawCell(ctx, simg, form.cells[ps.pb.c] || form.cells[0], PP, 1, 0);
-        ctx.restore();
+      if (m.trail.length) {
+        const tcol = col || styleCol;
+        const timg = tinted(id, img, tcol);
+        for (let i = 0; i < m.trail.length; i++) {
+          const tr = m.trail[i];
+          tr.life -= wantTrail ? 0.14 : 0.24;
+          if (tr.life <= 0) continue;
+          ctx.save();
+          ctx.translate(tr.x - x, tr.y - y);
+          ctx.globalAlpha = alpha * tr.life * 0.28 * ((i + 1) / m.trail.length);
+          rootTransform(ctx, tr.P, ds, scale, tr.facing);
+          renderSample(ctx, id, form, timg, tr, tr.P, { lag: 0, intact: true });
+          ctx.restore();
+        }
+        m.trail = m.trail.filter(t => t.life > 0);
       }
     }
-    // --- body
+    // --- crisp non-overlapping aura ring + sparkles behind fighter (victory or awakened/chakra glow)
+    if (!reflect && (isVictory || (glow && (awk || col)))) {
+      drawAuraAndSparkles(ctx, (f.animTick || 0) + sub, scale, col || styleCol, isVictory);
+    }
+    // --- body (100% single-cell, pixel-crisp, zero crossfade, zero blurry offset halo)
     ctx.save();
     rootTransform(ctx, P, ds, scale, facing);
-    if (!reflect && glow && col) {
-      // aura: scaled tinted silhouette, additive pulse
-      const pulse = 0.5 + 0.5 * Math.sin((f.animTick + sub) * 0.22);
-      const gimg = tinted(id, img, col);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha *= (awk ? 0.22 : 0.3) + 0.18 * pulse;
-      for (const [ox, oy] of [[-5, 0], [5, 0], [0, -5], [0, 4]]) {
-        ctx.save(); ctx.translate(ox / ds, oy / ds); renderSample(ctx, id, form, gimg, s, P, { lag: m.lag }); ctx.restore();
-      }
+    // Tight 1px rim ONLY when explicitly requested by VFX (never on victory or normal idle)
+    if (!reflect && extRim) {
+      const rimg = tinted(id, img, extRim);
+      ctx.save(); ctx.globalAlpha *= 0.45;
+      ctx.translate(-1.2 / ds, -0.6 / ds);
+      renderSample(ctx, id, form, rimg, s, P, { lag: m.lag, intact });
       ctx.restore();
     }
-    // rim light: tinted silhouette offset toward the light, body over it
-    if (!reflect) {
-      const rc = col || '#fff4dc';
-      const rimg = tinted(id, img, rc);
-      ctx.save(); ctx.globalAlpha *= col ? 0.85 : 0.35;
-      ctx.translate(-2.2 / ds, -1.2 / ds);
-      renderSample(ctx, id, form, rimg, s, P, { lag: m.lag });
-      ctx.restore();
-    }
-    renderSample(ctx, id, form, img, s, P, { lag: m.lag });
-    // hit flash
+    renderSample(ctx, id, form, img, s, P, { lag: m.lag, intact });
+    // crisp white hit flash
     if (!reflect && f.state === 'hurt' && (f.stateTimer % 4) < 2) {
-      ctx.save(); ctx.globalAlpha *= 0.65; renderSample(ctx, id, form, tinted(id, img, '#ffffff'), s, P, { lag: m.lag }); ctx.restore();
+      ctx.save(); ctx.globalAlpha *= 0.65; renderSample(ctx, id, form, tinted(id, img, '#ffffff'), s, P, { lag: m.lag, intact: true }); ctx.restore();
     }
     ctx.restore();
     // --- crisp anime crescent smear arc overlaid on active melee strikes
     if (!reflect && MELEE_ARCS[f.state] && s.fx.indexOf('s') >= 0) {
-      const domCell = form.cells[(s.cf >= 0.5 ? s.pb.c : s.pa.c)] || form.cells[0];
       ctx.save();
       ctx.scale(facing, 1);
-      drawCrescentSmear(ctx, id, f, form, domCell, P, s, scale, alpha, col);
+      drawCrescentSmear(ctx, id, f, form, activeCell, P, s, scale, alpha, col);
       ctx.restore();
     }
     ctx.restore();
-    if (!reflect) m.last = { id, x: x + shake, y, scale, facing, P: Object.assign({}, P), c: (s.cf >= 0.5 ? s.pb.c : s.pa.c), lag: m.lag, t: now() };
+    if (!reflect) m.last = { id, x: x + shake, y, scale, facing, P: Object.assign({}, P), c: activeC, lag: m.lag, intact: !!(activeCell.full || intact), t: now() };
     return true;
   };
 
@@ -885,11 +925,15 @@
     let pt = cell.j[src];
     if (!pt && name === 'weapon_tip') { pt = cell.j.hand_front; part = 'arm_front'; }
     if (!pt) return null;
-    let q = part ? pointThrough(pt, chain(cell, part, L.P, L.lag)) : pt;
+    const useIntact = !!(L.intact || cell.full);
+    let q = (!useIntact && part) ? pointThrough(pt, chain(cell, part, L.P, L.lag)) : pt;
     let ang = 0;
     if (name === 'weapon_tip' || name === 'hand_R' || name === 'hand_L') {
       const base = name === 'hand_L' ? cell.j.shoulder_back : (name === 'hand_R' ? cell.j.shoulder_front : (cell.j.weapon_grip || cell.j.hand_front));
-      if (base) { const b = pointThrough(base, chain(cell, part, L.P, L.lag)); ang = Math.atan2(q[1] - b[1], q[0] - b[0]); }
+      if (base) {
+        const b = (!useIntact && part) ? pointThrough(base, chain(cell, part, L.P, L.lag)) : base;
+        ang = Math.atan2(q[1] - b[1], q[0] - b[0]);
+      }
     }
     // root: scale (sx,sy,ds,scale) -> rotate r -> translate P.x,P.y -> facing
     const P = L.P, k = form.ds * L.scale;

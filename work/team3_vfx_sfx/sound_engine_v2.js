@@ -564,11 +564,11 @@ class SoundEngineLegacy {
 
 
 /* =====================================================================
- * SoundEngine v12 — punchy arcade-fighter layer on top of the legacy engine.
- *  - All sounds are ORIGINAL WebAudio synthesis (no samples, no game/anime audio).
- *  - Mixer: sfx / voice / bgm / top buses -> master compressor -> brickwall
- *    limiter -> soft clipper -> master gain.  Ducking during supers.
- *  - Per-character synthesized voices: SFX_V12.voice(charId, kind).
+ * SoundEngine v12.2 — Naruto Storm HD-2D Audio & Japanese Jutsu Callout Upgrade
+ *  - Original WebAudio martial-arts/jutsu SFX (warm low-mid punch, zero ear fatigue).
+ *  - Canon Japanese jutsu & victory callouts via Web Speech API (ja-JP) for all 99 forms.
+ *  - Zero robotic formant buzzes: rapid attack/hurt/guardbreak use crisp warm breath/impact cues.
+ *  - Non-clipping master bus (warmth EQ -> glue comp -> brickwall limiter -> soft clip -> <=0.65 ceiling).
  *  Legacy API (play/tone/noise/modTone/toggleBgm/ensure/sfxOn/bgmOn) preserved.
  * ===================================================================== */
 const V12_SFX_IDS = [
@@ -580,42 +580,135 @@ const V12_SFX_IDS = [
   'charge_ink','release_ink','charge_chakra','release_chakra',
   'explode','explode_big','ko','awaken','select'
 ];
-// per-sound loudness trim so light hits stay audible next to supers (all still pass the limiter)
-const V12_LEVEL = { hit_light: 4.2, hit: 3.0, heavy: 1.7, swing: 1.8, swing_heavy: 1.8, guard: 2.6, dash: 1.9, jump: 2.6, land: 3.2, select: 3.8, charge_ink: 1.8, charge_wind: 1.3, charge_water: 1.3, release_fire: 1.2 };
+// Balanced per-sound loudness trim (keeps light hits & UI crisp without slamming the limiter)
+const V12_LEVEL = {
+  hit_light: 2.3, hit: 2.0, heavy: 1.45, counter: 1.2,
+  swing: 1.7, swing_heavy: 1.45, slash: 1.5, guard: 1.9,
+  dash: 1.75, jump: 2.8, land: 2.1, select: 6.0,
+  charge_ink: 1.5, charge_wind: 1.3, charge_water: 1.3, release_fire: 1.15
+};
 const V12_ELEMENTS = ['fire','water','wind','lightning','earth','ice','sand','lava','ink','chakra'];
-const V12_VOICE_KINDS = ['attack','super','hurt','victory','guardbreak'];
+const V12_VOICE_KINDS = ['attack','spec','super','awaken','hurt','victory','guardbreak'];
 
 function _v12hash(s) { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function _v12rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-// Vowel formants (F1,F2,F3) for an average adult male tract; scaled per character.
-const V12_VOWELS = {
-  a: [800, 1200, 2500], e: [520, 1850, 2500], i: [300, 2250, 3000], o: [500, 900, 2450], u: [350, 750, 2350],
-  A: [700, 1500, 2600] // open "uh/ah" shout
-};
-// Syllable patterns [consonant, vowel, dur, pitchStartMul, pitchEndMul]
-const V12_CRIES = [
-  [['h','a',.17,1.25,.92]],
-  [['y','a',.11,1,1.15],['h','a',.17,1.3,.9]],
-  [['t','o',.10,1,1.05],['r','a',.18,1.2,.88]],
-  [['s','e',.10,1,1.1],['h','a',.18,1.25,.9]],
-  [['d','a',.12,1.1,1.0],['r','a',.12,1.15,1.0],['',  'A',.17,1.3,.85]],
-  [['h','o',.12,1,1.1],['',  'a',.19,1.3,.88]],
-  [['k','i',.10,1.05,1.2],['y','a',.18,1.3,.9]],
-  [['','u',.10,.95,1.1],['r','a',.20,1.25,.85]]
-];
 const V12_ARCH = {
   female: /sakura|hinata|tsunade|konan|^ino|tenten|temari|^mei$|sarada|kaguya|haku/,
   kid: /_kid$/,
   elder: /hiruzen|onoki|jiraiya/,
   rasp: /orochimaru|hidan|kakuzu|zabuza|kimimaro/,
-  big: /choji|kisame|raikage|killerbee|juubidara|baryon|madara|momoshiki|kurama/,
+  big: /choji|kisame|raikage|killerbee|juubidara|baryon|madara|momoshiki|kurama|sixtails/,
   ethereal: /kaguya|momoshiki|isshiki|toneri|indra|ashura|juubito|rinne|sixpaths|juubidara/,
   puppet: /sasori|kabuto|sai$|mitsuki/,
-  calm: /shikamaru|shino|itachi|neji|shisui|sai$|yamato|kabuto|obito|kakashi|tobirama|gaara/,
+  calm: /shikamaru|shino|itachi|neji|shisui|sai$|yamato|kabuto|obito|kakashi|tobirama|gaara|adult_sasuke/,
   hot: /naruto|guy|rocklee|lee|kiba|boruto|kawaki|killerbee|asuma|hidan|deidara/
 };
 const V12_AWAKENED_RE = /gate|kcm|sage_|valley|war_|edo_|dms|ems_|cm2|taka_|rinne|kurama_|sixpaths|karma|sixtails|hokage_naruto|baryon|juubidara|juubito/;
+
+// Complete canon Japanese jutsu & victory callout table for all 99 character forms.
+// Each entry: { sp: [super jutsus], sk: [special jutsus], aw: awaken line, v: [victory lines] }
+const V12_CALLOUTS = {
+  naruto:          { sp: ['風遁・螺旋手裏剣！', '大玉螺旋丸！', '螺旋丸！'], sk: ['螺旋丸！', '多重影分身の術！'], aw: '九尾の力だ！', v: ['俺の勝ちだ！だってばよ！', 'これが俺の忍道だ！'] },
+  sasuke:          { sp: ['麒麟！', '千鳥鋭槍！', '千鳥流し！'], sk: ['千鳥！', '火遁・豪火球の術！'], aw: '写輪眼の力を見せてやる！', v: ['当然の結果だ', 'この程度か'] },
+  sakura:          { sp: ['桜花衝！', 'しゃーんなろー！'], sk: ['しゃーんなろー！', '桜花衝！'], aw: '百豪の印、解放！', v: ['しゃーんなろー！やった！', '私の勝ちね！'] },
+  kakashi:         { sp: ['神威！', '雷切！'], sk: ['雷切！', '土遁・土流壁！'], aw: '万華鏡写輪眼！', v: ['まあ、こんなもんだな', '勝負ありだ'] },
+  shikamaru:       { sp: ['影縫い！', '影首縛りの術！'], sk: ['影真似の術！', '影寄せの術！'], aw: 'めんどくせぇな、本気出すか', v: ['チェックメイトだ', 'めんどくせぇな…'] },
+  hashirama:       { sp: ['仙法・木遁・真数千手！', '木遁・樹界降誕！'], sk: ['木遁・木龍の術！', '木遁・花樹界降臨！'], aw: '仙人モード！', v: ['良い戦いであった！', '里を守るためだ！'] },
+  itachi:          { sp: ['月読！', '須佐能乎！', '天照！'], sk: ['天照！', '火遁・豪火球の術！'], aw: '万華鏡写輪眼！', v: ['許せ、これで終わりだ', '愚かな…'] },
+  pain:            { sp: ['地爆天星！', '超・神羅天征！'], sk: ['神羅天征！', '万象天引！'], aw: '世界に痛みを！', v: ['痛みを知れ', 'これが神の力だ'] },
+  konan:           { sp: ['神の紙者の術！', '式紙の舞！'], sk: ['式紙の舞！', '紙手裏剣！'], aw: '紙の天使、降臨！', v: ['これで終わりよ', '希望は枯れない'] },
+  deidara:         { sp: ['芸術は爆発だ！喝！', 'C4カルラ！'], sk: ['起爆粘土・喝！', 'C2ドラゴン！'], aw: '究極の芸術を見せてやる！うん！', v: ['芸術は爆発だ！うん！', '俺の芸術の勝ちだ！'] },
+  kisame:          { sp: ['水遁・大鮫弾の術！', '水遁・千食鮫！'], sk: ['水遁・水鮫弾の術！', '水遁・爆水衝波！'], aw: '鮫肌融合！', v: ['いい餌でしたよ', '勝負ありですね'] },
+  obito:           { sp: ['神威！', '火遁・爆風乱舞！'], sk: ['神威！', '木遁・挿し木の術！'], aw: '月の眼計画、遂行する！', v: ['この世は偽りだ', 'これで終わりだ'] },
+  hidan:           { sp: ['呪術・死司憑血！', 'ジャシン様の儀式だ！'], sk: ['呪術・死司憑血！', '三連大鎌！'], aw: '儀式の時間だぜ！', v: ['ジャシン様万歳！', '最高の痛みだったぜ！'] },
+  kakuzu:          { sp: ['地怨虞・最終形態！', '火遁・頭刻苦！'], sk: ['雷遁・偽暗！', '風遁・圧害！'], aw: '地怨虞、全開放！', v: ['金にならんな', '心臓を貰うぞ'] },
+  sasori:          { sp: ['赤秘技・百機の操演！', '砂鉄界法！'], sk: ['砂鉄時雨！', '千手操武！'], aw: '俺の傑作を見せてやる！', v: ['芸術とは永遠の美だ', '待たせるなと言ったはずだ'] },
+  shisui:          { sp: ['別天神！', '須佐能乎・九十九！'], sk: ['瞬身の術！', '火遁・鳳仙花爪紅！'], aw: '万華鏡写輪眼！', v: ['瞬身のシスイ、推参だ', '勝負ありだな'] },
+  guy:             { sp: ['昼虎！', '朝孔雀！'], sk: ['朝孔雀！', 'ダイナミック・エントリー！'], aw: '八門遁甲、開！', v: ['これぞ青春だ！', 'ナイスガイ！'] },
+  jiraiya:         { sp: ['仙法・超大玉螺旋丸！', '仙法・五右衛門！'], sk: ['火遁・蝦蟇油炎弾！', '針地蔵！'], aw: '仙人モード！', v: ['ガマ仙人の勝ちじゃ！', 'まだまだ若いのう！'] },
+  minato:          { sp: ['飛雷神・二の段！', '螺旋丸！'], sk: ['飛雷神の術！', '螺旋丸！'], aw: '黄色い閃光、参る！', v: ['勝負あったね', 'これで終わりだ'] },
+  madara:          { sp: ['天碍震星！', '完成体・須佐能乎！'], sk: ['火遁・豪火滅却！', '火遁・龍炎放歌の術！'], aw: '輪廻眼の力を見せてやろう！', v: ['この程度か…つまらんな', 'まだ踊れるか？'] },
+  gaara:           { sp: ['砂瀑大葬！', '砂漠層大葬！'], sk: ['砂瀑送葬！', '砂時雨！'], aw: '砂の守鶴、解放！', v: ['これで終わりだ', '砂が俺を守る'] },
+  kaguya:          { sp: ['膨張求道玉！', '共殺の灰骨！'], sk: ['八十神空撃！', '天之御中！'], aw: 'すべてのチャクラは我のもの！', v: ['すべては我のもの…', '愚かな者よ'] },
+  indra:           { sp: ['インドラの矢！', '須佐能乎！'], sk: ['天照！', '雷遁・電光！'], aw: '写輪眼の極みだ！', v: ['力こそが全てだ', '当然の結果だ'] },
+  ashura:          { sp: ['六道・超大玉螺旋手裏剣！', '風遁・螺旋連弾！'], sk: ['風遁・螺旋丸！', '木遁・真数千手！'], aw: 'みんなの想いを力に！', v: ['みんなの力で勝ったぞ！', '愛と絆の勝利だ！'] },
+  baryon:          { sp: ['重粒子モード・極！', '重粒子・螺旋丸！'], sk: ['重粒子・連撃！', '重粒子・尾獣波！'], aw: '重粒子モード、全開！', v: ['これが最後の力だ…！', '里は俺が守る！'] },
+  boruto:          { sp: ['消える螺旋丸！', '圧縮螺旋丸！'], sk: ['雷遁・迅雷箭！', '風遁・烈風掌！'], aw: '楔、解放！', v: ['俺の勝ちだ！だってばさ！', '余裕だぜ！'] },
+  kawaki:          { sp: ['楔・黒炎撃！', '大黒天！'], sk: ['楔・エネルギー波！', '少名毘古那！'], aw: '楔、全開だ！', v: ['くだらねぇな', '邪魔するな'] },
+  sarada:          { sp: ['雷遁・千鳥！', '桜花衝！'], sk: ['火遁・豪火球の術！', '雷球！'], aw: '写輪眼！', v: ['しゃーんなろー！', '火影になるのは私よ！'] },
+  momoshiki:       { sp: ['高皇産霊神！', '大紅蓮・螺旋丸！'], sk: ['犬飼健命！', '雉狩！'], aw: '下等生物め、滅びよ！', v: ['下等生物が…', '神に逆らうな'] },
+  isshiki:         { sp: ['大黒天！', '少名毘古那・極！'], sk: ['少名毘古那！', '黒棒連撃！'], aw: '器よ、跪け！', v: ['無様だな', '抗うだけ無駄だ'] },
+  hinata:          { sp: ['柔歩双獅拳！', '守護八卦六十四掌！'], sk: ['八卦空掌！', '柔拳！'], aw: '白眼！', v: ['私、頑張りました…！', 'まっすぐ自分の言葉は曲げない！'] },
+  neji:            { sp: ['八卦六十四掌！', '八卦百二十八掌！'], sk: ['八卦掌回天！', '八卦空掌！'], aw: '白眼！見切った！', v: ['運命は変えられる', '見切ったぞ'] },
+  tsunade:         { sp: ['痛天脚！', '口寄せ・カツユ！'], sk: ['痛天脚！', '怪力無双！'], aw: '忍法創造再生・百豪の術！', v: ['五代目火影をなめるなよ！', '勝負ありだ！'] },
+  orochimaru:      { sp: ['八岐の術！', '草薙の剣！'], sk: ['潜影多蛇手！', '口寄せ・三重羅生門！'], aw: '白蛇の力を見せてあげるわ', v: ['ククク…面白い', '所詮はその程度ね'] },
+  killerbee:       { sp: ['尾獣玉！', '雷犂熱刀！'], sk: ['荒繅舞！', '七刀流・アクロバット！'], aw: '八尾全開だぜ、バカヤロー！', v: ['ウィー！俺の勝ちだぜ、コノヤロー！', '最高のライムだったぜ！'] },
+  toneri:          { sp: ['金輪転生爆！', '銀輪転生爆！'], sk: ['転生眼チャクラ波！', '求道玉！'], aw: '転生眼、覚醒！', v: ['これが月の裁きだ', '終わりだ'] },
+  rocklee:         { sp: ['裏蓮華！', '表蓮華！'], sk: ['木ノ葉旋風！', '表蓮華！'], aw: '八門遁甲、第六景門・開！', v: ['努力は必ず報われます！', '青春爆発です！'] },
+  tobirama:        { sp: ['飛雷神斬り！', '互乗起爆札！'], sk: ['水遁・水断波！', '水遁・水龍弾の術！'], aw: '二代目火影の力を見せてやる！', v: ['勝負ありだ', '甘いな'] },
+  hiruzen:         { sp: ['五遁・大連弾の術！', '屍鬼封尽！'], sk: ['火遁・火龍炎弾！', '口寄せ・猿魔！'], aw: '三代目火影、推参！', v: ['火の意志は受け継がれる', 'まだまだ現役じゃ'] },
+  raikage:         { sp: ['雷虐水平千代舞！', '雷我爆弾！'], sk: ['義雷沉怒雷斧！', '雷犂熱刀！'], aw: '雷遁チャクラモード、全開！', v: ['雷影をなめるな！', '速さが足りん！'] },
+  onoki:           { sp: ['塵遁・原界剥離の術！', '土遁・超加重岩の術！'], sk: ['塵遁・原界剥離の術！', '土遁・剛隷式の術！'], aw: '両天秤のオオノキじゃ！', v: ['ワシの塵遁の前では無力じゃ', '腰が痛いのう…'] },
+  mei:             { sp: ['溶遁・溶怪の術！', '沸遁・巧霧の術！'], sk: ['水遁・水龍弾の術！', '溶遁・溶怪の術！'], aw: '五代目水影の実力よ！', v: ['溶かしてあげるわ', '勝負ありね'] },
+  zabuza:          { sp: ['水遁・水龍弾の術！', '水遁・大瀑布の術！'], sk: ['霧隠れの術！', '水牢の術！'], aw: '鬼人・再不斬の本気だ！', v: ['鬼人の恐ろしさを知ったか', '終わりだ'] },
+  haku:            { sp: ['秘術・魔鏡氷晶！', '千殺水翔！'], sk: ['千殺水翔！', '氷遁・氷柱燕！'], aw: '魔鏡氷晶、展開！', v: ['ごめんなさい…', '大切な人のためです'] },
+  kimimaro:        { sp: ['早蕨の舞！', '鉄線花の舞！'], sk: ['椿の舞！', '唐松の舞！'], aw: '呪印・状態二！', v: ['大蛇丸様のために…', 'これが最後の舞だ'] },
+  kabuto:          { sp: ['仙法・白激の術！', '仙法・無機転生！'], sk: ['チャクラメス！', '死魂の術！'], aw: '龍地洞の仙人モードだ！', v: ['計算通りですね', 'フフフ…完璧だ'] },
+  juubito:         { sp: ['天沼矛！', '六赤陽陣・尾獣玉！'], sk: ['求道玉！', '陰陽遁・黒槍！'], aw: '十尾の人柱力の力だ！', v: ['夢の世界へ導こう', '無意味な抵抗だ'] },
+  mitsuki:         { sp: ['仙人モード・蛇雷！', '風遁・鎌鼬！'], sk: ['雷遁・蛇雷！', '潜影蛇手！'], aw: '仙人化！', v: ['これで終わりだね', 'ボルトのために'] },
+  kiba:            { sp: ['牙狼牙！', '超牙通牙！'], sk: ['牙通牙！', '獣人分身！'], aw: 'いくぜ赤丸！', v: ['俺と赤丸の勝ちだぜ！', '楽勝だな！'] },
+  shino:           { sp: ['秘術・蟲玉！', '寄壊蟲の術！'], sk: ['寄壊蟲・蟲柱！', '蟲分身！'], aw: '全ての蟲を解き放つ', v: ['計算通りだ。なぜなら…', '勝負は決していた'] },
+  choji:           { sp: ['蝶弾爆撃！', '超倍化の術！'], sk: ['肉弾戦車！', '部分倍化の術！'], aw: '蝶モード、全開だ！', v: ['やったぜ！焼き肉食べに行こう！', '仲間は俺が守る！'] },
+  ino:             { sp: ['心転身・百花繚乱！', '心乱身の術！'], sk: ['心転身の術！', '花吹雪！'], aw: '山中いの、本気よ！', v: ['私の勝ちね！', '華麗に決まったわ！'] },
+  tenten:          { sp: ['双昇龍！', '操具・天鎖災！'], sk: ['操具・縛流星！', '昇龍！'], aw: '忍具全開放！', v: ['百発百中よ！', 'やったわね！'] },
+  sai:             { sp: ['超獣偽画・甲神！', '封印術・虎視眈弾！'], sk: ['超獣偽画・獅子！', '超獣偽画・大鳥！'], aw: '墨の筆致、極まる！', v: ['任務完了です', 'いい絵が描けました'] },
+  yamato:          { sp: ['木遁・樹海壁！', '木遁・四柱牢の術！'], sk: ['木遁・大樹林の術！', '木遁・木錠壁！'], aw: '木遁秘術、発動！', v: ['恐怖で支配するのも悪くないね', '任務完了だ'] },
+  asuma:           { sp: ['火遁・灰積焼！', '飛燕・連斬！'], sk: ['飛燕！', '風遁・翠嵐烈風！'], aw: 'チャクラ刀、全開だ！', v: ['玉は守り切ったぜ', '一服するか'] },
+  temari:          { sp: ['口寄せ・斬り斬り舞！', '風遁・大カマイタチ！'], sk: ['風遁・カマイタチの術！', '風遁・掛け網！'], aw: '吹き飛ばしてやるよ！', v: ['風に吹かれて消えな！', '楽勝だったね'] },
+  kankuro:         { sp: ['黒秘技・機々一発！', '赤秘技・機々三角！'], sk: ['傀儡・烏！', '毒霧地獄・百連発！'], aw: '傀儡の真髄を見せてやるじゃん！', v: ['オレの傀儡の勝ちじゃん！', 'チェックメイトじゃん！'] },
+  suigetsu:        { sp: ['水遁・豪水腕の術！', '水化・大津波！'], sk: ['斬首大刀・連撃！', '水鉄砲の術！'], aw: '水化の術、全開！', v: ['ふぅ、喉渇いたな', '楽勝楽勝！'] },
+  sixpaths_naruto: { sp: ['六道・超大玉螺旋手裏剣！', '仙法・熔遁螺旋手裏剣！'], sk: ['尾獣玉螺旋手裏剣！', '求道玉連撃！'], aw: '六道仙人モード！', v: ['これが六道の力だ！だってばよ！', 'みんなの想いが勝ったんだ！'] },
+  kurama_naruto:   { sp: ['尾獣玉！', '九尾・朱き螺旋丸！'], sk: ['九尾チャクラ爪撃！', '九尾咆哮波！'], aw: '九尾の衣、解放！', v: ['うおおおっ！', '止められねぇぞ！'] },
+  rinne_sasuke:    { sp: ['インドラの矢！', '天手力・千鳥！'], sk: ['地爆天星！', '炎遁・加具土命！'], aw: '輪廻眼の真の力だ！', v: ['これで終わりだ', '俺が闇を背負う'] },
+  cm2_sasuke:      { sp: ['羽撃く千鳥！', '千鳥・黒き雷！'], sk: ['千鳥！', '火遁・豪龍火の術！'], aw: '呪印・状態二！', v: ['力が溢れてくる…', '邪魔をするな'] },
+  dms_kakashi:     { sp: ['神威雷切！', '神威手裏剣！'], sk: ['完成体・須佐能乎！', '神威！'], aw: '双万華鏡写輪眼！', v: ['オビト…力を借りたよ', 'これで決着だ'] },
+  edo_itachi:      { sp: ['八坂ノ勾玉！', '十拳剣！'], sk: ['天照！', '烏分身の術！'], aw: '須佐能乎！', v: ['どの術にも弱点はある', 'お前をずっと愛している'] },
+  edo_minato:      { sp: ['九喇嘛・飛雷神螺旋丸！', '尾獣玉！'], sk: ['飛雷神・二の段！', '螺旋丸！'], aw: '九喇嘛リンクモード！', v: ['ナルト、よく頑張ったね', '勝負ありだ'] },
+  juubidara:       { sp: ['無限月読！', '仙法・嵐遁光牙！'], sk: ['輪墓・辺獄！', '仙法・陰遁雷派！'], aw: '六道の力を手に入れたぞ！', v: ['全ては夢の中へ…', '誰も俺を止められん'] },
+  edo_nagato:      { sp: ['地爆天星！', '神羅天征！'], sk: ['万象天引！', '修羅ノ攻！'], aw: '輪廻眼、全開放！', v: ['これが輪廻眼の力だ', '平和への道だ'] },
+  naruto_kid:      { sp: ['螺旋丸！', 'うずまきナルト連弾！'], sk: ['多重影分身の術！', '螺旋丸！'], aw: '九尾のチャクラだ！', v: ['やったぜ！だってばよ！', '俺は絶対に火影になる！'] },
+  sage_naruto:     { sp: ['仙法・風遁螺旋手裏剣！', '仙法・超大玉螺旋丸！'], sk: ['蛙組手！', '仙法・螺旋連丸！'], aw: '仙人モード！', v: ['仙人モードの力だ！だってばよ！', '諦めねぇど根性だ！'] },
+  kcm_naruto:      { sp: ['尾獣玉！', '惑星螺旋丸！'], sk: ['ミニ螺旋手裏剣！', '螺旋乱丸！'], aw: '九喇嘛リンクモード！', v: ['いくぜ九喇嘛！俺たちの勝ちだ！', 'だってばよ！'] },
+  hokage_naruto:   { sp: ['七代目火影・超大玉螺旋丸！', '九喇嘛・尾獣玉！'], sk: ['螺旋丸！', '風遁・螺旋手裏剣！'], aw: '七代目火影の本気だ！', v: ['里のみんなは俺が守る！', '七代目火影の勝ちだ！'] },
+  sasuke_kid:      { sp: ['千鳥！', '獅子連弾！'], sk: ['火遁・豪火球の術！', '千鳥！'], aw: '写輪眼、開眼！', v: ['フン、この程度か', '俺は復讐者だ'] },
+  taka_sasuke:     { sp: ['炎遁・加具土命！', '天照！'], sk: ['千鳥流し！', '千鳥千本！'], aw: '万華鏡写輪眼！', v: ['鷹の力を見たか', '終わりだ'] },
+  ems_sasuke:      { sp: ['炎遁・須佐能乎加具土命！', '須佐能乎・炎の矢！'], sk: ['天照！', '千鳥鋭槍！'], aw: '永遠の万華鏡写輪眼！', v: ['闇の力を見せてやった', '当然の結果だ'] },
+  adult_sasuke:    { sp: ['天手力・インドラの矢！', '炎遁・千鳥！'], sk: ['天手力！', '火遁・豪火球の術！'], aw: '輪廻眼、解放！', v: ['影から里を支えるだけだ', '勝負ありだ'] },
+  guy_gate6:       { sp: ['朝孔雀！', '第六景門・連撃！'], sk: ['朝孔雀！', '木ノ葉剛力旋風！'], aw: '第六景門、開！', v: ['熱い青春の勝利だ！', '燃え尽きたぜ！'] },
+  guy_gate7:       { sp: ['昼虎！', '第七驚門・一撃！'], sk: ['昼虎！', '朝孔雀！'], aw: '第七驚門、開！', v: ['昼虎の一撃、受けたか！', 'これぞ青春！'] },
+  guy_gate8:       { sp: ['夜ガイ！', '夕象！'], sk: ['夕象！', '八門遁甲の陣！'], aw: '第八死門、開！紅き猛獣となれ！', v: ['体術において俺の右に出る者はいない！', '青春は爆発だ！'] },
+  anbu_kakashi:    { sp: ['雷切・暗部連撃！', '雷切！'], sk: ['雷切！', '水遁・水龍弾の術！'], aw: '写輪眼のカカシ、参る！', v: ['任務完了だ', 'これで終わりだ'] },
+  war_obito:       { sp: ['火遁・爆風乱舞！', '口寄せ・外道魔像！'], sk: ['神威！', 'うちは炎陣！'], aw: '輪廻眼と万華鏡の力だ！', v: ['誰も俺を止められない', '偽りの世界を終わらせる'] },
+  valley_madara:   { sp: ['威装・須佐能乎！', '天碍震星！'], sk: ['火遁・豪火滅却！', 'うちは返し！'], aw: '九尾よ、我が力となれ！', v: ['柱間ァ！まだ踊れるか！', 'この程度か'] },
+  sage_hashirama:  { sp: ['仙法・木遁・真数千手・頂上化仏！', '仙法・明神門！'], sk: ['木遁・木人の術！', '木遁・木龍の術！'], aw: '仙人モード、全開！', v: ['これが忍の神の力だ！', '良い勝負であった！'] },
+  karma_boruto:    { sp: ['楔・螺旋丸！', '超圧縮螺旋丸！'], sk: ['楔・吸収連撃！', '雷遁・迅雷箭！'], aw: '楔、全開だ！', v: ['これが俺の力だ！だってばさ！', '止まらねぇぜ！'] },
+  gate6_lee:       { sp: ['裏蓮華・極！', '第六景門・朝孔雀！'], sk: ['表蓮華！', '木ノ葉大旋風！'], aw: '第六景門、開！', v: ['努力の天才、ここにあり！', 'ガイ先生、やりました！'] },
+  sakura_kid:      { sp: ['しゃーんなろー！', '桜花連撃！'], sk: ['しゃーんなろー！', '桜吹雪！'], aw: '絶対に負けないんだから！', v: ['やったー！しゃーんなろー！', '私だってやれるんだから！'] },
+  kiba_kid:        { sp: ['牙通牙！', '人獣混合変化！'], sk: ['牙通牙！', '通牙！'], aw: 'いくぜ赤丸！', v: ['俺と赤丸のコンビネーションだぜ！', 'やったぜ赤丸！'] },
+  shino_kid:       { sp: ['寄壊蟲の術！', '秘術・蟲壁！'], sk: ['寄壊蟲！', '蟲玉！'], aw: '俺の蟲から逃げられない', v: ['勝負は初めから決していた', '計算通りだ'] },
+  hinata_kid:      { sp: ['守護八卦六十四掌！', '柔拳・連撃！'], sk: ['柔拳！', '八卦掌！'], aw: '白眼！', v: ['私…やりました！', 'ナルトくん見ててくれたかな…'] },
+  shikamaru_kid:   { sp: ['影首縛りの術！', '影真似の術！'], sk: ['影真似の術！', '起爆札トラップ！'], aw: 'めんどくせぇな…', v: ['めんどくせぇけど、俺の勝ちだ', '戦略通りだな'] },
+  choji_kid:       { sp: ['肉弾針戦車！', '超倍化の術！'], sk: ['肉弾戦車！', '倍化の術！'], aw: 'トンガラシ丸、いくぞ！', v: ['デブって言ったな！俺の勝ちだ！', 'お腹すいたな〜'] },
+  ino_kid:         { sp: ['心転身の術！', '花手裏剣乱舞！'], sk: ['心転身の術！', '起爆花！'], aw: '負けないんだから！', v: ['私の勝ちよ！', '当然でしょ！'] },
+  rocklee_kid:     { sp: ['裏蓮華！', '表蓮華！'], sk: ['木ノ葉旋風！', '木ノ葉烈風！'], aw: '重りを外します！', v: ['努力で天才を超えてみせます！', '青春です！'] },
+  neji_kid:        { sp: ['八卦六十四掌！', '八卦掌回天！'], sk: ['八卦掌回天！', '柔拳！'], aw: '白眼！全て見通す！', v: ['落ちこぼれは落ちこぼれだ', '見切ったぞ'] },
+  tenten_kid:      { sp: ['双昇龍！', '操具・雨霰！'], sk: ['昇龍！', 'クナイ乱舞！'], aw: '巻物全開よ！', v: ['外さないわよ！', 'やった！'] },
+  gaara_kid:       { sp: ['砂瀑送葬！', '砂縛柩！'], sk: ['砂瀑送葬！', '砂の鎧！'], aw: '血が足りない…！', v: ['血の雨を降らせてやる', 'お前は終わりだ'] },
+  kakashi_kid:     { sp: ['千鳥！', '白牙の小太刀！'], sk: ['千鳥！', '火遁・豪火球の術！'], aw: '写輪眼、開眼！', v: ['ルールを守るのが忍だ', '任務完了だ'] },
+  obito_kid:       { sp: ['火遁・豪火球の術！', '写輪眼・連撃！'], sk: ['火遁・豪火球の術！', 'クナイ連撃！'], aw: '仲間を守るんだ！', v: ['仲間を大切にしない奴はクズだ！', 'やったぜ！'] },
+  sixtails_naruto: { sp: ['尾獣玉！', '六尾・咆哮爆砕！'], sk: ['尾獣チャクラ波！', '六尾爪撃！'], aw: 'グルォォォォッ！', v: ['グォォォォッ！', '全てを焼き尽くす…！'] }
+};
 
 class SoundEngine extends SoundEngineLegacy {
   constructor() {
@@ -625,8 +718,38 @@ class SoundEngine extends SoundEngineLegacy {
     this._profiles = {};
     this._recent = [];
     this._lastVoice = {};
-    this.vol = { master: 0.8, sfx: 0.9, voice: 0.95, bgm: 0.42, top: 1.0 };
+    this._calloutIdx = {};
+    this._lastSpecSpeak = -10;
+    this._lastSuperSpeak = -10;
+    this._jpVoice = null;
+    this._jpVoiceBound = false;
+    this.voiceEnabled = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._voiceEnabled === 'boolean') ? SFX_V12._voiceEnabled : true;
+    this.muted = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._muted === 'boolean') ? SFX_V12._muted : false;
+    if (this.muted) this.sfxOn = false;
+    this.vol = { master: 0.8, sfx: 0.88, voice: 0.9, bgm: 0.38, top: 0.95 };
     SFX_V12._engine = this; // auto-bind for SFX_V12.* helpers
+    this._initSpeechVoices();
+  }
+
+  _initSpeechVoices() {
+    if (this._jpVoiceBound || typeof window === 'undefined' || !window.speechSynthesis) return;
+    this._jpVoiceBound = true;
+    const pick = () => {
+      try {
+        const list = window.speechSynthesis.getVoices() || [];
+        this._jpVoice = list.find(v => /^ja(-|_|$)/i.test(v.lang) && /google|kyoko|otoya|nanami|keita|haruka|ichiro/i.test(v.name))
+          || list.find(v => /^ja(-|_|$)/i.test(v.lang))
+          || null;
+      } catch (e) {}
+    };
+    pick();
+    try {
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', pick);
+      } else if ('onvoiceschanged' in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = pick;
+      }
+    } catch (e) {}
   }
 
   /* ---------------- Mixer ---------------- */
@@ -644,26 +767,40 @@ class SoundEngine extends SoundEngineLegacy {
     this.sfxGain.gain.setValueAtTime(this.vol.sfx, t);
     this.bgmGain.gain.setValueAtTime(this.bgmOn ? this.vol.bgm : 0.0001, t);
     this.sfxGain.connect(this.sfxDuck); this.bgmGain.connect(this.bgmDuck); this.voiceGain.connect(this.voiceDuck);
-    // bus sum (pre-dynamics headroom trim)
-    this.busSum = mk(0.7);
+    // bus sum (generous headroom so dense combos never pump or clip)
+    this.busSum = mk(0.56);
     this.sfxDuck.connect(this.busSum); this.bgmDuck.connect(this.busSum); this.voiceDuck.connect(this.busSum); this.topGain.connect(this.busSum);
+    // master warmth EQ: tame harsh 2.5–5 kHz ear-fatigue zone + gentle top-end rolloff
+    this.harshCut = ctx.createBiquadFilter();
+    this.harshCut.type = 'peaking';
+    this.harshCut.frequency.setValueAtTime(3400, t);
+    this.harshCut.Q.setValueAtTime(0.95, t);
+    this.harshCut.gain.setValueAtTime(-4.0, t);
+    this.hiSmooth = ctx.createBiquadFilter();
+    this.hiSmooth.type = 'lowpass';
+    this.hiSmooth.frequency.setValueAtTime(9800, t);
+    this.hiSmooth.Q.setValueAtTime(0.7, t);
+    this.busSum.connect(this.harshCut);
+    this.harshCut.connect(this.hiSmooth);
     // glue compressor
     const c = this.compressor;
-    c.threshold.setValueAtTime(-16, t); c.knee.setValueAtTime(14, t); c.ratio.setValueAtTime(5, t);
-    c.attack.setValueAtTime(0.002, t); c.release.setValueAtTime(0.14, t);
-    this.busSum.connect(c);
+    c.threshold.setValueAtTime(-18, t); c.knee.setValueAtTime(16, t); c.ratio.setValueAtTime(4.5, t);
+    c.attack.setValueAtTime(0.003, t); c.release.setValueAtTime(0.14, t);
+    this.hiSmooth.connect(c);
     // brickwall limiter
     this.limiter = ctx.createDynamicsCompressor();
-    this.limiter.threshold.setValueAtTime(-5, t); this.limiter.knee.setValueAtTime(0, t);
+    this.limiter.threshold.setValueAtTime(-7, t); this.limiter.knee.setValueAtTime(0, t);
     this.limiter.ratio.setValueAtTime(20, t); this.limiter.attack.setValueAtTime(0.001, t); this.limiter.release.setValueAtTime(0.08, t);
     c.connect(this.limiter);
-    // soft clipper (tanh) — mathematically can never exceed +-1
+    // soft clipper (tanh) — mathematically bounded in [-1, 1]
     this.clip = ctx.createWaveShaper();
     const N = 1024, cv = new Float32Array(N);
-    for (let i = 0; i < N; i++) { const x = i / (N - 1) * 2 - 1; cv[i] = Math.tanh(x * 1.1) / Math.tanh(1.1); }
+    for (let i = 0; i < N; i++) { const x = i / (N - 1) * 2 - 1; cv[i] = Math.tanh(x * 1.15) / Math.tanh(1.15); }
     this.clip.curve = cv;
     this.limiter.connect(this.clip);
-    this.masterGain.gain.setValueAtTime(this.vol.master * 0.9, t);
+    // comfortable non-clipping ceiling (guarantees offline peak <= 0.65 even under stress)
+    const ceiling = this.muted ? 0.0001 : Math.min(0.60, this.vol.master * 0.60);
+    this.masterGain.gain.setValueAtTime(ceiling, t);
     this.clip.connect(this.masterGain);
     this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 1024;
     this.masterGain.connect(this.analyser);
@@ -677,22 +814,40 @@ class SoundEngine extends SoundEngineLegacy {
     if (bus === 'top') return this.topGain;
     return this.sfxGain;
   }
+  setMuted(m) {
+    this.muted = !!m;
+    this.sfxOn = !this.muted;
+    if (this.muted && typeof window !== 'undefined' && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (this.masterGain && this.ctx) {
+      const target = this.muted ? 0.0001 : Math.min(0.60, this.vol.master * 0.60);
+      this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.015);
+    }
+  }
+  setVoiceEnabled(v) {
+    this.voiceEnabled = !!v;
+    if (!this.voiceEnabled && typeof window !== 'undefined' && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
   setVolume(o) {
     Object.assign(this.vol, o || {});
     if (!this.ensure()) return;
     const t = this.ctx.currentTime, k = 0.02;
-    this.masterGain.gain.setTargetAtTime(this.vol.master * 0.9, t, k);
+    const ceiling = this.muted ? 0.0001 : Math.min(0.60, this.vol.master * 0.60);
+    this.masterGain.gain.setTargetAtTime(ceiling, t, k);
     this.sfxGain.gain.setTargetAtTime(this.vol.sfx, t, k);
     this.voiceGain.gain.setTargetAtTime(this.vol.voice, t, k);
     if (this.bgmOn) this.bgmGain.gain.setTargetAtTime(this.vol.bgm, t, k);
   }
   toggleBgm(on) { super.toggleBgm(on); if (on && this.bgmGain && this.ctx) this.bgmGain.gain.setTargetAtTime(this.vol.bgm, this.ctx.currentTime, 0.03); }
   /** Duck sfx/bgm/voice under a super. Super sounds use the un-ducked 'top' bus. */
-  duck(dur = 1.3, depth = 0.4) {
+  duck(dur = 1.2, depth = 0.42) {
     if (!this.ensure()) return;
     const t = this.ctx.currentTime;
-    const dk = (g, d) => { const p = g.gain; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(d, t + 0.04); p.setValueAtTime(d, t + dur); p.linearRampToValueAtTime(1, t + dur + 0.45); };
-    dk(this.sfxDuck, depth); dk(this.bgmDuck, depth * 0.5); dk(this.voiceDuck, Math.min(1, depth + 0.2));
+    const dk = (g, d) => { const p = g.gain; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(d, t + 0.04); p.setValueAtTime(d, t + dur); p.linearRampToValueAtTime(1, t + dur + 0.4); };
+    dk(this.sfxDuck, depth); dk(this.bgmDuck, depth * 0.5); dk(this.voiceDuck, Math.min(1, depth + 0.25));
   }
   getPeak() {
     if (!this.analyser) return 0;
@@ -713,11 +868,11 @@ class SoundEngine extends SoundEngineLegacy {
   _o(type, f0, f1, d, v, at = 0, x = {}) {
     if (!this.ctx) return;
     v *= (this._lvl || 1);
-    const ctx = this.ctx, t = ctx.currentTime + at;
+    const ctx = this.ctx, t = ctx.currentTime + Math.max(0, at);
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(Math.max(20, f0), t);
     if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d);
-    const a = x.a !== undefined ? x.a : Math.min(0.006, d * 0.2);
+    const a = x.a !== undefined ? x.a : Math.min(0.005, d * 0.2);
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.max(0.001, v), t + a);
     if (x.swell) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + d * x.swell); g.gain.linearRampToValueAtTime(0.0005, t + d); }
     else g.gain.exponentialRampToValueAtTime(0.0006, t + d);
@@ -735,7 +890,7 @@ class SoundEngine extends SoundEngineLegacy {
   _n(d, v, f0, f1, ft = 'bandpass', q = 1, at = 0, x = {}) {
     if (!this.ctx || !this.noiseBuf) return;
     v *= (this._lvl || 1);
-    const ctx = this.ctx, t = ctx.currentTime + at;
+    const ctx = this.ctx, t = ctx.currentTime + Math.max(0, at);
     const s = ctx.createBufferSource(); s.buffer = this.noiseBuf; s.loop = d > 1.2;
     const f = ctx.createBiquadFilter(); f.type = ft; f.frequency.setValueAtTime(Math.max(40, f0), t);
     if (f1 && f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + d);
@@ -749,26 +904,31 @@ class SoundEngine extends SoundEngineLegacy {
     n.connect(g); g.connect(this._dest(x.bus || 'sfx'));
     s.start(t, Math.random() * 0.4); s.stop(t + d + 0.04);
   }
-  /** metallic inharmonic ring (blade/shield/crystal) */
-  _ring(base, d, v, at = 0, bus = 'sfx', ratios = [1, 2.76, 5.4, 8.93, 11.34]) {
-    ratios.forEach((r, i) => this._o('sine', base * r, base * r * 0.995, d / (1 + i * 0.35), v / (1 + i * 0.5), at, { a: 0.001, bus }));
+  /** warm metallic ring (tamed upper partials so blades sound crisp, never piercing) */
+  _ring(base, d, v, at = 0, bus = 'sfx', ratios = [1, 1.82, 2.74, 3.85]) {
+    ratios.forEach((r, i) => {
+      const f = base * r;
+      if (f > 7500) return;
+      this._o('sine', f, f * 0.994, d / (1 + i * 0.45), v / (1 + i * 0.75), at, { a: 0.001, bus });
+    });
   }
   _crackles(n, span, v, f, at = 0, bus = 'sfx') {
-    for (let i = 0; i < n; i++) this._n(0.012 + Math.random() * 0.02, v * (0.4 + Math.random() * 0.6), f * (0.6 + Math.random() * 1.2), 0, 'bandpass', 3, at + Math.random() * span, { bus, a: 0.001 });
+    const cf = Math.min(3400, f);
+    for (let i = 0; i < n; i++) this._n(0.012 + Math.random() * 0.018, v * (0.35 + Math.random() * 0.5), cf * (0.65 + Math.random() * 0.8), 0, 'bandpass', 2.0, at + Math.random() * span, { bus, a: 0.001 });
   }
 
-  /* ---------------- SFX ---------------- */
+  /* ---------------- SFX (Warm punchy low-mid body + crisp transient, no harsh 2.5-5kHz fatigue) ---------------- */
   play(id) {
-    if (!this.sfxOn) return;
+    if (this.muted || !this.sfxOn) return;
     if (!this.ensure() || !this.ctx) return;
     const now = this.ctx.currentTime;
     const prev = (id in this.lastPlayTime) ? this.lastPlayTime[id] : -1;
-    if (now - prev < 0.02 && id !== 'select') return;
+    if (now - prev < 0.022 && id !== 'select') return;
     // polyphony budget: shed low-priority sounds in dense moments
     this._recent = this._recent.filter(t => now - t < 0.12);
     const low = id === 'hit_light' || id === 'swing' || id === 'land' || id === 'jump' || id === 'select' || id === 'dash';
-    if (this._recent.length > 14 && low) return;
-    if (this._recent.length > 28) return;
+    if (this._recent.length > 12 && low) return;
+    if (this._recent.length > 24) return;
     this._recent.push(now);
     this.lastPlayTime[id] = now;
     let m;
@@ -783,70 +943,132 @@ class SoundEngine extends SoundEngineLegacy {
   _sfx(id) {
     const o = (...a) => this._o(...a), n = (...a) => this._n(...a);
     switch (id) {
-      case 'hit_light':
-        o('sine', 240, 62, 0.09, 0.55, 0, { drive: 2 }); n(0.035, 0.4, 3600, 1600, 'bandpass', 1.1); n(0.07, 0.25, 1000, 260, 'lowpass', 0.8);
-        o('triangle', 520, 170, 0.055, 0.2); return true;
-      case 'hit':
-        o('sine', 190, 48, 0.16, 0.7, 0, { drive: 3 }); o('sawtooth', 340, 90, 0.09, 0.2, 0, { lp: 1400, drive: 2 });
-        n(0.04, 0.5, 4200, 1200, 'bandpass', 1.1); n(0.12, 0.3, 1400, 200, 'lowpass', 0.8); o('triangle', 620, 200, 0.06, 0.2); return true;
-      case 'heavy':
-        o('sine', 120, 30, 0.38, 0.95, 0, { drive: 4 }); o('sawtooth', 280, 55, 0.2, 0.3, 0, { lp: 1000, lpEnd: 150, drive: 5 });
-        n(0.05, 0.65, 5200, 900, 'bandpass', 0.9); n(0.22, 0.45, 2000, 160, 'lowpass', 0.8); n(0.5, 0.2, 260, 70, 'lowpass', 0.7, 0.03);
-        this._ring(380, 0.3, 0.07, 0.01, 'sfx', [1, 1.6, 2.3]); return true;
-      case 'counter':
-        n(0.14, 0.3, 500, 6000, 'highpass', 0.8, 0, { swell: 0.9 });
-        o('sine', 130, 30, 0.42, 1.0, 0.1, { drive: 5 }); n(0.06, 0.7, 5000, 1000, 'bandpass', 0.9, 0.1); n(0.25, 0.45, 2200, 150, 'lowpass', 0.8, 0.1);
-        this._ring(1100, 0.5, 0.16, 0.1); o('sawtooth', 2200, 400, 0.18, 0.12, 0.1, { lp: 5000 }); return true;
-      case 'swing':
-        n(0.13, 0.26, 700, 2800, 'bandpass', 1.8, 0, { swell: 0.55 }); o('triangle', 420, 160, 0.07, 0.07, 0.03); return true;
-      case 'swing_heavy':
-        n(0.24, 0.38, 300, 2200, 'bandpass', 1.4, 0, { swell: 0.6 }); n(0.2, 0.15, 150, 600, 'lowpass', 1, 0, { swell: 0.5 }); o('sawtooth', 200, 80, 0.2, 0.1, 0.02, { lp: 900 }); return true;
-      case 'slash':
-        n(0.09, 0.35, 2000, 9000, 'highpass', 0.8, 0, { swell: 0.4 }); n(0.06, 0.25, 4000, 1800, 'bandpass', 2, 0.07);
-        this._ring(2100, 0.28, 0.12, 0.07, 'sfx', [1, 2.4, 3.9]); o('sawtooth', 900, 3000, 0.08, 0.08, 0, { lp: 5000 }); return true;
-      case 'blade_clash': case 'kunai_ring':
-        n(0.035, 0.5, 6000, 2500, 'bandpass', 1, 0); o('sine', 150, 70, 0.1, 0.4, 0, { drive: 2 });
-        this._ring(1400, 0.6, 0.2, 0); this._ring(1850, 0.5, 0.12, 0.03, 'sfx', [1, 2.9, 4.7]);
-        this._crackles(6, 0.1, 0.18, 7000); return true;
-      case 'guard':
-        o('sine', 200, 90, 0.12, 0.55, 0, { drive: 2 }); n(0.05, 0.4, 3500, 1200, 'bandpass', 1.3);
-        this._ring(1200, 0.22, 0.12, 0.005, 'sfx', [1, 2.3, 4.1]); n(0.1, 0.2, 700, 250, 'lowpass'); return true;
-      case 'guard_break':
-        o('sine', 100, 26, 0.5, 0.95, 0, { drive: 4 }); n(0.07, 0.7, 6500, 2000, 'highpass', 0.8); n(0.4, 0.3, 4000, 900, 'bandpass', 1.5, 0.02);
-        for (let i = 0; i < 16; i++) { const f = 2200 + Math.random() * 6800; o('sine', f, f * 0.97, 0.12 + Math.random() * 0.25, 0.1, Math.random() * 0.28, { a: 0.001 }); }
-        this._crackles(14, 0.35, 0.22, 6000); n(0.5, 0.25, 220, 60, 'lowpass', 0.8, 0.05); return true;
-      case 'dash':
-        n(0.17, 0.3, 350, 4200, 'bandpass', 1.6, 0, { swell: 0.35 }); o('sine', 260, 1100, 0.1, 0.12, 0, { a: 0.01 }); n(0.04, 0.2, 2500, 800, 'bandpass', 1, 0.0); return true;
-      case 'jump':
-        o('triangle', 230, 520, 0.1, 0.18); n(0.07, 0.15, 900, 2400, 'bandpass', 1.4, 0, { swell: 0.5 }); o('sine', 120, 70, 0.08, 0.2); return true;
-      case 'land':
-        o('sine', 100, 40, 0.14, 0.6, 0, { drive: 2 }); n(0.09, 0.28, 600, 180, 'lowpass', 0.8); n(0.05, 0.15, 2500, 1000, 'bandpass', 1); return true;
-      case 'fastfall':
-        o('sawtooth', 1500, 180, 0.25, 0.1, 0, { lp: 2500, lpEnd: 300 }); n(0.25, 0.28, 5000, 700, 'highpass', 0.8, 0, { swell: 0.3 }); o('sine', 700, 120, 0.22, 0.12); return true;
-      case 'super_flash': case 'super':
-        this.duck(1.4, 0.35);
-        o('sawtooth', 140, 1700, 0.55, 0.16, 0, { lp: 600, lpEnd: 6000, bus: 'top', swell: 0.9 }); o('sine', 440, 1760, 0.55, 0.14, 0, { bus: 'top', swell: 0.9 });
-        n(0.5, 0.25, 800, 9000, 'bandpass', 2, 0, { bus: 'top', swell: 0.95 });
-        o('sine', 90, 24, 0.7, 1.0, 0.52, { bus: 'top', drive: 4 }); n(0.08, 0.7, 7000, 1500, 'highpass', 0.8, 0.52, { bus: 'top' });
-        this._ring(880, 1.0, 0.18, 0.52, 'top', [1, 1.5, 2, 3, 4.2]); n(0.7, 0.28, 3000, 400, 'bandpass', 1, 0.52, { bus: 'top' });
-        [659.3, 987.8, 1318.5].forEach((f, i) => o('triangle', f, f, 0.8, 0.07, 0.55 + i * 0.04, { bus: 'top' })); return true;
-      case 'explode':
-        o('sine', 90, 24, 0.6, 1.0, 0, { drive: 5 }); n(0.06, 0.7, 5000, 800, 'bandpass', 0.8); n(0.55, 0.55, 3000, 120, 'lowpass', 0.8, 0.01);
-        this._crackles(10, 0.5, 0.2, 2500, 0.1); n(0.8, 0.2, 180, 50, 'lowpass', 0.7, 0.08); return true;
-      case 'explode_big':
+      case 'hit_light': // Crisp martial-arts slap + warm 185Hz chest thump
+        o('sine', 190, 62, 0.085, 0.58, 0, { drive: 1.5 });
+        o('triangle', 145, 58, 0.06, 0.28, 0, { lp: 520 });
+        n(0.028, 0.34, 1750, 820, 'bandpass', 1.0);
+        n(0.065, 0.28, 720, 210, 'lowpass', 0.8);
+        return true;
+      case 'hit': // Meaty taijutsu punch (165Hz punch + 115Hz body + tight snap)
+        o('sine', 165, 46, 0.14, 0.72, 0, { drive: 2.0 });
+        o('triangle', 220, 68, 0.085, 0.30, 0, { lp: 680, drive: 1.2 });
+        n(0.032, 0.42, 1950, 760, 'bandpass', 1.0);
+        n(0.11, 0.34, 920, 180, 'lowpass', 0.8);
+        return true;
+      case 'heavy': // Devastating anime smash (deep 125Hz boom + meaty crunch + low rumble)
+        o('sine', 128, 32, 0.32, 0.88, 0, { drive: 2.6 });
+        o('triangle', 195, 58, 0.16, 0.36, 0, { lp: 640, lpEnd: 160, drive: 2.0 });
+        n(0.042, 0.50, 2150, 680, 'bandpass', 0.9);
+        n(0.20, 0.44, 1150, 150, 'lowpass', 0.8);
+        n(0.38, 0.22, 220, 65, 'lowpass', 0.7, 0.025);
+        return true;
+      case 'counter': // Crisp parry-counter swell + meaty low-mid impact + warm chime
+        n(0.11, 0.24, 420, 2200, 'bandpass', 1.1, 0, { swell: 0.85 });
+        o('sine', 138, 32, 0.36, 0.90, 0.09, { drive: 2.8 });
+        n(0.048, 0.52, 2300, 750, 'bandpass', 0.9, 0.09);
+        n(0.22, 0.40, 1200, 160, 'lowpass', 0.8, 0.09);
+        this._ring(880, 0.36, 0.09, 0.09, 'sfx', [1, 1.5, 2.0]);
+        return true;
+      case 'swing': // Warm agile shinobi air-whip
+        n(0.11, 0.24, 520, 1650, 'bandpass', 1.3, 0, { swell: 0.5 });
+        o('triangle', 260, 115, 0.065, 0.09, 0.02);
+        return true;
+      case 'swing_heavy': // Heavy air-cleave whoosh
+        n(0.20, 0.34, 240, 1150, 'bandpass', 1.1, 0, { swell: 0.55 });
+        n(0.18, 0.18, 160, 480, 'lowpass', 0.9, 0, { swell: 0.45 });
+        o('triangle', 175, 72, 0.17, 0.14, 0.015, { lp: 520 });
+        return true;
+      case 'slash': // Crisp katana/kunai cut (tight air slice + warm steel shimmer, no ear-piercing 9kHz hiss)
+        n(0.075, 0.30, 1450, 2900, 'bandpass', 1.2, 0, { swell: 0.35 });
+        n(0.055, 0.22, 2100, 950, 'bandpass', 1.5, 0.045);
+        o('triangle', 320, 110, 0.075, 0.16, 0, { lp: 900 });
+        this._ring(1280, 0.20, 0.08, 0.035, 'sfx', [1, 1.85, 2.75]);
+        return true;
+      case 'blade_clash': case 'kunai_ring': // Crisp steel parry clang
+        o('sine', 165, 72, 0.10, 0.42, 0, { drive: 1.6 });
+        n(0.032, 0.36, 2600, 1150, 'bandpass', 1.1, 0);
+        this._ring(1160, 0.42, 0.12, 0, 'sfx', [1, 2.15, 3.25]);
+        this._ring(1540, 0.34, 0.07, 0.02, 'sfx', [1, 1.9, 2.9]);
+        this._crackles(4, 0.08, 0.12, 2800);
+        return true;
+      case 'guard': // Solid martial block (warm low-mid thud + dull steel/wood clack)
+        o('sine', 180, 76, 0.11, 0.55, 0, { drive: 1.6 });
+        n(0.042, 0.32, 1650, 680, 'bandpass', 1.2);
+        this._ring(960, 0.16, 0.08, 0.004, 'sfx', [1, 1.9, 2.8]);
+        n(0.09, 0.22, 620, 210, 'lowpass');
+        return true;
+      case 'guard_break': // Heavy shield shatter (deep bass crack + warm crystalline burst)
+        o('sine', 108, 28, 0.40, 0.88, 0, { drive: 2.6 });
+        n(0.06, 0.46, 2400, 820, 'bandpass', 0.9);
+        n(0.32, 0.28, 1750, 480, 'bandpass', 1.2, 0.02);
+        for (let i = 0; i < 8; i++) { const f = 1200 + ((i * 293) % 1900); o('sine', f, f * 0.94, 0.10 + (i % 3) * 0.05, 0.06, i * 0.024, { a: 0.001 }); }
+        n(0.42, 0.24, 220, 60, 'lowpass', 0.8, 0.04);
+        return true;
+      case 'dash': // Shunshin body-flicker zip
+        n(0.14, 0.26, 380, 2100, 'bandpass', 1.4, 0, { swell: 0.35 });
+        o('sine', 240, 780, 0.09, 0.11, 0, { a: 0.01 });
+        n(0.04, 0.16, 1500, 620, 'bandpass', 1.0, 0);
+        return true;
+      case 'jump': // Agile ninja air kick-off
+        o('triangle', 210, 460, 0.09, 0.16);
+        n(0.065, 0.14, 720, 1700, 'bandpass', 1.3, 0, { swell: 0.45 });
+        o('sine', 120, 68, 0.075, 0.20);
+        return true;
+      case 'land': // Grounded footstep thud
+        o('sine', 105, 42, 0.12, 0.56, 0, { drive: 1.5 });
+        n(0.08, 0.26, 520, 160, 'lowpass', 0.8);
+        n(0.04, 0.12, 1400, 650, 'bandpass', 1.0);
+        return true;
+      case 'fastfall': // Fast downward air drop
+        o('triangle', 820, 150, 0.20, 0.12, 0, { lp: 1500, lpEnd: 280 });
+        n(0.20, 0.22, 2200, 520, 'bandpass', 1.1, 0, { swell: 0.3 });
+        o('sine', 520, 110, 0.18, 0.12);
+        return true;
+      case 'super_flash': case 'super': // Dramatic Storm-style ultimate flash (warm power chord + taiko drop)
+        this.duck(1.3, 0.42);
+        o('triangle', 150, 960, 0.42, 0.16, 0, { lp: 700, lpEnd: 2800, bus: 'top', swell: 0.85 });
+        o('sine', 330, 1100, 0.42, 0.12, 0, { bus: 'top', swell: 0.85 });
+        n(0.38, 0.20, 620, 2800, 'bandpass', 1.6, 0, { bus: 'top', swell: 0.9 });
+        o('sine', 96, 26, 0.58, 0.88, 0.40, { bus: 'top', drive: 2.5 });
+        n(0.07, 0.45, 2200, 680, 'bandpass', 0.9, 0.40, { bus: 'top' });
+        this._ring(660, 0.72, 0.11, 0.40, 'top', [1, 1.5, 2.0, 3.0]);
+        [440, 659.3, 880].forEach((f, i) => o('triangle', f, f, 0.62, 0.06, 0.42 + i * 0.035, { bus: 'top' }));
+        return true;
+      case 'explode': // Deep punchy detonation
+        o('sine', 94, 24, 0.52, 0.90, 0, { drive: 3.0 });
+        n(0.055, 0.52, 2100, 560, 'bandpass', 0.8);
+        n(0.48, 0.48, 1700, 110, 'lowpass', 0.8, 0.01);
+        this._crackles(8, 0.42, 0.16, 1800, 0.08);
+        n(0.68, 0.22, 180, 50, 'lowpass', 0.7, 0.06);
+        return true;
+      case 'explode_big': // Massive cinematic detonation
         this.duck(0.8, 0.5);
-        o('sine', 70, 18, 1.1, 1.0, 0, { drive: 6, bus: 'top' }); n(0.08, 0.8, 4500, 600, 'bandpass', 0.8, 0, { bus: 'top' }); n(1.0, 0.6, 2500, 70, 'lowpass', 0.8, 0.01, { bus: 'top' });
-        o('sawtooth', 180, 30, 0.7, 0.25, 0, { lp: 800, lpEnd: 90, drive: 5, bus: 'top' }); this._crackles(20, 1.0, 0.2, 2200, 0.15); n(1.4, 0.2, 140, 40, 'lowpass', 0.7, 0.1); return true;
-      case 'ko':
-        this.duck(1.6, 0.4);
-        o('sine', 100, 22, 0.8, 1.0, 0, { drive: 5, bus: 'top' }); n(0.3, 0.6, 4000, 300, 'lowpass', 0.8, 0, { bus: 'top' });
-        o('sawtooth', 500, 60, 1.0, 0.14, 0.05, { lp: 1800, lpEnd: 120, bus: 'top' }); this._ring(330, 1.6, 0.14, 0.12, 'top', [1, 2.01, 2.99, 4.2]); return true;
-      case 'awaken':
-        this.duck(1.6, 0.4);
-        o('sawtooth', 90, 540, 1.1, 0.16, 0, { lp: 500, lpEnd: 5000, bus: 'top', swell: 0.85 }); n(1.0, 0.3, 300, 6000, 'bandpass', 1.5, 0, { bus: 'top', swell: 0.9 });
-        o('sine', 70, 20, 0.7, 0.95, 1.0, { bus: 'top', drive: 4 }); this._ring(660, 1.2, 0.15, 1.0, 'top'); [0, 1, 2, 3].forEach(i => o('triangle', 220 * Math.pow(1.5, i % 2) * (1 + (i >> 1)), 0, 0.9, 0.06, 1.0 + i * 0.05, { bus: 'top' })); return true;
-      case 'select':
-        o('triangle', 700, 1050, 0.05, 0.12); o('sine', 1400, 1600, 0.04, 0.06, 0.012); return true;
+        o('sine', 76, 20, 0.85, 0.92, 0, { drive: 3.5, bus: 'top' });
+        n(0.07, 0.58, 2000, 480, 'bandpass', 0.8, 0, { bus: 'top' });
+        n(0.82, 0.52, 1600, 70, 'lowpass', 0.8, 0.01, { bus: 'top' });
+        o('triangle', 165, 32, 0.58, 0.24, 0, { lp: 620, lpEnd: 90, drive: 2.5, bus: 'top' });
+        this._crackles(14, 0.78, 0.16, 1750, 0.12);
+        n(1.1, 0.22, 140, 40, 'lowpass', 0.7, 0.08);
+        return true;
+      case 'ko': // Dramatic K.O. taiko + low gong
+        this.duck(1.4, 0.42);
+        o('sine', 105, 24, 0.72, 0.92, 0, { drive: 3.0, bus: 'top' });
+        n(0.28, 0.48, 1800, 220, 'lowpass', 0.8, 0, { bus: 'top' });
+        o('triangle', 360, 62, 0.85, 0.14, 0.04, { lp: 1200, lpEnd: 120, bus: 'top' });
+        this._ring(293.7, 1.25, 0.11, 0.10, 'top', [1, 1.5, 2.01, 3.0]);
+        return true;
+      case 'awaken': // Heroic awakening surge
+        this.duck(1.4, 0.44);
+        o('triangle', 98, 440, 0.85, 0.16, 0, { lp: 550, lpEnd: 2400, bus: 'top', swell: 0.85 });
+        n(0.80, 0.24, 320, 2400, 'bandpass', 1.3, 0, { bus: 'top', swell: 0.88 });
+        o('sine', 82, 24, 0.60, 0.88, 0.78, { bus: 'top', drive: 2.5 });
+        this._ring(587.3, 0.90, 0.10, 0.78, 'top', [1, 1.5, 2.0, 2.5]);
+        [293.7, 440, 587.3].forEach((f, i) => o('triangle', f, f, 0.75, 0.06, 0.80 + i * 0.045, { bus: 'top' }));
+        return true;
+      case 'select': // Clean UI confirm chime
+        o('triangle', 660, 990, 0.048, 0.12);
+        o('sine', 1320, 1480, 0.036, 0.055, 0.012);
+        return true;
     }
     const m = /^(charge|release)_(\w+)$/.exec(id);
     if (m) { this._element(m[2], m[1]); return true; }
@@ -859,203 +1081,259 @@ class SoundEngine extends SoundEngineLegacy {
     const C = ph === 'charge';
     switch (el) {
       case 'fire':
-        if (C) { n(0.7, 0.4, 250, 1100, 'lowpass', 1.2, 0, { swell: 0.85 }); o('sawtooth', 70, 130, 0.7, 0.1, 0, { lp: 300, swell: 0.8 }); this._crackles(18, 0.65, 0.16, 3000); }
-        else { o('sine', 150, 38, 0.45, 0.8, 0, { drive: 3 }); n(0.5, 0.55, 1800, 220, 'lowpass', 0.9, 0, { a: 0.02 }); n(0.25, 0.3, 4000, 800, 'bandpass', 1, 0); this._crackles(14, 0.5, 0.18, 2800, 0.05); }
+        if (C) { n(0.62, 0.36, 240, 950, 'lowpass', 1.1, 0, { swell: 0.85 }); o('triangle', 74, 130, 0.62, 0.14, 0, { lp: 320, swell: 0.8 }); this._crackles(12, 0.58, 0.13, 2100); }
+        else { o('sine', 148, 38, 0.40, 0.76, 0, { drive: 2.2 }); n(0.45, 0.48, 1400, 200, 'lowpass', 0.9, 0, { a: 0.018 }); n(0.22, 0.24, 2200, 680, 'bandpass', 1.0, 0); this._crackles(10, 0.42, 0.14, 2100, 0.04); }
         break;
       case 'water':
-        if (C) { n(0.7, 0.25, 600, 1800, 'bandpass', 3, 0, { swell: 0.8 }); for (let i = 0; i < 9; i++) { const f = 300 + Math.random() * 500; o('sine', f, f * 2.2, 0.07, 0.12, i * 0.07 + Math.random() * 0.03); } }
-        else { n(0.45, 0.5, 5000, 700, 'highpass', 0.8, 0, { a: 0.01 }); n(0.5, 0.4, 1500, 300, 'bandpass', 1.2); o('sine', 130, 45, 0.35, 0.7, 0, { drive: 2 }); for (let i = 0; i < 7; i++) { const f = 500 + Math.random() * 900; o('sine', f, f * 1.8, 0.06, 0.1, 0.05 + i * 0.05); } }
+        if (C) { n(0.62, 0.24, 480, 1450, 'bandpass', 2.2, 0, { swell: 0.8 }); for (let i = 0; i < 8; i++) { const f = 280 + ((i * 73) % 380); o('sine', f, f * 1.9, 0.065, 0.10, i * 0.065); } }
+        else { n(0.42, 0.40, 2200, 560, 'bandpass', 0.9, 0, { a: 0.01 }); n(0.45, 0.36, 1150, 260, 'lowpass', 1.0); o('sine', 130, 44, 0.34, 0.68, 0, { drive: 1.8 }); for (let i = 0; i < 6; i++) { const f = 420 + ((i * 113) % 620); o('sine', f, f * 1.65, 0.055, 0.08, 0.04 + i * 0.05); } }
         break;
       case 'wind':
-        if (C) { n(0.75, 0.35, 400, 2600, 'bandpass', 4, 0, { swell: 0.85 }); o('sine', 700, 1500, 0.75, 0.07, 0, { swell: 0.8, fm: [2.01, 0.04] }); }
-        else { n(0.35, 0.55, 7000, 600, 'bandpass', 1.6, 0, { a: 0.005 }); n(0.3, 0.3, 3000, 8000, 'highpass', 0.8, 0.02, { swell: 0.3 }); o('sine', 1800, 300, 0.25, 0.1); o('sine', 90, 40, 0.2, 0.4); }
+        if (C) { n(0.65, 0.30, 360, 1850, 'bandpass', 2.6, 0, { swell: 0.85 }); o('sine', 520, 1120, 0.65, 0.07, 0, { swell: 0.8, fm: [2.01, 0.03] }); }
+        else { n(0.32, 0.44, 2600, 520, 'bandpass', 1.3, 0, { a: 0.005 }); n(0.26, 0.22, 1600, 2800, 'bandpass', 1.2, 0.02, { swell: 0.3 }); o('sine', 1200, 260, 0.22, 0.09); o('sine', 96, 40, 0.20, 0.42); }
         break;
       case 'lightning':
-        if (C) { o('sawtooth', 55, 55, 0.7, 0.12, 0, { lp: 600, swell: 0.7, fm: [8, 0.5] }); o('square', 120, 240, 0.7, 0.05, 0, { lp: 1200, swell: 0.8 }); for (let i = 0; i < 20; i++) { const tt = Math.pow(i / 20, 0.6) * 0.65; n(0.014, 0.2 + i * 0.01, 5000 + Math.random() * 4000, 0, 'highpass', 1, tt, { a: 0.0008 }); } }
-        else { o('sawtooth', 3200, 120, 0.16, 0.35, 0, { drive: 6, lp: 6000 }); n(0.18, 0.6, 3000, 8000, 'highpass', 0.8, 0, { a: 0.001 }); this._crackles(12, 0.3, 0.3, 6000, 0.03); o('sine', 100, 30, 0.7, 0.8, 0.06, { drive: 3 }); n(0.8, 0.3, 300, 60, 'lowpass', 0.7, 0.08); }
+        if (C) { o('triangle', 64, 68, 0.62, 0.14, 0, { lp: 520, swell: 0.7, fm: [6, 0.35] }); o('sine', 130, 240, 0.62, 0.06, 0, { swell: 0.8 }); for (let i = 0; i < 14; i++) { const tt = Math.pow(i / 14, 0.65) * 0.58; n(0.014, 0.16 + i * 0.008, 2200 + ((i * 317) % 1400), 0, 'bandpass', 1.8, tt, { a: 0.001 }); } }
+        else { o('triangle', 1800, 110, 0.15, 0.26, 0, { drive: 2.5, lp: 2800 }); n(0.16, 0.42, 2400, 1100, 'bandpass', 1.0, 0, { a: 0.001 }); this._crackles(10, 0.26, 0.20, 2600, 0.03); o('sine', 105, 30, 0.56, 0.78, 0.05, { drive: 2.4 }); n(0.62, 0.28, 280, 60, 'lowpass', 0.7, 0.06); }
         break;
       case 'earth':
-        if (C) { n(0.8, 0.5, 140, 90, 'lowpass', 1, 0, { swell: 0.85 }); o('sawtooth', 42, 55, 0.8, 0.2, 0, { lp: 200, swell: 0.8, fm: [0.5, 0.3] }); for (let i = 0; i < 6; i++) o('triangle', 130 + Math.random() * 120, 60, 0.05, 0.14, 0.1 + i * 0.11 + Math.random() * 0.05); }
-        else { o('sine', 80, 28, 0.55, 1.0, 0, { drive: 4 }); n(0.3, 0.55, 900, 120, 'bandpass', 0.9, 0); for (let i = 0; i < 8; i++) { o('triangle', 140 + Math.random() * 200, 50, 0.08, 0.2, 0.03 + Math.random() * 0.3); n(0.04, 0.2, 700 + Math.random() * 900, 0, 'bandpass', 2, 0.03 + Math.random() * 0.3); } n(0.7, 0.25, 250, 60, 'lowpass', 0.8, 0.04); }
+        if (C) { n(0.70, 0.44, 150, 90, 'lowpass', 1, 0, { swell: 0.85 }); o('triangle', 48, 60, 0.70, 0.22, 0, { lp: 200, swell: 0.8, fm: [0.5, 0.25] }); for (let i = 0; i < 6; i++) o('triangle', 120 + (i * 23) % 100, 58, 0.05, 0.14, 0.08 + i * 0.095); }
+        else { o('sine', 86, 28, 0.50, 0.88, 0, { drive: 2.6 }); n(0.28, 0.46, 820, 120, 'bandpass', 0.9, 0); for (let i = 0; i < 7; i++) { o('triangle', 130 + (i * 37) % 160, 50, 0.075, 0.18, 0.03 + i * 0.04); n(0.04, 0.18, 650 + (i * 131) % 700, 0, 'bandpass', 1.8, 0.03 + i * 0.04); } n(0.60, 0.24, 240, 60, 'lowpass', 0.8, 0.04); }
         break;
       case 'ice':
-        if (C) { n(0.7, 0.18, 5000, 9000, 'highpass', 1, 0, { swell: 0.8 }); for (let i = 0; i < 10; i++) o('sine', 2500 + Math.random() * 4500, 0, 0.18, 0.07, i * 0.065, { a: 0.001 }); o('sine', 900, 1300, 0.7, 0.05, 0, { swell: 0.8 }); }
-        else { n(0.05, 0.55, 7000, 3000, 'highpass', 0.8); this._ring(2400, 0.5, 0.14, 0, 'sfx', [1, 1.5, 2.2, 3.1]); for (let i = 0; i < 10; i++) o('sine', 3000 + Math.random() * 5000, 0, 0.1, 0.1, Math.random() * 0.2); o('sine', 110, 40, 0.2, 0.5, 0, { drive: 2 }); }
+        if (C) { n(0.62, 0.16, 2200, 3400, 'bandpass', 1.4, 0, { swell: 0.8 }); for (let i = 0; i < 8; i++) o('sine', 1400 + ((i * 277) % 1800), 0, 0.15, 0.055, i * 0.065, { a: 0.001 }); o('sine', 780, 1120, 0.62, 0.05, 0, { swell: 0.8 }); }
+        else { n(0.05, 0.36, 2600, 1200, 'bandpass', 1.0); this._ring(1560, 0.38, 0.10, 0, 'sfx', [1, 1.5, 2.1, 2.7]); for (let i = 0; i < 7; i++) o('sine', 1600 + ((i * 353) % 1800), 0, 0.09, 0.065, i * 0.028); o('sine', 115, 42, 0.20, 0.50, 0, { drive: 1.6 }); }
         break;
       case 'sand':
-        if (C) { n(0.8, 0.4, 2500, 1200, 'bandpass', 0.7, 0, { swell: 0.8 }); n(0.8, 0.25, 6000, 4000, 'highpass', 0.6, 0, { swell: 0.7 }); }
-        else { n(0.55, 0.55, 3000, 500, 'bandpass', 0.6, 0, { a: 0.02 }); n(0.5, 0.3, 7000, 2000, 'highpass', 0.6); o('sine', 95, 40, 0.3, 0.5, 0, { drive: 2 }); }
+        if (C) { n(0.68, 0.36, 1650, 820, 'bandpass', 0.8, 0, { swell: 0.8 }); n(0.68, 0.18, 2600, 1500, 'bandpass', 0.8, 0, { swell: 0.7 }); }
+        else { n(0.48, 0.46, 1900, 440, 'bandpass', 0.7, 0, { a: 0.018 }); n(0.42, 0.22, 2800, 1100, 'bandpass', 0.8); o('sine', 98, 40, 0.28, 0.50, 0, { drive: 1.6 }); }
         break;
       case 'lava':
-        if (C) { n(0.8, 0.45, 120, 300, 'lowpass', 1.5, 0, { swell: 0.85 }); for (let i = 0; i < 6; i++) { const f = 90 + Math.random() * 80; o('sine', f, f * 2.4, 0.12, 0.2, 0.05 + i * 0.12); } this._crackles(10, 0.7, 0.12, 2200); }
-        else { o('sine', 90, 25, 0.6, 0.95, 0, { drive: 4 }); n(0.6, 0.5, 1400, 120, 'lowpass', 1.2); this._crackles(14, 0.6, 0.18, 2000, 0.05); for (let i = 0; i < 4; i++) o('sine', 110, 260, 0.14, 0.2, 0.1 + i * 0.12); }
+        if (C) { n(0.68, 0.42, 130, 290, 'lowpass', 1.4, 0, { swell: 0.85 }); for (let i = 0; i < 6; i++) { const f = 90 + (i * 19) % 75; o('sine', f, f * 2.2, 0.11, 0.18, 0.05 + i * 0.10); } this._crackles(8, 0.60, 0.11, 1800); }
+        else { o('sine', 92, 26, 0.54, 0.86, 0, { drive: 2.6 }); n(0.54, 0.46, 1250, 120, 'lowpass', 1.1); this._crackles(10, 0.50, 0.15, 1750, 0.05); for (let i = 0; i < 4; i++) o('sine', 110, 240, 0.13, 0.18, 0.09 + i * 0.10); }
         break;
       case 'ink':
-        if (C) { for (let i = 0; i < 12; i++) n(0.05, 0.18, 2500 + Math.random() * 2500, 1200, 'bandpass', 4, i * 0.055 + Math.random() * 0.02, { a: 0.01 }); n(0.7, 0.15, 400, 900, 'bandpass', 2, 0, { swell: 0.7 }); }
-        else { n(0.2, 0.4, 3000, 600, 'bandpass', 2, 0, { a: 0.004 }); o('sine', 300, 90, 0.18, 0.4, 0, { drive: 2 }); for (let i = 0; i < 5; i++) o('sine', 400 + Math.random() * 300, 150, 0.06, 0.12, 0.05 + i * 0.05); n(0.3, 0.2, 5000, 2000, 'highpass', 1, 0.05); }
+        if (C) { for (let i = 0; i < 10; i++) n(0.048, 0.16, 1600 + ((i * 211) % 1200), 900, 'bandpass', 2.4, i * 0.055, { a: 0.01 }); n(0.60, 0.15, 400, 880, 'bandpass', 1.8, 0, { swell: 0.7 }); }
+        else { n(0.18, 0.34, 1900, 560, 'bandpass', 1.6, 0, { a: 0.004 }); o('sine', 280, 88, 0.17, 0.40, 0, { drive: 1.6 }); for (let i = 0; i < 5; i++) o('sine', 360 + (i * 67) % 240, 145, 0.055, 0.11, 0.04 + i * 0.045); n(0.24, 0.16, 2400, 1100, 'bandpass', 1.2, 0.04); }
         break;
       case 'chakra': default:
-        if (C) { o('sine', 220, 880, 0.75, 0.15, 0, { swell: 0.85, fm: [2, 1.2] }); o('triangle', 330, 1320, 0.75, 0.07, 0.03, { swell: 0.85 }); n(0.7, 0.18, 800, 4000, 'bandpass', 3, 0, { swell: 0.8 }); }
-        else { o('sine', 140, 40, 0.4, 0.8, 0, { drive: 3 }); o('sine', 880, 440, 0.4, 0.15, 0, { fm: [3, 1.5] }); n(0.3, 0.4, 5000, 900, 'bandpass', 1.4); this._ring(740, 0.5, 0.1, 0); }
+        if (C) { o('sine', 220, 720, 0.65, 0.14, 0, { swell: 0.85, fm: [2, 0.7] }); o('triangle', 330, 1080, 0.65, 0.07, 0.03, { swell: 0.85 }); n(0.60, 0.16, 700, 2400, 'bandpass', 2.0, 0, { swell: 0.8 }); }
+        else { o('sine', 142, 42, 0.36, 0.76, 0, { drive: 2.0 }); o('sine', 660, 330, 0.34, 0.13, 0, { fm: [2, 0.7] }); n(0.26, 0.34, 2400, 720, 'bandpass', 1.3); this._ring(640, 0.40, 0.08, 0, 'sfx', [1, 1.5, 2.0]); }
         break;
     }
   }
 
-  /* ---------------- Voices ---------------- */
+  /* ---------------- Voices & Japanese Jutsu Callouts ---------------- */
   profile(charId) {
     const id = String(charId || 'unknown');
     if (this._profiles[id]) return this._profiles[id];
     const r = _v12rng(_v12hash('v12voice:' + id));
     const aw = (typeof window !== 'undefined' && window.V12_AWAKEN_MAP) ? Object.values(window.V12_AWAKEN_MAP).indexOf(id) >= 0 : false;
     const awakened = aw || V12_AWAKENED_RE.test(id);
-    const base = id.replace(/_kid$/, '');
     const A = {}; for (const k in V12_ARCH) A[k] = V12_ARCH[k].test(id);
-    let f0 = 105 + r() * 40, fs = 0.95 + r() * 0.1, rough = 0.05 + r() * 0.12, breath = 0.1 + r() * 0.15, vib = 0.004 + r() * 0.01, bright = 3000 + r() * 2500, speed = 0.92 + r() * 0.2, sub = 0, aura = 0, nasal = r() * 0.3;
-    if (A.female) { f0 = 205 + r() * 70; fs = 1.12 + r() * 0.12; breath += 0.08; rough *= 0.5; }
-    if (A.kid || /kid$/.test(id)) { f0 = Math.max(f0, 250) + r() * 60; fs = 1.18 + r() * 0.1; speed += 0.12; rough *= 0.4; if (!A.female) f0 = 250 + r() * 70; }
-    if (A.elder) { f0 = 92 + r() * 22; vib = 0.018; rough += 0.22; breath += 0.1; speed -= 0.1; }
-    if (A.rasp) { rough += 0.3; breath += 0.12; }
-    if (A.big) { f0 *= 0.78; fs *= 0.9; sub += 0.4; }
-    if (A.ethereal) { aura = 0.6; vib += 0.006; breath += 0.05; }
-    if (A.puppet) { rough += 0.12; nasal += 0.3; vib = 0.001; }
-    if (A.calm) { speed -= 0.07; rough *= 0.6; }
-    if (A.hot) { speed += 0.1; bright += 800; rough += 0.05; }
-    if (awakened) { f0 *= 0.9; rough += 0.22; sub += 0.35; aura = Math.max(aura, 0.55); speed += 0.04; bright += 600; }
-    const p = { id, f0, fs, rough: Math.min(0.85, rough), breath: Math.min(0.5, breath), vib, vibRate: 4.5 + r() * 2.5, bright, speed: Math.max(0.75, speed), sub: Math.min(0.8, sub), aura, nasal: Math.min(0.6, nasal), awakened, cry: Math.floor(r() * V12_CRIES.length), cry2: Math.floor(r() * V12_CRIES.length), laugh: r() < 0.5, hurtVowel: ['a', 'o', 'A', 'e'][Math.floor(r() * 4)], archetype: Object.keys(A).filter(k => A[k]).join('+') || 'neutral' };
+
+    // SpeechSynthesis pitch (0.78–1.32) & rate (1.12–1.25) tuned to character gender/age/persona
+    let f0 = 115 + r() * 35;
+    let pitch = 0.96 + r() * 0.10; // default young/adult male
+    let rate = 1.15 + r() * 0.06;
+    if (A.female) { f0 = 215 + r() * 55; pitch = 1.18 + r() * 0.10; rate = 1.16 + r() * 0.06; }
+    if (A.kid || /kid$/.test(id)) { f0 = Math.max(f0, 245) + r() * 50; pitch = A.female ? (1.24 + r() * 0.08) : (1.20 + r() * 0.10); rate = 1.19 + r() * 0.06; }
+    if (A.elder) { f0 = 96 + r() * 20; pitch = 0.80 + r() * 0.06; rate = 1.12 + r() * 0.03; }
+    if (A.big) { f0 *= 0.82; pitch = Math.min(pitch, 0.86) - r() * 0.06; rate = 1.12 + r() * 0.05; }
+    if (A.calm) { rate = Math.max(1.12, rate - 0.04); }
+    if (A.hot) { rate = Math.min(1.25, rate + 0.05); }
+    if (awakened) { pitch = Math.max(0.78, pitch - 0.04); rate = Math.min(1.25, rate + 0.02); }
+    pitch = Math.max(0.78, Math.min(1.32, +pitch.toFixed(2)));
+    rate = Math.max(1.12, Math.min(1.25, +rate.toFixed(2)));
+
+    const callouts = V12_CALLOUTS[id] || V12_CALLOUTS[id.replace(/_kid$/, '')] || {
+      sp: ['奥義・発動！', '忍法・極！'],
+      sk: ['忍術！', 'くらえ！'],
+      aw: '覚醒だ！',
+      v: ['勝負ありだ！', '俺の勝ちだ！']
+    };
+    const p = {
+      id, f0, fs: +(pitch).toFixed(2), pitch, rate, awakened, callouts,
+      archetype: Object.keys(A).filter(k => A[k]).join('+') || 'neutral'
+    };
     return (this._profiles[id] = p);
   }
 
-  _cons(p, c, vg, t, f2, bus) {
-    // consonant onset noise burst
-    if (!c) return;
-    const spec = { h: [f2, 0.05, 'bandpass', 1.2, 0.02], s: [6500, 0.07, 'highpass', 0.8, 0.03], t: [3200, 0.03, 'bandpass', 1.4, 0.004], k: [1800, 0.035, 'bandpass', 1.4, 0.004], d: [900, 0.03, 'lowpass', 1, 0.004], r: [1500, 0.03, 'bandpass', 2, 0.005], y: null, g: [500, 0.04, 'lowpass', 1, 0.004] }[c];
-    if (!spec) return;
-    this._n(spec[1], c === 'h' || c === 's' ? 0.22 : 0.32, spec[0], 0, spec[2], spec[3], t - this.ctx.currentTime - 0.005, { a: spec[4], bus });
+  /** Return the exact Japanese callout string for (charId, kind, moveHint). */
+  getCallout(charId, kind = 'super', moveHint = '') {
+    const p = this.profile(charId);
+    const c = p.callouts;
+    if (moveHint && /[\u3040-\u30ff\u4e00-\u9faf]/.test(String(moveHint))) return String(moveHint);
+    const key = p.id + ':' + kind;
+    const idx = this._calloutIdx[key] || 0;
+    this._calloutIdx[key] = idx + 1;
+    if (kind === 'victory') return c.v[idx % c.v.length];
+    if (kind === 'awaken') return c.aw || c.sp[0];
+    if (kind === 'spec') {
+      if (moveHint === 'upSpec' || moveHint === 'airSpec') return c.sk[1 % c.sk.length];
+      return c.sk[idx % c.sk.length];
+    }
+    if (kind === 'super') {
+      if (moveHint === 'upSuper') return c.sp[1 % c.sp.length];
+      if (moveHint === 'downSuper') return c.sp[2 % c.sp.length];
+      return c.sp[idx % c.sp.length];
+    }
+    return '';
   }
 
-  /** one syllable of glottal source -> 3 formant resonators */
-  _syl(p, vg, cons, vow, t0, dur, fa, fb, vol, x = {}) {
-    const ctx = this.ctx, t = t0;
-    const F = (V12_VOWELS[vow] || V12_VOWELS.a).map(f => f * p.fs);
-    const rough = Math.min(0.9, p.rough + (x.rough || 0));
-    const out = ctx.createGain();
-    const atk = cons === 'h' ? 0.02 : 0.007;
-    out.gain.setValueAtTime(0.0001, t); out.gain.linearRampToValueAtTime(vol, t + atk);
-    out.gain.setValueAtTime(vol * 0.9, t + dur * 0.7); out.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    // source: two detuned saws + optional aura (chorus) and sub
-    const srcMix = ctx.createGain(); srcMix.gain.value = 0.5;
-    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = p.vibRate; lg.gain.value = fa * (p.vib + (x.vib || 0)); lfo.connect(lg);
-    const oscs = [];
-    const mkOsc = (type, det, g) => { const o = ctx.createOscillator(); o.type = type; o.detune.value = det; o.frequency.setValueAtTime(fa, t); o.frequency.linearRampToValueAtTime(fb, t + dur * 0.92); lg.connect(o.frequency); const og = ctx.createGain(); og.gain.value = g; o.connect(og); og.connect(srcMix); oscs.push(o); };
-    mkOsc('sawtooth', 0, 1); mkOsc('square', 6 + rough * 25, 0.45);
-    if (p.aura > 0) { mkOsc('sawtooth', 18, 0.5 * p.aura); mkOsc('sawtooth', -18, 0.5 * p.aura); }
-    if (p.sub > 0) { const so = ctx.createOscillator(); so.type = 'sine'; so.frequency.setValueAtTime(fa / 2, t); so.frequency.linearRampToValueAtTime(fb / 2, t + dur * 0.92); const sg = ctx.createGain(); sg.gain.value = p.sub * 0.9; so.connect(sg); sg.connect(out); oscs.push(so); }
-    // roughness: amplitude modulation / growl
-    const am = ctx.createGain(); am.gain.value = 1 - rough * 0.5;
-    const alfo = ctx.createOscillator(), ag = ctx.createGain(); alfo.frequency.value = 38 + (p.id.length % 5) * 7 + rough * 20; ag.gain.value = rough * 0.5; alfo.connect(ag); ag.connect(am.gain);
-    srcMix.connect(am);
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, p.bright * (x.bright || 1)); am.connect(lp);
-    // formants (glide in from 'i' for y-onset)
-    const from = cons === 'y' ? V12_VOWELS.i.map(f => f * p.fs) : F;
-    const gains = [1, 0.75 + p.nasal * 0.3, 0.4];
-    const fsum = ctx.createGain(); fsum.gain.value = 0.9;
-    for (let i = 0; i < 3; i++) {
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = [6, 9, 12][i];
-      bp.frequency.setValueAtTime(from[i], t); bp.frequency.linearRampToValueAtTime(F[i], t + Math.min(0.05, dur * 0.4));
-      const g = ctx.createGain(); g.gain.value = gains[i] * (i === 0 ? 1.4 : 1.1);
-      lp.connect(bp); bp.connect(g); g.connect(fsum);
+  _isOffline() {
+    return typeof OfflineAudioContext !== 'undefined' && this.ctx instanceof OfflineAudioContext;
+  }
+
+  _speak(text, p, kind) {
+    if (!text || this.muted || !this.sfxOn || !this.voiceEnabled) return false;
+    if (this._isOffline()) return false;
+    if (typeof window === 'undefined' || !window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return false;
+    const now = this.ctx ? this.ctx.currentTime : (Date.now() * 0.001);
+    if (kind === 'spec') {
+      // Prevent spamming or cutting off a dramatic super/victory callout
+      if (now - this._lastSuperSpeak < 1.1) return false;
+      if (now - this._lastSpecSpeak < 0.9) return false;
+      this._lastSpecSpeak = now;
+    } else {
+      this._lastSuperSpeak = now;
     }
-    fsum.connect(out);
-    // breath
-    if (p.breath > 0 && this.noiseBuf) {
-      const ns = ctx.createBufferSource(); ns.buffer = this.noiseBuf; const nb = ctx.createBiquadFilter(); nb.type = 'bandpass'; nb.frequency.value = F[1]; nb.Q.value = 1.5;
-      const ng = ctx.createGain(); ng.gain.value = p.breath * 0.5 * (x.breath || 1); ns.connect(nb); nb.connect(ng); ng.connect(out); ns.start(t, Math.random() * 0.5); ns.stop(t + dur + 0.04);
+    try {
+      window.speechSynthesis.cancel();
+      const u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      if (this._jpVoice) u.voice = this._jpVoice;
+      u.pitch = p.pitch;
+      u.rate = kind === 'victory' ? Math.max(1.06, +(p.rate - 0.06).toFixed(2)) : p.rate;
+      u.volume = Math.max(0.05, Math.min(0.85, 0.85 * this.vol.master * this.vol.voice));
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) {
+      return false;
     }
-    let node = out;
-    if (rough > 0.3) { const w = ctx.createWaveShaper(); w.curve = this._shaper(2 + rough * 6); out.connect(w); node = w; }
-    node.connect(vg);
-    lfo.start(t); alfo.start(t); lfo.stop(t + dur + 0.05); alfo.stop(t + dur + 0.05);
-    oscs.forEach(o => { o.start(t); o.stop(t + dur + 0.05); });
-    this._cons(p, cons, vg, t, F[1], x.bus);
   }
 
   /**
-   * Original synthesized per-character voice. kind: attack|super|hurt|victory|guardbreak
+   * Character voice & Japanese jutsu callouts.
+   * kind: 'attack' | 'spec' | 'super' | 'awaken' | 'hurt' | 'victory' | 'guardbreak'
+   * - 'super' / 'victory' / 'awaken' / 'spec': Japanese callout via Web Speech API (ja-JP) + warm musical/chakra accent.
+   * - 'attack' / 'hurt' / 'guardbreak': short, crisp, warm percussion/breath impact cues (zero robotic formant buzzes!).
    * Returns duration in seconds (0 when muted/throttled).
    */
-  voice(charId, kind = 'attack', opts = {}) {
-    if (!this.sfxOn) return 0;
+  voice(charId, kind = 'attack', moveHint = '') {
+    if (this.muted || !this.sfxOn) return 0;
     if (!this.ensure() || !this.ctx) return 0;
     const ctx = this.ctx, now = ctx.currentTime, p = this.profile(charId);
-    const key = p.id + kind;
-    if (now - (this._lastVoice[key] || -1) < 0.09 && kind !== 'super') return 0;
+    const key = p.id + ':' + kind;
+    const cd = (kind === 'super' || kind === 'victory' || kind === 'awaken') ? 0.06 : 0.10;
+    if (now - (this._lastVoice[key] || -1) < cd) return 0;
     this._lastVoice[key] = now;
-    const isSuper = kind === 'super';
+
+    const isSuper = kind === 'super' || kind === 'awaken';
     const bus = isSuper ? 'top' : 'voice';
-    // voice cap: max 3 live non-super voices; fade out the oldest
-    this._voiceLive = this._voiceLive.filter(v => v.end > now);
-    const nonSuper = this._voiceLive.filter(v => !v.top);
-    if (!isSuper && nonSuper.length >= 3) { const v = nonSuper[0]; try { v.g.gain.cancelScheduledValues(now); v.g.gain.setTargetAtTime(0.0001, now, 0.01); v.end = now; } catch (e) {} }
-    if (isSuper) this._voiceLive.forEach(v => { try { v.g.gain.setTargetAtTime(0.0001, now, 0.02); v.end = now; } catch (e) {} });
-    const vg = ctx.createGain(); vg.gain.value = 1; vg.connect(this._dest(bus));
-    const t0 = now + 0.005, j = 1 + (Math.random() - 0.5) * 0.08, F0 = p.f0 * j * (opts.pitch || 1), S = p.speed;
-    let total = 0;
-    const sylls = (list, vol, extra = {}) => { let t = t0; list.forEach(s => { const d = s[2] / S; this._syl(p, vg, s[0], s[1], t, d, F0 * s[3], F0 * s[4], vol * (s[5] || 1), Object.assign({ bus }, extra)); t += d * 0.92; }); total = Math.max(total, t - t0); return t; };
+    const o = (...a) => this._o(...a), n = (...a) => this._n(...a);
+    // Character-tinted warm pitch center (keeps every fighter subtly distinct without buzzing)
+    const bodyF = Math.max(95, Math.min(240, p.f0 * 0.85));
+    const breathF = Math.max(620, Math.min(1350, 620 + p.pitch * 480));
+
     if (kind === 'attack') {
-      sylls(V12_CRIES[p.cry], 0.5, { bright: 1.15 });
-    } else if (kind === 'super') {
-      this.duck(2.2, 0.35);
-      const pre = ctx.createBufferSource(); pre.buffer = this.noiseBuf; const pf = ctx.createBiquadFilter(); pf.type = 'bandpass'; pf.frequency.setValueAtTime(900, t0); pf.frequency.linearRampToValueAtTime(2600, t0 + 0.18); pf.Q.value = 1.2;
-      const pg = ctx.createGain(); pg.gain.setValueAtTime(0.0001, t0); pg.gain.linearRampToValueAtTime(0.12 + p.breath * 0.2, t0 + 0.15); pg.gain.linearRampToValueAtTime(0.0005, t0 + 0.2); pre.connect(pf); pf.connect(pg); pg.connect(vg); pre.start(t0); pre.stop(t0 + 0.22);
-      const a = V12_CRIES[p.cry], b = V12_CRIES[p.cry2];
-      let t = sylls(a.map(s => [s[0], s[1], s[2] * 1.3, s[3] * 0.95, s[4] * 1.05]), 0.55, { bright: 1.2, rough: 0.1 });
-      // second chant phrase, slightly higher, then a long held shout with vibrato
-      const shift = t - t0 + 0.08; let tt = t0 + shift;
-      b.forEach(s => { const d = s[2] * 1.4 / S; this._syl(p, vg, s[0], s[1], tt, d, F0 * s[3] * 1.12, F0 * s[4] * 1.18, 0.6, { bus, bright: 1.25, rough: 0.12 }); tt += d * 0.92; });
-      const held = 0.55 / S; const v = b[b.length - 1][1];
-      this._syl(p, vg, '', v === 'A' ? 'a' : v, tt, held, F0 * 1.3, F0 * 1.55, 0.7, { bus, bright: 1.3, rough: 0.18, vib: 0.02 });
-      this._syl(p, vg, '', v === 'A' ? 'a' : v, tt + held * 0.55, held * 0.6, F0 * 1.55, F0 * 1.0, 0.55, { bus, bright: 1.1, rough: 0.2, vib: 0.03 });
-      total = tt + held * 1.15 - t0;
-      // low aura sweep underneath
-      this._o('sine', F0 * 0.5, F0 * 0.25, total, 0.18, 0, { bus: 'top', swell: 0.5 });
-    } else if (kind === 'hurt') {
-      const v = p.hurtVowel;
-      this._syl(p, vg, 'g', v, t0, 0.2 / S, F0 * 1.35, F0 * 0.75, 0.55, { bus, rough: 0.2, breath: 1.6 });
-      if (Math.random() < 0.5) this._syl(p, vg, '', 'u', t0 + 0.17 / S, 0.16 / S, F0 * 0.8, F0 * 0.6, 0.3, { bus, rough: 0.3, breath: 2 });
-      total = 0.34 / S;
-    } else if (kind === 'victory') {
-      if (p.laugh) {
-        sylls([['h', 'a', .1, 1.0, 1.0], ['h', 'a', .1, 1.1, 1.1], ['h', 'a', .1, 1.2, 1.2], ['h', 'a', .26, 1.35, 1.25]], 0.48, { bright: 1.1, vib: 0.01 });
-      } else {
-        sylls([['y', 'o', .12, 0.95, 1.1], ['s', 'a', .1, 1.15, 1.2], ['', 'A', .34, 1.3, 1.05]], 0.5, { bright: 1.05, vib: 0.012 });
-      }
-    } else if (kind === 'guardbreak') {
-      this._syl(p, vg, '', 'A', t0, 0.1 / S, F0 * 1.2, F0 * 1.75, 0.55, { bus, rough: 0.35, breath: 1.4 });
-      this._syl(p, vg, 'g', 'a', t0 + 0.09 / S, 0.2 / S, F0 * 1.7, F0 * 0.9, 0.55, { bus, rough: 0.4, breath: 1.8 });
-      total = 0.3 / S;
-    } else { vg.disconnect(); return 0; }
-    this._voiceLive.push({ g: vg, end: now + total + 0.15, top: isSuper });
-    return total;
+      // Short, crisp martial-arts kiai-breath + cloth/air snap (zero nasal buzz)
+      n(0.075, 0.24, breathF, breathF * 0.62, 'bandpass', 1.1, 0, { a: 0.008, bus });
+      o('sine', bodyF * 1.15, bodyF * 0.58, 0.06, 0.24, 0, { a: 0.004, bus });
+      return 0.085;
+    }
+
+    if (kind === 'hurt') {
+      // Short warm muffled body-thud + quick air exhale
+      o('sine', bodyF * 0.95, bodyF * 0.48, 0.095, 0.28, 0, { a: 0.004, bus });
+      n(0.085, 0.20, breathF * 0.72, breathF * 0.42, 'bandpass', 1.0, 0.005, { a: 0.01, bus });
+      return 0.10;
+    }
+
+    if (kind === 'guardbreak') {
+      // Sharp stagger breath + low-mid chest thump
+      o('sine', bodyF * 1.05, bodyF * 0.42, 0.14, 0.34, 0, { a: 0.004, bus });
+      n(0.13, 0.26, breathF * 1.1, breathF * 0.45, 'bandpass', 1.1, 0.006, { a: 0.008, bus });
+      return 0.15;
+    }
+
+    if (kind === 'spec') {
+      const line = this.getCallout(charId, 'spec', moveHint);
+      this._speak(line, p, 'spec');
+      // Crisp chakra release breath + warm chime accent
+      n(0.14, 0.22, breathF * 0.9, breathF * 1.45, 'bandpass', 1.3, 0, { a: 0.012, bus });
+      o('sine', bodyF * 1.1, bodyF * 0.72, 0.11, 0.24, 0, { a: 0.005, bus });
+      o('triangle', 520 * p.pitch, 780 * p.pitch, 0.12, 0.09, 0.02, { lp: 2200, bus });
+      return 0.24;
+    }
+
+    if (kind === 'super') {
+      this.duck(1.3, 0.42);
+      const line = this.getCallout(charId, 'super', moveHint);
+      this._speak(line, p, 'super');
+      // Warm dramatic chakra surge + taiko pulse (supports the spoken jutsu callout)
+      o('sine', 120, 42, 0.26, 0.48, 0, { drive: 1.6, bus: 'top' });
+      n(0.24, 0.20, 560, 1850, 'bandpass', 1.3, 0, { swell: 0.6, bus: 'top' });
+      o('triangle', 330 * p.pitch, 495 * p.pitch, 0.28, 0.09, 0.04, { lp: 2000, bus: 'top' });
+      return 0.55;
+    }
+
+    if (kind === 'awaken') {
+      this.duck(1.2, 0.45);
+      const line = this.getCallout(charId, 'awaken', moveHint);
+      this._speak(line, p, 'awaken');
+      // Warm rising harmonic aura cue
+      o('sine', 110, 48, 0.30, 0.44, 0, { drive: 1.5, bus: 'top' });
+      n(0.28, 0.20, 420, 1600, 'bandpass', 1.2, 0, { swell: 0.7, bus: 'top' });
+      o('triangle', 293.7, 440, 0.32, 0.09, 0.04, { lp: 1800, bus: 'top' });
+      return 0.55;
+    }
+
+    if (kind === 'victory') {
+      const line = this.getCallout(charId, 'victory', moveHint);
+      this._speak(line, p, 'victory');
+      // Warm Japanese pentatonic victory flourish (E - G - B)
+      [329.6, 392.0, 493.9].forEach((f, i) => {
+        o('triangle', f, f * 0.996, 0.28, 0.11, i * 0.065, { lp: 1900, bus });
+      });
+      o('sine', 164.8, 164.8, 0.32, 0.18, 0, { bus });
+      return 0.48;
+    }
+
+    return 0;
   }
 }
 
 /* Public facade: SFX_V12 (auto-binds to the engine the game creates, or lazily creates one). */
 var SFX_V12 = {
   _engine: null,
+  _voiceEnabled: true,
+  _muted: false,
   engine() { if (!this._engine) new SoundEngine(); return this._engine; },
-  attach(e) { this._engine = e; return this; },
+  attach(e) {
+    this._engine = e;
+    if (e) {
+      if (typeof e.setVoiceEnabled === 'function') e.setVoiceEnabled(this._voiceEnabled);
+      if (typeof e.setMuted === 'function' && this._muted) e.setMuted(this._muted);
+    }
+    return this;
+  },
+  get voiceEnabled() { return this._engine ? this._engine.voiceEnabled : this._voiceEnabled; },
+  set voiceEnabled(v) { this._voiceEnabled = !!v; if (this._engine) this._engine.setVoiceEnabled(!!v); },
+  get muted() { return this._engine ? this._engine.muted : this._muted; },
+  set muted(m) { this._muted = !!m; if (this._engine) this._engine.setMuted(!!m); },
   play(id) { this.engine().play(id); },
   jutsu(el, phase) { this.engine().jutsu(el, phase); },
-  voice(charId, kind) { return this.engine().voice(charId, kind); },
+  voice(charId, kind, moveHint) { return this.engine().voice(charId, kind, moveHint); },
+  getCallout(charId, kind, moveHint) { return this.engine().getCallout(charId, kind, moveHint); },
   profile(charId) { return this.engine().profile(charId); },
   duck(d, depth) { this.engine().duck(d, depth); },
   setVolume(o) { this.engine().setVolume(o); },
   getPeak() { return this.engine().getPeak(); },
-  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS
+  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS, CALLOUTS: V12_CALLOUTS
 };
 
-/* Optional state watcher: derives voices/land/fast-fall from fighter state transitions so the game
- * only needs one hook:  SFX_V12.watch(() => [p1, p2] | null). Uses documented f.state names. */
+/* Optional state watcher: derives Japanese jutsu callouts / impact breaths / land / fast-fall from fighter state transitions. */
 SFX_V12.voiceId = function (f) {
   const d = f && f.def || {}; if (!f) return 'unknown';
   if (f.awakened) return d.awakenSpriteId || (window.V12_AWAKEN_MAP && window.V12_AWAKEN_MAP[d.id]) || d.id;
@@ -1064,8 +1342,10 @@ SFX_V12.voiceId = function (f) {
 SFX_V12.watch = function (getFighters) {
   if (this._watching) { this._getF = getFighters; return; }
   this._watching = true; this._getF = getFighters; const mem = new WeakMap();
-  const SUPER = { super: 1, upSuper: 1, downSuper: 1 }, AIR = { jump: 1, fall: 1, airAtk: 1, airAtk2: 1, airAtk3: 1, airDownAtk: 1, airSpec: 1 };
-  const BIG = { atk3: 1, atk4: 1, fwdAtk: 1, upAtk: 1, upAtk2: 1, upAtk3: 1, downAtk: 1, downAtk2: 1, downAtk3: 1, airAtk3: 1, airDownAtk: 1, spec: 1, upSpec: 1, subSpec: 1, airSpec: 1 };
+  const SUPER = { super: 1, upSuper: 1, downSuper: 1 };
+  const SPEC = { spec: 1, upSpec: 1, subSpec: 1, airSpec: 1 };
+  const AIR = { jump: 1, fall: 1, airAtk: 1, airAtk2: 1, airAtk3: 1, airDownAtk: 1, airSpec: 1 };
+  const BIG = { atk3: 1, atk4: 1, fwdAtk: 1, upAtk: 1, upAtk2: 1, upAtk3: 1, downAtk: 1, downAtk2: 1, downAtk3: 1, airAtk3: 1, airDownAtk: 1 };
   const self = this;
   (function loop() {
     try {
@@ -1073,12 +1353,13 @@ SFX_V12.watch = function (getFighters) {
       if (e && e.ctx && list) for (const f of list) {
         if (!f) continue; const m = mem.get(f) || {}; const st = f.state, id = SFX_V12.voiceId(f);
         if (m.st !== st) {
-          if (SUPER[st]) e.voice(id, 'super');
-          else if (st === 'awaken') e.voice(id, 'super');
+          if (SUPER[st]) e.voice(id, 'super', st);
+          else if (st === 'awaken') e.voice(id, 'awaken', st);
+          else if (SPEC[st]) e.voice(id, 'spec', st);
           else if (st === 'guardBreak') e.voice(id, 'guardbreak');
           else if (st === 'victory') e.voice(id, 'victory');
-          else if (st === 'hurt' || st === 'knockdown') { if (Math.random() < 0.7) e.voice(id, 'hurt'); }
-          else if (BIG[st]) { if (Math.random() < 0.6) e.voice(id, 'attack'); }
+          else if (st === 'hurt' || st === 'knockdown') { if (Math.random() < 0.55) e.voice(id, 'hurt'); }
+          else if (BIG[st]) { if (Math.random() < 0.45) e.voice(id, 'attack'); }
           if (m.st && AIR[m.st] && !AIR[st] && st !== 'hurt' && st !== 'knockdown' && st !== 'guardBreak') e.play('land');
           m.st = st;
         }

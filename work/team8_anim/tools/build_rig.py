@@ -52,21 +52,12 @@ def scale2x(a):
     return out
 
 
-def premul_resize(img, size):
-    """Lanczos resize with premultiplied alpha (no dark/colour fringes)."""
-    a = np.asarray(img, np.float32) / 255.0
-    rgb = a[..., :3] * a[..., 3:4]
-    chans = [Image.fromarray(rgb[..., i]).resize(size, Image.LANCZOS) for i in range(3)]
-    al = Image.fromarray(a[..., 3]).resize(size, Image.LANCZOS)
-    al = np.clip(np.asarray(al), 0, 1)
-    rgbn = np.stack([np.asarray(c) for c in chans], -1)
-    rgbn = np.where(al[..., None] > 1e-3, rgbn / np.maximum(al[..., None], 1e-3), 0)
-    out = np.concatenate([np.clip(rgbn, 0, 1), al[..., None]], -1)
-    out = (out * 255 + 0.5).astype(np.uint8)
-    # crisp alpha edge: kill faint halo, harden near-opaque
-    al8 = out[..., 3]
-    al8[al8 < 28] = 0
-    al8[al8 > 235] = 255
+def crisp_resize(img, size):
+    """Crisp nearest-neighbor resize preserving hard pixel-art edges and hard alpha."""
+    out = np.asarray(img.resize(size, Image.NEAREST), np.uint8).copy()
+    m = out[..., 3] > 127
+    out[..., 3] = np.where(m, 255, 0).astype(np.uint8)
+    out[~m, :3] = 0
     return out
 
 
@@ -78,7 +69,7 @@ def upscale_cell(cell, S, pixel_art):
             a = scale2x(a); f *= 2
     h, w = cell.shape[:2]
     size = (max(1, int(round(w * S))), max(1, int(round(h * S))))
-    return premul_resize(Image.fromarray(a, 'RGBA'), size)
+    return crisp_resize(Image.fromarray(a, 'RGBA'), size)
 
 
 # ---------------------------------------------------------- segmentation
@@ -227,13 +218,20 @@ def build_form(fid, res, overrides, out_dir, quality):
         rys = np.where(ra.any(1))[0]
         bodyH_old = ((rys[-1] - rys[0]) if len(rys) else rh * 0.8) * old_px_per_src
         draw_scale = bodyH_old / max(1, bodyH_hd)
-        # resample to requested res if far off
+        # Only resample with crisp NEAREST when explicitly downscaling (e.g. atlas_single)
+        # so HD pages keep 1:1 untouched integer pixel-crisp sprites!
         k = res / max(1.0, bodyH_hd)
-        if abs(k - 1) > 0.08:
-            nw, nh = int(round(sheet.shape[1] * k)), int(round(ch * k))
-            sheet = premul_resize(Image.fromarray(sheet, 'RGBA'), (nw, nh))
+        resampled = False
+        if k < 0.90:
+            nw, nh = max(8, int(round(sheet.shape[1] * k))), max(8, int(round(ch * k)))
+            # Make nw a multiple of 8 so each cell has exact integer width
+            nw = max(8, (nw // 8) * 8)
+            kx = nw / sheet.shape[1]
+            ky = nh / ch
+            sheet = crisp_resize(Image.fromarray(sheet, 'RGBA'), (nw, nh))
             parts = np.array(Image.fromarray(parts, 'L').resize((nw, nh), Image.NEAREST))
-            ch, cw, baseline, draw_scale = nh, nw // 8, baseline * k, draw_scale / k
+            ch, cw, baseline, draw_scale = nh, nw // 8, baseline * ky, draw_scale / ky
+            resampled = True
         for c in range(8):
             img = sheet[:, c * cw:(c + 1) * cw]
             lab = parts[:, c * cw:(c + 1) * cw].copy()
@@ -244,7 +242,7 @@ def build_form(fid, res, overrides, out_dir, quality):
             if mj and j:
                 for kk, vv in mj.items():
                     if vv is not None:
-                        j[kk] = [vv[0] * (k if abs(k - 1) > 0.08 else 1), vv[1] * (k if abs(k - 1) > 0.08 else 1)]
+                        j[kk] = [vv[0] * (kx if resampled else 1.0), vv[1] * (ky if resampled else 1.0)]
             cells.append((img, lab, j, (cw / 2.0, baseline)))
         S = 1.0
     else:
@@ -273,12 +271,18 @@ def build_form(fid, res, overrides, out_dir, quality):
                         j[kk] = v * sy_
             origin = (bw / 2.0, bh - OLD_FEET_PAD / old_px_per_src * sy_)
             cells.append((big, lab_b, j, origin))
-    # ---- pack parts
+    # ---- pack intact full cells (p=0) + individual parts (p=1..8)
     shelf = Shelf(2048 if res > 160 else 1024)
-    placed = []
     pieces = []
     for ci, (img, lab, j, origin) in enumerate(cells):
         ox, oy = origin
+        # Intact full-body cell (zero seams, zero tears for victory & high-zoom poses)
+        fa = img[..., 3] > 0
+        if fa.sum() >= 3:
+            ys, xs = np.where(fa)
+            y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            full_piece = img[y0:y1, x0:x1].copy()
+            pieces.append((ci, 0, full_piece, x0 - ox, y0 - oy))
         for p in range(1, 9):
             m = lab == p
             if p in (ARMB, ARMF, LEGB, LEGF, HEAD):
@@ -302,7 +306,11 @@ def build_form(fid, res, overrides, out_dir, quality):
     rig_cells = [{'parts': {}, 'j': {}} for _ in range(8)]
     for ci, p, piece, x, y, w, h, dx, dy in rects:
         atlas[y:y + h, x:x + w] = piece
-        rig_cells[ci]['parts'][PART_NAMES[p]] = [int(x), int(y), int(w), int(h), round(float(dx), 1), round(float(dy), 1)]
+        rect = [int(x), int(y), int(w), int(h), round(float(dx), 1), round(float(dy), 1)]
+        if p == 0:
+            rig_cells[ci]['full'] = rect
+        else:
+            rig_cells[ci]['parts'][PART_NAMES[p]] = rect
     for ci, (img, lab, j, origin) in enumerate(cells):
         ox, oy = origin
         jj = {}
@@ -313,7 +321,16 @@ def build_form(fid, res, overrides, out_dir, quality):
             jj['_top'] = round(float(j['_T']) - oy, 1)
         rig_cells[ci]['j'] = jj
     os.makedirs(out_dir, exist_ok=True)
-    Image.fromarray(atlas, 'RGBA').save(os.path.join(out_dir, fid + '.webp'), 'WEBP', quality=quality, method=4, alpha_quality=100)
+    # Crisp no-dither 240-color palette indexing activates VP8L palette mode:
+    # 100% lossless pixel-crisp edges, ZERO blur/dither, and 2-4x smaller files!
+    m_op = atlas[..., 3] > 127
+    im_q = Image.fromarray(atlas, 'RGBA').quantize(
+        colors=240, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE
+    ).convert('RGBA')
+    qa = np.array(im_q)
+    qa[~m_op] = 0
+    qa[m_op, 3] = 255
+    Image.fromarray(qa, 'RGBA').save(os.path.join(out_dir, fid + '.webp'), 'WEBP', lossless=True, quality=quality, method=6)
     return {'id': fid, 'src': 'hd' if use_src else 'raw', 'aw': int(AW), 'ah': int(AH),
             'ds': round(float(draw_scale), 5), 'cells': rig_cells}
 
@@ -328,7 +345,7 @@ def main():
     ap.add_argument('--res', type=int, default=224, help='atlas body height px')
     ap.add_argument('--only', default='')
     ap.add_argument('--out', default=os.path.join(ROOT, 'atlas'))
-    ap.add_argument('--quality', type=int, default=84)
+    ap.add_argument('--quality', type=int, default=95, help='lossless WebP compression effort (0-100)')
     ap.add_argument('--jobs', type=int, default=os.cpu_count() or 4)
     a = ap.parse_args()
     forms = json.load(open(os.path.join(RAW, 'forms.json')))

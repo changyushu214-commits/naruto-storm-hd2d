@@ -23,15 +23,35 @@
     AIR_DASHES: 1,              // per airtime, reset on landing
     FASTFALL_VY: 15.5,
     FASTFALL_MIN_AIR: 7,        // frames airborne before fast-fall allowed (unless past apex)
-    CHAKRA_HIT_ATK: 4, CHAKRA_HEAVY_ATK: 6.5,
-    CHAKRA_HIT_DEF: 3.5, CHAKRA_HEAVY_DEF: 5.5,
-    CHAKRA_GUARD_ATK: 2, CHAKRA_GUARD_DEF: 3,
-    REGEN_MULT: 0.36,           // passive role regen multiplier (~2.8x slower)
+    CHAKRA_HIT_ATK: 2.6, CHAKRA_HEAVY_ATK: 4.2,
+    CHAKRA_HIT_DEF: 2.2, CHAKRA_HEAVY_DEF: 3.5,
+    CHAKRA_GUARD_ATK: 1.3, CHAKRA_GUARD_DEF: 2.0,
+    REGEN_MULT: 0.25,           // passive role regen multiplier (~4x slower)
     SUPER_FLASH_FRAMES: 16,
     SHIELD_FLASH_FRAMES: 9,
     VICTORY_FRAMES: 120,
-    VICTORY_DELAY: 36
+    VICTORY_DELAY: 36,
+    VICTORY_CAM_ZOOM: 1.28,
+    WHIFF_RECOVERY_EXTRA: 5,
+    ANTI_INFINITE_KNOCKDOWN_HIT: 5,
+    ANTI_INFINITE_GRACE_FRAMES: 10,
+    KNOCKDOWN_FRAMES: 38,
+    WAKEUP_INVULN_FRAMES: 24,
+    SUB_INVULN_FRAMES: 14,
+    COMBO_DMG_SCALE_STEP: 0.08,
+    COMBO_DMG_SCALE_MIN: 0.45
   };
+  const V12_MELEE_HITSTUN_MIN = {
+    atk1: 24, atk2: 26, atk3: 28, atk4: 35,
+    fwdAtk: 28,
+    upAtk: 28, upAtk2: 28, upAtk3: 34,
+    downAtk: 26, downAtk2: 28, downAtk3: 34,
+    airAtk: 26, airAtk2: 26, airAtk3: 32, airDownAtk: 30
+  };
+  function v12GetMeleeHitstun(moveState, specHitstun) {
+    const minHs = V12_MELEE_HITSTUN_MIN[moveState] || 24;
+    return Math.max(minHs, specHitstun || 0);
+  }
   window.V12_TUNING = V12_TUNING;
 
   function v12InitFighter(f) {
@@ -47,6 +67,9 @@
     f.ffReq = false;
     f.prevDownHeld = false;
     f.noChakraFlash = 0;
+    f.comboTaken = 0;
+    f.hurtGraceTimer = 0;
+    f.whiffPenaltyApplied = false;
     f.overTired = 0; f.rampage = 0;
     return f;
   }
@@ -58,6 +81,15 @@
     if (f.noChakraFlash > 0) f.noChakraFlash--;
     if (onGround) { f.airTime = 0; f.airDashesUsed = 0; f.fastFall = false; f.ffReq = false; }
     else f.airTime++;
+    if (f.state === 'hurt' || f.state === 'guardBreak') {
+      f.hurtGraceTimer = V12_TUNING.ANTI_INFINITE_GRACE_FRAMES;
+    } else if (f.state === 'guard' || f.state === 'knockdown') {
+      f.comboTaken = 0;
+      f.hurtGraceTimer = 0;
+    } else {
+      if ((f.hurtGraceTimer || 0) > 0) f.hurtGraceTimer--;
+      else f.comboTaken = 0;
+    }
     if (f.state !== 'guard' && f.state !== 'guardBreak') {
       if (f.guardRegenDelay > 0) f.guardRegenDelay--;
       else if (f.guardMeter < V12_TUNING.GUARD_MAX) f.guardMeter = Math.min(V12_TUNING.GUARD_MAX, f.guardMeter + V12_TUNING.GUARD_REGEN);
@@ -201,7 +233,7 @@
     if (!v || !v.started || battle.phase === 'fight') return false;
     const f = v.slot === 1 ? battle.p1 : battle.p2;
     if (!f) return false;
-    battle.camZoom += (1.55 - battle.camZoom) * 0.08;
+    battle.camZoom += (V12_TUNING.VICTORY_CAM_ZOOM - battle.camZoom) * 0.08;
     const hw = (CANVAS_W * 0.5) / battle.camZoom, hh = (CANVAS_H * 0.5) / battle.camZoom;
     battle.camX += (Math.max(hw, Math.min(WORLD_W - hw, f.x)) - battle.camX) * 0.1;
     battle.camY += (Math.max(hh, Math.min(540 - hh, f.y - 70)) - battle.camY) * 0.1;

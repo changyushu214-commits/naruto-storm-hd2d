@@ -1,23 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Audio v12 preview</title>
+<html lang="en"><head><meta charset="utf-8"><title>Audio v12.2 Preview — Japanese Jutsu Callouts & Retuned SFX</title>
 <style>
 body{background:#10131a;color:#dfe6f5;font:13px system-ui,sans-serif;margin:16px}
-h2{margin:18px 0 6px;color:#ffcf5a} button{background:#1f2a44;color:#e8eefc;border:1px solid #3a4a75;border-radius:5px;padding:5px 9px;margin:2px;cursor:pointer}
-button:hover{background:#2f4272} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:4px}
-.row{display:flex;align-items:center;flex-wrap:wrap;border-bottom:1px solid #222a40;padding:2px 0} .row b{width:130px;color:#9fc1ff}
-.row small{color:#7d8aa8;width:150px} #meter{height:10px;background:#222;width:300px;display:inline-block;vertical-align:middle}
-#bar{height:100%;width:0;background:#4ade80} #log{white-space:pre;color:#8fe3a1;margin-top:8px}
-.top{position:sticky;top:0;background:#10131aee;padding:6px 0;z-index:5}
+h2{margin:18px 0 6px;color:#ffcf5a}
+button{background:#1f2a44;color:#e8eefc;border:1px solid #3a4a75;border-radius:5px;padding:5px 9px;margin:2px;cursor:pointer}
+button:hover{background:#2f4272}
+button.active{background:#1e4d34;border-color:#4ade80}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(620px,1fr));gap:4px}
+.row{display:flex;align-items:center;flex-wrap:wrap;border-bottom:1px solid #222a40;padding:3px 0}
+.row b{width:130px;color:#9fc1ff}
+.row small{color:#8da0c4;width:185px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#meter{height:10px;background:#222;width:240px;display:inline-block;vertical-align:middle}
+#bar{height:100%;width:0;background:#4ade80}
+#callout{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:4px;background:#232f4d;color:#ffd866;font-weight:700;min-width:160px}
+#log{white-space:pre;color:#8fe3a1;margin-top:8px;max-height:220px;overflow:auto}
+.top{position:sticky;top:0;background:#10131aee;padding:6px 0;z-index:5;border-bottom:1px solid #25304b}
 </style></head><body>
-<div class="top"><b>SFX_V12 audio preview</b> &nbsp; master <input id="mv" type="range" min="0" max="1" step=".01" value=".8">
-voice <input id="vv" type="range" min="0" max="1" step=".01" value=".95"> sfx <input id="sv" type="range" min="0" max="1" step=".01" value=".9">
-peak <span id="meter"><div id="bar"></div></span> <span id="pk">0.00</span>
-<button id="bgm">BGM on/off</button> <button id="stress">Stress (80 overlapping hits)</button> <button id="offline">Offline clip test</button></div>
+<div class="top">
+  <b>SFX_V12.2 Audio Preview</b> &nbsp;
+  master <input id="mv" type="range" min="0" max="1" step=".01" value=".8">
+  voice <input id="vv" type="range" min="0" max="1" step=".01" value=".9">
+  sfx <input id="sv" type="range" min="0" max="1" step=".01" value=".88">
+  peak <span id="meter"><div id="bar"></div></span> <span id="pk">0.00</span>
+  <button id="jpVoice" class="active">JP Callouts: ON</button>
+  <button id="muteAll">Mute: OFF</button>
+  <button id="bgm">BGM on/off</button>
+  <button id="stress">Stress (80 hits)</button>
+  <button id="offline">Offline peak test (&le;0.65)</button>
+  <span id="callout">Ready — click super/spec/victory</span>
+</div>
 <div id="log"></div>
-<h2>SFX</h2><div id="sfx"></div>
+<h2>SFX (Retuned warm punchy low-mid, zero harsh 2.5–5kHz spikes)</h2><div id="sfx"></div>
 <h2>Jutsu charge / release by element</h2><div id="el"></div>
 <h2>Legacy keys (shim)</h2><div id="leg"></div>
-<h2>Character voices (<span id="nc"></span>)</h2><div class="grid" id="voices"></div>
+<h2>Character Japanese Jutsu Callouts &amp; Impact Breaths (<span id="nc"></span>)</h2><div class="grid" id="voices"></div>
 <script src="char_ids.js"></script>
 <script src="../team3_vfx_sfx/sound_engine_v2.js"></script>
 <script>
@@ -25,17 +41,53 @@ const $=id=>document.getElementById(id);
 const sfx=new SoundEngine(); // legacy-style construction, as the game does
 const btn=(p,t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;p.appendChild(b);return b};
 SFX_V12.SFX_IDS.filter(i=>!/^(charge|release)_/.test(i)).forEach(i=>btn($('sfx'),i,()=>sfx.play(i)));
-SFX_V12.ELEMENTS.forEach(e=>{const r=document.createElement('div');r.className='row';r.innerHTML='<b>'+e+'</b>';btn(r,'charge',()=>sfx.jutsu(e,'charge'));btn(r,'release',()=>sfx.jutsu(e,'release'));
- btn(r,'charge→release',()=>{sfx.jutsu(e,'charge');setTimeout(()=>sfx.jutsu(e,'release'),750)});$('el').appendChild(r)});
+SFX_V12.ELEMENTS.forEach(e=>{
+  const r=document.createElement('div');r.className='row';r.innerHTML='<b>'+e+'</b>';
+  btn(r,'charge',()=>sfx.jutsu(e,'charge'));
+  btn(r,'release',()=>sfx.jutsu(e,'release'));
+  btn(r,'charge→release',()=>{sfx.jutsu(e,'charge');setTimeout(()=>sfx.jutsu(e,'release'),700)});
+  $('el').appendChild(r);
+});
 ['sub_wood','seal','rasengan','rasenshuriken','chidori','sharingan','byakugan','gentle_fist','shadow_bind','fang_drill','bug_swarm','boulder_roll','gates_open','sand_wave','paper_bomb','scroll_summon','fire','water','shinra','beam','charge','bijuu_roar','ult_finish','guard','sub'].forEach(i=>btn($('leg'),i,()=>sfx.play(i)));
+
 const ids=V12_CHAR_IDS;$('nc').textContent=ids.length+' forms';
-ids.forEach(id=>{const r=document.createElement('div');r.className='row';const p=sfx.profile(id);
- r.innerHTML='<b>'+id+'</b><small>'+Math.round(p.f0)+'Hz fs'+p.fs.toFixed(2)+' '+p.archetype+(p.awakened?' +AWK':'')+'</small>';
- SFX_V12.VOICE_KINDS.forEach(k=>btn(r,k,()=>sfx.voice(id,k)));$('voices').appendChild(r)});
-$('mv').oninput=e=>sfx.setVolume({master:+e.target.value});$('vv').oninput=e=>sfx.setVolume({voice:+e.target.value});$('sv').oninput=e=>sfx.setVolume({sfx:+e.target.value});
+ids.forEach(id=>{
+  const r=document.createElement('div');r.className='row';const p=sfx.profile(id);
+  const sampleSuper=(p.callouts&&p.callouts.sp&&p.callouts.sp[0])||'';
+  r.innerHTML='<b>'+id+'</b><small title="'+sampleSuper+'">p'+p.pitch+' r'+p.rate+' '+sampleSuper+'</small>';
+  SFX_V12.VOICE_KINDS.forEach(k=>btn(r,k,()=>{
+    if(k==='super'||k==='spec'||k==='awaken'||k==='victory'){
+      const txt=sfx.getCallout(id,k);
+      $('callout').textContent=id+' ['+k+']: '+txt;
+      sfx.voice(id,k,txt);
+    } else {
+      $('callout').textContent=id+' ['+k+']: (breath/impact cue)';
+      sfx.voice(id,k);
+    }
+  }));
+  $('voices').appendChild(r);
+});
+
+$('mv').oninput=e=>sfx.setVolume({master:+e.target.value});
+$('vv').oninput=e=>sfx.setVolume({voice:+e.target.value});
+$('sv').oninput=e=>sfx.setVolume({sfx:+e.target.value});
+$('jpVoice').onclick=()=>{
+  SFX_V12.voiceEnabled=!SFX_V12.voiceEnabled;
+  $('jpVoice').textContent='JP Callouts: '+(SFX_V12.voiceEnabled?'ON':'OFF');
+  $('jpVoice').classList.toggle('active',SFX_V12.voiceEnabled);
+};
+$('muteAll').onclick=()=>{
+  SFX_V12.muted=!SFX_V12.muted;
+  $('muteAll').textContent='Mute: '+(SFX_V12.muted?'ON':'OFF');
+  $('muteAll').classList.toggle('active',SFX_V12.muted);
+};
 let on=false;$('bgm').onclick=()=>{on=!on;sfx.toggleBgm(on)};
 let pk=0;setInterval(()=>{const p=sfx.getPeak();pk=Math.max(p,pk*0.97);$('bar').style.width=Math.min(100,pk*100)+'%';$('pk').textContent=pk.toFixed(2)},50);
-$('stress').onclick=()=>{const k=['hit_light','heavy','counter','slash','blade_clash','guard_break','explode','release_fire','release_lightning','super_flash'];for(let i=0;i<80;i++)setTimeout(()=>{sfx.play(k[i%k.length]);if(i%9==0)sfx.voice(ids[i%ids.length],'attack')},i*25)};
+$('stress').onclick=()=>{
+  const k=['hit_light','heavy','counter','slash','blade_clash','guard_break','explode','release_fire','release_lightning','super_flash'];
+  for(let i=0;i<80;i++)setTimeout(()=>{sfx.play(k[i%k.length]);if(i%9==0)sfx.voice(ids[i%ids.length],'attack')},i*25);
+};
+
 // Offline render: every sound + every voice rendered separately, report peak + silence
 window.runOffline=async function(){
   const Real=window.AudioContext||window.webkitAudioContext;const res={sfx:{},voice:{},stress:0,fail:[]};
@@ -46,10 +98,19 @@ window.runOffline=async function(){
     return {peak:+m.toFixed(3),active:+(nz/2/44100).toFixed(2),dur};
   }
   const sfxIds=SFX_V12.SFX_IDS;
-  for(const i of sfxIds){res.sfx[i]=await render(e=>{e.play(i)},3);}
-  for(const k of SFX_V12.VOICE_KINDS){let worst=0,minA=9,dd=0;for(const id of ids){const r=await render(e=>e.voice(id,k),4);if(!r){continue}worst=Math.max(worst,r.peak);minA=Math.min(minA,r.active);dd=Math.max(dd,r.dur)}res.voice[k]={worstPeak:worst,minActiveSec:minA,maxDur:+dd.toFixed(2)};}
+  for(const i of sfxIds){res.sfx[i]=await render(e=>{e.play(i)},2.2);}
+  for(const k of SFX_V12.VOICE_KINDS){
+    let worst=0,minA=9,dd=0;
+    for(const id of ids){
+      const r=await render(e=>e.voice(id,k),1.2);
+      if(!r) continue;
+      worst=Math.max(worst,r.peak);minA=Math.min(minA,r.active);dd=Math.max(dd,r.dur);
+    }
+    res.voice[k]={worstPeak:worst,minActiveSec:minA,maxDur:+dd.toFixed(2)};
+  }
   const k=['hit_light','heavy','counter','slash','blade_clash','guard_break','explode_big','release_fire','release_lightning','super_flash','ko'];
-  const s=await render(e=>{for(let i=0;i<60;i++){e.play(k[i%k.length]);e.voice(ids[i%ids.length],['attack','hurt','super'][i%3])}},4);res.stress=s&&s.peak;
+  const s=await render(e=>{for(let i=0;i<60;i++){e.play(k[i%k.length]);e.voice(ids[i%ids.length],['attack','hurt','super'][i%3])}},2.5);
+  res.stress=s&&s.peak;
   window.AudioContext=Real;return res;
 };
 $('offline').onclick=async()=>{$('log').textContent='rendering...';const r=await runOffline();$('log').textContent=JSON.stringify(r,null,1).slice(0,6000)};
