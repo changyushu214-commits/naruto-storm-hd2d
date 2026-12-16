@@ -1,0 +1,577 @@
+{
+ "anim/adult_sasuke.webp": {
+  "u": "assets/v12/anim/adult_sasuke.webp?v=afa1d4532fee",
+  "m": "image/webp",
+  "b": 76174
+ },
+ "anim/anbu_kakashi.webp": {
+  "u": "assets/v12/anim/anbu_kakashi.webp?v=d6b9b5b5ab60",
+  "m": "image/webp",
+  "b": 83946
+ },
+ "anim/ashura.webp": {
+  "u": "assets/v12/anim/ashura.webp?v=486563555a90",
+  "m": "image/webp",
+  "b": 72700
+ },
+ "anim/asuma.webp": {
+  "u": "assets/v12/anim/asuma.webp?v=639143d58eb7",
+  "m": "image/webp",
+  "b": 51048
+ },
+ "anim/baryon.webp": {
+  "u": "assets/v12/anim/baryon.webp?v=d54d67598d12",
+  "m": "image/webp",
+  "b": 78760
+ },
+ "anim/boruto.webp": {
+  "u": "assets/v12/anim/boruto.webp?v=3d53c9eefd71",
+  "m": "image/webp",
+  "b": 53268
+ },
+ "anim/choji.webp": {
+  "u": "assets/v12/anim/choji.webp?v=619d83477a2c",
+  "m": "image/webp",
+  "b": 53394
+ },
+ "anim/choji_kid.webp": {
+  "u": "assets/v12/anim/choji_kid.webp?v=244c618cc75a",
+  "m": "image/webp",
+  "b": 100820
+ },
+ "anim/cm2_sasuke.webp": {
+  "u": "assets/v12/anim/cm2_sasuke.webp?v=bb56f51a070d",
+  "m": "image/webp",
+  "b": 89674
+ },
+ "anim/deidara.webp": {
+  "u": "assets/v12/anim/deidara.webp?v=6024744a8401",
+  "m": "image/webp",
+  "b": 51218
+ },
+ "anim/dms_kakashi.webp": {
+  "u": "assets/v12/anim/dms_kakashi.webp?v=b8b16215ec2e",
+  "m": "image/webp",
+  "b": 99882
+ },
+ "anim/edo_itachi.webp": {
+  "u": "assets/v12/anim/edo_itachi.webp?v=d4b1e4a42e67",
+  "m": "image/webp",
+  "b": 85564
+ },
+ "anim/edo_minato.webp": {
+  "u": "assets/v12/anim/edo_minato.webp?v=78f9eea22ab8",
+  "m": "image/webp",
+  "b": 126328
+ },
+ "anim/edo_nagato.webp": {
+  "u": "assets/v12/anim/edo_nagato.webp?v=d06fbbe60df6",
+  "m": "image/webp",
+  "b": 102582
+ },
+ "anim/gaara.webp": {
+  "u": "assets/v12/anim/gaara.webp?v=01b231dc97c6",
+  "m": "image/webp",
+  "b": 83270
+ },
+ "anim/gaara_kid.webp": {
+  "u": "assets/v12/anim/gaara_kid.webp?v=e1516e833105",
+  "m": "image/webp",
+  "b": 97464
+ },
+ "anim/gate6_lee.webp": {
+  "u": "assets/v12/anim/gate6_lee.webp?v=1afc616166bf",
+  "m": "image/webp",
+  "b": 107920
+ },
+ "anim/guy.webp": {
+  "u": "assets/v12/anim/guy.webp?v=aada23e3a26c",
+  "m": "image/webp",
+  "b": 51412
+ },
+ "anim/guy_gate8.webp": {
+  "u": "assets/v12/anim/guy_gate8.webp?v=c1f433af34c1",
+  "m": "image/webp",
+  "b": 82898
+ },
+ "anim/haku.webp": {
+  "u": "assets/v12/anim/haku.webp?v=e50c15d4d0f0",
+  "m": "image/webp",
+  "b": 60118
+ },
+ "anim/hashirama.webp": {
+  "u": "assets/v12/anim/hashirama.webp?v=abac065e33ca",
+  "m": "image/webp",
+  "b": 43900
+ },
+ "anim/hidan.webp": {
+  "u": "assets/v12/anim/hidan.webp?v=562f645c6fc1",
+  "m": "image/webp",
+  "b": 64350
+ },
+ "anim/hinata.webp": {
+  "u": "assets/v12/anim/hinata.webp?v=ab526200861f",
+  "m": "image/webp",
+  "b": 47748
+ },
+ "anim/hinata_kid.webp": {
+  "u": "assets/v12/anim/hinata_kid.webp?v=53a7fb109647",
+  "m": "image/webp",
+  "b": 80892
+ },
+ "anim/hiruzen.webp": {
+  "u": "assets/v12/anim/hiruzen.webp?v=a22da2d44ea5",
+  "m": "image/webp",
+  "b": 58934
+ },
+ "anim/hokage_naruto.webp": {
+  "u": "assets/v12/anim/hokage_naruto.webp?v=e4cd8a9aa054",
+  "m": "image/webp",
+  "b": 81046
+ },
+ "anim/indra.webp": {
+  "u": "assets/v12/anim/indra.webp?v=b6dbc1eb3865",
+  "m": "image/webp",
+  "b": 70922
+ },
+ "anim/ino.webp": {
+  "u": "assets/v12/anim/ino.webp?v=ec958babe3e7",
+  "m": "image/webp",
+  "b": 58880
+ },
+ "anim/ino_kid.webp": {
+  "u": "assets/v12/anim/ino_kid.webp?v=58682686be8f",
+  "m": "image/webp",
+  "b": 100284
+ },
+ "anim/isshiki.webp": {
+  "u": "assets/v12/anim/isshiki.webp?v=0362254af336",
+  "m": "image/webp",
+  "b": 50150
+ },
+ "anim/itachi.webp": {
+  "u": "assets/v12/anim/itachi.webp?v=30b9d0bad4c7",
+  "m": "image/webp",
+  "b": 40446
+ },
+ "anim/jiraiya.webp": {
+  "u": "assets/v12/anim/jiraiya.webp?v=3ea9b3e9ac01",
+  "m": "image/webp",
+  "b": 61348
+ },
+ "anim/juubidara.webp": {
+  "u": "assets/v12/anim/juubidara.webp?v=4057531afb8e",
+  "m": "image/webp",
+  "b": 95220
+ },
+ "anim/juubito.webp": {
+  "u": "assets/v12/anim/juubito.webp?v=8ba9616b7c5b",
+  "m": "image/webp",
+  "b": 65616
+ },
+ "anim/kabuto.webp": {
+  "u": "assets/v12/anim/kabuto.webp?v=7366db5ee30b",
+  "m": "image/webp",
+  "b": 54056
+ },
+ "anim/kaguya.webp": {
+  "u": "assets/v12/anim/kaguya.webp?v=889470d65295",
+  "m": "image/webp",
+  "b": 61842
+ },
+ "anim/kakashi.webp": {
+  "u": "assets/v12/anim/kakashi.webp?v=f70bee3481a7",
+  "m": "image/webp",
+  "b": 40512
+ },
+ "anim/kakashi_kid.webp": {
+  "u": "assets/v12/anim/kakashi_kid.webp?v=8a37f150e1cf",
+  "m": "image/webp",
+  "b": 84820
+ },
+ "anim/kakuzu.webp": {
+  "u": "assets/v12/anim/kakuzu.webp?v=47993a9e3b20",
+  "m": "image/webp",
+  "b": 45600
+ },
+ "anim/kankuro.webp": {
+  "u": "assets/v12/anim/kankuro.webp?v=a01e7d292d23",
+  "m": "image/webp",
+  "b": 54942
+ },
+ "anim/karma_boruto.webp": {
+  "u": "assets/v12/anim/karma_boruto.webp?v=ec91424593a8",
+  "m": "image/webp",
+  "b": 72950
+ },
+ "anim/kawaki.webp": {
+  "u": "assets/v12/anim/kawaki.webp?v=fbba3ed24cd7",
+  "m": "image/webp",
+  "b": 68282
+ },
+ "anim/kcm_naruto.webp": {
+  "u": "assets/v12/anim/kcm_naruto.webp?v=4d4f5b634daf",
+  "m": "image/webp",
+  "b": 105334
+ },
+ "anim/kiba.webp": {
+  "u": "assets/v12/anim/kiba.webp?v=32c6e8f8a7d4",
+  "m": "image/webp",
+  "b": 58248
+ },
+ "anim/kiba_kid.webp": {
+  "u": "assets/v12/anim/kiba_kid.webp?v=1ca7f4d15115",
+  "m": "image/webp",
+  "b": 92510
+ },
+ "anim/killerbee.webp": {
+  "u": "assets/v12/anim/killerbee.webp?v=1b08a4b73f3d",
+  "m": "image/webp",
+  "b": 70020
+ },
+ "anim/kimimaro.webp": {
+  "u": "assets/v12/anim/kimimaro.webp?v=0080c3e673b4",
+  "m": "image/webp",
+  "b": 57660
+ },
+ "anim/kisame.webp": {
+  "u": "assets/v12/anim/kisame.webp?v=c02e6bf42363",
+  "m": "image/webp",
+  "b": 48400
+ },
+ "anim/konan.webp": {
+  "u": "assets/v12/anim/konan.webp?v=207553795914",
+  "m": "image/webp",
+  "b": 49868
+ },
+ "anim/kurama_naruto.webp": {
+  "u": "assets/v12/anim/kurama_naruto.webp?v=2fa95166b0dd",
+  "m": "image/webp",
+  "b": 106878
+ },
+ "anim/madara.webp": {
+  "u": "assets/v12/anim/madara.webp?v=9e4db1577a73",
+  "m": "image/webp",
+  "b": 60064
+ },
+ "anim/mei.webp": {
+  "u": "assets/v12/anim/mei.webp?v=6da368120f95",
+  "m": "image/webp",
+  "b": 60846
+ },
+ "anim/minato.webp": {
+  "u": "assets/v12/anim/minato.webp?v=87e0c3dba0cc",
+  "m": "image/webp",
+  "b": 60346
+ },
+ "anim/mitsuki.webp": {
+  "u": "assets/v12/anim/mitsuki.webp?v=553ed6e262bb",
+  "m": "image/webp",
+  "b": 51960
+ },
+ "anim/momoshiki.webp": {
+  "u": "assets/v12/anim/momoshiki.webp?v=b4fd4cd74fa2",
+  "m": "image/webp",
+  "b": 63782
+ },
+ "anim/naruto.webp": {
+  "u": "assets/v12/anim/naruto.webp?v=b58fd70319eb",
+  "m": "image/webp",
+  "b": 81286
+ },
+ "anim/naruto_kid.webp": {
+  "u": "assets/v12/anim/naruto_kid.webp?v=b4d7516b5d94",
+  "m": "image/webp",
+  "b": 68404
+ },
+ "anim/neji.webp": {
+  "u": "assets/v12/anim/neji.webp?v=d9c03b163b03",
+  "m": "image/webp",
+  "b": 65712
+ },
+ "anim/neji_kid.webp": {
+  "u": "assets/v12/anim/neji_kid.webp?v=ed3ec7c09e31",
+  "m": "image/webp",
+  "b": 85046
+ },
+ "anim/obito.webp": {
+  "u": "assets/v12/anim/obito.webp?v=2a42ea612579",
+  "m": "image/webp",
+  "b": 40574
+ },
+ "anim/obito_kid.webp": {
+  "u": "assets/v12/anim/obito_kid.webp?v=b8a8b46d92c2",
+  "m": "image/webp",
+  "b": 78416
+ },
+ "anim/onoki.webp": {
+  "u": "assets/v12/anim/onoki.webp?v=9e73522dcc90",
+  "m": "image/webp",
+  "b": 63122
+ },
+ "anim/orochimaru.webp": {
+  "u": "assets/v12/anim/orochimaru.webp?v=20ff4fe32665",
+  "m": "image/webp",
+  "b": 51582
+ },
+ "anim/pain.webp": {
+  "u": "assets/v12/anim/pain.webp?v=d514320f9c73",
+  "m": "image/webp",
+  "b": 41544
+ },
+ "anim/raikage.webp": {
+  "u": "assets/v12/anim/raikage.webp?v=07cdf66cd4cf",
+  "m": "image/webp",
+  "b": 67670
+ },
+ "anim/rig.json": {
+  "u": "assets/v12/anim/rig.json?v=e678210c5008",
+  "m": "application/json",
+  "b": 499779
+ },
+ "anim/rinne_sasuke.webp": {
+  "u": "assets/v12/anim/rinne_sasuke.webp?v=ad35623501ed",
+  "m": "image/webp",
+  "b": 65580
+ },
+ "anim/rocklee.webp": {
+  "u": "assets/v12/anim/rocklee.webp?v=6cc383af36d9",
+  "m": "image/webp",
+  "b": 55514
+ },
+ "anim/rocklee_kid.webp": {
+  "u": "assets/v12/anim/rocklee_kid.webp?v=8b03a0d03d05",
+  "m": "image/webp",
+  "b": 87648
+ },
+ "anim/sage_hashirama.webp": {
+  "u": "assets/v12/anim/sage_hashirama.webp?v=7e53a3da2b9f",
+  "m": "image/webp",
+  "b": 108634
+ },
+ "anim/sage_naruto.webp": {
+  "u": "assets/v12/anim/sage_naruto.webp?v=f6c8760a036d",
+  "m": "image/webp",
+  "b": 86240
+ },
+ "anim/sai.webp": {
+  "u": "assets/v12/anim/sai.webp?v=6e8e97930439",
+  "m": "image/webp",
+  "b": 48572
+ },
+ "anim/sakura.webp": {
+  "u": "assets/v12/anim/sakura.webp?v=ca6d3b270a78",
+  "m": "image/webp",
+  "b": 53386
+ },
+ "anim/sakura_kid.webp": {
+  "u": "assets/v12/anim/sakura_kid.webp?v=00a4d192f34c",
+  "m": "image/webp",
+  "b": 70380
+ },
+ "anim/sarada.webp": {
+  "u": "assets/v12/anim/sarada.webp?v=6fc20a444b13",
+  "m": "image/webp",
+  "b": 48226
+ },
+ "anim/sasori.webp": {
+  "u": "assets/v12/anim/sasori.webp?v=414c828f8552",
+  "m": "image/webp",
+  "b": 39916
+ },
+ "anim/sasuke.webp": {
+  "u": "assets/v12/anim/sasuke.webp?v=edb7256928bd",
+  "m": "image/webp",
+  "b": 79228
+ },
+ "anim/sasuke_kid.webp": {
+  "u": "assets/v12/anim/sasuke_kid.webp?v=44a5be9d2b74",
+  "m": "image/webp",
+  "b": 65384
+ },
+ "anim/shikamaru.webp": {
+  "u": "assets/v12/anim/shikamaru.webp?v=eddd0b3189cc",
+  "m": "image/webp",
+  "b": 38222
+ },
+ "anim/shikamaru_kid.webp": {
+  "u": "assets/v12/anim/shikamaru_kid.webp?v=a407eacabc97",
+  "m": "image/webp",
+  "b": 70306
+ },
+ "anim/shino.webp": {
+  "u": "assets/v12/anim/shino.webp?v=3b32920c30b3",
+  "m": "image/webp",
+  "b": 47528
+ },
+ "anim/shino_kid.webp": {
+  "u": "assets/v12/anim/shino_kid.webp?v=a42c8a0660be",
+  "m": "image/webp",
+  "b": 75702
+ },
+ "anim/shisui.webp": {
+  "u": "assets/v12/anim/shisui.webp?v=d6ccfd72d32e",
+  "m": "image/webp",
+  "b": 62244
+ },
+ "anim/sixpaths_naruto.webp": {
+  "u": "assets/v12/anim/sixpaths_naruto.webp?v=338ed4bf9a3c",
+  "m": "image/webp",
+  "b": 100918
+ },
+ "anim/sixtails_naruto.webp": {
+  "u": "assets/v12/anim/sixtails_naruto.webp?v=e6cf6f441879",
+  "m": "image/webp",
+  "b": 116596
+ },
+ "anim/suigetsu.webp": {
+  "u": "assets/v12/anim/suigetsu.webp?v=247bd892a334",
+  "m": "image/webp",
+  "b": 63018
+ },
+ "anim/taka_sasuke.webp": {
+  "u": "assets/v12/anim/taka_sasuke.webp?v=3089d73934d1",
+  "m": "image/webp",
+  "b": 68316
+ },
+ "anim/temari.webp": {
+  "u": "assets/v12/anim/temari.webp?v=16151f12df47",
+  "m": "image/webp",
+  "b": 67536
+ },
+ "anim/tenten.webp": {
+  "u": "assets/v12/anim/tenten.webp?v=95e82dd5c6c7",
+  "m": "image/webp",
+  "b": 52792
+ },
+ "anim/tenten_kid.webp": {
+  "u": "assets/v12/anim/tenten_kid.webp?v=87221389f41f",
+  "m": "image/webp",
+  "b": 92526
+ },
+ "anim/tobirama.webp": {
+  "u": "assets/v12/anim/tobirama.webp?v=ffb98f3c8a38",
+  "m": "image/webp",
+  "b": 50768
+ },
+ "anim/toneri.webp": {
+  "u": "assets/v12/anim/toneri.webp?v=38ef89bb3ecf",
+  "m": "image/webp",
+  "b": 56046
+ },
+ "anim/tsunade.webp": {
+  "u": "assets/v12/anim/tsunade.webp?v=4567f62c0065",
+  "m": "image/webp",
+  "b": 59706
+ },
+ "anim/valley_madara.webp": {
+  "u": "assets/v12/anim/valley_madara.webp?v=58c53baf49fa",
+  "m": "image/webp",
+  "b": 110024
+ },
+ "anim/war_obito.webp": {
+  "u": "assets/v12/anim/war_obito.webp?v=f69af2681717",
+  "m": "image/webp",
+  "b": 94716
+ },
+ "anim/yamato.webp": {
+  "u": "assets/v12/anim/yamato.webp?v=8c08aa83f521",
+  "m": "image/webp",
+  "b": 53812
+ },
+ "anim/zabuza.webp": {
+  "u": "assets/v12/anim/zabuza.webp?v=22415eea1464",
+  "m": "image/webp",
+  "b": 51934
+ },
+ "stages/bridge.webp": {
+  "u": "assets/v12/stages/bridge.webp?v=a0993cda5760",
+  "m": "image/webp",
+  "b": 304680
+ },
+ "stages/chunin.webp": {
+  "u": "assets/v12/stages/chunin.webp?v=15c0a4b1e0b7",
+  "m": "image/webp",
+  "b": 348168
+ },
+ "stages/cloud.webp": {
+  "u": "assets/v12/stages/cloud.webp?v=febc45d0f78a",
+  "m": "image/webp",
+  "b": 244226
+ },
+ "stages/forest_death.webp": {
+  "u": "assets/v12/stages/forest_death.webp?v=47fab91671f6",
+  "m": "image/webp",
+  "b": 220478
+ },
+ "stages/godtree.webp": {
+  "u": "assets/v12/stages/godtree.webp?v=cf78c92698f8",
+  "m": "image/webp",
+  "b": 174316
+ },
+ "stages/hideout.webp": {
+  "u": "assets/v12/stages/hideout.webp?v=6918aeed4ffb",
+  "m": "image/webp",
+  "b": 178144
+ },
+ "stages/hokage_rock.webp": {
+  "u": "assets/v12/stages/hokage_rock.webp?v=29ace1b39745",
+  "m": "image/webp",
+  "b": 248992
+ },
+ "stages/ice.webp": {
+  "u": "assets/v12/stages/ice.webp?v=7f43f0cff92e",
+  "m": "image/webp",
+  "b": 203942
+ },
+ "stages/konoha.webp": {
+  "u": "assets/v12/stages/konoha.webp?v=f292018d46f7",
+  "m": "image/webp",
+  "b": 237654
+ },
+ "stages/moon.webp": {
+  "u": "assets/v12/stages/moon.webp?v=71eecf1ea3ff",
+  "m": "image/webp",
+  "b": 262996
+ },
+ "stages/myoboku.webp": {
+  "u": "assets/v12/stages/myoboku.webp?v=a3a0ec82f2b5",
+  "m": "image/webp",
+  "b": 357428
+ },
+ "stages/naruto_bridge.webp": {
+  "u": "assets/v12/stages/naruto_bridge.webp?v=262a9b9ec1bf",
+  "m": "image/webp",
+  "b": 288284
+ },
+ "stages/otsutsuki.webp": {
+  "u": "assets/v12/stages/otsutsuki.webp?v=3aaeb8cb1f70",
+  "m": "image/webp",
+  "b": 178068
+ },
+ "stages/rain.webp": {
+  "u": "assets/v12/stages/rain.webp?v=07c6117fcec2",
+  "m": "image/webp",
+  "b": 188832
+ },
+ "stages/suna_arena.webp": {
+  "u": "assets/v12/stages/suna_arena.webp?v=c690198e82f8",
+  "m": "image/webp",
+  "b": 244456
+ },
+ "stages/uchiha_shrine.webp": {
+  "u": "assets/v12/stages/uchiha_shrine.webp?v=73db57fa4794",
+  "m": "image/webp",
+  "b": 274368
+ },
+ "stages/valley.webp": {
+  "u": "assets/v12/stages/valley.webp?v=f2c4310dcb24",
+  "m": "image/webp",
+  "b": 243994
+ },
+ "stages/war.webp": {
+  "u": "assets/v12/stages/war.webp?v=9b61f5ae6237",
+  "m": "image/webp",
+  "b": 199718
+ }
+}
