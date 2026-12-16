@@ -1,0 +1,1572 @@
+{
+  "acrobatSevenBlades": {
+    "shape": "crescent",
+    "palette": "lightning",
+    "look": "Killer Bee 7-sword vibrating lightning spin"
+  },
+  "adultFlameSword": {
+    "shape": "sword",
+    "palette": "black",
+    "look": "Blaze Release Kagutsuchi great sword"
+  },
+  "adultSusanooCleaver": {
+    "shape": "crescent",
+    "palette": "purple",
+    "look": "Perfect Susanoo dual katana shockwave"
+  },
+  "adultSwordWave": {
+    "shape": "crescent",
+    "palette": "purple",
+    "look": "Wandering Sasuke Kusanagi lightning wave"
+  },
+  "airPalmWave": {
+    "shape": "ring",
+    "palette": "chakra",
+    "look": "Eight Trigrams Vacuum Palm compressed air blast"
+  },
+  "allKillingAshBones": {
+    "shape": "shard",
+    "palette": "bone",
+    "look": "Kaguya All-Killing Ash Bones lethal spikes"
+  },
+  "almightyPush": {
+    "shape": "ring",
+    "palette": "chakra",
+    "look": "Shinra Tensei repulsive gravity wave"
+  },
+  "amaterasuFlames": {
+    "shape": "flame",
+    "palette": "black",
+    "look": "Inextinguishable black Amaterasu fire"
+  },
+  "amenotejikaraSlash": {
+    "shape": "crescent",
+    "palette": "purple",
+    "look": "Instant space-swap Rinnegan sword slash"
+  },
+  "anbuSilentFlash": {
+    "shape": "crescent",
+    "palette": "steel",
+    "look": "ANBU high-speed kunai/tanto throat slash"
+  },
+  "ashuraAvatarArms": {
+    "shape": "hand",
+    "palette": "gold",
+    "look": "Ashura Three-Headed Six-Armed avatar slam"
+  },
+  "ashuraWindOrbs": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Ashura multi-Rasengan wind spheres"
+  },
+  "asuraMissileSalvo": {
+    "shape": "rain",
+    "palette": "fire",
+    "look": "Asura Path mechanical missile barrage"
+  },
+  "baryonFinalFlare": {
+    "shape": "column",
+    "palette": "kurama",
+    "look": "Baryon Mode blinding crimson-gold pillar"
+  },
+  "baryonJab": {
+    "shape": "fist",
+    "palette": "kurama",
+    "look": "Blazing crimson-gold Baryon life-drain fist"
+  },
+  "baryonRasenBurst": {
+    "shape": "burst",
+    "palette": "kurama",
+    "look": "Baryon Mode compressed solar Rasengan"
+  },
+  "baryonTailWhip": {
+    "shape": "serpent",
+    "palette": "kurama",
+    "look": "Baryon Mode crimson plasma tail whip"
+  },
+  "bashosenElemental": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Six Paths Banana Palm Fan elemental blast"
+  },
+  "beastMarkingSpray": {
+    "shape": "bubble",
+    "palette": "poison",
+    "look": "Dynamic Marking blinding mist"
+  },
+  "beetleSphere": {
+    "shape": "orb",
+    "palette": "dark",
+    "look": "Trapping Kikaichu chakra-draining sphere"
+  },
+  "blackReceiverRod": {
+    "shape": "shard",
+    "palette": "black",
+    "look": "Rinnegan chakra receiver rod volley"
+  },
+  "blackSecretMachine": {
+    "shape": "column",
+    "palette": "purple",
+    "look": "Black Secret Technique Machine One Shot"
+  },
+  "bloodScythe": {
+    "shape": "crescent",
+    "palette": "blood",
+    "look": "Curse Mode: Death Controlling Possessed Blood"
+  },
+  "bodyFlickerMirage": {
+    "shape": "crescent",
+    "palette": "fire",
+    "look": "Shisui Shunshin afterimage flaming slash"
+  },
+  "boilAcidVapor": {
+    "shape": "ring",
+    "palette": "boil",
+    "look": "Pressurized Boil Release corrosive vapor dome"
+  },
+  "boilMistCloud": {
+    "shape": "bubble",
+    "palette": "boil",
+    "look": "Mei Boil Release: Skilled Mist acid cloud"
+  },
+  "bombBlastDance": {
+    "shape": "vortex",
+    "palette": "fire",
+    "look": "Uchiha Kamui spiraling fire vortex"
+  },
+  "borutoStream": {
+    "shape": "bolt",
+    "palette": "lightning",
+    "look": "Boruto Stream gale-palm lightning dash"
+  },
+  "brackenBoneForest": {
+    "shape": "column",
+    "palette": "bone",
+    "look": "Dance of the Seedling Fern bone forest eruption"
+  },
+  "buddhaHands": {
+    "shape": "hand",
+    "palette": "gold",
+    "look": "Sage Art: True Several Thousand Hands Buddha"
+  },
+  "burningAshCloud": {
+    "shape": "bubble",
+    "palette": "fire",
+    "look": "Fire Release: Ash Pile Burning ignition cloud"
+  },
+  "butterflyBombFist": {
+    "shape": "fist",
+    "palette": "pink",
+    "look": "Butterfly Mode glowing pink chakra punch"
+  },
+  "c2ClayDragon": {
+    "shape": "serpent",
+    "palette": "gold",
+    "look": "C2 giant clay dragon missile salvo"
+  },
+  "c3Dragon": {
+    "shape": "orb",
+    "palette": "gold",
+    "look": "C3 massive clay bomb drop"
+  },
+  "c4Karura": {
+    "shape": "skull",
+    "palette": "gold",
+    "look": "C4 Karura microscopic bomb detonation"
+  },
+  "camelliaBoneSword": {
+    "shape": "sword",
+    "palette": "bone",
+    "look": "Dance of the Camellia bone-blade flurry"
+  },
+  "chainSickleSpin": {
+    "shape": "vortex",
+    "palette": "steel",
+    "look": "Whirling kusarigama iron chain strike"
+  },
+  "chakraScalpel": {
+    "shape": "crescent",
+    "palette": "chakra",
+    "look": "Kabuto precision Chakra Scalpel slash"
+  },
+  "chakraTrenchSlash": {
+    "shape": "crescent",
+    "palette": "wind",
+    "look": "Asuma wind-infused chakra blade arc"
+  },
+  "cherryBlossomImpactUlt": {
+    "shape": "column",
+    "palette": "pink",
+    "look": "Massive pink crater eruption & petal storm"
+  },
+  "cherryBlossomPunch": {
+    "shape": "fist",
+    "palette": "pink",
+    "look": "Chakra-enhanced super-strength pink shock fist"
+  },
+  "cherryGroundShatter": {
+    "shape": "gwave",
+    "palette": "pink",
+    "look": "Ground-shattering crater shockwave with petals"
+  },
+  "chibakuCore": {
+    "shape": "orb",
+    "palette": "earth",
+    "look": "Planetary Devastation collapsing gravity moon"
+  },
+  "chidoriSpear": {
+    "shape": "beam",
+    "palette": "lightning",
+    "look": "Long-range Chidori Sharp Spear blade"
+  },
+  "chidoriStream": {
+    "shape": "ring",
+    "palette": "lightning",
+    "look": "360-degree Chidori Nagashi lightning field"
+  },
+  "chidoriThrust": {
+    "shape": "bolt",
+    "palette": "lightning",
+    "look": "Chirping blue lightning Chidori pierce"
+  },
+  "clayBird": {
+    "shape": "bird",
+    "palette": "gold",
+    "look": "Deidara C1 explosive clay bird"
+  },
+  "claySpider": {
+    "shape": "burst",
+    "palette": "gold",
+    "look": "C1 crawling explosive clay spiders"
+  },
+  "clematisBoneDrill": {
+    "shape": "beam",
+    "palette": "bone",
+    "look": "Dance of the Clematis giant bone drill"
+  },
+  "cloneRush": {
+    "shape": "burst",
+    "palette": "gold",
+    "look": "Multi shadow-clone dash rush with white smoke puffs"
+  },
+  "cm2BlackChidori": {
+    "shape": "bolt",
+    "palette": "dark",
+    "look": "Dark-purple Curse Mark 2 Lamenting Chidori"
+  },
+  "cm2OnyxBlast": {
+    "shape": "orb",
+    "palette": "dark",
+    "look": "Curse Mark 2 dark lightning sphere"
+  },
+  "cm2WingRush": {
+    "shape": "crescent",
+    "palette": "dark",
+    "look": "Curse Mark 2 clawed wing dive"
+  },
+  "crowCloneFeint": {
+    "shape": "bird",
+    "palette": "black",
+    "look": "Itachi exploding crow flock"
+  },
+  "crystalIceMirrorsUlt": {
+    "shape": "column",
+    "palette": "ice",
+    "look": "Demonic Mirroring Ice Crystals omni-assault"
+  },
+  "daikokutenStorm": {
+    "shape": "wall",
+    "palette": "black",
+    "look": "Daikokuten falling giant black cubes"
+  },
+  "deepForestBloom": {
+    "shape": "leaves",
+    "palette": "wood",
+    "look": "Wood Style: Deep Forest Emergence pollen"
+  },
+  "deityGates": {
+    "shape": "wall",
+    "palette": "red",
+    "look": "Sage Art: Gracious Deity Gates crimson torii"
+  },
+  "demonMistExecution": {
+    "shape": "crescent",
+    "palette": "blood",
+    "look": "Demon of the Hidden Mist crimson-mist execution"
+  },
+  "dharmaRing": {
+    "shape": "ring",
+    "palette": "gold",
+    "look": "Isshiki golden Dharma Eye shockwave"
+  },
+  "dmsSusanooSlash": {
+    "shape": "crescent",
+    "palette": "chakra",
+    "look": "DMS cyan Perfect Susanoo massive slash"
+  },
+  "dragonFlameJutsu": {
+    "shape": "serpent",
+    "palette": "fire",
+    "look": "Linear Dragon Flame Technique stream"
+  },
+  "drunkenFistFlurry": {
+    "shape": "fist",
+    "palette": "gold",
+    "look": "Unpredictable drunken-fist flurry"
+  },
+  "dustBeam": {
+    "shape": "beam",
+    "palette": "white",
+    "look": "Particle Style: Atomic Dismantling Beam"
+  },
+  "dustCubeTrap": {
+    "shape": "ring",
+    "palette": "white",
+    "look": "Particle Style: Atomic Dismantling Cube"
+  },
+  "dustDetachmentCube": {
+    "shape": "column",
+    "palette": "white",
+    "look": "Giant Particle Style Detachment of the Primitive World"
+  },
+  "dynamicEntry": {
+    "shape": "fist",
+    "palette": "green",
+    "look": "Blazing flying kick Dynamic Entry"
+  },
+  "earthSpearFist": {
+    "shape": "fist",
+    "palette": "earth",
+    "look": "Kakuzu Earth Grudge hardened black fist"
+  },
+  "eightBranchesHydra": {
+    "shape": "serpent",
+    "palette": "white",
+    "look": "Eight-Headed White Serpent Hydra catastrophe"
+  },
+  "eightTailsTwister": {
+    "shape": "vortex",
+    "palette": "kurama",
+    "look": "Eight-Tails Bijuu Twister whirlwind"
+  },
+  "eightTrigrams128": {
+    "shape": "ring",
+    "palette": "white",
+    "look": "Eight Trigrams 128 Palms blinding white-blue array"
+  },
+  "eightTrigrams64": {
+    "shape": "ring",
+    "palette": "chakra",
+    "look": "Spinning Bagua floor array + 64-palm barrage"
+  },
+  "eightyGodsVacuum": {
+    "shape": "fist",
+    "palette": "white",
+    "look": "Kaguya Eighty Gods Vacuum Attack barrage"
+  },
+  "enmaStaffStrike": {
+    "shape": "sword",
+    "palette": "gold",
+    "look": "Hiruzen Adamantine Monkey King Enma staff"
+  },
+  "executionerCleave": {
+    "shape": "sword",
+    "palette": "steel",
+    "look": "Heavy Executioner Blade overhead cleave"
+  },
+  "expansiveTruthOrb": {
+    "shape": "orb",
+    "palette": "black",
+    "look": "Kaguya Expansive Truth-Seeking Orb"
+  },
+  "falseDarkness": {
+    "shape": "bolt",
+    "palette": "lightning",
+    "look": "Lightning Mask False Darkness spear"
+  },
+  "fangOverFang": {
+    "shape": "vortex",
+    "palette": "sand",
+    "look": "Double spinning Fang Over Fang drill"
+  },
+  "fingerBoneBullets": {
+    "shape": "shard",
+    "palette": "bone",
+    "look": "Kimimaro Ten-Finger Drilling Bullets"
+  },
+  "fiveElementsCombo": {
+    "shape": "beam",
+    "palette": "gold",
+    "look": "Five Release Great Combo elemental beam"
+  },
+  "fiveFeedingSharks": {
+    "shape": "swarm",
+    "palette": "water",
+    "look": "Water Release: Five Feeding Sharks"
+  },
+  "flowerPetalShuriken": {
+    "shape": "leaves",
+    "palette": "pink",
+    "look": "Razor-sharp pink flower petal barrage"
+  },
+  "fourCrimsonBarrier": {
+    "shape": "column",
+    "palette": "red",
+    "look": "Juubito Four-Bijuu crimson barrier detonation"
+  },
+  "frogKataPalm": {
+    "shape": "fist",
+    "palette": "gold",
+    "look": "Invisible natural-energy Frog Kumite shock palm"
+  },
+  "ftgKunaiThrow": {
+    "shape": "shard",
+    "palette": "gold",
+    "look": "Minato marked Flying Raijin kunai"
+  },
+  "ftgMutualSlash": {
+    "shape": "bolt",
+    "palette": "chakra",
+    "look": "Flying Thunder God Rapid Multi-Slash"
+  },
+  "ftgSlice": {
+    "shape": "crescent",
+    "palette": "white",
+    "look": "Flying Thunder God instantaneous sword slice"
+  },
+  "gamabuntaOilFlame": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Toad summon oil-flame torrent blast"
+  },
+  "gate6PeacockRush": {
+    "shape": "flame",
+    "palette": "green",
+    "look": "6th Gate Lee blazing emerald-fire rush"
+  },
+  "gateSteamAura": {
+    "shape": "burst",
+    "palette": "green",
+    "look": "Eight Gates emerald steam shockwave"
+  },
+  "gedoChainBind": {
+    "shape": "serpent",
+    "palette": "purple",
+    "look": "Rinnegan chakra chains"
+  },
+  "gentleFistStep": {
+    "shape": "hand",
+    "palette": "purple",
+    "look": "Gentle Step chakra palm thrust"
+  },
+  "goemonOilFire": {
+    "shape": "beam",
+    "palette": "fire",
+    "look": "Sage Art: Bath of Boiling Oil massive torrent"
+  },
+  "goldenWheelSlice": {
+    "shape": "beam",
+    "palette": "gold",
+    "look": "Golden Wheel Reincarnation moon-splitting blade"
+  },
+  "grandFireball": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Uchiha Great Fireball blazing orange sphere"
+  },
+  "guidingThunder": {
+    "shape": "ring",
+    "palette": "gold",
+    "look": "Space-Time Barrier projectile warp"
+  },
+  "guillotineDrop": {
+    "shape": "gwave",
+    "palette": "lightning",
+    "look": "Raikage Lightning Straight guillotine slam"
+  },
+  "gunbaiReflect": {
+    "shape": "ring",
+    "palette": "purple",
+    "look": "War Obito Uchiha Gunbai shockwave reflect"
+  },
+  "gyukiBijuudama": {
+    "shape": "beam",
+    "palette": "purple",
+    "look": "Full Eight-Tails Gyuki Tailed Beast Bomb"
+  },
+  "gyukiTentacleSlam": {
+    "shape": "serpent",
+    "palette": "purple",
+    "look": "Eight-Tails Gyuki giant tentacle smash"
+  },
+  "haloDanceFlame": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Uchiha Style Halo Dance triple fire arc"
+  },
+  "heavenlyKick": {
+    "shape": "column",
+    "palette": "gold",
+    "look": "Tsunade Heavenly Foot of Pain (痛天腳) heel-drop crater"
+  },
+  "hiddenLotus": {
+    "shape": "burst",
+    "palette": "green",
+    "look": "5th Gate Hidden Lotus sonic boom strike"
+  },
+  "hiddenMistShroud": {
+    "shape": "bubble",
+    "palette": "mist",
+    "look": "Hidden Mist obscuring fog burst"
+  },
+  "hiddenShadowSnakes": {
+    "shape": "serpent",
+    "palette": "poison",
+    "look": "Orochimaru Hidden Shadow Many Snake Hands"
+  },
+  "highCompressionRasen": {
+    "shape": "orb",
+    "palette": "white",
+    "look": "High Compression Rasengan piercing orb"
+  },
+  "hirudoraTiger": {
+    "shape": "beast",
+    "palette": "steam",
+    "look": "7th Gate Daytime Tiger white-blue air cannon"
+  },
+  "hirukoTailWhip": {
+    "shape": "serpent",
+    "palette": "poison",
+    "look": "Sasori poisoned scorpion tail lash"
+  },
+  "hokageKuramaAvatar": {
+    "shape": "beast",
+    "palette": "kurama",
+    "look": "Full Kurama golden chakra avatar roar"
+  },
+  "hokageRasenFlash": {
+    "shape": "orb",
+    "palette": "gold",
+    "look": "Hokage high-speed golden Rasengan dash"
+  },
+  "humanBoulder": {
+    "shape": "disc",
+    "palette": "earth",
+    "look": "Spinning Human Bullet Tank boulder"
+  },
+  "hundredHealingsBurst": {
+    "shape": "ring",
+    "palette": "pink",
+    "look": "Byakugo Seal green-pink healing shockwave"
+  },
+  "hundredPuppetsUlt": {
+    "shape": "swarm",
+    "palette": "red",
+    "look": "Red Secret Technique: Performance of 100 Puppets"
+  },
+  "hydrificationDash": {
+    "shape": "gwave",
+    "palette": "water",
+    "look": "Liquefied water-body rush"
+  },
+  "iceDomeShield": {
+    "shape": "ring",
+    "palette": "ice",
+    "look": "Crystalline ice barrier burst"
+  },
+  "iceMirrorDash": {
+    "shape": "shard",
+    "palette": "ice",
+    "look": "Crystal Ice Mirrors light-speed reflection slash"
+  },
+  "iceSenbonRain": {
+    "shape": "rain",
+    "palette": "ice",
+    "look": "Haku Thousand Flying Water Needles of Death"
+  },
+  "indraLightningRain": {
+    "shape": "rain",
+    "palette": "purple",
+    "look": "Indra purple lightning storm"
+  },
+  "indraSusanooArrow": {
+    "shape": "beam",
+    "palette": "purple",
+    "look": "Indra original Susanoo lightning arrow"
+  },
+  "indrasArrow": {
+    "shape": "beam",
+    "palette": "lightning",
+    "look": "Ultimate Susanoo lightning Indra Arrow"
+  },
+  "infiniteTsukuyomi": {
+    "shape": "ring",
+    "palette": "red",
+    "look": "Six Paths Infinite Tsukuyomi crimson moon"
+  },
+  "inkBirdStrike": {
+    "shape": "bird",
+    "palette": "ink",
+    "look": "Super Beast Imitating Drawing ink hawks"
+  },
+  "inkGodsScroll": {
+    "shape": "column",
+    "palette": "ink",
+    "look": "Colossal Fujin & Raijin ink gods slam"
+  },
+  "inkLionRush": {
+    "shape": "beast",
+    "palette": "ink",
+    "look": "Charging ink-wash guardian lions"
+  },
+  "inkOctopusClone": {
+    "shape": "bubble",
+    "palette": "ink",
+    "look": "Octopus Ink Clone blinding blast"
+  },
+  "inkSnakeBind": {
+    "shape": "serpent",
+    "palette": "ink",
+    "look": "Coiling sumi-e ink serpents"
+  },
+  "inkTigerSeal": {
+    "shape": "beast",
+    "palette": "ink",
+    "look": "Sealing Technique Crouching Tiger ink beast"
+  },
+  "innerSakuraBarrageUlt": {
+    "shape": "burst",
+    "palette": "pink",
+    "look": "Cha! Inner Sakura furious flurry impact"
+  },
+  "innerSakuraUpper": {
+    "shape": "fist",
+    "palette": "pink",
+    "look": "Comedic fiery Inner Sakura uppercut"
+  },
+  "inorganicReanimation": {
+    "shape": "wall",
+    "palette": "earth",
+    "look": "Sage Art: Inorganic Reanimation cave spikes"
+  },
+  "insectJamming": {
+    "shape": "ring",
+    "palette": "dark",
+    "look": "Disorienting insect cloud around caster"
+  },
+  "ironPyramid": {
+    "shape": "wall",
+    "palette": "black",
+    "look": "Iron Sand World Order giant black pyramid"
+  },
+  "ironSandDrizzle": {
+    "shape": "rain",
+    "palette": "black",
+    "look": "Third Kazekage Iron Sand Drizzle"
+  },
+  "isshikiBlackRods": {
+    "shape": "shard",
+    "palette": "black",
+    "look": "Isshiki Sukunahikona expanding black rods"
+  },
+  "izanamiLoop": {
+    "shape": "vortex",
+    "palette": "purple",
+    "look": "Edo Itachi Izanami infinite loop rings"
+  },
+  "jashinBloodCircle": {
+    "shape": "ring",
+    "palette": "blood",
+    "look": "Jashin ritual curse circle on ground"
+  },
+  "juubitoTruthShield": {
+    "shape": "wall",
+    "palette": "black",
+    "look": "Juubito Truth-Seeking Orb shield bash"
+  },
+  "kagutsuchiSpikes": {
+    "shape": "shard",
+    "palette": "black",
+    "look": "Blaze Release Kagutsuchi black flame spikes"
+  },
+  "kaitenSpin": {
+    "shape": "vortex",
+    "palette": "chakra",
+    "look": "Eight Trigrams Palms Revolving Heaven dome"
+  },
+  "kamuiPhaseStrike": {
+    "shape": "vortex",
+    "palette": "dark",
+    "look": "Obito Kamui intangible warp strike"
+  },
+  "kamuiRaikiri": {
+    "shape": "bolt",
+    "palette": "dark",
+    "look": "DMS Kakashi black-blue Kamui Lightning Blade"
+  },
+  "kamuiShuriken": {
+    "shape": "star",
+    "palette": "dark",
+    "look": "DMS Perfect Susanoo Kamui Shuriken"
+  },
+  "kamuiWarp": {
+    "shape": "vortex",
+    "palette": "dark",
+    "look": "Mangekyo Kamui space-distortion spiral"
+  },
+  "karmaRasen": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Karma-amplified giant Rasengan"
+  },
+  "karmaRasenDan": {
+    "shape": "beam",
+    "palette": "purple",
+    "look": "Karma Stage 2 Momoshiki Rasendan bullet"
+  },
+  "katsuyuAcid": {
+    "shape": "bubble",
+    "palette": "slime",
+    "look": "Katsuyu slug corrosive acid spray"
+  },
+  "katsuyuSummonUlt": {
+    "shape": "beast",
+    "palette": "slime",
+    "look": "Giant Katsuyu slug summon acid & healing shockwave"
+  },
+  "kawakiArmBlade": {
+    "shape": "sword",
+    "palette": "red",
+    "look": "Kawaki scientific ninja-tool arm blade"
+  },
+  "kawakiCubeDrop": {
+    "shape": "wall",
+    "palette": "black",
+    "look": "Kawaki Isshiki-eye black cube drop"
+  },
+  "kawakiKarmaBlast": {
+    "shape": "beam",
+    "palette": "red",
+    "look": "Kawaki crimson Karma energy beam"
+  },
+  "kcmChakraArms": {
+    "shape": "hand",
+    "palette": "kurama",
+    "look": "Golden translucent KCM chakra grab arms"
+  },
+  "kcmKuramaBeam": {
+    "shape": "beam",
+    "palette": "kurama",
+    "look": "Golden Kurama chakra laser beam"
+  },
+  "kcmMinatoBijuudama": {
+    "shape": "orb",
+    "palette": "kurama",
+    "look": "Edo Minato KCM golden Tailed Beast Bomb"
+  },
+  "kcmMiniBijuudama": {
+    "shape": "orb",
+    "palette": "kurama",
+    "look": "Golden-black mini Tailed Beast Bomb"
+  },
+  "kcmPlanetaryRasen": {
+    "shape": "ring",
+    "palette": "kurama",
+    "look": "Planetary Rasengan with orbiting mini-spheres"
+  },
+  "kidRasengan": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Compact swirling blue Rasengan sphere"
+  },
+  "kikaichuSwarm": {
+    "shape": "swarm",
+    "palette": "dark",
+    "look": "Homing black Kikaichu insect stream"
+  },
+  "kirinStrike": {
+    "shape": "column",
+    "palette": "lightning",
+    "look": "Sky-descending lightning dragon Kirin"
+  },
+  "kotoamatsukamiRing": {
+    "shape": "ring",
+    "palette": "red",
+    "look": "Mangekyo Kotoamatsukami crimson genjutsu"
+  },
+  "kunaiBarrage": {
+    "shape": "shard",
+    "palette": "steel",
+    "look": "Fan of throwing kunai with steel glints"
+  },
+  "kunaiFanRain": {
+    "shape": "rain",
+    "palette": "steel",
+    "look": "Rain of ninja blades from unrolled scroll"
+  },
+  "kunaiTrapWire": {
+    "shape": "shard",
+    "palette": "steel",
+    "look": "Wire-rigged kunai trap barrage"
+  },
+  "kuramaTailSweep": {
+    "shape": "crescent",
+    "palette": "kurama",
+    "look": "Giant Kurama spectral tail sweep"
+  },
+  "kuroariTrap": {
+    "shape": "ring",
+    "palette": "dark",
+    "look": "Black Ant puppet iron maiden trap"
+  },
+  "kusanagiExtend": {
+    "shape": "sword",
+    "palette": "steel",
+    "look": "Extending Sword of Kusanagi thrust"
+  },
+  "kyuubiClawSlash": {
+    "shape": "crescent",
+    "palette": "red",
+    "look": "Wild crimson 1-tail chakra claw slash"
+  },
+  "kyuubiRoarWave": {
+    "shape": "ring",
+    "palette": "red",
+    "look": "Red bubbling Kyuubi chakra shockwave roar"
+  },
+  "larchBoneBurst": {
+    "shape": "burst",
+    "palette": "bone",
+    "look": "Dance of the Larch erupting bone spikes"
+  },
+  "lavaBoilCataclysm": {
+    "shape": "column",
+    "palette": "lava",
+    "look": "Dual Kekkei Genkai Lava & Boil eruption"
+  },
+  "lavaCorrosiveWave": {
+    "shape": "gwave",
+    "palette": "lava",
+    "look": "Surging molten Lava Release wave"
+  },
+  "lavaMonsterGlob": {
+    "shape": "bubble",
+    "palette": "lava",
+    "look": "Mei Lava Release: Melting Apparition glob"
+  },
+  "lavaRasenShuriken": {
+    "shape": "star",
+    "palette": "lava",
+    "look": "Lava Release Rasenshuriken blazing orange"
+  },
+  "leafHurricane": {
+    "shape": "vortex",
+    "palette": "wind",
+    "look": "Spinning green Leaf Hurricane kick"
+  },
+  "leafRisingWind": {
+    "shape": "crescent",
+    "palette": "wind",
+    "look": "Upward Leaf Rising Wind anti-air kick"
+  },
+  "ligerBomb": {
+    "shape": "column",
+    "palette": "lightning",
+    "look": "Raikage Liger Bomb piledriver thunderclap"
+  },
+  "lightBoulderFist": {
+    "shape": "fist",
+    "palette": "earth",
+    "look": "Onoki Added-Weight Rock Fist"
+  },
+  "lightningElbow": {
+    "shape": "fist",
+    "palette": "lightning",
+    "look": "Raikage Lightning Cloak Elbow Bolt"
+  },
+  "lightningHound": {
+    "shape": "beast",
+    "palette": "lightning",
+    "look": "Lightning Release: Lightning Beast Tracking Fang"
+  },
+  "lightningLariat": {
+    "shape": "fist",
+    "palette": "lightning",
+    "look": "Eight-Tails cloak Lariat clothes-line"
+  },
+  "limboBorderJail": {
+    "shape": "hand",
+    "palette": "purple",
+    "look": "Juubidara invisible Limbo clone strike"
+  },
+  "lionBarrage": {
+    "shape": "burst",
+    "palette": "steel",
+    "look": "Lions Barrage aerial combo slam"
+  },
+  "logDecoyExplosion": {
+    "shape": "burst",
+    "palette": "fire",
+    "look": "Substitution log paper-bomb trap blast"
+  },
+  "magnetRasen": {
+    "shape": "orb",
+    "palette": "sand",
+    "look": "Magnet Release cursed-seal Shukaku Rasengan"
+  },
+  "majesticAttireKurama": {
+    "shape": "beast",
+    "palette": "purple",
+    "look": "Susanoo-armored Kurama Bijuu slash"
+  },
+  "majesticDestroyerFlame": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Madara Majestic Destroyer Flame sea of fire"
+  },
+  "mandaStrike": {
+    "shape": "serpent",
+    "palette": "purple",
+    "look": "Giant purple serpent Manda lunge"
+  },
+  "maskBeam": {
+    "shape": "beam",
+    "palette": "fire",
+    "look": "Earth Grudge Fear Final Shot elemental beam"
+  },
+  "massiveRasengan": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Sage Jiraiya Ultra-Big Ball Rasengan"
+  },
+  "megaShark": {
+    "shape": "beast",
+    "palette": "water",
+    "look": "Super Water Shark Bomb giant chakra-eating shark"
+  },
+  "mindDestructionPulse": {
+    "shape": "burst",
+    "palette": "purple",
+    "look": "Mind Body Disturbance psychic shockwave"
+  },
+  "mindTransferWave": {
+    "shape": "ring",
+    "palette": "pink",
+    "look": "Psychic purple-pink Mind Transfer pulse"
+  },
+  "mitoticRegen": {
+    "shape": "ring",
+    "palette": "green",
+    "look": "Creation Rebirth Byakugo emerald healing aura"
+  },
+  "mitsukiSnakeLightning": {
+    "shape": "bolt",
+    "palette": "green",
+    "look": "Mitsuki Lightning Release: Snake Lightning"
+  },
+  "mitsukiWindScythe": {
+    "shape": "crescent",
+    "palette": "wind",
+    "look": "Mitsuki Wind Release: Breakthrough"
+  },
+  "momoInukaiTakeru": {
+    "shape": "serpent",
+    "palette": "fire",
+    "look": "Momoshiki lava-hound Inukaitakerunomikoto"
+  },
+  "momoPhoenix": {
+    "shape": "bird",
+    "palette": "fire",
+    "look": "Momoshiki flaming pheasant crimson dive"
+  },
+  "momoTakamimusubi": {
+    "shape": "orb",
+    "palette": "red",
+    "look": "Momoshiki amplified crimson chakra orb"
+  },
+  "morningPeacock": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "6th Gate Morning Peacock fiery punch volley"
+  },
+  "mountainCrusher": {
+    "shape": "hand",
+    "palette": "chakra",
+    "look": "Eight Trigrams Mountain Crusher heavy palm"
+  },
+  "mudDragonFlame": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Fire & Earth Dragon Flame Bomb"
+  },
+  "mudWallGuard": {
+    "shape": "wall",
+    "palette": "earth",
+    "look": "Earth Style: Mud Wall defensive barrier"
+  },
+  "nagatoLaserCannon": {
+    "shape": "beam",
+    "palette": "gold",
+    "look": "Edo Nagato Asura Path laser cannon"
+  },
+  "nagatoSoulDragon": {
+    "shape": "serpent",
+    "palette": "purple",
+    "look": "Edo Nagato Gedo Phantom Dragon"
+  },
+  "needleJizo": {
+    "shape": "shard",
+    "palette": "white",
+    "look": "Spiky white hair Needle Jizo armor burst"
+  },
+  "nerveScrambleStrike": {
+    "shape": "bolt",
+    "palette": "green",
+    "look": "Body Pathway Derangement green chakra palm"
+  },
+  "nightGuyDragon": {
+    "shape": "serpent",
+    "palette": "blood",
+    "look": "8th Gate Night Guy crimson blood-dragon kick"
+  },
+  "nunobokoSword": {
+    "shape": "sword",
+    "palette": "black",
+    "look": "Sword of Nunoboko spiral DNA blade"
+  },
+  "odamaRasengan": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Giant Odama Rasengan bright cyan vortex"
+  },
+  "paperBombTrap": {
+    "shape": "tag",
+    "palette": "fire",
+    "look": "Tactical kunai + explosive tag snare"
+  },
+  "paperLance": {
+    "shape": "beam",
+    "palette": "paper",
+    "look": "Compressed origami paper spear"
+  },
+  "paperOceanUlt": {
+    "shape": "column",
+    "palette": "paper",
+    "look": "600 Billion Paper Bombs sacred ocean blast"
+  },
+  "paperShuriken": {
+    "shape": "star",
+    "palette": "paper",
+    "look": "Konan origami paper shuriken fan"
+  },
+  "paperWingDive": {
+    "shape": "bird",
+    "palette": "paper",
+    "look": "Angel paper-wing diving barrage"
+  },
+  "parasiteSpindle": {
+    "shape": "vortex",
+    "palette": "dark",
+    "look": "Giant spiraling insect vortex devour"
+  },
+  "partialExpansionPalm": {
+    "shape": "hand",
+    "palette": "earth",
+    "look": "Giant expanded Akimichi slap"
+  },
+  "passingFang": {
+    "shape": "crescent",
+    "palette": "sand",
+    "look": "High-speed claw dash Tunneling Fang"
+  },
+  "phoenixFlowerShuriken": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Phoenix Sage Flower Nail Crimson"
+  },
+  "planetaryChibaku": {
+    "shape": "orb",
+    "palette": "dark",
+    "look": "Rinnegan Chibaku Tensei gravity sphere"
+  },
+  "poisonFlowerMist": {
+    "shape": "bubble",
+    "palette": "pink",
+    "look": "Aromatic dizzying flower pollen cloud"
+  },
+  "primaryLotus": {
+    "shape": "vortex",
+    "palette": "wind",
+    "look": "Primary Lotus high-speed downward spiral"
+  },
+  "protective64Palms": {
+    "shape": "vortex",
+    "palette": "purple",
+    "look": "Protective Eight Trigrams 64 Palms chakra dome"
+  },
+  "puppetPoisonDarts": {
+    "shape": "shard",
+    "palette": "poison",
+    "look": "Crow puppet senbon poison needle spray"
+  },
+  "raijinFlash": {
+    "shape": "bolt",
+    "palette": "gold",
+    "look": "Yellow Flash omni-directional kunai blitz"
+  },
+  "raijinRasengan": {
+    "shape": "orb",
+    "palette": "gold",
+    "look": "Flying Raijin Level 2 teleport Rasengan"
+  },
+  "raikiriDash": {
+    "shape": "bolt",
+    "palette": "lightning",
+    "look": "Lightning Blade Raikiri high-speed pierce"
+  },
+  "rasenBarrage": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Twin giant Rasengan barrage"
+  },
+  "rasenshuriken": {
+    "shape": "star",
+    "palette": "chakra",
+    "look": "Spinning 4-blade Wind Release Rasenshuriken"
+  },
+  "rashomonGate": {
+    "shape": "wall",
+    "palette": "steel",
+    "look": "Summoning: Triple Rashomon iron gate"
+  },
+  "reaperDeathSeal": {
+    "shape": "skull",
+    "palette": "purple",
+    "look": "Dead Demon Consuming Seal Shinigami grasp"
+  },
+  "sageDoubleRasen": {
+    "shape": "orb",
+    "palette": "gold",
+    "look": "Sage Art Giant Twin Rasengan"
+  },
+  "sageRasenShuriken": {
+    "shape": "star",
+    "palette": "gold",
+    "look": "Sage Art Wind Rasenshuriken"
+  },
+  "sageSnakeDragonUlt": {
+    "shape": "serpent",
+    "palette": "white",
+    "look": "Dragon Sage Mode white dragon devour"
+  },
+  "sageSnakeLightningUlt": {
+    "shape": "serpent",
+    "palette": "green",
+    "look": "Sage Mode glowing emerald snake-lightning storm"
+  },
+  "sageTayuyaFlute": {
+    "shape": "vortex",
+    "palette": "purple",
+    "look": "Sound Four spectral chakra chains"
+  },
+  "sageWhiteRage": {
+    "shape": "ring",
+    "palette": "white",
+    "look": "Sage Art: White Rage blinding sonic dragon"
+  },
+  "samehadaDrain": {
+    "shape": "sword",
+    "palette": "water",
+    "look": "Samehada chakra-shredding heavy cleave"
+  },
+  "sandCoffin": {
+    "shape": "hand",
+    "palette": "sand",
+    "look": "Enclosing Sand Coffin crush"
+  },
+  "sandMausoleum": {
+    "shape": "column",
+    "palette": "sand",
+    "look": "Grand Sand Mausoleum pyramid seal"
+  },
+  "sandShieldRing": {
+    "shape": "ring",
+    "palette": "sand",
+    "look": "Automatic sand armor dome knockback"
+  },
+  "sandShuriken": {
+    "shape": "shard",
+    "palette": "sand",
+    "look": "Compressed sand shuriken volley"
+  },
+  "sandTsunami": {
+    "shape": "gwave",
+    "palette": "sand",
+    "look": "Giant Desert Wave sand tsunami"
+  },
+  "sandWave": {
+    "shape": "gwave",
+    "palette": "sand",
+    "look": "Surging desert sand wave"
+  },
+  "sanshouoShield": {
+    "shape": "wall",
+    "palette": "earth",
+    "look": "Salamander puppet iron shield bash"
+  },
+  "saradaChidoriBurst": {
+    "shape": "bolt",
+    "palette": "lightning",
+    "look": "Sarada 3-Tomoe Sharingan Chidori"
+  },
+  "saradaFireball": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Sarada Uchiha Great Fireball"
+  },
+  "saradaShannaroSlam": {
+    "shape": "gwave",
+    "palette": "red",
+    "look": "Sarada Shannaro! super-strength ground smash"
+  },
+  "searingMigraine": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Fire Mask Searing Migraine blaze"
+  },
+  "sekizoCannon": {
+    "shape": "fist",
+    "palette": "blood",
+    "look": "8th Gate Evening Elephant crimson air punch"
+  },
+  "shadowPitfallUlt": {
+    "shape": "column",
+    "palette": "black",
+    "look": "Explosive tag crater + shadow bind finisher"
+  },
+  "shadowPossession": {
+    "shape": "gwave",
+    "palette": "black",
+    "look": "Creeping ground shadow tendril bind"
+  },
+  "shadowSewing": {
+    "shape": "shard",
+    "palette": "black",
+    "look": "Piercing 3D shadow needles from ground"
+  },
+  "shadowStrangle": {
+    "shape": "hand",
+    "palette": "black",
+    "look": "Giant shadow hand crushing opponent"
+  },
+  "shisuiSusanooDrill": {
+    "shape": "vortex",
+    "palette": "green",
+    "look": "Shisui emerald Susanoo lance drill"
+  },
+  "shukakuSandSpear": {
+    "shape": "beam",
+    "palette": "sand",
+    "look": "Kid Gaara Shukaku Ultimate Sand Spear"
+  },
+  "shurikenShadowClone": {
+    "shape": "star",
+    "palette": "steel",
+    "look": "Shuriken Shadow Clone massive volley"
+  },
+  "silentMistBlade": {
+    "shape": "crescent",
+    "palette": "mist",
+    "look": "Zabuza silent mist Executioner slash"
+  },
+  "silverWheelRebirth": {
+    "shape": "vortex",
+    "palette": "green",
+    "look": "Silver Wheel Reincarnation Explosion cyclone"
+  },
+  "sixPathsUltraShuriken": {
+    "shape": "star",
+    "palette": "kurama",
+    "look": "Six Paths Ultra-Big Ball Rasenshuriken"
+  },
+  "sixTailsBijuudamaUlt": {
+    "shape": "beam",
+    "palette": "blood",
+    "look": "Massive Six-Tails crimson Bijuu-dama cannon"
+  },
+  "sixTailsBoneSlam": {
+    "shape": "gwave",
+    "palette": "blood",
+    "look": "Skeletal ribcage ground-slam shockwave"
+  },
+  "sixTailsClaw": {
+    "shape": "crescent",
+    "palette": "blood",
+    "look": "Six-Tails skeletal crimson bone-claw wave"
+  },
+  "sixTailsOrb": {
+    "shape": "orb",
+    "palette": "blood",
+    "look": "Compressed black-red Six-Tails Bijuu-dama"
+  },
+  "spikyBoulder": {
+    "shape": "disc",
+    "palette": "steel",
+    "look": "Spiked Human Bullet Tank with kunai"
+  },
+  "stormReleaseFang": {
+    "shape": "beam",
+    "palette": "purple",
+    "look": "Sage Art: Storm Release Light Fang laser"
+  },
+  "superExpansionSlam": {
+    "shape": "column",
+    "palette": "pink",
+    "look": "Colossal Butterfly Mode giant slam"
+  },
+  "susanooFlameArrow": {
+    "shape": "beam",
+    "palette": "purple",
+    "look": "Susanoo bow firing black-flame arrow"
+  },
+  "susanooRibSlash": {
+    "shape": "crescent",
+    "palette": "purple",
+    "look": "Purple skeletal Susanoo blade slash"
+  },
+  "susanooTwinSlash": {
+    "shape": "crescent",
+    "palette": "chakra",
+    "look": "Madara blue Perfect Susanoo mountain-cleave"
+  },
+  "swampUnderworld": {
+    "shape": "gwave",
+    "palette": "earth",
+    "look": "Dark Swamp sinking mud wave"
+  },
+  "tandemPaperBombs": {
+    "shape": "tag",
+    "palette": "fire",
+    "look": "Mutually Multiplying Explosive Tags chain blast"
+  },
+  "tenTailsCataclysm": {
+    "shape": "column",
+    "palette": "red",
+    "look": "Ten-Tails crimson lightning storm"
+  },
+  "tenseiganOrbs": {
+    "shape": "orb",
+    "palette": "green",
+    "look": "Toneri glowing emerald Tenseigan orbs"
+  },
+  "threeHeadedWolf": {
+    "shape": "beast",
+    "palette": "kurama",
+    "look": "Three-Headed Wolf massive crimson vortex"
+  },
+  "toadFlameBullet": {
+    "shape": "flame",
+    "palette": "fire",
+    "look": "Jiraiya Toad Oil Flame Bullet torrent"
+  },
+  "totsukaBlade": {
+    "shape": "sword",
+    "palette": "kurama",
+    "look": "Susanoo Sword of Totsuka sealing thrust"
+  },
+  "tripleScytheThrow": {
+    "shape": "crescent",
+    "palette": "blood",
+    "look": "Hidan spinning triple-bladed scythe"
+  },
+  "truthSeekerOrb": {
+    "shape": "orb",
+    "palette": "black",
+    "look": "Pitch-black Truth-Seeking Orb with white halo"
+  },
+  "tsukuyomiMoon": {
+    "shape": "ring",
+    "palette": "blood",
+    "look": "Mangekyo Tsukuyomi blood-moon cross"
+  },
+  "twinDragonScrolls": {
+    "shape": "serpent",
+    "palette": "gold",
+    "look": "Twin Rising Dragons swirling scroll vortex"
+  },
+  "twinLionsFist": {
+    "shape": "beast",
+    "palette": "purple",
+    "look": "Twin Lion Fists glowing purple chakra lion heads"
+  },
+  "twinMeteors": {
+    "shape": "orb",
+    "palette": "fire",
+    "look": "Tengai Shinsei double falling meteors"
+  },
+  "twoHeadedWolf": {
+    "shape": "beast",
+    "palette": "red",
+    "look": "Giant Two-Headed Wolf crimson tornado"
+  },
+  "universalPull": {
+    "shape": "vortex",
+    "palette": "dark",
+    "look": "Bansho Tenin attractive gravity pull"
+  },
+  "upRasengan": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Rising swirling blue chakra Rasengan uppercut"
+  },
+  "uzumakiBarrage": {
+    "shape": "burst",
+    "palette": "gold",
+    "look": "Shadow clone aerial launch & heel-drop barrage"
+  },
+  "vanishingRasengan": {
+    "shape": "orb",
+    "palette": "chakra",
+    "look": "Boruto lightning-infused Vanishing Rasengan"
+  },
+  "vermilionRasengan": {
+    "shape": "orb",
+    "palette": "red",
+    "look": "Crimson 1-tail Vermilion Rasengan orb"
+  },
+  "waterArmCrush": {
+    "shape": "fist",
+    "palette": "water",
+    "look": "Great Water Arm hyper-muscled smash"
+  },
+  "waterBlobGuard": {
+    "shape": "bubble",
+    "palette": "water",
+    "look": "Water-form counter splash"
+  },
+  "waterDemonWave": {
+    "shape": "beast",
+    "palette": "water",
+    "look": "Giant Water Demon avatar tidal crush"
+  },
+  "waterDragonBullet": {
+    "shape": "serpent",
+    "palette": "water",
+    "look": "Tobirama rapid Water Dragon Bullet"
+  },
+  "waterDragonFang": {
+    "shape": "serpent",
+    "palette": "water",
+    "look": "Zabuza Water Release: Water Dragon Bullet"
+  },
+  "waterDragonWall": {
+    "shape": "wall",
+    "palette": "water",
+    "look": "Water Style: Water Formation Wall"
+  },
+  "waterGreatSword": {
+    "shape": "sword",
+    "palette": "water",
+    "look": "Water-augmented Executioner Blade cleave"
+  },
+  "waterGunShot": {
+    "shape": "orb",
+    "palette": "water",
+    "look": "Suigetsu Hozuki finger Water Gun jet"
+  },
+  "waterPillarWall": {
+    "shape": "wall",
+    "palette": "water",
+    "look": "Water Release: Water Formation Pillar"
+  },
+  "waterPrisonOrb": {
+    "shape": "orb",
+    "palette": "water",
+    "look": "Water Prison trapping bubble"
+  },
+  "waterPrisonSharkDome": {
+    "shape": "bubble",
+    "palette": "water",
+    "look": "Giant Water Prison Shark Dance dome"
+  },
+  "waterSeveringWave": {
+    "shape": "beam",
+    "palette": "water",
+    "look": "Tobirama high-pressure Water Severing Wave"
+  },
+  "waterSharkBullet": {
+    "shape": "beast",
+    "palette": "water",
+    "look": "Kisame Water Release: Water Shark Bomb"
+  },
+  "weaselKamaitachi": {
+    "shape": "beast",
+    "palette": "wind",
+    "look": "Summoning: Blade Dance Kamatari weasel tornado"
+  },
+  "welcomingApproach": {
+    "shape": "hand",
+    "palette": "gold",
+    "look": "Thousand-Armed Murder golden Buddha palms"
+  },
+  "whiteLightBlade": {
+    "shape": "sword",
+    "palette": "white",
+    "look": "Kid Kakashi Hatake White Light Chakra Sabre"
+  },
+  "windNetGust": {
+    "shape": "vortex",
+    "palette": "wind",
+    "look": "Cutting Wind Net cyclone"
+  },
+  "windScytheFan": {
+    "shape": "crescent",
+    "palette": "wind",
+    "look": "Temari Giant Folding Fan wind scythe"
+  },
+  "windSeaDragon": {
+    "shape": "serpent",
+    "palette": "wind",
+    "look": "Sea Dragon towering green-white tornado"
+  },
+  "woodBeamSnare": {
+    "shape": "serpent",
+    "palette": "wood",
+    "look": "Yamato Wood Style binding timber beams"
+  },
+  "woodCuttingSprigs": {
+    "shape": "shard",
+    "palette": "wood",
+    "look": "Wood Style Cutting Sprigs piercing burst"
+  },
+  "woodDomedWall": {
+    "shape": "wall",
+    "palette": "wood",
+    "look": "Wood Style protective timber dome"
+  },
+  "woodDragon": {
+    "shape": "serpent",
+    "palette": "wood",
+    "look": "Hashirama Wood Dragon chakra-draining coil"
+  },
+  "woodFourPillar": {
+    "shape": "column",
+    "palette": "wood",
+    "look": "Wood Style Four-Pillar Prison slam"
+  },
+  "woodGolemPunch": {
+    "shape": "fist",
+    "palette": "wood",
+    "look": "Colossal Wood Golem devastating punch"
+  },
+  "woodHokageSeal": {
+    "shape": "ring",
+    "palette": "wood",
+    "look": "Hokage-Style Sixty-Year-Old Technique seal"
+  },
+  "yasakaMagatama": {
+    "shape": "star",
+    "palette": "kurama",
+    "look": "Susanoo Yasaka Magatama glowing beads"
+  }
+}

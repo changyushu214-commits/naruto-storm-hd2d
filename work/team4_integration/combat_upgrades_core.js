@@ -1,220 +1,294 @@
-/* ============================================================================
- * NARUTO STORM HD-2D — Core Combat Upgrades (#15)
- *   - Projectile Clash & Melee Blade Clash
- *   - Storm 3 Rhythm: Chakra Chase Dash, Just Guard (Perfect Parry), Sub Window
- *   - Anime B&W Impact Frames (2-3f ultra-lightweight, 60fps safe)
- *   - 5 Classic Rival Matchup Presets (⚡宿命對決)
- *   - Enhanced Smart AI (branch combos, <40% HP comeback awakening, telegraph dodge)
- * Strict Rule: ZERO Chinese text on combat Canvas!
- * ============================================================================ */
-
-const RIVAL_MATCHUPS = [
-  { id: 'pain_assault',  label: '培因襲擊', p1: 'sage_naruto', p2: 'pain',       stage: 'konoha' },
-  { id: 'final_valley',  label: '終結之谷', p1: 'naruto_kid',  p2: 'sasuke_kid', stage: 'valley' },
-  { id: 'chunin_exam',   label: '中忍考試', p1: 'rocklee_kid', p2: 'gaara_kid',  stage: 'chunin' },
-  { id: 'shinobi_war',   label: '忍界大戰', p1: 'guy',         p2: 'madara',     stage: 'war' },
-  { id: 'kannabi',       label: '神無毘橋', p1: 'kakashi_kid', p2: 'obito_kid',  stage: 'forest_death' },
-];
-
-/**
- * Check opposing projectile clashes (beam / rasengan / chidori / fireball / ult clashes).
- * Called once per frame inside updateProjectiles() after positions update.
- */
-function resolveProjectileClashes(battle, helpers) {
-  const projs = battle.projectiles;
-  if (projs.length < 2) return;
-  for (let i = 0; i < projs.length; i++) {
-    const a = projs[i];
-    if (!a || a.life <= 0 || a.telegraph > 0) continue;
-    for (let j = i + 1; j < projs.length; j++) {
-      const b = projs[j];
-      if (!b || b.life <= 0 || b.telegraph > 0 || a.owner === b.owner) continue;
-      // Ignore tiny non-clashing ground traps or already clashed pair this tick
-      const hitW = (a.w + b.w) * 0.42;
-      const hitH = (a.h + b.h) * 0.42;
-      if (Math.abs(a.x - b.x) <= hitW && Math.abs(a.y - b.y) <= hitH) {
-        const mx = (a.x + b.x) * 0.5;
-        const my = (a.y + b.y) * 0.5;
-        const powA = (a.dmg || 40) * (a.isUlt ? 1.6 : 1.0);
-        const powB = (b.dmg || 40) * (b.isUlt ? 1.6 : 1.0);
-        const ratio = Math.max(powA, powB) / Math.max(1, Math.min(powA, powB));
-
-        battle.hitstop = Math.max(battle.hitstop, 6);
-        battle.shake = Math.max(battle.shake, (a.isUlt || b.isUlt) ? 20 : 12);
-        battle.flashAlpha = Math.max(battle.flashAlpha, 0.42);
-        battle.flashColor = '#ffffff';
-        battle.camPunch = Math.max(battle.camPunch, 0.10);
-        if (a.isUlt || b.isUlt) battle.impactFrame = Math.max(battle.impactFrame || 0, 2);
-
-        helpers.sfx.play((a.isUlt || b.isUlt) ? 'shinra' : 'explode');
-        helpers.spawnVfxBurst('impact_storm', 0, mx, my, (a.isUlt || b.isUlt) ? 210 : 140, 14);
-        helpers.spawnVfxBurst('fire', 7, mx, my, (a.isUlt || b.isUlt) ? 240 : 155, 14);
-        helpers.spawnParticles(mx, my, 24, '#fef08a', 9.5, 5, 0.04, 24);
-        helpers.spawnMangaSfx(mx, my - 34, 'ドォォン!!', '#fef08a', (a.isUlt || b.isUlt) ? 34 : 26);
-
-        if (ratio >= 1.38) {
-          // Stronger jutsu breaks through with reduced damage
-          if (powA > powB) {
-            b.life = 0;
-            a.dmg = Math.max(20, Math.round(a.dmg * 0.72));
-          } else {
-            a.life = 0;
-            b.dmg = Math.max(20, Math.round(b.dmg * 0.72));
-          }
-        } else {
-          // Equal power: mutual explosion!
-          a.life = 0;
-          b.life = 0;
-        }
-        break;
-      }
-    }
-  }
-}
-
-/**
- * Melee Blade / Dash Clash: when both fighters swing simultaneously in close range.
- */
-function resolveMeleeClash(battle, helpers) {
-  const p1 = battle.p1, p2 = battle.p2;
-  if (!p1 || !p2 || battle.phase !== 'fight') return false;
-  if (battle.clashCooldown > 0) { battle.clashCooldown--; return false; }
-  const clashStates = new Set([
-    'atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3',
-    'downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3','airDownAtk'
-  ]);
-  if (!clashStates.has(p1.state) || !clashStates.has(p2.state)) return false;
-  if (p1.hitChecked || p2.hitChecked) return false;
-  const distX = Math.abs(p1.x - p2.x);
-  const distY = Math.abs(p1.y - p2.y);
-  if (distX > 118 || distY > 68) return false;
-  // Require both near their active frames
-  if (p1.stateTimer > p1.stateDur - 2 || p2.stateTimer > p2.stateDur - 2) return false;
-
-  battle.clashCooldown = 28;
-  p1.hitChecked = true; p2.hitChecked = true;
-  const dir = p2.x >= p1.x ? 1 : -1;
-  p1.vx = -dir * 11.5; p2.vx = dir * 11.5;
-  p1.vy = Math.min(p1.vy, -3.5); p2.vy = Math.min(p2.vy, -3.5);
-  p1.visSx = 0.82; p1.visSy = 1.22; p2.visSx = 0.82; p2.visSy = 1.22;
-  const mx = (p1.x + p2.x) * 0.5, my = (p1.y + p2.y) * 0.5 - 48;
-
-  battle.hitstop = Math.max(battle.hitstop, 6);
-  battle.shake = Math.max(battle.shake, 11);
-  battle.flashAlpha = Math.max(battle.flashAlpha, 0.28);
-  battle.flashColor = '#fef08a';
-  battle.camPunch = Math.max(battle.camPunch, 0.08);
-  helpers.sfx.play('kunai_ring');
-  helpers.spawnVfxBurst('impact_storm', 1, mx, my, 150, 12);
-  helpers.spawnParticles(mx, my, 20, '#fef08a', 9, 4.5, 0.08, 20);
-  helpers.spawnMangaSfx(mx, my - 36, 'ガキィン!!', '#fde047', 28);
-  return true;
-}
-
-/**
- * Storm 3 Chakra Chase Dash:
- * When opponent is in hurt/knockdown (especially airborne or knocked back),
- * pressing dash (L) with >= 18 energy launches a homing high-speed chase arc!
- */
-function tryChakraChaseDash(f, opp, battle, helpers) {
-  if (!opp || opp.hp <= 0) return false;
-  const oppLaunch = (opp.state === 'hurt' || opp.state === 'knockdown');
-  const dist = Math.hypot(opp.x - f.x, opp.y - f.y);
-  if (!oppLaunch || dist < 95 || dist > 620 || f.energy < 18) return false;
-
-  f.energy = Math.max(0, f.energy - 18);
-  f.facing = opp.x >= f.x ? 1 : -1;
-  f.state = 'chaseDash';
-  f.stateTimer = 16;
-  f.stateDur = 16;
-  f.invuln = 10;
-  f.chaseTarget = opp;
-  const dx = opp.x - f.x;
-  const dy = (opp.y - 12) - f.y;
-  const len = Math.max(1, Math.hypot(dx, dy));
-  const spd = f.awakened ? 24 : 21;
-  f.vx = (dx / len) * spd;
-  f.vy = (dy / len) * spd;
-  f.onPlatform = false;
-  f.jumpsLeft = Math.max(1, f.jumpsLeft);
-  f.visSx = 1.3; f.visSy = 0.76; f.visRot = f.facing * 0.2;
-
-  helpers.sfx.play('dash');
-  helpers.spawnVfxBurst('impact_storm', 2, f.x, f.y - 44, 118, 12, { flipX: f.facing < 0 });
-  helpers.spawnParticles(f.x, f.y - 40, 14, '#38bdf8', 7, 4.5, 0, 18);
-  helpers.spawnMangaSfx(f.x, f.y - 84, 'シュン!!', '#7dd3fc', 22);
-  return true;
-}
-
-/**
- * Just Guard (Perfect Parry) handler when defender blocks within first 7 frames.
- */
-function handleJustGuard(attacker, defender, battle, helpers) {
-  defender.energy = Math.min(300, defender.energy + 35);
-  if (!defender.awakened) defender.awakenGauge = Math.min(100, defender.awakenGauge + 10);
-  defender.invuln = Math.max(defender.invuln, 12);
-  defender.visSx = 1.18; defender.visSy = 0.88;
-
-  // Stun & push back attacker if nearby (melee/close parry)
-  if (attacker && Math.abs(attacker.x - defender.x) < 220) {
-    const pushDir = attacker.x >= defender.x ? 1 : -1;
-    attacker.vx = pushDir * 10.5;
-    attacker.vy = -4.0;
-    attacker.state = 'hurt';
-    attacker.stateTimer = 18;
-    attacker.hitstun = 18;
-    attacker.comboStep = 0;
-  }
-
-  battle.hitstop = Math.max(battle.hitstop, 6);
-  battle.shake = Math.max(battle.shake, 10);
-  battle.flashAlpha = Math.max(battle.flashAlpha, 0.25);
-  battle.flashColor = '#fef08a';
-  battle.camPunch = Math.max(battle.camPunch, 0.075);
-
-  helpers.sfx.play('kunai_ring');
-  helpers.sfx.play('guard_break');
-  helpers.spawnVfxBurst('impact_storm', 1, defender.x + defender.facing * 20, defender.y - 46, 155, 13);
-  helpers.spawnParticles(defender.x + defender.facing * 20, defender.y - 46, 18, '#facc15', 8.5, 4.5, 0.04, 20);
-  helpers.spawnMangaSfx(defender.x, defender.y - 98, 'ガキィン!!', '#fde047', 28);
-}
-
-/**
- * Lightweight 2-3 frame Anime B&W Impact Frame overlay (rendered in renderBattle, 60fps safe).
- */
-function renderImpactFrameOverlay(c, battle, canvasW, canvasH) {
-  if (!battle || !battle.impactFrame || battle.impactFrame <= 0) return;
-  const f = battle.impactFrame;
-  c.save();
-  // Frame 3 or 1: stark white flash with black speed streaks; Frame 2: deep ink contrast inversion
-  if (f % 2 === 1) {
-    c.globalCompositeOperation = 'difference';
-    c.fillStyle = 'rgba(255,255,255,0.86)';
-    c.fillRect(0, 0, canvasW, canvasH);
-  } else {
-    c.fillStyle = 'rgba(255,255,255,0.72)';
-    c.fillRect(0, 0, canvasW, canvasH);
-    c.strokeStyle = '#050508';
-    c.lineWidth = 4;
-    c.translate(canvasW * 0.5, canvasH * 0.5);
-    for (let i = 0; i < 20; i++) {
-      const a = (i / 20) * Math.PI * 2 + f * 0.2;
-      c.beginPath();
-      c.moveTo(Math.cos(a) * 160, Math.sin(a) * 160);
-      c.lineTo(Math.cos(a) * 620, Math.sin(a) * 620);
-      c.stroke();
-    }
-  }
-  c.restore();
-}
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {
-    RIVAL_MATCHUPS,
-    resolveProjectileClashes,
-    resolveMeleeClash,
-    tryChakraChaseDash,
-    handleJustGuard,
-    renderImpactFrameOverlay,
+  // =====================================================================
+  // === V12 CORE COMBAT MODULE (owned by core-combat) ===================
+  // Injected INSIDE the game IIFE by build_game.py (after the Team-3 VFX
+  // module), so it can reference battle / sfx / spawn* / IMG_PORTRAITS.
+  //  - Storm-style guard durability + guard-break stun (replaces rampage 'tired')
+  //  - Shield flash on successful block (cracks / red tint as durability drops)
+  //  - Super Flash cut-in freeze (window.SUPER_FLASH)
+  //  - Victory pose + camera hook (window.V12_VICTORY)
+  //  - Chakra gain tuning, dash/air-dash/fast-fall tuning constants
+  //  - Neji ultimate nerf (no lock-on, no invulnerability spam)
+  //  - Fighter draw hook for anim-pipeline (window.ANIM_V12.drawFighter)
+  // =====================================================================
+  const V12_TUNING = {
+    GUARD_MAX: 100,
+    GUARD_REGEN: 0.42,          // per frame while not guarding (after delay)
+    GUARD_REGEN_DELAY: 45,      // frames after last block before regen starts
+    GUARD_BREAK_STUN: 105,      // ~1.75s @60fps
+    DASH_CD: 34,                // frames between dashes
+    DASH_FRAMES: 14,
+    DASH_SPEED: 19.5,
+    DASH_SPEED_AWK: 22.5,
+    DASH_DECAY: 0.93,
+    AIR_DASHES: 1,              // per airtime, reset on landing
+    FASTFALL_VY: 15.5,
+    FASTFALL_MIN_AIR: 7,        // frames airborne before fast-fall allowed (unless past apex)
+    CHAKRA_HIT_ATK: 4, CHAKRA_HEAVY_ATK: 6.5,
+    CHAKRA_HIT_DEF: 3.5, CHAKRA_HEAVY_DEF: 5.5,
+    CHAKRA_GUARD_ATK: 2, CHAKRA_GUARD_DEF: 3,
+    REGEN_MULT: 0.36,           // passive role regen multiplier (~2.8x slower)
+    SUPER_FLASH_FRAMES: 16,
+    SHIELD_FLASH_FRAMES: 9,
+    VICTORY_FRAMES: 120,
+    VICTORY_DELAY: 36
   };
-}
+  window.V12_TUNING = V12_TUNING;
+
+  function v12InitFighter(f) {
+    if (!f) return f;
+    if (typeof f.guardMeter !== 'number') f.guardMeter = V12_TUNING.GUARD_MAX;
+    f.guardRegenDelay = f.guardRegenDelay || 0;
+    f.shieldFlash = 0;
+    f.dashCd = f.dashCd || 0;
+    f.airDashesUsed = 0;
+    f.airDash = false;
+    f.airTime = 0;
+    f.fastFall = false;
+    f.ffReq = false;
+    f.prevDownHeld = false;
+    f.noChakraFlash = 0;
+    f.overTired = 0; f.rampage = 0;
+    return f;
+  }
+
+  // Per-frame bookkeeping (called at top of updateFighter)
+  function v12TickFighter(f, onGround) {
+    if (f.dashCd > 0) f.dashCd--;
+    if (f.shieldFlash > 0) f.shieldFlash--;
+    if (f.noChakraFlash > 0) f.noChakraFlash--;
+    if (onGround) { f.airTime = 0; f.airDashesUsed = 0; f.fastFall = false; f.ffReq = false; }
+    else f.airTime++;
+    if (f.state !== 'guard' && f.state !== 'guardBreak') {
+      if (f.guardRegenDelay > 0) f.guardRegenDelay--;
+      else if (f.guardMeter < V12_TUNING.GUARD_MAX) f.guardMeter = Math.min(V12_TUNING.GUARD_MAX, f.guardMeter + V12_TUNING.GUARD_REGEN);
+    }
+    // Hard guarantee: legacy rampage freeze can never come back
+    f.overTired = 0; f.rampage = 0;
+    if (f.state === 'tired') { f.state = onGround ? 'idle' : 'fall'; f.stateTimer = 0; }
+  }
+
+  // Called from applyHit when a hit is blocked (not parried). Returns true if guard broke.
+  function v12OnGuardBlock(attacker, defender, dmg, options) {
+    const base = options.isUlt ? 26 : (options.heavy ? 17 : (options.chip ? 9 : 11));
+    const drain = Math.max(6, Math.min(34, base + dmg * 0.04));
+    defender.guardMeter = Math.max(0, (typeof defender.guardMeter === 'number' ? defender.guardMeter : V12_TUNING.GUARD_MAX) - drain);
+    defender.guardRegenDelay = V12_TUNING.GUARD_REGEN_DELAY;
+    defender.shieldFlash = V12_TUNING.SHIELD_FLASH_FRAMES;
+    if (defender.guardMeter <= 0) { v12GuardBreak(defender, attacker); return true; }
+    return false;
+  }
+
+  function v12GuardBreak(f, attacker) {
+    f.state = 'guardBreak'; f.stateTimer = V12_TUNING.GUARD_BREAK_STUN; f.stateDur = V12_TUNING.GUARD_BREAK_STUN;
+    f.hitstun = 0; f.comboStep = 0; f.hitChecked = true; f.hitConnected = false;
+    f.vx = (attacker ? Math.sign(f.x - attacker.x || -f.facing) : -f.facing) * 6.5;
+    f.vy = Math.min(f.vy, 0);
+    f.guardMeter = 0; f.guardRegenDelay = 0; f.shieldFlash = 14; f.guardBroke = 14;
+    f.visSx = 0.8; f.visSy = 1.22;
+    if (typeof f.buf === 'object') { for (const k in f.buf) f.buf[k] = 0; }
+    battle.hitstop = Math.max(battle.hitstop, 10);
+    battle.shake = Math.max(battle.shake, 14);
+    battle.camPunch = Math.max(battle.camPunch, 0.09);
+    battle.flashAlpha = Math.max(battle.flashAlpha, 0.22); battle.flashColor = '#fca5a5';
+    sfx.play('guard_break');
+    if (window.SFX_V12 && typeof SFX_V12.voice === 'function') { try { SFX_V12.voice(f.def.id, 'guardbreak'); } catch (e) {} }
+    spawnMangaSfx(f.x, f.y - 112, 'バキィィン!!', '#f87171', 30);
+    spawnVfxBurst('impact_storm', 1, f.x + f.facing * 20, f.y - 48, 170, 16);
+    spawnParticles(f.x + f.facing * 22, f.y - 50, 26, '#93c5fd', 8.5, 4.5, 0.18, 26);
+  }
+
+  // Runs inside updateFighter's timed-state branch for 'guardBreak' (refill meter while stunned)
+  function v12GuardBreakTick(f) {
+    f.vx *= 0.86;
+    f.guardMeter = V12_TUNING.GUARD_MAX * (1 - Math.max(0, f.stateTimer) / Math.max(1, f.stateDur));
+    if (f.animTick % 10 === 0) spawnParticles(f.x + (Math.random() - 0.5) * 30, f.y - 96, 2, '#fde047', 1.6, 3, -0.02, 18);
+    if (f.stateTimer <= 1) f.guardMeter = V12_TUNING.GUARD_MAX;
+  }
+
+  // ---------------- SUPER FLASH CUT-IN (non-blocking freeze) ----------------
+  function SUPER_FLASH(f) {
+    if (!battle || !f) return;
+    const col = f.awakened ? (f.def.awakenColor || f.def.themeColor) : f.def.themeColor;
+    const pid = (f.awakened && f.def.awakenSpriteId && IMG_PORTRAITS[f.def.awakenSpriteId]) ? f.def.awakenSpriteId : f.def.id;
+    battle.superFlash = { slot: f.slot, pid, col: col || '#fde047', side: f.slot === 1 ? 1 : -1, timer: V12_TUNING.SUPER_FLASH_FRAMES, max: V12_TUNING.SUPER_FLASH_FRAMES };
+    if (window.SFX_V12 && typeof SFX_V12.play === 'function') { try { SFX_V12.play('super_flash'); } catch (e) {} }
+    if (window.SFX_V12 && typeof SFX_V12.voice === 'function') { try { SFX_V12.voice(f.def.id, 'super'); } catch (e) {} }
+  }
+  window.SUPER_FLASH = SUPER_FLASH;
+
+  // returns true while the battle simulation must stay frozen
+  function v12SuperFlashTick() {
+    const sf = battle && battle.superFlash;
+    if (!sf) return false;
+    sf.timer--;
+    if (sf.timer <= 0) { battle.superFlash = null; return false; }
+    return true;
+  }
+
+  function v12RenderSuperFlash(c, W, H) {
+    const sf = battle && battle.superFlash;
+    if (!sf) return;
+    const t = 1 - sf.timer / sf.max;            // 0 -> 1
+    const inP = Math.min(1, t / 0.28), outP = t > 0.8 ? (t - 0.8) / 0.2 : 0;
+    const side = sf.side;
+    c.save();
+    // darken world
+    c.globalAlpha = 0.5 * (1 - outP); c.fillStyle = '#05060c'; c.fillRect(0, 0, W, H);
+    c.globalAlpha = 1;
+    // diagonal slash band
+    const bandH = H * 0.34, cy = H * 0.5;
+    const slide = (1 - inP) * W * 1.1 * side;
+    c.translate(W * 0.5 - slide, cy); c.rotate(-0.16 * side);
+    const bw = W * 1.6;
+    c.globalAlpha = (1 - outP);
+    const g = c.createLinearGradient(0, -bandH * 0.5, 0, bandH * 0.5);
+    g.addColorStop(0, '#000'); g.addColorStop(0.12, sf.col); g.addColorStop(0.5, '#111827'); g.addColorStop(0.88, sf.col); g.addColorStop(1, '#000');
+    c.fillStyle = g; c.fillRect(-bw * 0.5, -bandH * 0.5, bw, bandH);
+    // speed lines
+    c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 2;
+    for (let i = 0; i < 26; i++) {
+      const yy = ((i * 37) % bandH) - bandH * 0.5;
+      const len = 80 + ((i * 53) % 160);
+      const xx = (((i * 97 + sf.timer * 46 * side) % bw) + bw) % bw - bw * 0.5;
+      c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx - side * len, yy); c.stroke();
+    }
+    // portrait
+    const port = IMG_PORTRAITS[sf.pid];
+    if (port && port.complete && port.naturalWidth > 0) {
+      const ps = bandH * 1.05;
+      c.save();
+      c.beginPath(); c.rect(-bw * 0.5, -bandH * 0.5 + 4, bw, bandH - 8); c.clip();
+      c.imageSmoothingEnabled = false;
+      const px = -side * W * 0.18 - ps * 0.5;
+      if (side < 0) { c.translate(px + ps * 0.5, 0); c.scale(-1, 1); c.drawImage(port, -ps * 0.5, -ps * 0.5, ps, ps); }
+      else c.drawImage(port, px, -ps * 0.5, ps, ps);
+      c.restore();
+    }
+    // bright slash edge
+    c.fillStyle = 'rgba(255,255,255,0.9)';
+    c.fillRect(-bw * 0.5, -bandH * 0.5 - 3, bw, 3); c.fillRect(-bw * 0.5, bandH * 0.5, bw, 3);
+    c.restore();
+    // white flash on entry
+    if (t < 0.12) { c.save(); c.globalAlpha = 0.55 * (1 - t / 0.12); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.restore(); }
+  }
+
+  // ---------------- VICTORY ----------------
+  function V12_VICTORY(f) {
+    if (!battle || !f) return;
+    battle.v12Victory = { slot: f.slot, delay: V12_TUNING.VICTORY_DELAY, started: false };
+  }
+  window.V12_VICTORY = V12_VICTORY;
+
+  function v12VictoryTick() {
+    const v = battle && battle.v12Victory;
+    if (!v || battle.phase === 'fight') return;
+    const f = v.slot === 1 ? battle.p1 : battle.p2;
+    if (!f) return;
+    if (!v.started) {
+      if (v.delay > 0) { v.delay--; return; }
+      const grounded = f.y >= GROUND_Y - 0.5 || f.onPlatform;
+      if (!grounded && v.delay > -40) { v.delay--; return; }
+      v.started = true;
+      f.state = 'victory'; f.stateTimer = V12_TUNING.VICTORY_FRAMES; f.stateDur = V12_TUNING.VICTORY_FRAMES;
+      f.vx = 0; f.hitChecked = true; f.invuln = 999;
+      if (window.SFX_V12 && typeof SFX_V12.voice === 'function') { try { SFX_V12.voice(f.def.id, 'victory'); } catch (e) {} }
+    }
+  }
+
+  // camera override while the victory pose plays; returns true if handled
+  function v12VictoryCamera() {
+    const v = battle && battle.v12Victory;
+    if (!v || !v.started || battle.phase === 'fight') return false;
+    const f = v.slot === 1 ? battle.p1 : battle.p2;
+    if (!f) return false;
+    battle.camZoom += (1.55 - battle.camZoom) * 0.08;
+    const hw = (CANVAS_W * 0.5) / battle.camZoom, hh = (CANVAS_H * 0.5) / battle.camZoom;
+    battle.camX += (Math.max(hw, Math.min(WORLD_W - hw, f.x)) - battle.camX) * 0.1;
+    battle.camY += (Math.max(hh, Math.min(540 - hh, f.y - 70)) - battle.camY) * 0.1;
+    if (battle.ultFinish) { battle.ultFinish.timer--; if (battle.ultFinish.timer <= 0) battle.ultFinish = null; }
+    return true;
+  }
+
+  // ---------------- SHIELD FLASH (drawn in world space) ----------------
+  function v12DrawShield(c, f) {
+    if (!f || !(f.shieldFlash > 0)) return;
+    const k = f.shieldFlash / V12_TUNING.SHIELD_FLASH_FRAMES;
+    const dur = Math.max(0, Math.min(1, (f.guardMeter || 0) / V12_TUNING.GUARD_MAX));
+    const r = Math.round(125 + (239 - 125) * (1 - dur)), gch = Math.round(211 * dur + 68 * (1 - dur)), b = Math.round(252 * dur + 68 * (1 - dur));
+    const col = `rgb(${r},${gch},${b})`;
+    c.save();
+    c.translate(Math.round(f.x + f.facing * 26), Math.round(f.y - 50));
+    c.scale(f.facing, 1);
+    c.globalAlpha = Math.min(1, k * 1.2) * 0.55;
+    c.globalCompositeOperation = 'lighter';
+    const grd = c.createRadialGradient(-20, 0, 8, -20, 0, 60);
+    grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(0.7, col); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = grd;
+    c.beginPath(); c.ellipse(0, 0, 22 + (1 - k) * 6, 56 + (1 - k) * 6, 0, 0, Math.PI * 2); c.fill();
+    // hex facets
+    c.globalAlpha = Math.min(1, k * 1.2) * 0.7; c.strokeStyle = col; c.lineWidth = 1.5;
+    for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(-6, i * 20 - 8); c.lineTo(8, i * 20); c.lineTo(-6, i * 20 + 8); c.stroke(); }
+    // cracks as durability drops
+    const cracks = dur > 0.66 ? 0 : (dur > 0.33 ? 2 : 4);
+    c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(255,240,240,0.9)'; c.lineWidth = 1.6;
+    for (let i = 0; i < cracks; i++) {
+      const sy = -40 + i * 24;
+      c.beginPath(); c.moveTo(2, sy); c.lineTo(-8, sy + 9); c.lineTo(4, sy + 17); c.lineTo(-4, sy + 26); c.stroke();
+    }
+    c.restore();
+  }
+
+  // ground shadow (drawn by core so anim-pipeline need not)
+  function v12DrawShadow(c, f) {
+    const groundRef = f.onPlatform ? f.y : GROUND_Y;
+    const sc = Math.max(0.32, 1 - (groundRef - f.y) / 260);
+    c.save(); c.fillStyle = 'rgba(0,0,0,0.52)';
+    c.beginPath(); c.ellipse(f.x, groundRef + 3, 30 * sc, 6.5 * sc, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  }
+
+  // Wrapped fighter draw: ANIM_V12 hook first, legacy drawRealSprite fallback.
+  function v12DrawFighter(c, f) {
+    const hitVib = (f.state === 'hurt' && battle.hitstop > 0) ? ((f.animTick % 2) * 6 - 3) : 0;
+    let drawn = false;
+    if (window.ANIM_V12 && typeof ANIM_V12.drawFighter === 'function') {
+      v12DrawShadow(c, f);
+      try { drawn = ANIM_V12.drawFighter(c, f, f.x + (f.visOx || 0) + hitVib, f.y + (f.visOy || 0), 1) === true; } catch (e) { drawn = false; if (!v12DrawFighter._warned) { v12DrawFighter._warned = true; console.warn('ANIM_V12.drawFighter failed', e); } }
+      if (!drawn) { f._v12NoShadow = true; drawRealSprite(c, f, f.x, f.y, f.facing, getSpritePoseIndex(f), f.animTick, f.awakened, 1, false); f._v12NoShadow = false; }
+    } else {
+      drawRealSprite(c, f, f.x, f.y, f.facing, getSpritePoseIndex(f), f.animTick, f.awakened, 1, false);
+    }
+    v12DrawShield(c, f);
+    if (f.noChakraFlash > 0 && f.noChakraFlash % 4 < 2) {
+      c.save(); c.globalAlpha = 0.5; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(f.x, f.y - 48, 34, 58, 0, 0, Math.PI * 2); c.stroke(); c.restore();
+    }
+  }
+
+  // ---------------- CHARACTER-SPECIFIC BALANCE ----------------
+  const V12_NEJI_IDS = new Set(['neji', 'neji_kid']);
+  // Called right after fireSuper(f, ...) with the projectile count before the call.
+  function v12PostSuper(f, opp, mode, preLen) {
+    if (!V12_NEJI_IDS.has(f.def.id)) return;
+    // No invulnerability spam
+    f.invuln = Math.min(f.invuln || 0, 4);
+    for (let i = preLen; i < battle.projectiles.length; i++) {
+      const p = battle.projectiles[i];
+      if (!p || p.owner !== f.slot) continue;
+      // No lock-on: arrays spawn at a fixed distance in front of Neji instead of on the target
+      if (p.kind === 'bagua64Array' || (!p.followOwner && p.vx === 0 && Math.abs(p.x - opp.x) < 2)) {
+        p.x = f.x + f.facing * 125; p.y = f.y - 52;
+      }
+      delete p.homing; p.homing = 0;
+      if (p.kind === 'kaitenDome') { p.dmg = Math.round(p.dmg * 0.8); }
+      if (p.drainChakra) p.drainChakra = Math.round(p.drainChakra * 0.5);
+      if (p.unblockable) p.unblockable = false;
+    }
+  }
+
+  // Strip projectile homing on all specials/supers (no auto-aim anywhere)
+  function v12StripHoming(preLen) {
+    for (let i = preLen; i < battle.projectiles.length; i++) {
+      const p = battle.projectiles[i];
+      if (p && p.homing) p.homing = 0;
+    }
+  }

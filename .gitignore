@@ -1,0 +1,16 @@
+# Build outputs & temporary test artifacts
+dist/
+**/__pycache__/
+*.pyc
+work/NARUTO_STORM_HD2D_85人連線版.html
+work/assets_80_v11_hd2d.json
+work/assets_95_v11_hd2d.json
+work/team4_integration/_build/
+work/team4_integration/_logs/
+work/team4_integration/shots/
+work/team5_netcode/shots/
+work/team6_audit/scratch/
+work/team8_anim/raw/
+work/team8_anim/src/contact/
+work/team10_stages/shots/
+work/team12_verify/art/

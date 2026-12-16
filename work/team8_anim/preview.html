@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ANIM_V12 — 96-Form 60fps Rig Preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f172a; color: #e2e8f0; font: 13px/1.4 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; background: #1e293b; border-bottom: 1px solid #334155; }
+  select, button, label { font: inherit; }
+  select, button { background: #334155; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button.active { background: #2563eb; border-color: #60a5fa; }
+  #stats { margin-left: auto; font-family: ui-monospace, monospace; font-size: 12px; color: #94a3b8; }
+  main { display: flex; gap: 12px; padding: 12px; }
+  #stageWrap { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  canvas { background: linear-gradient(#1e293b 0%, #0f172a 72%, #1e1b4b 72%, #0b1120 100%); border: 1px solid #334155; border-radius: 8px; max-width: 100%; }
+  #roster { width: 280px; height: calc(100vh - 80px); overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 24px; gap: 4px; align-content: start; }
+  .chip { padding: 3px 6px; height: 24px; line-height: 16px; background: #1e293b; border: 1px solid #334155; border-radius: 4px; cursor: pointer; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip.sel { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <strong>ANIM_V12</strong>
+  <select id="formSel"></select>
+  <select id="stateSel"></select>
+  <button id="btnCycle" class="active">Auto-Cycle Moves</button>
+  <button id="btnAllForms">Cycle All 96 Forms</button>
+  <button id="btnGrid">Grid (12x8)</button>
+  <button id="btnAnchors" class="active">Anchors</button>
+  <button id="btnAwk">Awakened</button>
+  <span id="stats">loading...</span>
+</header>
+<main>
+  <div id="stageWrap">
+    <canvas id="cv" width="960" height="540"></canvas>
+  </div>
+  <div id="roster"></div>
+</main>
+<script src="./anim_v12.js"></script>
+<script>
+(() => {
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const formSel = document.getElementById('formSel');
+  const stateSel = document.getElementById('stateSel');
+  const roster = document.getElementById('roster');
+  const statsEl = document.getElementById('stats');
+  const qs = new URLSearchParams(location.search);
+
+  const ALL_STATES = [
+    'idle', 'walk', 'dash', 'jump', 'fall', 'fastfall', 'guard', 'hurt', 'guardBreak', 'knockdown',
+    'atk1', 'atk2', 'atk3', 'atk4', 'fwdAtk', 'upAtk', 'upAtk2', 'upAtk3', 'downAtk', 'downAtk2', 'downAtk3',
+    'airAtk', 'airAtk2', 'airAtk3', 'airDownAtk',
+    'spec', 'upSpec', 'subSpec', 'airSpec', 'super', 'upSuper', 'downSuper', 'awaken', 'charge', 'victory'
+  ];
+  const DUR = {
+    idle: 60, walk: 52, dash: 18, jump: 26, fall: 26, fastfall: 20, guard: 36, hurt: 22, guardBreak: 60, knockdown: 42,
+    atk1: 22, atk2: 22, atk3: 24, atk4: 34, fwdAtk: 26, upAtk: 24, upAtk2: 24, upAtk3: 30, downAtk: 24, downAtk2: 24, downAtk3: 30,
+    airAtk: 22, airAtk2: 22, airAtk3: 28, airDownAtk: 28,
+    spec: 32, upSpec: 34, subSpec: 34, airSpec: 30, super: 48, upSuper: 48, downSuper: 48, awaken: 34, charge: 36, victory: 100
+  };
+
+  let forms = [];
+  let curForm = qs.get('form') || 'naruto';
+  let curStateIdx = 0;
+  let mode = qs.get('mode') || 'match'; // 'match' | 'grid'
+  let autoCycle = qs.get('cycle') !== '0';
+  let cycleAllForms = qs.get('allforms') === '1';
+  let showAnchors = true;
+  let awakened = false;
+
+  const p1 = { def: { id: 'naruto', color: '#f97316', awakenColor: '#facc15' }, state: 'idle', stateDur: 60, stateTimer: 60, animTick: 0, facing: 1, vx: 0, vy: 0, awakened: false, fastFall: false };
+  const p2 = { def: { id: 'sasuke', color: '#6366f1', awakenColor: '#a855f7' }, state: 'idle', stateDur: 60, stateTimer: 60, animTick: 0, facing: -1, vx: 0, vy: 0, awakened: false, fastFall: false };
+
+  // Frame time metrics for Playwright perf tests
+  const frameTimes = [];
+  window.__ANIM_PREVIEW__ = {
+    get frameTimes() { return frameTimes; },
+    get forms() { return forms; },
+    get states() { return ALL_STATES; },
+    setMode(m) { mode = m; },
+    setForm(id) { selectForm(id); },
+    setState(st) { const i = ALL_STATES.indexOf(st); if (i >= 0) { curStateIdx = i; applyState(p1, st); applyState(p2, ALL_STATES[(i + 7) % ALL_STATES.length]); } },
+    setAutoCycle(v) { autoCycle = !!v; },
+    getP1() { return p1; },
+    getP2() { return p2; },
+  };
+
+  ALL_STATES.forEach(s => {
+    const o = document.createElement('option'); o.value = s; o.textContent = s; stateSel.appendChild(o);
+  });
+
+  function applyState(f, st) {
+    f.fastFall = (st === 'fastfall');
+    f.state = (st === 'fastfall') ? 'fall' : st;
+    f.stateDur = DUR[st] || 30;
+    f.stateTimer = f.stateDur;
+    f.vy = (st === 'jump') ? -10 : (st === 'fall' ? 7 : (st === 'fastfall' ? 14 : 0));
+    f.vx = (st === 'walk' ? 4 : (st === 'dash' ? 10 : 0)) * f.facing;
+  }
+
+  function selectForm(id) {
+    if (!forms.includes(id)) return;
+    curForm = id;
+    p1.def.id = id;
+    const idx = forms.indexOf(id);
+    p2.def.id = forms[(idx + 1) % forms.length];
+    ANIM_V12.preload([p1.def.id, p2.def.id]);
+    formSel.value = id;
+    roster.querySelectorAll('.chip').forEach(el => el.classList.toggle('sel', el.dataset.id === id));
+  }
+
+  document.getElementById('btnCycle').onclick = (e) => { autoCycle = !autoCycle; e.target.classList.toggle('active', autoCycle); };
+  document.getElementById('btnAllForms').onclick = (e) => { cycleAllForms = !cycleAllForms; e.target.classList.toggle('active', cycleAllForms); };
+  document.getElementById('btnGrid').onclick = (e) => {
+    mode = (mode === 'grid') ? 'match' : 'grid';
+    e.target.classList.toggle('active', mode === 'grid');
+    if (mode === 'grid') ANIM_V12.preload(forms);
+  };
+  document.getElementById('btnAnchors').onclick = (e) => { showAnchors = !showAnchors; e.target.classList.toggle('active', showAnchors); };
+  document.getElementById('btnAwk').onclick = (e) => { awakened = !awakened; p1.awakened = awakened; p2.awakened = awakened; e.target.classList.toggle('active', awakened); };
+  formSel.onchange = () => selectForm(formSel.value);
+  stateSel.onchange = () => { autoCycle = false; document.getElementById('btnCycle').classList.remove('active'); curStateIdx = ALL_STATES.indexOf(stateSel.value); applyState(p1, stateSel.value); };
+
+  function drawAnchors(f) {
+    const names = ['hand_L', 'hand_R', 'weapon_tip', 'chest', 'head', 'feet'];
+    const cols = { hand_L: '#38bdf8', hand_R: '#f43f5e', weapon_tip: '#facc15', chest: '#4ade80', head: '#c084fc', feet: '#94a3b8' };
+    for (const n of names) {
+      const a = ANIM_V12.getAnchor(f, n);
+      if (!a) continue;
+      ctx.save();
+      ctx.fillStyle = cols[n] || '#fff';
+      ctx.beginPath(); ctx.arc(a.x, a.y, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  let formTimer = 0;
+  function tickFighter(f, advanceForm) {
+    f.animTick++;
+    f.stateTimer--;
+    if (f.stateTimer <= 0) {
+      if (autoCycle) {
+        curStateIdx = (curStateIdx + 1) % ALL_STATES.length;
+        const st = ALL_STATES[curStateIdx];
+        stateSel.value = st;
+        applyState(f, st);
+        if (advanceForm && cycleAllForms && curStateIdx === 0 && forms.length) {
+          selectForm(forms[(forms.indexOf(curForm) + 1) % forms.length]);
+        }
+      } else {
+        applyState(f, ALL_STATES[curStateIdx]);
+      }
+    }
+  }
+
+  function loop() {
+    const t0 = performance.now();
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    if (!forms.length) {
+      forms = ANIM_V12.formIds().sort();
+      if (forms.length) {
+        forms.forEach(id => {
+          const o = document.createElement('option'); o.value = id; o.textContent = id; formSel.appendChild(o);
+          const d = document.createElement('div'); d.className = 'chip'; d.dataset.id = id; d.textContent = id;
+          d.onclick = () => selectForm(id); roster.appendChild(d);
+        });
+        selectForm(forms.includes(curForm) ? curForm : forms[0]);
+        applyState(p1, ALL_STATES[0]);
+        applyState(p2, ALL_STATES[10]);
+        if (mode === 'grid') ANIM_V12.preload(forms);
+      }
+    } else if (mode === 'grid') {
+      const cols = 12, rows = 8, cw = cv.width / cols, ch = cv.height / rows;
+      const tick = Math.floor(performance.now() / 16.667);
+      const st = ALL_STATES[Math.floor(tick / 45) % ALL_STATES.length];
+      const p = (tick % 45) / 45;
+      for (let i = 0; i < forms.length; i++) {
+        const col = i % cols, row = Math.floor(i / cols);
+        const cx = col * cw + cw * 0.5, cy = (row + 1) * ch - 4;
+        ANIM_V12.drawForm(ctx, forms[i], cx, cy, { state: st === 'fastfall' ? 'fall' : st, fastFall: st === 'fastfall', p, tick, height: ch * 0.78, noTrail: true, key: 'g' + i });
+      }
+    } else {
+      // 2-fighter match view
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(40, 410); ctx.lineTo(920, 410); ctx.stroke();
+      tickFighter(p1, true);
+      tickFighter(p2, false);
+      if (cycleAllForms && !autoCycle) {
+        formTimer++;
+        if (formTimer > 20) { formTimer = 0; selectForm(forms[(forms.indexOf(curForm) + 1) % forms.length]); }
+      }
+      // shadows
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(310, 412, 34, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(650, 412, 34, 7, 0, 0, Math.PI * 2); ctx.fill();
+      // reflections
+      ANIM_V12.drawFighter(ctx, p1, 310, 416, 1.35, { alpha: 0.22, reflect: true, noTrail: true });
+      ANIM_V12.drawFighter(ctx, p2, 650, 416, 1.35, { alpha: 0.22, reflect: true, noTrail: true });
+      // fighters
+      ANIM_V12.drawFighter(ctx, p1, 310, 410, 1.35);
+      ANIM_V12.drawFighter(ctx, p2, 650, 410, 1.35);
+      if (showAnchors) { drawAnchors(p1); drawAnchors(p2); }
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 14px ui-monospace, monospace';
+      ctx.fillText(`P1: ${p1.def.id} [${ALL_STATES[curStateIdx]}]`, 24, 28);
+      ctx.fillText(`P2: ${p2.def.id} [${p2.state}]`, 640, 28);
+    }
+    const dt = performance.now() - t0;
+    frameTimes.push(dt);
+    if (frameTimes.length > 240) frameTimes.shift();
+    if (frameTimes.length % 15 === 0) {
+      const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length;
+      const st = ANIM_V12.stats(curForm);
+      statsEl.textContent = `${forms.length} forms | ${st.poses} poses / ${st.moves} states | draw ${avg.toFixed(2)}ms`;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

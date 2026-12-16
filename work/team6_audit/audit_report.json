@@ -1,0 +1,178 @@
+{
+  "timestamp": "2026-12-16T17:55:50.598270+00:00",
+  "mode": "final",
+  "target_html": "team4_integration/_build/v12_single.html",
+  "file_size_mb": 10.015,
+  "js_syntax_ok": true,
+  "js_syntax_err": "",
+  "vm_error": null,
+  "gates": {
+    "gate1_sprite_uniqueness": {
+      "passed": true,
+      "total_sprites": 96,
+      "expected_total_sprites": 96,
+      "duplicate_uri_groups": {},
+      "duplicate_pixel_groups": {},
+      "total_portraits": 96,
+      "duplicate_portrait_groups": {},
+      "total_stages_art": 18,
+      "total_vfx_art": 10,
+      "failures": [],
+      "warnings": []
+    },
+    "gate2_roster_and_eras": {
+      "passed": true,
+      "playable_count": 80,
+      "awaken_swaps_verified": 16,
+      "kids_present": 15,
+      "stages_count": 18,
+      "vfx_count": 10,
+      "failures": [],
+      "warnings": []
+    },
+    "gate3_differentiation": {
+      "passed": true,
+      "unique_combat_signatures": 80,
+      "total_characters": 80,
+      "uniqueness_pct": 100.0,
+      "non_naruto_so6p_fallback_count": 0,
+      "non_naruto_so6p_fallbacks": [],
+      "awakened_diff": {
+        "melee_transformed": 80,
+        "special_transformed": 76,
+        "action_transformed": 78
+      },
+      "distinct_melee_sfx": [
+        "beam",
+        "boulder_roll",
+        "bug_swarm",
+        "fang_drill",
+        "gentle_fist",
+        "heavy",
+        "hit",
+        "kunai_ring",
+        "paper_bomb",
+        "sand_wave",
+        "scroll_summon",
+        "shadow_bind",
+        "slash",
+        "sub_wood",
+        "swing",
+        "water"
+      ],
+      "distinct_spec_sfx": [
+        "beam",
+        "boulder_roll",
+        "bug_swarm",
+        "byakugan",
+        "chidori",
+        "dash",
+        "fang_drill",
+        "fire",
+        "gates_open",
+        "heavy",
+        "kunai_ring",
+        "paper_bomb",
+        "rasengan",
+        "rasenshuriken",
+        "sand_wave",
+        "scroll_summon",
+        "shadow_bind",
+        "sharingan",
+        "shinra",
+        "slash",
+        "sub_wood",
+        "swing",
+        "water"
+      ],
+      "distinct_ult_sfx": [
+        "beam",
+        "boulder_roll",
+        "bug_swarm",
+        "byakugan",
+        "chidori",
+        "explode",
+        "fang_drill",
+        "fire",
+        "gates_open",
+        "gentle_fist",
+        "heavy",
+        "paper_bomb",
+        "rasengan",
+        "rasenshuriken",
+        "sand_wave",
+        "scroll_summon",
+        "sharingan",
+        "shinra",
+        "slash",
+        "swing",
+        "water"
+      ],
+      "exact_tuple_collisions": [],
+      "failures": [],
+      "warnings": []
+    },
+    "gate4_range_tiers": {
+      "passed": true,
+      "melee_reach_min": 72,
+      "melee_reach_max": 162,
+      "melee_reach_spread": 90,
+      "melee_tiers": {
+        "short_le92": 16,
+        "mid_93_126": 25,
+        "long_ge127": 39
+      },
+      "special_range_classes": {
+        "tight": 20,
+        "mid": 28,
+        "wide": 32
+      },
+      "ult_range_classes": {
+        "precision": 17,
+        "cataclysm": 42,
+        "beam": 21
+      },
+      "failures": [],
+      "warnings": []
+    },
+    "gate5_iron_rules": {
+      "passed": true,
+      "failures": [],
+      "warnings": [],
+      "chinese_canvas_hits": [],
+      "chinese_canvas_total": 0,
+      "legacy_cinematic_fns": [],
+      "is_ult_propagations": 4,
+      "ko_only_ult_finish": true,
+      "awaken_swap_wired": true,
+      "awaken_840f": true,
+      "comeback_boost_1_75x": true,
+      "super_armor_wired": true
+    },
+    "gate6_silky_feel": {
+      "passed": true,
+      "silky_symbols": {
+        "CHAR_RANGE_TABLE": true,
+        "drawWeaponArcs": true,
+        "drawTelegraphs": true,
+        "drawSilkyAfterimages": true,
+        "updateInputBuffer": true,
+        "getActiveSpriteId": true
+      },
+      "storm_features": {
+        "projectile_clash": true,
+        "just_guard": true,
+        "chakra_chase": true,
+        "impact_frame": true,
+        "leader_switch_3v3": true,
+        "team_bond": true
+      },
+      "file_size_mb": 10.015,
+      "failures": [],
+      "warnings": [
+        "HTML file size 10.015 MB exceeds ideal 2.2 MB budget"
+      ]
+    }
+  },
+  "overall_passed": true
+}

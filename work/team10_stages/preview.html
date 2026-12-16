@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stages V12 Preview — All 18 HD-2D Stages</title>
+<style>
+body{margin:0;background:#0b0d12;color:#cbd5e1;font:13px monospace}
+#top{padding:8px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#111520;border-bottom:1px solid #1e293b}
+#main{display:block;margin:8px auto;width:960px;height:540px;background:#000;border:1px solid #334155}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px 12px 16px}
+.cell{position:relative;cursor:pointer;border:2px solid #222;background:#000}
+.cell.sel{border-color:#fde047}
+.cell canvas{display:block;width:100%;aspect-ratio:16/9}
+.cell span{position:absolute;left:4px;bottom:3px;font-size:11px;background:rgba(0,0,0,.68);padding:1px 4px;color:#e2e8f0}
+</style></head><body>
+<div id="top">
+  <b>STAGES_V12 (18 HD-2D Stages)</b>
+  <label><input type="checkbox" id="fore" checked> foreground</label>
+  <label><input type="checkbox" id="floor" checked> floor y=472</label>
+  <label><input type="checkbox" id="pan" checked> camera pan</label>
+  <span id="info">loading...</span>
+</div>
+<canvas id="main" width="960" height="540"></canvas>
+<div id="grid"></div>
+<script src="stages_v12.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), LITE = Q.get('q') === 'lite';
+STAGES_V12.setBase(LITE ? 'assets/lite/' : 'assets/hd/');
+STAGES_V12.preload();
+const ids = STAGES_V12.ids;
+let cur = Q.get('stage') || ids[0], tick = +(Q.get('t') || 0), fixed = Q.has('t');
+const mc = document.getElementById('main'), mx = mc.getContext('2d'), grid = document.getElementById('grid');
+const cells = {}, drawnThumb = {};
+
+ids.forEach(id => {
+  const wrap = document.createElement('div');
+  wrap.className = 'cell' + (id === cur ? ' sel' : '');
+  const c = document.createElement('canvas'); c.width = 320; c.height = 180;
+  const lbl = document.createElement('span'); lbl.textContent = id;
+  wrap.appendChild(c); wrap.appendChild(lbl);
+  wrap.onclick = () => { cur = id; updateSel(); };
+  grid.appendChild(wrap);
+  cells[id] = { wrap, c, ctx: c.getContext('2d') };
+});
+function updateSel() { ids.forEach(id => cells[id].wrap.classList.toggle('sel', id === cur)); }
+
+function drawMain(ctx, id, camX, camY, t, fore, floor) {
+  ctx.save(); ctx.translate(480, 270); ctx.translate(-camX, -camY);
+  const ok = STAGES_V12.draw(ctx, id, camX, camY, t, () => { ctx.fillStyle = '#1e293b'; ctx.fillRect(0, -100, 1280, 700); });
+  // Stand-in fighters on gameplay floor y=472
+  [[camX - 110], [camX + 110]].forEach(([x]) => {
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(x, 472, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(x - 14, 472 - 84, 28, 84);
+    ctx.fillStyle = '#f87171'; ctx.fillRect(x - 14, 472 - 84, 28, 18);
+  });
+  if (floor) { ctx.strokeStyle = 'rgba(255,255,0,.75)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 472); ctx.lineTo(1280, 472); ctx.stroke(); }
+  if (fore) STAGES_V12.drawFore(ctx, id, camX, camY, t);
+  ctx.restore();
+  return ok;
+}
+
+let last = performance.now(), fps = 60, ms = 0, thumbsDone = 0;
+function loop(now) {
+  if (!fixed) tick++;
+  const pan = document.getElementById('pan').checked;
+  const camX = pan ? 640 + Math.sin(tick * 0.014) * 160 : 640, camY = 300;
+  const t0 = performance.now();
+  drawMain(mx, cur, camX, camY, tick, fore.checked, floor.checked);
+  const dt = performance.now() - t0;
+  ms = ms ? (ms * 0.9 + dt * 0.1) : dt;
+
+  if (thumbsDone < ids.length) {
+    ids.forEach(id => {
+      if (!drawnThumb[id] && STAGES_V12.ready(id)) {
+        const g = cells[id].ctx;
+        STAGES_V12.drawThumb(g, id, 320, 180);
+        // Floor reference line at ~84% height on thumbnails
+        g.strokeStyle = 'rgba(255,255,0,0.55)'; g.beginPath(); g.moveTo(0, 151); g.lineTo(320, 151); g.stroke();
+        drawnThumb[id] = true; thumbsDone++;
+      }
+    });
+  }
+  const frameMs = Math.max(1, now - last);
+  fps = fps * 0.92 + (1000 / frameMs) * 0.08; last = now;
+  info.textContent = `${cur} | ${thumbsDone}/${ids.length} loaded | fps ${fps.toFixed(0)} | draw ${ms.toFixed(2)}ms`;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

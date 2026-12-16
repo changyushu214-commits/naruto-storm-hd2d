@@ -1045,7 +1045,12 @@
         sx: Math.round((f.visSx || 1) * 100),
         sy: Math.round((f.visSy || 1) * 100),
         rot: Math.round((f.visRot || 0) * 100),
-        lp: f.lastPose || 0
+        lp: f.lastPose || 0,
+        gm: typeof f.guardMeter === 'number' ? Math.round(f.guardMeter) : 100,
+        ff: f.fastFall ? 1 : 0,
+        ad: f.airDash ? 1 : 0,
+        cs: f.comboStep || 0,
+        sf: f.shieldFlash || 0
       });
 
       // Stage state (moving platforms px, breakable pillars broken/respawnTimer, hazards, pickups)
@@ -1391,7 +1396,20 @@
         if (typeof d.sy === 'number') f.visSy = d.sy / 100;
         if (typeof d.rot === 'number') f.visRot = d.rot / 100;
         if (typeof d.lp === 'number') f.lastPose = d.lp;
+        if (typeof d.gm === 'number') f.guardMeter = d.gm;
+        f.fastFall = !!d.ff;
+        f.airDash = !!d.ad;
+        if (typeof d.cs === 'number') f.comboStep = d.cs;
+        if (typeof d.sf === 'number') f.shieldFlash = d.sf;
         f.animTick++;
+
+        // Guard-break shatter FX + SFX on Guest
+        if (prevState !== 'guardBreak' && f.state === 'guardBreak') {
+          sfx.play('guard_break');
+          if (typeof window !== 'undefined' && window.VFX_V12) {
+            try { window.VFX_V12.spawn('guard_shatter', { x: f.x, y: f.y - 46, facing: f.facing || 1 }); } catch (e) {}
+          }
+        }
 
         // Awakening burst FX + audio on Guest when awakening engages
         if (!prevAwk && f.awakened) {

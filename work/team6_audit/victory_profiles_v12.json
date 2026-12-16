@@ -1,0 +1,386 @@
+{
+  "naruto_kid": {
+    "pose": "Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark",
+    "calloutId": "vic_believe_it"
+  },
+  "kurama_naruto": {
+    "pose": "[Awakened] Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark (radiating intense awakened aura)",
+    "calloutId": "vic_believe_it_awk"
+  },
+  "naruto": {
+    "pose": "Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark",
+    "calloutId": "vic_believe_it"
+  },
+  "kcm_naruto": {
+    "pose": "[Awakened] Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark (radiating intense awakened aura)",
+    "calloutId": "vic_believe_it_awk"
+  },
+  "sage_naruto": {
+    "pose": "Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark",
+    "calloutId": "vic_believe_it"
+  },
+  "sixtails_naruto": {
+    "pose": "[Awakened] Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark (radiating intense awakened aura)",
+    "calloutId": "vic_believe_it_awk"
+  },
+  "sixpaths_naruto": {
+    "pose": "Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark",
+    "calloutId": "vic_believe_it"
+  },
+  "hokage_naruto": {
+    "pose": "Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark",
+    "calloutId": "vic_believe_it"
+  },
+  "baryon": {
+    "pose": "[Awakened] Grins wide, adjusts headband and flashes thumbs-up with golden chakra spark (radiating intense awakened aura)",
+    "calloutId": "vic_believe_it_awk"
+  },
+  "sasuke_kid": {
+    "pose": "Sheathes Kusanagi calmly, turns shoulder with Sharingan glint",
+    "calloutId": "vic_hmph_blade"
+  },
+  "cm2_sasuke": {
+    "pose": "[Awakened] Sheathes Kusanagi calmly, turns shoulder with Sharingan glint (radiating intense awakened aura)",
+    "calloutId": "vic_hmph_blade_awk"
+  },
+  "sasuke": {
+    "pose": "Sheathes Kusanagi calmly, turns shoulder with Sharingan glint",
+    "calloutId": "vic_hmph_blade"
+  },
+  "taka_sasuke": {
+    "pose": "[Awakened] Sheathes Kusanagi calmly, turns shoulder with Sharingan glint (radiating intense awakened aura)",
+    "calloutId": "vic_hmph_blade_awk"
+  },
+  "rinne_sasuke": {
+    "pose": "Sheathes Kusanagi calmly, turns shoulder with Sharingan glint",
+    "calloutId": "vic_hmph_blade"
+  },
+  "adult_sasuke": {
+    "pose": "Sheathes Kusanagi calmly, turns shoulder with Sharingan glint",
+    "calloutId": "vic_hmph_blade"
+  },
+  "guy": {
+    "pose": "Flashes Nice Guy thumbs-up with gleaming tooth sparkle and green aura",
+    "calloutId": "vic_youth_burn"
+  },
+  "guy_gate8": {
+    "pose": "[Awakened] Flashes Nice Guy thumbs-up with gleaming tooth sparkle and green aura (radiating intense awakened aura)",
+    "calloutId": "vic_youth_burn_awk"
+  },
+  "rocklee": {
+    "pose": "Drops into dynamic martial-arts salute with gleaming thumbs-up",
+    "calloutId": "vic_youth_salute"
+  },
+  "gate6_lee": {
+    "pose": "[Awakened] Drops into dynamic martial-arts salute with gleaming thumbs-up (radiating intense awakened aura)",
+    "calloutId": "vic_youth_salute_awk"
+  },
+  "rocklee_kid": {
+    "pose": "Drops into dynamic martial-arts salute with gleaming thumbs-up",
+    "calloutId": "vic_youth_salute"
+  },
+  "sakura": {
+    "pose": "Cracks knuckles with confident smirk as pink cherry petals drift",
+    "calloutId": "vic_shannaro"
+  },
+  "sakura_kid": {
+    "pose": "Cracks knuckles with confident smirk as pink cherry petals drift",
+    "calloutId": "vic_shannaro"
+  },
+  "tsunade": {
+    "pose": "Crosses arms confidently as Byakugo seal fades with golden dust",
+    "calloutId": "vic_hokage_smirk"
+  },
+  "hinata": {
+    "pose": "Lowers Gentle Fist stance, exhales calmly with Byakugan veins receding",
+    "calloutId": "vic_gentle_bow"
+  },
+  "hinata_kid": {
+    "pose": "Lowers Gentle Fist stance, exhales calmly with Byakugan veins receding",
+    "calloutId": "vic_gentle_bow"
+  },
+  "neji": {
+    "pose": "Lowers Gentle Fist stance, exhales calmly with Byakugan veins receding",
+    "calloutId": "vic_gentle_bow"
+  },
+  "neji_kid": {
+    "pose": "Lowers Gentle Fist stance, exhales calmly with Byakugan veins receding",
+    "calloutId": "vic_gentle_bow"
+  },
+  "kiba": {
+    "pose": "Pumps fist while Akamaru barks happily beside him",
+    "calloutId": "vic_wolf_howl"
+  },
+  "kiba_kid": {
+    "pose": "Pumps fist while Akamaru barks happily beside him",
+    "calloutId": "vic_wolf_howl"
+  },
+  "shino": {
+    "pose": "Adjusts sunglasses calmly as Kikaichu beetles settle into coat",
+    "calloutId": "vic_calm_logic"
+  },
+  "shino_kid": {
+    "pose": "Adjusts sunglasses calmly as Kikaichu beetles settle into coat",
+    "calloutId": "vic_calm_logic"
+  },
+  "shikamaru": {
+    "pose": "Scratches back of head with a lazy sigh, hands in pockets",
+    "calloutId": "vic_what_a_drag"
+  },
+  "shikamaru_kid": {
+    "pose": "Scratches back of head with a lazy sigh, hands in pockets",
+    "calloutId": "vic_what_a_drag"
+  },
+  "choji": {
+    "pose": "Pats stomach proudly with a cheerful grin",
+    "calloutId": "vic_feast_time"
+  },
+  "choji_kid": {
+    "pose": "Pats stomach proudly with a cheerful grin",
+    "calloutId": "vic_feast_time"
+  },
+  "ino": {
+    "pose": "Flips hair gracefully as flower petals swirl around",
+    "calloutId": "vic_bloom_grace"
+  },
+  "ino_kid": {
+    "pose": "Flips hair gracefully as flower petals swirl around",
+    "calloutId": "vic_bloom_grace"
+  },
+  "tenten": {
+    "pose": "Spins scroll shut and rests it over shoulder with a proud grin",
+    "calloutId": "vic_bullseye"
+  },
+  "tenten_kid": {
+    "pose": "Spins scroll shut and rests it over shoulder with a proud grin",
+    "calloutId": "vic_bullseye"
+  },
+  "sai": {
+    "pose": "Closes ink scroll with a polite practiced smile",
+    "calloutId": "vic_ink_smile"
+  },
+  "kakashi": {
+    "pose": "Pulls headband back over Sharingan and pulls out Icha Icha book",
+    "calloutId": "vic_copy_casual"
+  },
+  "dms_kakashi": {
+    "pose": "[Awakened] Pulls headband back over Sharingan and pulls out Icha Icha book (radiating intense awakened aura)",
+    "calloutId": "vic_copy_casual_awk"
+  },
+  "anbu_kakashi": {
+    "pose": "Pulls headband back over Sharingan and pulls out Icha Icha book",
+    "calloutId": "vic_copy_casual"
+  },
+  "kakashi_kid": {
+    "pose": "Pulls headband back over Sharingan and pulls out Icha Icha book",
+    "calloutId": "vic_copy_casual"
+  },
+  "obito_kid": {
+    "pose": "Turns away calmly as Kamui vortex closes over mask",
+    "calloutId": "vic_kamui_void"
+  },
+  "asuma": {
+    "pose": "Tucks chakra blades away with a relaxed veteran nod",
+    "calloutId": "vic_king_guard"
+  },
+  "yamato": {
+    "pose": "Folds arms with calm ANBU poise as small sprouts bloom underfoot",
+    "calloutId": "vic_wood_calm"
+  },
+  "jiraiya": {
+    "pose": "Strikes dramatic Kabuki Toad Sage pose with wooden geta clack",
+    "calloutId": "vic_toad_sage"
+  },
+  "orochimaru": {
+    "pose": "Smirks sinisterly as pale snakes coil back into sleeves",
+    "calloutId": "vic_serpent_hiss"
+  },
+  "gaara": {
+    "pose": "Folds arms stoically as orbiting sand returns to gourd",
+    "calloutId": "vic_sand_still"
+  },
+  "gaara_kid": {
+    "pose": "Folds arms stoically as orbiting sand returns to gourd",
+    "calloutId": "vic_sand_still"
+  },
+  "temari": {
+    "pose": "Rests giant folding fan over shoulder with a sharp smirk",
+    "calloutId": "vic_wind_smirk"
+  },
+  "kankuro": {
+    "pose": "Snaps chakra threads off with a cocky puppet-master grin",
+    "calloutId": "vic_puppet_bow"
+  },
+  "suigetsu": {
+    "pose": "Rests great blade on shoulder as cool mist curls around",
+    "calloutId": "vic_mist_cold"
+  },
+  "zabuza": {
+    "pose": "Rests great blade on shoulder as cool mist curls around",
+    "calloutId": "vic_mist_cold"
+  },
+  "haku": {
+    "pose": "Bows gently with serene poise as snowflakes dissolve",
+    "calloutId": "vic_ice_serene"
+  },
+  "kimimaro": {
+    "pose": "Retracts bone blade with quiet, stoic loyalty",
+    "calloutId": "vic_bone_stoic"
+  },
+  "killerbee": {
+    "pose": "Throws up rap hand-signs with sunglasses glint and rhyming swagger",
+    "calloutId": "vic_fool_ya_fool"
+  },
+  "shisui": {
+    "pose": "Lowers eyes stoically as black crows scatter into the sky",
+    "calloutId": "vic_crow_quiet"
+  },
+  "kabuto": {
+    "pose": "Pushes up glasses with a sly smirk as snake hood shifts",
+    "calloutId": "vic_sage_smirk"
+  },
+  "itachi": {
+    "pose": "Lowers eyes stoically as black crows scatter into the sky",
+    "calloutId": "vic_crow_quiet"
+  },
+  "edo_itachi": {
+    "pose": "[Awakened] Lowers eyes stoically as black crows scatter into the sky (radiating intense awakened aura)",
+    "calloutId": "vic_crow_quiet_awk"
+  },
+  "pain": {
+    "pose": "Floats slightly with arms open in solemn divine stillness",
+    "calloutId": "vic_know_pain"
+  },
+  "edo_nagato": {
+    "pose": "[Awakened] Floats slightly with arms open in solemn divine stillness (radiating intense awakened aura)",
+    "calloutId": "vic_know_pain_awk"
+  },
+  "konan": {
+    "pose": "Folds origami wings back into paper sheets with quiet grace",
+    "calloutId": "vic_paper_angel"
+  },
+  "deidara": {
+    "pose": "Laughs wildly holding a clay sculpture aloft, art-is-an-explosion pose",
+    "calloutId": "vic_art_bang"
+  },
+  "kisame": {
+    "pose": "Slings Samehada over shoulder with a shark-toothed grin",
+    "calloutId": "vic_shark_grin"
+  },
+  "obito": {
+    "pose": "Turns away calmly as Kamui vortex closes over mask",
+    "calloutId": "vic_kamui_void"
+  },
+  "war_obito": {
+    "pose": "[Awakened] Turns away calmly as Kamui vortex closes over mask (radiating intense awakened aura)",
+    "calloutId": "vic_kamui_void_awk"
+  },
+  "hidan": {
+    "pose": "Rests triple-bladed scythe across shoulders with manic laugh",
+    "calloutId": "vic_jashin_laugh"
+  },
+  "kakuzu": {
+    "pose": "Counts bounty mentally as masks retract into cloak",
+    "calloutId": "vic_bounty_cold"
+  },
+  "sasori": {
+    "pose": "Stands motionless with puppet-string fingers poised",
+    "calloutId": "vic_eternal_art"
+  },
+  "hashirama": {
+    "pose": "Laughs heartily with hands on hips, then strikes proud Hokage pose",
+    "calloutId": "vic_first_laugh"
+  },
+  "sage_hashirama": {
+    "pose": "[Awakened] Laughs heartily with hands on hips, then strikes proud Hokage pose (radiating intense awakened aura)",
+    "calloutId": "vic_first_laugh_awk"
+  },
+  "tobirama": {
+    "pose": "Folds arms sharply with stern tactical gaze",
+    "calloutId": "vic_second_stern"
+  },
+  "hiruzen": {
+    "pose": "Plants Enma staff firmly with wise Professor stance",
+    "calloutId": "vic_third_wise"
+  },
+  "minato": {
+    "pose": "Twirls Flying Raijin kunai on finger with a warm confident smile",
+    "calloutId": "vic_yellow_flash"
+  },
+  "edo_minato": {
+    "pose": "[Awakened] Twirls Flying Raijin kunai on finger with a warm confident smile (radiating intense awakened aura)",
+    "calloutId": "vic_yellow_flash_awk"
+  },
+  "raikage": {
+    "pose": "Flexes crackling lightning biceps with a thunderous roar",
+    "calloutId": "vic_thunder_flex"
+  },
+  "onoki": {
+    "pose": "Hovers cross-armed with grumpy veteran pride, patting his back",
+    "calloutId": "vic_fence_sitter"
+  },
+  "mei": {
+    "pose": "Touches lips playfully with a confident Mizukage smile",
+    "calloutId": "vic_melt_smile"
+  },
+  "madara": {
+    "pose": "Folds arms imperiously looking down with glowing Rinnegan/Sharingan",
+    "calloutId": "vic_dance_more"
+  },
+  "valley_madara": {
+    "pose": "[Awakened] Folds arms imperiously looking down with glowing Rinnegan/Sharingan (radiating intense awakened aura)",
+    "calloutId": "vic_dance_more_awk"
+  },
+  "juubidara": {
+    "pose": "Folds arms imperiously looking down with glowing Rinnegan/Sharingan",
+    "calloutId": "vic_dance_more"
+  },
+  "juubito": {
+    "pose": "Turns away calmly as Kamui vortex closes over mask",
+    "calloutId": "vic_kamui_void"
+  },
+  "kaguya": {
+    "pose": "Hovers serenely above ground with cold celestial arrogance",
+    "calloutId": "vic_celestial"
+  },
+  "toneri": {
+    "pose": "Hovers serenely above ground with cold celestial arrogance",
+    "calloutId": "vic_celestial"
+  },
+  "indra": {
+    "pose": "Sheathes Kusanagi calmly, turns shoulder with Sharingan glint",
+    "calloutId": "vic_hmph_blade"
+  },
+  "ashura": {
+    "pose": "Laughs heartily with hands on hips, then strikes proud Hokage pose",
+    "calloutId": "vic_first_laugh"
+  },
+  "momoshiki": {
+    "pose": "Hovers serenely above ground with cold celestial arrogance",
+    "calloutId": "vic_celestial"
+  },
+  "isshiki": {
+    "pose": "Hovers serenely above ground with cold celestial arrogance",
+    "calloutId": "vic_celestial"
+  },
+  "boruto": {
+    "pose": "Grins brashly, tosses headband tail and pumps fist",
+    "calloutId": "vic_new_gen"
+  },
+  "karma_boruto": {
+    "pose": "[Awakened] Grins brashly, tosses headband tail and pumps fist (radiating intense awakened aura)",
+    "calloutId": "vic_new_gen_awk"
+  },
+  "kawaki": {
+    "pose": "Stuffs hands in pockets, glances away with Karma fading",
+    "calloutId": "vic_karma_cool"
+  },
+  "sarada": {
+    "pose": "Adjusts red glasses with Sharingan glint and Shannaro grin",
+    "calloutId": "vic_future_hokage"
+  },
+  "mitsuki": {
+    "pose": "Tilts head with serene smile as pale snake peeks from sleeve",
+    "calloutId": "vic_sun_smile"
+  }
+}

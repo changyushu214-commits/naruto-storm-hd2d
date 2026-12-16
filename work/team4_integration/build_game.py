@@ -167,6 +167,7 @@ def build_html(assets_json_str: str):
     vfx_js = (TEAM3 / 'vfx_projectiles_and_combat_fx.js').read_text(encoding='utf-8')
     silky_js = (TEAM6 / 'silky_motion_and_ranges.js').read_text(encoding='utf-8')
     team_switch_js = (TEAM4 / 'team_leader_switch.js').read_text(encoding='utf-8')
+    core_js = (TEAM4 / 'combat_upgrades_core.js').read_text(encoding='utf-8')
     netcode_js = (TEAM5 / 'netcode_v2.js').read_text(encoding='utf-8')
 
     # Patch silky_js drawSilkyAfterimages so it dynamically handles both 768x96 (96x96/cell) and 400x44 (50x44/cell) sheets!
@@ -776,7 +777,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0\n    };",
-        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0\n    };",
+        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0\n    };",
         'createFighter extra fields'
     )
     new_start_match = """  function startBattleMatch() {
@@ -851,6 +852,8 @@ def build_html(assets_json_str: str):
   }}
   // === TEAM 3: VFX, CUSTOM SPECIALS/ULTIMATES, AWAKENING V2, CLASH, PARRY, IMPACT FRAMES ===
 {vfx_js}
+  // === V12 CORE COMBAT (guard durability, super flash, victory, draw hook) ===
+{core_js}
 """
     html = replace_block(html, '  function spawnMangaSfx(', '  function getFighterInput(f) {', sanitized_vfx_and_team3, 'remove legacy cinematic + inject team3 VFX module')
 
@@ -948,6 +951,9 @@ def build_html(assets_json_str: str):
     }
     if (ai.aiAction === 'approach') { if (dir > 0) inp.right = true; else inp.left = true; }
     else if (ai.aiAction === 'retreat') { if (dir > 0) inp.left = true; else inp.right = true; }
+    else if (ai.facing !== dir && dist > 18 && ['melee','fwdAtk','upAtk','downAtk','spec','subSpec','super','upSuper','downSuper'].includes(ai.aiAction)) {
+      if (dir > 0) inp.right = true; else inp.left = true;
+    }
     else if (ai.aiAction === 'dashIn') { if (dir > 0) inp.right = true; else inp.left = true; inp.dash = true; ai.aiAction = 'melee'; }
     else if (ai.aiAction === 'melee') { if (dist > 82) { if (dir > 0) inp.right = true; else inp.left = true; } inp.atk = true; }
     else if (ai.aiAction === 'fwdAtk') { if (dir > 0) inp.right = true; else inp.left = true; inp.atk = true; ai.aiAction = 'approach'; }
@@ -969,9 +975,8 @@ def build_html(assets_json_str: str):
     #     triggerAwakening, callAssist (3v3 bench assist!)
     # -------------------------------------------------------------------------
     new_combat_core = """  function addRampage(f, amount) {
-    if (f.overTired > 0 || appState.mode === 'train') return;
-    f.rampage = Math.min(100, f.rampage + amount);
-    if (f.rampage >= 100) { f.overTired = 84; f.state = 'tired'; f.stateTimer = 84; f.vx = 0; sfx.play('guard'); spawnMangaSfx(f.x, f.y - 104, 'ゴゴゴ!!', '#ef4444', 22); }
+    // V12: legacy rampage / 'tired' freeze removed entirely (replaced by guard durability).
+    return;
   }
   function getCharStyle(id) {
     if (typeof getCharAudioVisualProfile === 'function') {
@@ -982,7 +987,7 @@ def build_html(assets_json_str: str):
   }
   function triggerUltimateFinish(winner, loser, ultColor) {
     if (!loser || !(loser.hp <= 0)) return; // KO-only Ultimate Finish guard (hp <= 0 && isUlt)
-    if (typeof triggerUltimateFinishV2 === 'function') { triggerUltimateFinishV2(winner, loser, ultColor); return; }
+    if (typeof triggerUltimateFinishV2 === 'function') { triggerUltimateFinishV2(winner, loser, ultColor); if (window.V12_VICTORY) V12_VICTORY(winner); return; }
     if (battle.phase !== 'fight') return;
     battle.phase = 'ko'; battle.phaseTimer = 132; battle.slowMo = 56; battle.shake = 26;
     battle.flashAlpha = 0.85; battle.flashColor = '#ffffff'; battle.camPunch = 0.24;
@@ -993,12 +998,12 @@ def build_html(assets_json_str: str):
     spawnVfxBurst('impact_storm', 0, loser.x, loser.y - 45, 340, 26);
     spawnMangaSfx(loser.x, loser.y - 95, 'ドォォン!!', '#fde047', 40);
     battle.bannerText = '終結奧義'; battle.bannerSub = 'ULTIMATE FINISH!'; battle.bannerTimer = 120;
+    if (window.V12_VICTORY) V12_VICTORY(winner);
   }
   function applyHit(attacker, defender, dmg, kbX, kbY, hitstun, options = {}) {
     if (defender.invuln > 0 || battle.phase !== 'fight') return false;
     const rm = ROLE_META[attacker.def.role] || ROLE_META.ninjutsu;
     let dmgMult = (attacker.awakened ? (attacker.def.id === 'guy' ? 1.36 : 1.2) : 1.0) * (options.chip ? rm.jutsuM : rm.meleeM);
-    if (attacker.rampage >= 85) dmgMult += 0.16;
     const finalDmg = Math.round(dmg * dmgMult);
     const fromFront = Math.sign(attacker.x - defender.x) === defender.facing || Math.abs(attacker.x - defender.x) < 26;
     const isGuard = defender.state === 'guard' && fromFront && !options.unblockable && !options.guardBreak;
@@ -1008,22 +1013,22 @@ def build_html(assets_json_str: str):
     if (isGuard) {
       // Storm 3 Just Guard (Perfect Parry within first 7 frames of guard!)
       if (typeof tryJustGuardParry === 'function' && tryJustGuardParry(attacker, defender, battle)) {
+        defender.shieldFlash = V12_TUNING.SHIELD_FLASH_FRAMES;
         return true;
       }
       defender.hp = Math.max(1, defender.hp - Math.round(finalDmg * (options.chip ? 0.15 : 0.06)));
       defender.vx = Math.sign(defender.x - attacker.x || attacker.facing) * Math.abs(kbX) * 0.5;
-      attacker.energy = Math.min(300, attacker.energy + 6);
-      defender.energy = Math.min(300, defender.energy + 8);
+      attacker.energy = Math.min(300, attacker.energy + V12_TUNING.CHAKRA_GUARD_ATK);
+      defender.energy = Math.min(300, defender.energy + V12_TUNING.CHAKRA_GUARD_DEF);
       if (!defender.awakened) defender.awakenGauge = Math.min(100, defender.awakenGauge + 4 * defAwkMult);
+      if (v12OnGuardBlock(attacker, defender, finalDmg, options)) return true;
       sfx.play('guard');
       spawnVfxBurst('impact_storm', 0, defender.x + defender.facing * 18, defender.y - 46, 72, 9);
       battle.hitstop = Math.max(battle.hitstop, 2); return true;
     }
     if (options.guardBreak && defender.state === 'guard') {
-      sfx.play('guard_break');
-      spawnMangaSfx(defender.x, defender.y - 102, 'バキッ!!', '#facc15', 26);
-      spawnVfxBurst('impact_storm', 1, defender.x, defender.y - 44, 145, 14);
-      battle.hitstop = Math.max(battle.hitstop, 6); battle.camPunch = Math.max(battle.camPunch, 0.08);
+      v12GuardBreak(defender, attacker);
+      return true;
     }
     // Check Awakening Super Armor (Bijuu / Eight Gates / Expansion resist light hits!)
     const hasArmor = !options.heavy && !options.guardBreak && !options.unblockable && !options.isUlt
@@ -1041,14 +1046,15 @@ def build_html(assets_json_str: str):
     }
     const isBaryonAwk = attacker.awakened && attacker.def.id === 'hokage_naruto';
     if (options.drainChakra || isBaryonAwk || (attacker.awakened && ['kisame','momoshiki','boruto','kawaki','hinata','neji','hinata_kid','neji_kid','shino','shino_kid'].includes(attacker.def.id))) {
-      const stolen = Math.min(defender.energy, options.drainChakra || (isBaryonAwk ? 24 : 18));
+      const stolen = Math.min(defender.energy, Math.round((options.drainChakra || (isBaryonAwk ? 24 : 18)) * 0.5));
       defender.energy -= stolen; attacker.energy = Math.min(300, attacker.energy + stolen);
       if (isBaryonAwk && !defender.awakened) defender.awakenGauge = Math.max(0, defender.awakenGauge - 6);
       if (stolen > 0) spawnParticles(defender.x, defender.y - 52, 8, '#38bdf8', 5, 3.5, -0.05, 16);
     }
-    const eg = (options.heavy ? 18 : 11);
-    attacker.energy = Math.min(300, attacker.energy + eg);
-    defender.energy = Math.min(300, defender.energy + (options.heavy ? 15 : 10));
+    const egAtk = options.heavy ? V12_TUNING.CHAKRA_HEAVY_ATK : V12_TUNING.CHAKRA_HIT_ATK;
+    const egDef = options.heavy ? V12_TUNING.CHAKRA_HEAVY_DEF : V12_TUNING.CHAKRA_HIT_DEF;
+    attacker.energy = Math.min(300, attacker.energy + egAtk);
+    defender.energy = Math.min(300, defender.energy + egDef);
     if (!attacker.awakened) attacker.awakenGauge = Math.min(100, attacker.awakenGauge + (options.heavy ? 9 : 5) * atkAwkMult);
     if (!defender.awakened) defender.awakenGauge = Math.min(100, defender.awakenGauge + (options.heavy ? 11 : 6) * defAwkMult);
     attacker.comboCount++; attacker.comboDisplayTimer = 112;
@@ -1112,14 +1118,15 @@ def build_html(assets_json_str: str):
   }
   function triggerKO(winner, loser) {
     if (battle.phase !== 'fight') return;
-    battle.phase = 'ko'; battle.phaseTimer = 112; battle.slowMo = 38; battle.shake = 18; battle.flashAlpha = 0.7; battle.flashColor = '#ffffff';
+    battle.phase = 'ko'; battle.phaseTimer = 156; battle.slowMo = 38; battle.shake = 18; battle.flashAlpha = 0.7; battle.flashColor = '#ffffff';
     loser.state = 'knockdown'; loser.vx = (loser.x >= winner.x ? 1 : -1) * 12; loser.vy = -11;
     sfx.play('ko'); battle.bannerText = 'K.O.!'; battle.bannerSub = `${winner.def.name} WIN!`; battle.bannerTimer = 108;
+    if (window.V12_VICTORY) V12_VICTORY(winner);
   }
   function startAttack(f, s, dur, rc = 0) {
     f.state = s; f.stateTimer = dur; f.stateDur = dur; f.hitChecked = false; f.hitConnected = false; f.comboWindow = 0; f.multiHitDone = {};
+    f.fastFall = false;
     f.visSx = 1.18; f.visSy = 0.86;
-    if (rc > 0) addRampage(f, rc);
   }
   function spawnCustomSubVfx(f) {
     if (typeof spawnEnhancedSubVfx === 'function') { spawnEnhancedSubVfx(f); return; }
@@ -1130,18 +1137,27 @@ def build_html(assets_json_str: str):
     spawnCustomSubVfx(f); sfx.play('sub_wood'); spawnMangaSfx(f.x, f.y - 72, 'ボフッ!!', '#e2e8f0', 22);
     f.x = Math.max(60, Math.min(WORLD_W - 60, opp.x - opp.facing * 115));
     f.y = Math.min(GROUND_Y, opp.y); f.vx = 0; f.vy = 0;
-    f.facing = opp.x >= f.x ? 1 : -1; f.state = 'idle'; f.hitstun = 0; f.invuln = 30;
+    f.state = 'idle'; f.hitstun = 0; f.invuln = 30;
     f.visSx = 0.8; f.visSy = 1.2;
     spawnParticles(f.x, f.y - 44, 12, f.def.themeColor, 4.5, 4, 0, 16);
   }
-  function performDash(f, dir) {
-    f.facing = dir; f.state = 'dash'; f.stateTimer = 11; f.stateDur = 11; f.invuln = 9;
-    f.vx = dir * (f.awakened ? 19 : 15.5); f.vy = Math.min(f.vy, 0);
-    f.visSx = 1.26; f.visSy = 0.80; f.visRot = dir * 0.16;
-    addRampage(f, 8); sfx.play('dash');
+  function performDash(f, dir, isAir = false) {
+    if (f.dashCd > 0) return false;
+    if (isAir && f.airDashesUsed >= V12_TUNING.AIR_DASHES) return false;
+    if (dir === -1 || dir === 1) f.facing = dir;
+    const d = f.facing;
+    f.state = 'dash'; f.stateTimer = V12_TUNING.DASH_FRAMES; f.stateDur = V12_TUNING.DASH_FRAMES;
+    f.invuln = 9; f.dashCd = V12_TUNING.DASH_CD;
+    f.airDash = !!isAir; f.fastFall = false;
+    if (isAir) { f.airDashesUsed = (f.airDashesUsed || 0) + 1; f.vy = 0; }
+    else f.vy = Math.min(f.vy, 0);
+    f.vx = d * (f.awakened ? V12_TUNING.DASH_SPEED_AWK : V12_TUNING.DASH_SPEED);
+    f.visSx = 1.26; f.visSy = 0.80; f.visRot = d * 0.16;
+    sfx.play('dash');
     if (typeof spawnShunshinCancelVfx === 'function') spawnShunshinCancelVfx(f);
-    else spawnVfxBurst('impact_storm', 2, f.x - dir * 18, f.y - 38, 72, 9);
+    else spawnVfxBurst('impact_storm', 2, f.x - d * 18, f.y - 38, 72, 9);
     spawnParticles(f.x, f.y - 8, 8, '#cbd5e1', 3.5, 4, 0.05, 16);
+    return true;
   }
   function triggerAwakening(f, opp, isBurst) {
     if (typeof triggerAwakeningV2 === 'function') {
@@ -1185,12 +1201,14 @@ def build_html(assets_json_str: str):
     const d = f.def, awk = f.awakened, col = awk ? d.awakenColor : d.themeColor;
     const preLen = battle.projectiles.length;
     if (awk && typeof fireAwakenedSpecial === 'function' && fireAwakenedSpecial(f, opp, mode)) {
+      v12StripHoming(preLen);
       if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) {
         for (let i = preLen; i < battle.projectiles.length; i++) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'special');
       }
       return;
     }
     if (typeof fireCustomSpecials === 'function' && fireCustomSpecials(f, opp, mode)) {
+      v12StripHoming(preLen);
       if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) {
         for (let i = preLen; i < battle.projectiles.length; i++) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'special');
       }
@@ -1212,6 +1230,7 @@ def build_html(assets_json_str: str):
     // Storm Authentic Rule (#22): While awakened, I/W+I/S+I fires Awakened Exclusive Burst Action!
     if (awk && typeof fireAwakenedAction === 'function' && fireAwakenedAction(f, opp, mode)) {
       for (let i = preLen; i < battle.projectiles.length; i++) battle.projectiles[i].isUlt = true;
+      v12StripHoming(preLen); v12PostSuper(f, opp, mode, preLen);
       return;
     }
     if (mode === 'down' && battle.isTurns) {
@@ -1222,6 +1241,7 @@ def build_html(assets_json_str: str):
         battle.projectiles[i].isUlt = true;
         if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'ult');
       }
+      v12StripHoming(preLen); v12PostSuper(f, opp, mode, preLen);
       return;
     }""",
         'fireSuper awakened + custom + bond hook'
@@ -1230,7 +1250,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "    } else if (k === 'dragons' || k === 'eightyGods' || k === 'nightGuyUltra') {\n      for (let m = 0; m < 4; m++) battle.projectiles.push({ owner:f.slot, kind:k==='dragons'?'clayBird':'fireDragon', x:f.x+f.facing*(48+m*26), y:f.y-74-(m%2)*24, vx:f.facing*(12.2+m*1.2), vy:k==='dragons'?2.0:0, w:76, h:58, dmg:70, kbX:12, kbY:-8, hitstun:36, color:col, life:62, heavy:true, explodeRadius:k==='dragons'?135:0, pierce:k!=='dragons' });\n    }\n  }",
-        "    } else if (k === 'dragons' || k === 'eightyGods' || k === 'nightGuyUltra') {\n      for (let m = 0; m < 4; m++) battle.projectiles.push({ owner:f.slot, kind:k==='dragons'?'clayBird':'fireDragon', x:f.x+f.facing*(48+m*26), y:f.y-74-(m%2)*24, vx:f.facing*(12.2+m*1.2), vy:k==='dragons'?2.0:0, w:76, h:58, dmg:70, kbX:12, kbY:-8, hitstun:36, color:col, life:62, heavy:true, explodeRadius:k==='dragons'?135:0, pierce:k!=='dragons' });\n    }\n    for (let i = preLen; i < battle.projectiles.length; i++) {\n      battle.projectiles[i].isUlt = true;\n      if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'ult');\n    }\n  }",
+        "    } else if (k === 'dragons' || k === 'eightyGods' || k === 'nightGuyUltra') {\n      for (let m = 0; m < 4; m++) battle.projectiles.push({ owner:f.slot, kind:k==='dragons'?'clayBird':'fireDragon', x:f.x+f.facing*(48+m*26), y:f.y-74-(m%2)*24, vx:f.facing*(12.2+m*1.2), vy:k==='dragons'?2.0:0, w:76, h:58, dmg:70, kbX:12, kbY:-8, hitstun:36, color:col, life:62, heavy:true, explodeRadius:k==='dragons'?135:0, pierce:k!=='dragons' });\n    }\n    for (let i = preLen; i < battle.projectiles.length; i++) {\n      battle.projectiles[i].isUlt = true;\n      if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'ult');\n    }\n    v12StripHoming(preLen); v12PostSuper(f, opp, mode, preLen);\n  }",
         'fireSuper mark isUlt on all legacy supers'
     )
 
@@ -1262,6 +1282,7 @@ def build_html(assets_json_str: str):
     new_update_battle = """  function updateBattle() {
     if (!battle || appState.paused) return;
     battle.ambientTick++;
+    if (v12SuperFlashTick()) return;
     if (battle.flashAlpha > 0) battle.flashAlpha = Math.max(0, battle.flashAlpha - 0.045);
     if (battle.shake > 0) battle.shake = Math.max(0, battle.shake - 0.9);
     if (battle.impactFrame > 0) battle.impactFrame--;
@@ -1272,19 +1293,19 @@ def build_html(assets_json_str: str):
     else if (battle.phase === 'fight') {
       if (appState.mode !== 'train') {
         battle.timerFrames = Math.max(0, battle.timerFrames - 1);
-        if (battle.timerFrames === 0) { const w = (battle.p1.hp/battle.p1.maxHp)>=(battle.p2.hp/battle.p2.maxHp)?battle.p1:battle.p2; battle.phase = 'ko'; battle.phaseTimer = 100; battle.bannerText = 'TIME UP!'; battle.bannerSub = `${w.def.name} WIN`; battle.bannerTimer = 100; sfx.play('ko'); }
+        if (battle.timerFrames === 0) { const w = (battle.p1.hp/battle.p1.maxHp)>=(battle.p2.hp/battle.p2.maxHp)?battle.p1:battle.p2; battle.phase = 'ko'; battle.phaseTimer = 156; battle.bannerText = 'TIME UP!'; battle.bannerSub = `${w.def.name} WIN`; battle.bannerTimer = 100; sfx.play('ko'); if (window.V12_VICTORY) V12_VICTORY(w); }
       } else {
         if (battle.p2.state === 'idle' || battle.p2.state === 'guard') battle.p2.hp = Math.min(battle.p2.maxHp, battle.p2.hp + 12);
         if (battle.p1.state === 'idle') battle.p1.hp = Math.min(battle.p1.maxHp, battle.p1.hp + 12);
         battle.p1.energy = 300; if (!battle.p1.awakened) battle.p1.awakenGauge = 100; battle.p1.assistCd = 0; battle.p1.subGauge = 400;
       }
-    } else if (battle.phase === 'ko') { battle.phaseTimer--; if (battle.phaseTimer <= 0) { nextRoundOrTurn((battle.p1.hp/battle.p1.maxHp)>=(battle.p2.hp/battle.p2.maxHp)?1:2); return; } }
+    } else if (battle.phase === 'ko') { v12VictoryTick(); battle.phaseTimer--; if (battle.phaseTimer <= 0) { nextRoundOrTurn((battle.p1.hp/battle.p1.maxHp)>=(battle.p2.hp/battle.p2.maxHp)?1:2); return; } }
     updateStageGimmicks();
     updateTeam3v3Tick(battle);
     updateFighter(battle.p1, battle.p2); updateFighter(battle.p2, battle.p1);
     if (typeof resolveMeleeClash === 'function') resolveMeleeClash(battle.p1, battle.p2, battle);
     const dx = battle.p2.x - battle.p1.x, dy = Math.abs(battle.p2.y - battle.p1.y);
-    if (Math.abs(dx) < 38 && dy < 66 && battle.p1.state !== 'dash' && battle.p2.state !== 'dash' && battle.p1.state !== 'chaseDash' && battle.p2.state !== 'chaseDash') {
+    if (Math.abs(dx) < 38 && dy < 66 && battle.p1.state !== 'dash' && battle.p2.state !== 'dash') {
       const push = (38 - Math.abs(dx)) * 0.3, s = dx >= 0 ? 1 : -1;
       battle.p1.x = Math.max(48, Math.min(WORLD_W - 48, battle.p1.x - s * push)); battle.p2.x = Math.max(48, Math.min(WORLD_W - 48, battle.p2.x + s * push));
     }
@@ -1321,38 +1342,32 @@ def build_html(assets_json_str: str):
         f.awakened = false;
         spawnParticles(f.x, f.y - 46, 18, '#e2e8f0', 4.5, 4.5, -0.06, 22);
       }
-      if (['hashirama','ashura','jiraiya','toneri','sage_naruto'].includes(f.def.id) && battle.phase === 'fight') f.energy = Math.min(300, f.energy + 0.35);
+      if (['hashirama','ashura','jiraiya','toneri','sage_naruto'].includes(f.def.id) && battle.phase === 'fight') f.energy = Math.min(300, f.energy + 0.35 * V12_TUNING.REGEN_MULT);
       if (f.animTick % 4 === 0) battle.particles.push({ x: f.x + (Math.random() - 0.5) * 44, y: f.y - Math.random() * 74, vx: (Math.random() - 0.5) * 1.2, vy: -2.5 - Math.random() * 2, color: f.def.awakenColor, size: 4 + Math.random() * 3.5, gravity: -0.05, life: 18, maxLife: 18, kind: 'spark' });
     }
-    if (battle.phase === 'fight') f.energy = Math.min(300, f.energy + ((ROLE_META[f.def.role]||ROLE_META.ninjutsu).regen));
-    if (f.overTired > 0) { f.overTired--; f.rampage = (f.overTired / 84) * 100; if (f.overTired === 0) { f.rampage = 0; f.state = 'idle'; } }
-    else if (['idle', 'walk', 'guard', 'charge'].includes(f.state)) f.rampage = Math.max(0, f.rampage - (f.state === 'charge' ? 0.9 : 0.55));
+    if (battle.phase === 'fight') f.energy = Math.min(300, f.energy + ((ROLE_META[f.def.role]||ROLE_META.ninjutsu).regen) * V12_TUNING.REGEN_MULT);
     if (f.freezeTimer > 0) { f.freezeTimer--; if (f.animTick % 6 === 0) spawnParticles(f.x, f.y - 46, 1, '#94a3b8', 1.4, 4, 0.02, 14); }
     if (f.burnTimer > 0) { f.burnTimer--; if (f.burnTimer % 14 === 0 && battle.phase === 'fight' && f.hp > 1) { f.hp = Math.max(1, f.hp - 7); spawnParticles(f.x, f.y - 46, 3, '#dc2626', 2.5, 5, -0.08, 18); } }
     if (f.state === 'guard') f.guardFrames = (f.guardFrames || 0) + 1; else f.guardFrames = 0;
 
-    // Chase Dash homing arc update
-    if (f.state === 'chaseDash') {
-      f.stateTimer--;
-      if (opp && opp.hp > 0) {
-        const dx = opp.x - f.x, dy = (opp.y - 10) - f.y, d = Math.hypot(dx, dy);
-        if (d < 82) {
-          f.vx = f.facing * 5; f.vy = Math.min(0, f.vy * 0.3);
-          f.state = (f.y < GROUND_Y - 12) ? 'fall' : 'idle'; f.stateTimer = 0;
-        } else {
-          const spd = f.awakened ? 24 : 21;
-          f.vx += ((dx / d) * spd - f.vx) * 0.35;
-          f.vy += ((dy / d) * spd - f.vy) * 0.35;
-        }
-      }
-      if (f.stateTimer <= 0) f.state = (f.y < GROUND_Y - 12) ? 'fall' : 'idle';
+    const onGround = f.y >= GROUND_Y - 0.5 || f.onPlatform;
+    v12TickFighter(f, onGround);
+    if (onGround) { f.jumpsLeft = (f.awakened && ['konan','kaguya','toneri'].includes(f.def.id)) ? 3 : 2; f.coyoteTimer = 5; }
+    else if (f.coyoteTimer > 0) f.coyoteTimer--;
+
+    if (f.state === 'victory') {
+      if (f.stateTimer > 0) f.stateTimer--;
+      f.vx *= 0.8;
       applyPhysicsAndPlatforms(f);
       return;
     }
-
-    const onGround = f.y >= GROUND_Y - 0.5 || f.onPlatform;
-    if (onGround) { f.jumpsLeft = (f.awakened && ['konan','kaguya','toneri'].includes(f.def.id)) ? 3 : 2; f.coyoteTimer = 5; }
-    else if (f.coyoteTimer > 0) f.coyoteTimer--;
+    if (f.state === 'guardBreak') {
+      f.stateTimer--;
+      v12GuardBreakTick(f);
+      if (f.stateTimer <= 0) { f.state = onGround ? 'idle' : 'fall'; f.stateTimer = 0; }
+      applyPhysicsAndPlatforms(f);
+      return;
+    }
 
     const inp = battle.phase === 'fight' ? getFighterInput(f) : { left:false, right:false, up:false, down:false, atk:false, jump:false, dash:false, spec:false, sup:false, assist:false, awakenHold:false, awakenTap:false, swL:false, swR:false };
     // 8-frame silky input buffer!
@@ -1367,27 +1382,24 @@ def build_html(assets_json_str: str):
       }
     }
 
-    if (inp.assist && f.assistCd <= 0 && f.state !== 'knockdown' && f.state !== 'tired') callAssist(f, opp);
-    if (f.overTired > 0) { f.vx *= 0.8; applyPhysicsAndPlatforms(f); return; }
+    if (inp.assist && f.assistCd <= 0 && f.state !== 'knockdown' && f.state !== 'guardBreak') callAssist(f, opp);
     if (f.state === 'hurt' && inp.awakenTap && !f.awakened && f.hp < opp.hp && f.energy >= 100 && f.hp > 0) { triggerAwakening(f, opp, true); return; }
     if (f.state === 'hurt' && useBuf('dash') && f.subGauge >= 100 && f.hp > 0) { performSubstitution(f, opp); return; }
 
-    const costMult = f.rampage >= 60 ? 0.5 : 1.0;
     const isMeleeState = ['atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3','downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3'].includes(f.state);
     const isSpecState = ['spec','upSpec','subSpec','airSpec'].includes(f.state);
     const canHitCancel = (isMeleeState && f.hitConnected);
     const canSuperCancel = (isSpecState && f.hitConnected);
     const canAct = ['idle', 'walk', 'jump', 'fall', 'guard', 'charge'].includes(f.state);
     const moveSpd = f.def.speed * ((ROLE_META[f.def.role]||ROLE_META.ninjutsu).spdM) * (f.awakened ? 1.24 : 1.0) * (f.freezeTimer > 0 ? 0.35 : 1.0);
-    const towardOpp = opp.x >= f.x ? 1 : -1;
-    const holdingFwd = (towardOpp === 1 && inp.right) || (towardOpp === -1 && inp.left);
+    // V12: holdingFwd is strictly relative to player's current facing (no auto-aim/auto-facing!)
+    const holdingFwd = (f.facing === 1 && inp.right) || (f.facing === -1 && inp.left);
 
     const launchMove = (moveState, fallbackDur, fallbackRc, defaultVx, defaultVy) => {
       const spec = (COMBO_MOD && COMBO_MOD.getComboMoveSpec) ? COMBO_MOD.getComboMoveSpec(f, moveState) : null;
       const dur = spec ? spec.dur : fallbackDur;
-      const mag = (COMBO_MOD && COMBO_MOD.computeMagnetBoost && spec) ? COMBO_MOD.computeMagnetBoost(f, opp, spec) : 0;
-      startAttack(f, moveState, dur, fallbackRc);
-      f.vx = f.facing * ((spec ? spec.vx : defaultVx) + mag);
+      startAttack(f, moveState, dur, 0);
+      f.vx = f.facing * (spec ? spec.vx : defaultVx);
       if (spec && spec.vy !== undefined && spec.vy !== 0) f.vy = spec.vy;
       else if (defaultVy !== null && defaultVy !== undefined) f.vy = defaultVy;
       if (spec && spec.invuln) f.invuln = Math.max(f.invuln, spec.invuln);
@@ -1395,52 +1407,55 @@ def build_html(assets_json_str: str):
     };
 
     if (canAct || canHitCancel || canSuperCancel) {
-      if (canAct && onGround && !inp.left && !inp.right) f.facing = towardOpp;
+      const sCost = 200, wCost = 150, nCost = 100;
+      const reqSupCost = f.awakened ? nCost : (inp.down ? sCost : (inp.up ? wCost : nCost));
+      if (f.buf.sup > 0 && f.energy < reqSupCost) {
+        // Insufficient chakra: clear buffer immediately so it never blocks spec/atk/move!
+        f.buf.sup = 0; f.noChakraFlash = 10;
+      }
       if (canAct && inp.awakenTap && !f.awakened && f.awakenGauge >= 100 && onGround) triggerAwakening(f, opp, false);
-      else if (f.buf.sup > 0) {
-        const sCost = Math.round(200 * costMult), wCost = Math.round(150 * costMult), nCost = Math.round(100 * costMult);
-        // Storm Authentic Rule (#22): While awakened, regular 200-chakra S+I is locked; I/W+I/S+I triggers fast Awakened Burst Action (100 chakra)!
+      else if (f.buf.sup > 0 && f.energy >= reqSupCost) {
+        const isNeji = V12_NEJI_IDS.has(f.def.id);
         if (f.awakened) {
-          if (f.energy >= nCost) {
-            if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
-            useBuf('sup'); f.energy -= nCost; f.supersUsed++; f.facing = towardOpp;
-            startAttack(f, 'super', 26, 14); f.invuln = 20; f.vx = 0; sfx.play('awaken');
-            setMoveHint(f, '覺醒專屬爆發技！');
-            triggerCutIn(f, f.def.moves.awkI || f.def.moves.i, f.def.awakenedName || f.def.name, f.def.awakenColor);
-          }
-        } else if (inp.down && f.energy >= sCost) {
           if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
-          useBuf('sup'); f.energy -= sCost; f.supersUsed++; f.facing = towardOpp;
-          startAttack(f, 'downSuper', 32, 18); f.invuln = 26; f.vx = 0; sfx.play('awaken');
+          useBuf('sup'); f.energy -= nCost; f.supersUsed++;
+          startAttack(f, 'super', 26, 0); f.invuln = isNeji ? 4 : 20; f.vx = 0; sfx.play('awaken');
+          setMoveHint(f, '覺醒專屬爆發技！');
+          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          triggerCutIn(f, f.def.moves.awkI || f.def.moves.i, f.def.awakenedName || f.def.name, f.def.awakenColor);
+        } else if (inp.down) {
+          if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
+          useBuf('sup'); f.energy -= sCost; f.supersUsed++;
+          startAttack(f, 'downSuper', 32, 0); f.invuln = isNeji ? 4 : 26; f.vx = 0; sfx.play('awaken');
           setMoveHint(f, 'S+I 同視窗真奧義！');
+          if (window.SUPER_FLASH) SUPER_FLASH(f);
           triggerCutIn(f, f.def.moves.si, f.def.name, f.def.themeColor);
-        } else if (inp.up && f.energy >= wCost) {
-          useBuf('sup'); f.energy -= wCost; f.supersUsed++; f.facing = towardOpp;
-          startAttack(f, 'upSuper', 30, 16); f.invuln = 18; f.vx = 0; sfx.play('super');
+        } else if (inp.up) {
+          useBuf('sup'); f.energy -= wCost; f.supersUsed++;
+          startAttack(f, 'upSuper', 30, 0); f.invuln = isNeji ? 4 : 18; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'W+I 對空奧義');
+          if (window.SUPER_FLASH) SUPER_FLASH(f);
           triggerCutIn(f, f.def.moves.wi, f.def.name, f.def.themeColor);
-        } else if (f.energy >= nCost) {
-          useBuf('sup'); f.energy -= nCost; f.supersUsed++; f.facing = towardOpp;
-          startAttack(f, 'super', 28, 14); f.invuln = 16; f.vx = 0; sfx.play('super');
+        } else {
+          useBuf('sup'); f.energy -= nCost; f.supersUsed++;
+          startAttack(f, 'super', 28, 0); f.invuln = isNeji ? 4 : 16; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'I 招牌奧義');
+          if (window.SUPER_FLASH) SUPER_FLASH(f);
           triggerCutIn(f, f.def.moves.i, f.def.name, f.def.themeColor);
         }
       }
       else if (!canSuperCancel && useBuf('spec')) {
         if (canHitCancel && f.slot === 1) completeTut('cancel');
-        f.facing = towardOpp;
-        if (!onGround) startAttack(f, 'airSpec', 19, 8);
-        else if (inp.up) startAttack(f, 'upSpec', 22, 10);
-        else if (inp.down) startAttack(f, 'subSpec', 22, 11);
-        else { startAttack(f, 'spec', 20, 9); f.vx *= 0.2; }
+        if (!onGround) startAttack(f, 'airSpec', 19, 0);
+        else if (inp.up) startAttack(f, 'upSpec', 22, 0);
+        else if (inp.down) startAttack(f, 'subSpec', 22, 0);
+        else { startAttack(f, 'spec', 20, 0); f.vx *= 0.2; }
       }
-      else if (canHitCancel && useBuf('dash')) {
+      else if (canHitCancel && f.buf.dash > 0 && f.dashCd <= 0 && (onGround || f.airDashesUsed < V12_TUNING.AIR_DASHES)) {
+        useBuf('dash');
         if (f.slot === 1) completeTut('cancel');
-        if (typeof tryChakraChaseDash === 'function' && tryChakraChaseDash(f, opp, battle)) {
-          // Chakra chase launched!
-        } else {
-          const dDir = inp.left ? -1 : inp.right ? 1 : towardOpp;
-          performDash(f, dDir);
+        const dDir = inp.left ? -1 : inp.right ? 1 : f.facing;
+        if (performDash(f, dDir, !onGround)) {
           if (SILKY_MOD && SILKY_MOD.triggerDashCancelBurst) SILKY_MOD.triggerDashCancelBurst(battle, f, dDir, sfx);
         }
       }
@@ -1449,75 +1464,82 @@ def build_html(assets_json_str: str):
       }
       else if (canHitCancel && ['fwdAtk','upAtk','upAtk2','downAtk','downAtk2','airAtk','airAtk2'].includes(f.state) && useBuf('atk')) {
         if (f.slot === 1) completeTut('cancel');
-        f.facing = towardOpp;
         if (f.state === 'upAtk') {
-          if (inp.down) launchMove('downAtk2', 16, 7, 9, 8);
-          else launchMove('upAtk2', 16, 7, 5.2, -6.8);
+          if (inp.down) launchMove('downAtk2', 16, 0, 9, 8);
+          else launchMove('upAtk2', 16, 0, 5.2, -6.8);
         } else if (f.state === 'upAtk2') {
-          if (inp.down) launchMove('airDownAtk', 20, 8, 7, 16);
-          else launchMove('upAtk3', 20, 9, 6.5, -4.5);
+          if (inp.down) launchMove('airDownAtk', 20, 0, 7, 16);
+          else launchMove('upAtk3', 20, 0, 6.5, -4.5);
         } else if (f.state === 'downAtk') {
-          if (inp.up) launchMove('upAtk', 18, 8, 5.5, -8.6);
-          else launchMove('downAtk2', 16, 7, 8.5, null);
+          if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6);
+          else launchMove('downAtk2', 16, 0, 8.5, null);
         } else if (f.state === 'downAtk2') {
-          if (inp.up) launchMove('upAtk', 18, 8, 5.5, -8.6);
-          else launchMove('downAtk3', 22, 9, 10, null);
+          if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6);
+          else launchMove('downAtk3', 22, 0, 10, null);
         } else if (f.state === 'airAtk') {
-          if (inp.down) launchMove('airDownAtk', 20, 8, 6.5, 16.5);
-          else launchMove('airAtk2', 15, 6, 5.5, -3.4);
+          if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5);
+          else launchMove('airAtk2', 15, 0, 5.5, -3.4);
         } else if (f.state === 'airAtk2') {
-          if (inp.down) launchMove('airDownAtk', 20, 8, 6.5, 16.5);
-          else launchMove('airAtk3', 20, 8, 7.5, -1.5);
+          if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5);
+          else launchMove('airAtk3', 20, 0, 7.5, -1.5);
         } else if (f.state === 'fwdAtk') {
-          if (inp.up) launchMove('upAtk', 18, 8, 5.5, -8.6);
-          else if (inp.down) launchMove('downAtk', 17, 8, 10.5, null);
-          else { launchMove('atk2', 14, 6, 6.5, null); f.comboStep = 2; }
+          if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6);
+          else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+          else { launchMove('atk2', 14, 0, 6.5, null); f.comboStep = 2; }
         }
       }
       else if (canAct) {
         if (inp.awakenHold && onGround && !f.awakened && f.awakenGauge < 100) {
           const chgMult = (typeof getAwakenChargeMultiplier === 'function') ? getAwakenChargeMultiplier(f) : (f.hp < f.maxHp * 0.4 ? 1.75 : 1.0);
-          f.state = 'charge'; f.vx *= 0.7; f.awakenGauge = Math.min(100, f.awakenGauge + 1.3 * chgMult); f.energy = Math.min(300, f.energy + 0.95);
+          f.state = 'charge'; f.vx *= 0.7; f.awakenGauge = Math.min(100, f.awakenGauge + 1.3 * chgMult); f.energy = Math.min(300, f.energy + 0.95 * V12_TUNING.REGEN_MULT);
           if (f.animTick % 8 === 0) { sfx.play('charge'); spawnParticles(f.x, f.y - 32, 3, f.def.awakenColor, 3, 4, -0.08, 16); }
           if (f.awakenGauge >= 100) triggerAwakening(f, opp, false);
-        } else if (useBuf('dash')) {
-          if (typeof tryChakraChaseDash === 'function' && tryChakraChaseDash(f, opp, battle)) {
-            // Homing chase dash!
-          } else {
-            performDash(f, inp.left ? -1 : inp.right ? 1 : f.facing);
-          }
+        } else if (f.buf.dash > 0 && f.dashCd <= 0 && (onGround || f.airDashesUsed < V12_TUNING.AIR_DASHES)) {
+          useBuf('dash');
+          performDash(f, inp.left ? -1 : inp.right ? 1 : f.facing, !onGround);
         }
         else if (inp.down && f.onPlatform && useBuf('jump')) {
-          f.dropThroughTimer = 14; f.onPlatform = false; f.y += 4; f.vy = 4.5; f.state = 'fall';
+          f.dropThroughTimer = 14; f.onPlatform = false; f.y += 4; f.vy = 4.5; f.state = 'fall'; f.fastFall = false;
           setMoveHint(f, 'S+K 穿過平台下跳');
         }
         else if (useBuf('atk')) {
-          f.facing = towardOpp;
           if (!onGround) {
-            if (inp.down) { launchMove('airDownAtk', 20, 8, 6.5, 16.5); setMoveHint(f, '空中下+J 流星重砸！'); }
-            else { launchMove('airAtk', 15, 6, 4.5, Math.min(f.vy, -3.2)); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir'); }
+            if (inp.down) { launchMove('airDownAtk', 20, 0, 6.5, 16.5); setMoveHint(f, '空中下+J 流星重砸！'); }
+            else { launchMove('airAtk', 15, 0, 4.5, Math.min(f.vy, -3.2)); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir'); }
           } else if (inp.up) {
-            launchMove('upAtk', 20, 8, 4.8, -8.6); setMoveHint(f, 'W+J 升龍浮空挑飛！');
+            launchMove('upAtk', 20, 0, 4.8, -8.6); setMoveHint(f, 'W+J 升龍浮空挑飛！');
           } else if (inp.down) {
-            launchMove('downAtk', 18, 8, 10.5, null); setMoveHint(f, 'S+J 下段破防連段！'); if (f.slot === 1) completeTut('sweep');
+            launchMove('downAtk', 18, 0, 10.5, null); setMoveHint(f, 'S+J 下段破防連段！'); if (f.slot === 1) completeTut('sweep');
           } else if (holdingFwd) {
-            launchMove('fwdAtk', 19, 8, 15.5, null); f.invuln = Math.max(f.invuln, 6); setMoveHint(f, '前+J 突進斬！'); if (f.slot === 1) completeTut('fwd');
+            launchMove('fwdAtk', 19, 0, 15.5, null); f.invuln = Math.max(f.invuln, 6); setMoveHint(f, '前+J 突進斬！'); if (f.slot === 1) completeTut('fwd');
           } else {
-            launchMove('atk1', 13, 5, 4.2, null); f.comboStep = 1; setMoveHint(f, 'J 專屬連擊 1段');
+            launchMove('atk1', 13, 0, 4.2, null); f.comboStep = 1; setMoveHint(f, 'J 專屬連擊 1段');
           }
         } else if (useBuf('jump') && (f.jumpsLeft > 0 || f.coyoteTimer > 0)) {
           f.vy = -f.def.jumpPower; if (f.coyoteTimer > 0 && !onGround) { f.coyoteTimer = 0; f.jumpsLeft = Math.max(1, f.jumpsLeft - 1); } else f.jumpsLeft--;
-          f.onPlatform = false; f.state = 'jump'; f.visSx = 0.8; f.visSy = 1.26;
+          f.onPlatform = false; f.state = 'jump'; f.fastFall = false; f.visSx = 0.8; f.visSy = 1.26;
           if (f.jumpsLeft === 0) f.visRot = f.facing * 0.55;
           sfx.play('jump'); spawnParticles(f.x, f.y, 7, '#cbd5e1', 3.5, 3.5, 0.1, 14);
         } else if (inp.down && onGround) {
-          f.state = 'guard'; f.vx *= 0.65; f.facing = towardOpp; if (f.slot === 1) { setMoveHint(f, 'S 防禦盾（前7幀完美格擋彈反！）'); completeTut('guard'); }
+          f.state = 'guard'; f.vx *= 0.65; if (f.slot === 1) { setMoveHint(f, 'S 防禦盾（前7幀完美格擋彈反！）'); completeTut('guard'); }
         } else {
           const fric = (battle.stage.friction && onGround) ? battle.stage.friction : (onGround ? 0.72 : 0.93);
           if (inp.left) { f.vx += (-moveSpd - f.vx) * (onGround ? 0.42 : 0.25); f.facing = -1; if (onGround) { f.state = 'walk'; if (f.animTick % 9 === 0) spawnParticles(f.x + 12, f.y, 2, '#cbd5e1', 1.8, 3, 0.05, 12); } }
           else if (inp.right) { f.vx += (moveSpd - f.vx) * (onGround ? 0.42 : 0.25); f.facing = 1; if (onGround) { f.state = 'walk'; if (f.animTick % 9 === 0) spawnParticles(f.x - 12, f.y, 2, '#cbd5e1', 1.8, 3, 0.05, 12); } }
           else { f.vx *= fric; if (Math.abs(f.vx) < 0.18) f.vx = 0; if (onGround) f.state = 'idle'; }
-          if (!onGround) f.state = f.vy < 0 ? 'jump' : 'fall';
+          // V12 Fast-fall: in air, pressing S (2P Down) alone after short buffer or past apex
+          if (!onGround) {
+            if (inp.down && !inp.atk && !inp.spec && !inp.sup && !inp.jump && !inp.dash && f.dropThroughTimer <= 0 && (f.airTime >= V12_TUNING.FASTFALL_MIN_AIR || f.vy > 0)) {
+              if (!f.fastFall) {
+                f.fastFall = true;
+                f.visSx = 0.84; f.visSy = 1.22;
+                spawnParticles(f.x, f.y - 36, 5, '#e2e8f0', 2.5, 3, -0.05, 12);
+                if (window.SFX_V12 && typeof SFX_V12.play === 'function') { try { SFX_V12.play('fastfall'); } catch (e) {} }
+              }
+              f.vy = Math.max(f.vy, V12_TUNING.FASTFALL_VY);
+            }
+            f.state = f.vy < 0 ? 'jump' : 'fall';
+          }
         }
       }
     }
@@ -1525,31 +1547,31 @@ def build_html(assets_json_str: str):
       f.stateTimer--;
       // Silky combo step transitions
       if (f.state === 'atk1' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 8, 5, -8.6);
-        else if (inp.down) launchMove('downAtk', 17, 8, 10.5, null);
-        else if (holdingFwd) launchMove('fwdAtk', 17, 8, 15, null);
-        else { launchMove('atk2', 14, 6, 6.5, null); f.comboStep = 2; }
+        if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
+        else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+        else if (holdingFwd) launchMove('fwdAtk', 17, 0, 15, null);
+        else { launchMove('atk2', 14, 0, 6.5, null); f.comboStep = 2; }
       } else if (f.state === 'atk2' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 8, 5, -8.6);
-        else if (inp.down) launchMove('downAtk', 17, 8, 10.5, null);
-        else if (holdingFwd) launchMove('fwdAtk', 17, 8, 15, null);
-        else { launchMove('atk3', 15, 7, 7.5, null); f.comboStep = 3; }
+        if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
+        else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+        else if (holdingFwd) launchMove('fwdAtk', 17, 0, 15, null);
+        else { launchMove('atk3', 15, 0, 7.5, null); f.comboStep = 3; }
       } else if (f.state === 'atk3' && f.stateTimer <= 10 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 8, 5, -8.6);
-        else if (inp.down) launchMove('downAtk', 17, 8, 10.5, null);
-        else { launchMove('atk4', 20, 10, 10.5, null); f.comboStep = 4; if (f.slot === 1) completeTut('combo4'); }
+        if (inp.up) launchMove('upAtk', 18, 0, 5, -8.6);
+        else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+        else { launchMove('atk4', 20, 0, 10.5, null); f.comboStep = 4; if (f.slot === 1) completeTut('combo4'); }
       } else if (f.state === 'upAtk' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('downAtk2', 16, 7, 8, 8); else launchMove('upAtk2', 16, 7, 5.2, -6.8);
+        if (inp.down) launchMove('downAtk2', 16, 0, 8, 8); else launchMove('upAtk2', 16, 0, 5.2, -6.8);
       } else if (f.state === 'upAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('airDownAtk', 20, 8, 7, 16); else launchMove('upAtk3', 20, 9, 6.5, -4.5);
+        if (inp.down) launchMove('airDownAtk', 20, 0, 7, 16); else launchMove('upAtk3', 20, 0, 6.5, -4.5);
       } else if (f.state === 'downAtk' && f.stateTimer <= 9 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 8, 5.5, -8.6); else launchMove('downAtk2', 16, 7, 8.5, null);
+        if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6); else launchMove('downAtk2', 16, 0, 8.5, null);
       } else if (f.state === 'downAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.up) launchMove('upAtk', 18, 8, 5.5, -8.6); else launchMove('downAtk3', 22, 9, 10, null);
+        if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6); else launchMove('downAtk3', 22, 0, 10, null);
       } else if (f.state === 'airAtk' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('airDownAtk', 20, 8, 6.5, 16.5); else launchMove('airAtk2', 15, 6, 5.5, -3.4);
+        if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5); else launchMove('airAtk2', 15, 0, 5.5, -3.4);
       } else if (f.state === 'airAtk2' && f.stateTimer <= 8 && f.stateTimer > 0 && useBuf('atk')) {
-        if (inp.down) launchMove('airDownAtk', 20, 8, 6.5, 16.5); else launchMove('airAtk3', 20, 8, 7.5, -1.5);
+        if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5); else launchMove('airAtk3', 20, 0, 7.5, -1.5);
       }
 
       // Data-driven melee hitboxes + multi-hit + hitbox-exact Weapon Arcs + Character Combo Hooks!
@@ -1571,16 +1593,13 @@ def build_html(assets_json_str: str):
             const isFinisher = (hi === hitFrames.length - 1);
             const heavy = isFinisher && !!(spec ? spec.heavy : ['atk4','fwdAtk','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state));
             f.visOx = f.facing * (heavy ? 22 : 12);
-            // Spawn 1:1 hitbox-exact HD-2D weapon/fist/jutsu arc!
             if (hi === 0 && SILKY_MOD && SILKY_MOD.spawnWeaponArc) SILKY_MOD.spawnWeaponArc(battle, f, f.state, rx, ry);
-            // Spawn move-specific VFX burst scaled to exact reach
             if (spec && spec.vfxSheet) {
               spawnVfxBurst(spec.vfxSheet, spec.vfxCell || 0, f.x + f.facing * (rx * 0.52), f.y - 46, Math.round(rx * 1.15), heavy ? 14 : 10, { flipX: f.facing < 0, rot: spec.vfxRot || 0 });
             }
             if (heavy && ['atk4','downAtk','downAtk3','airDownAtk'].includes(f.state)) {
               spawnGroundCrack(f.x + f.facing * (rx * 0.45), f.y, Math.min(185, rx + 24), f.awakened ? f.def.awakenColor : f.def.themeColor);
             }
-            // Execute character-unique special combo hook on first active hit frame!
             if (hi === 0 && COMBO_MOD && COMBO_MOD.executeSpecialComboHook) {
               COMBO_MOD.executeSpecialComboHook(f, opp, f.state, { battle, sfx, spawnVfxBurst, spawnGroundCrack, spawnParticles, spawnMangaSfx, checkMeleeHit, applyHit, WORLD_W, GROUND_Y });
             }
@@ -1598,19 +1617,24 @@ def build_html(assets_json_str: str):
           }
         }
       } else if (!f.hitChecked) {
-        if (f.state === 'spec' && f.stateTimer === 14) { f.hitChecked = true; fireSpecial(f, opp, 'neutral'); }
-        else if (f.state === 'upSpec' && f.stateTimer === 15) { f.hitChecked = true; fireSpecial(f, opp, 'up'); }
-        else if (f.state === 'subSpec' && f.stateTimer === 16) { f.hitChecked = true; fireSpecial(f, opp, 'down'); }
-        else if (f.state === 'airSpec' && f.stateTimer === 12) { f.hitChecked = true; fireSpecial(f, opp, 'air'); }
-        else if (f.state === 'super' && f.stateTimer === Math.min(22, Math.floor(f.stateDur * 0.72))) { f.hitChecked = true; fireSuper(f, opp, 'neutral'); }
-        else if (f.state === 'upSuper' && f.stateTimer === 22) { f.hitChecked = true; fireSuper(f, opp, 'up'); }
-        else if (f.state === 'downSuper' && f.stateTimer === 24) { f.hitChecked = true; fireSuper(f, opp, 'down'); }
+        // V12: Robust threshold crossing (<= instead of ===) so specials & supers NEVER get stuck!
+        if (f.state === 'spec' && f.stateTimer <= 14) { f.hitChecked = true; fireSpecial(f, opp, 'neutral'); }
+        else if (f.state === 'upSpec' && f.stateTimer <= 15) { f.hitChecked = true; fireSpecial(f, opp, 'up'); }
+        else if (f.state === 'subSpec' && f.stateTimer <= 16) { f.hitChecked = true; fireSpecial(f, opp, 'down'); }
+        else if (f.state === 'airSpec' && f.stateTimer <= 12) { f.hitChecked = true; fireSpecial(f, opp, 'air'); }
+        else if (f.state === 'super' && f.stateTimer <= Math.min(22, Math.floor(f.stateDur * 0.72))) { f.hitChecked = true; fireSuper(f, opp, 'neutral'); }
+        else if (f.state === 'upSuper' && f.stateTimer <= 22) { f.hitChecked = true; fireSuper(f, opp, 'up'); }
+        else if (f.state === 'downSuper' && f.stateTimer <= 24) { f.hitChecked = true; fireSuper(f, opp, 'down'); }
       }
-      if (f.state === 'dash' || f.state === 'fwdAtk') f.vx *= 0.91;
+      if (f.state === 'dash') { f.vx *= V12_TUNING.DASH_DECAY; if (f.airDash) f.vy = 0; }
+      else if (f.state === 'fwdAtk') f.vx *= 0.91;
       else if (f.state === 'hurt' || f.state === 'knockdown') f.vx *= onGround ? 0.84 : 0.97;
       else if (f.state !== 'super' && f.state !== 'downSuper') f.vx *= 0.82;
       else f.vx *= 0.92;
-      if (f.stateTimer <= 0) { if (f.state === 'knockdown' && f.hp <= 0) f.stateTimer = 10; else { if (f.state === 'knockdown') f.invuln = 26; f.state = onGround ? 'idle' : 'fall'; } }
+      if (f.stateTimer <= 0) {
+        if (f.state === 'knockdown' && f.hp <= 0) f.stateTimer = 10;
+        else { if (f.state === 'knockdown') f.invuln = 26; if (f.state === 'dash') f.airDash = false; f.state = onGround ? 'idle' : 'fall'; }
+      }
     }
     applyPhysicsAndPlatforms(f);
   }
@@ -1684,21 +1708,45 @@ def build_html(assets_json_str: str):
     html = replace_block(html, '  function updateProjectiles() {', '  function updateParticles() {', new_update_projectiles, 'updateProjectiles + explodeProjectile isUlt fix')
 
     # -------------------------------------------------------------------------
-    # 16. DELETE LEGACY renderAnimeCinematic COMPLETELY!
+    # 16. DELETE LEGACY renderAnimeCinematic COMPLETELY! + V12 CAMERA & POSE HOOKS
     # -------------------------------------------------------------------------
     html = replace_block(html, '  function renderAnimeCinematic(c) {', '  function getSpritePoseIndex(f) {', '', 'delete renderAnimeCinematic')
+    html = must_replace(
+        html,
+        "  function updateCamera() {\n    const midX =",
+        "  function updateCamera() {\n    if (v12VictoryCamera()) return;\n    const midX =",
+        'updateCamera victory hook'
+    )
+    html = must_replace(
+        html,
+        "      case 'hurt': case 'knockdown': case 'tired': return 7;",
+        "      case 'victory': return 6;\n      case 'hurt': case 'knockdown': case 'guardBreak': return 7;",
+        'getSpritePoseIndex guardBreak/victory'
+    )
 
     # -------------------------------------------------------------------------
     # 17. UPGRADE drawRealSprite (DYNAMIC 768x96 + 400x44 MIXED ENGINE + AWAKENING SPRITE SWAP
-    #     + SUPPRESS COLOR-DESTROYING FILTER!), drawAssistEntity, drawProjectiles (clone),
-    #     drawStagePlatformsAndGimmicks, drawHD2DStage, drawHUDPortrait (SWAP ON AWAKEN!),
-    #     drawHUD (DELETE legacy cutIn popup + ADD 3v3 Bench HUD), renderBattle!
+    #     + SUPPRESS COLOR-DESTROYING FILTER! + REMOVE BLUE GUARD ARC), drawAssistEntity,
+    #     drawProjectiles (clone), drawStagePlatformsAndGimmicks, drawHD2DStage,
+    #     drawHUDPortrait (SWAP ON AWAKEN!), drawHUD, renderBattle!
     # -------------------------------------------------------------------------
     html = must_replace(
         html,
         "  function drawRealSprite(c, f, x, y, facing, poseIdx, animTick, awakened, alpha = 1, isReflection = false) {\n    const sheet = IMG_SPRITES[f.def.id]; if (!sheet || !sheet.complete) return;",
         "  function drawRealSprite(c, f, x, y, facing, poseIdx, animTick, awakened, alpha = 1, isReflection = false) {\n    const activeId = (awakened && f.def.awakenSpriteId && IMG_SPRITES[f.def.awakenSpriteId]) ? f.def.awakenSpriteId : f.def.id;\n    const sheet = IMG_SPRITES[activeId] || IMG_SPRITES[f.def.id]; if (!sheet || !sheet.complete) return;",
         'drawRealSprite awakenSpriteId swap'
+    )
+    html = must_replace(
+        html,
+        "      if (alpha === 1) {\n        const groundRef = f.onPlatform ? y : GROUND_Y;",
+        "      if (alpha === 1 && !f._v12NoShadow) {\n        const groundRef = f.onPlatform ? y : GROUND_Y;",
+        'drawRealSprite skip duplicate shadow'
+    )
+    html = must_replace(
+        html,
+        "    if (!isReflection && f.state === 'guard') { c.strokeStyle = '#60a5fa'; c.fillStyle = 'rgba(59,130,246,0.22)'; c.lineWidth = 3; c.beginPath(); c.arc(22, -48, 42, -1.1, 1.1); c.stroke(); c.fill(); }",
+        "    // V12: blue guard arc removed; shield flash rendered by v12DrawShield only on successful block",
+        'drawRealSprite remove blue guard arc'
     )
     html = must_replace(
         html,
@@ -1769,7 +1817,7 @@ def build_html(assets_json_str: str):
     )
     html = replace_block(html, '    if (battle.cutIn) {', '  function drawTeamOrWins(', '  }\n', 'remove legacy battle.cutIn HUD block')
 
-    # Upgrade renderBattle (remove battle.cinematic branch, add telegraphs, silky afterimages, weapon arcs, impact frame, ult finish v2!)
+    # Upgrade renderBattle (remove battle.cinematic branch, add telegraphs, silky afterimages, weapon arcs, impact frame, ult finish v2, v12DrawFighter & Super Flash!)
     new_render_battle = """  function renderBattle() {
     const _rsX = canvas.width / CANVAS_W, _rsY = canvas.height / CANVAS_H;
     ctx.setTransform(_rsX, 0, 0, _rsY, 0, 0);
@@ -1798,8 +1846,8 @@ def build_html(assets_json_str: str):
       if (SILKY_MOD && SILKY_MOD.drawSilkyAfterimages) SILKY_MOD.drawSilkyAfterimages(ctx, f, IMG_SPRITES, CELL_W, CELL_H, 158, 139);
       else for (const ai of f.afterimages) drawRealSprite(ctx, f, ai.x, ai.y, ai.facing, ai.pose, f.animTick, f.awakened, ai.alpha * 0.45, false);
     });
-    drawRealSprite(ctx, battle.p1, battle.p1.x, battle.p1.y, battle.p1.facing, getSpritePoseIndex(battle.p1), battle.p1.animTick, battle.p1.awakened, 1, false);
-    drawRealSprite(ctx, battle.p2, battle.p2.x, battle.p2.y, battle.p2.facing, getSpritePoseIndex(battle.p2), battle.p2.animTick, battle.p2.awakened, 1, false);
+    v12DrawFighter(ctx, battle.p1);
+    v12DrawFighter(ctx, battle.p2);
     if (SILKY_MOD && SILKY_MOD.drawWeaponArcs) SILKY_MOD.drawWeaponArcs(ctx, battle);
     for (const vb of battle.vfxBursts) {
       const prog = 1 - vb.life / vb.maxLife;
@@ -1822,6 +1870,7 @@ def build_html(assets_json_str: str):
     vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(0,0,0,0.34)'); ctx.fillStyle = vig; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     if (battle.flashAlpha > 0) { ctx.fillStyle = battle.flashColor; ctx.globalAlpha = battle.flashAlpha; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H); ctx.globalAlpha = 1; }
     if (typeof renderImpactFrameOverlay === 'function') renderImpactFrameOverlay(ctx, battle, CANVAS_W, CANVAS_H);
+    v12RenderSuperFlash(ctx, CANVAS_W, CANVAS_H);
     if (battle.ultFinish) {
       if (typeof renderUltimateFinishOverlay === 'function') renderUltimateFinishOverlay(ctx, battle, CANVAS_W, CANVAS_H);
     }
@@ -2249,6 +2298,21 @@ def build_html(assets_json_str: str):
       p2Y: battle && battle.p2 ? Math.round(battle.p2.y) : 0,
       p1State: battle && battle.p1 ? battle.p1.state : '',
       p2State: battle && battle.p2 ? battle.p2.state : '',
+      p1Facing: battle && battle.p1 ? battle.p1.facing : 0,
+      p2Facing: battle && battle.p2 ? battle.p2.facing : 0,
+      p1Energy: battle && battle.p1 ? Math.round(battle.p1.energy * 10) / 10 : 0,
+      p2Energy: battle && battle.p2 ? Math.round(battle.p2.energy * 10) / 10 : 0,
+      p1GuardMeter: battle && battle.p1 ? Math.round(battle.p1.guardMeter) : 0,
+      p2GuardMeter: battle && battle.p2 ? Math.round(battle.p2.guardMeter) : 0,
+      p1ShieldFlash: battle && battle.p1 ? (battle.p1.shieldFlash || 0) : 0,
+      p2ShieldFlash: battle && battle.p2 ? (battle.p2.shieldFlash || 0) : 0,
+      p1DashCd: battle && battle.p1 ? (battle.p1.dashCd || 0) : 0,
+      p1AirDashesUsed: battle && battle.p1 ? (battle.p1.airDashesUsed || 0) : 0,
+      p1FastFall: !!(battle && battle.p1 && battle.p1.fastFall),
+      p1Vy: battle && battle.p1 ? Math.round(battle.p1.vy * 10) / 10 : 0,
+      p1Invuln: battle && battle.p1 ? (battle.p1.invuln || 0) : 0,
+      superFlashActive: !!(battle && battle.superFlash),
+      victoryActive: !!(battle && battle.v12Victory && battle.v12Victory.started),
       p1Awakened: !!(battle && battle.p1 && battle.p1.awakened),
       p2Awakened: !!(battle && battle.p2 && battle.p2.awakened),
       p1ActiveSpriteId: battle && battle.p1 ? getActiveSpriteIdSafe(battle.p1) : '',
@@ -2274,18 +2338,43 @@ def build_html(assets_json_str: str):
     forceFightState(p1Energy = 300, p1Hp = null, p2Hp = null, gapX = 110) {{
       if (!battle) return;
       battle.phase = 'fight'; battle.phaseTimer = 0; battle.bannerTimer = 0;
+      battle.hitstop = 0; battle.slowMo = 0; battle.superFlash = null; battle.projectiles = []; battle.v12Victory = null;
       if (typeof gapX === 'number') {{
         battle.p1.x = WORLD_W * 0.5 - gapX * 0.5; battle.p2.x = WORLD_W * 0.5 + gapX * 0.5;
         battle.p1.y = GROUND_Y; battle.p2.y = GROUND_Y;
       }}
       battle.p1.vx = 0; battle.p2.vx = 0; battle.p1.vy = 0; battle.p2.vy = 0;
       battle.p1.facing = 1; battle.p2.facing = -1;
+      [battle.p1, battle.p2].forEach(f => {{
+        f.state = 'idle'; f.stateTimer = 0; f.stateDur = 0; f.hitChecked = false; f.hitConnected = false;
+        f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.fastFall = false;
+        f.guardMeter = 100; f.shieldFlash = 0; f.buf = {{ atk:0, spec:0, sup:0, jump:0, dash:0 }};
+      }});
       if (typeof p1Energy === 'number') {{ battle.p1.energy = p1Energy; if (appState.mode === 'online') battle.p2.energy = p1Energy; }}
       battle.p1.awakenGauge = 100;
       if (appState.mode === 'online') battle.p2.awakenGauge = 100;
       else battle.p2.awakenGauge = 0;
       if (typeof p1Hp === 'number') {{ battle.p1.hp = p1Hp; battle.p1.displayHp = p1Hp; }}
       if (typeof p2Hp === 'number') {{ battle.p2.hp = p2Hp; battle.p2.displayHp = p2Hp; }}
+    }},
+    getCharIds() {{ return CHARACTERS.map(c => c.id); }},
+    stepFrames(n = 1) {{
+      for (let i = 0; i < n; i++) {{
+        updateBattle();
+        justPressed.clear();
+      }}
+    }},
+    setPositions(p1x, p1y, p2x, p2y, p1Facing, p2Facing) {{
+      if (!battle) return;
+      if (typeof p1x === 'number') battle.p1.x = p1x;
+      if (typeof p1y === 'number') {{ battle.p1.y = p1y; battle.p1.prevY = p1y; }}
+      if (typeof p2x === 'number') battle.p2.x = p2x;
+      if (typeof p2y === 'number') {{ battle.p2.y = p2y; battle.p2.prevY = p2y; }}
+      if (typeof p1Facing === 'number') battle.p1.facing = p1Facing;
+      if (typeof p2Facing === 'number') battle.p2.facing = p2Facing;
+    }},
+    getProjectiles() {{
+      return battle && battle.projectiles ? battle.projectiles.map(p => ({{ owner: p.owner, kind: p.kind, x: Math.round(p.x), y: Math.round(p.y), vx: p.vx, vy: p.vy, homing: p.homing || 0, isUlt: !!p.isUlt }})) : [];
     }},
     triggerP1Awaken() {{
       if (!battle) return;
