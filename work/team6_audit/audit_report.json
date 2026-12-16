@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-16T21:30:31.454335+00:00",
+  "timestamp": "2026-12-16T22:29:22.239357+00:00",
   "mode": "final",
-  "target_html": "/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html",
-  "file_size_mb": 24.728,
+  "target_html": "/home/antigravity/work/team4_integration/_build/v12_single.html",
+  "file_size_mb": 28.371,
   "js_syntax_ok": true,
   "js_syntax_err": "",
   "vm_error": null,
@@ -40,7 +40,7 @@
       "awakened_diff": {
         "melee_transformed": 80,
         "special_transformed": 76,
-        "action_transformed": 78
+        "action_transformed": 79
       },
       "distinct_melee_sfx": [
         "beam",
@@ -167,10 +167,10 @@
         "leader_switch_3v3": true,
         "team_bond": true
       },
-      "file_size_mb": 24.728,
+      "file_size_mb": 28.371,
       "failures": [],
       "warnings": [
-        "HTML file size 24.728 MB exceeds ideal 2.2 MB budget"
+        "HTML file size 28.371 MB exceeds ideal 2.2 MB budget"
       ]
     }
   },

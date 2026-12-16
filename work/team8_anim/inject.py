@@ -20,6 +20,7 @@ ATLAS_HD = HERE / 'atlas'
 ATLAS_SINGLE = HERE / 'atlas_single'
 ATLAS48_HD = HERE / 'atlas48'
 ATLAS48_SINGLE = HERE / 'atlas48_single'
+PORTRAITS48_DIR = HERE / 'portraits48'
 RUNTIME_JS = HERE / 'anim_v12.js'
 
 ANIM_TAIL_JS = r"""
@@ -87,6 +88,30 @@ ANIM_TAIL_JS = r"""
         return _v12_assists.apply(this, arguments);
       };
     }
+    // v13.1: Upgrade all 78 48-frame forms with crisp 96x96 HD portraits across select grid, preview box & battle HUD
+    if (window.V12 && typeof window.V12.keys === 'function') {
+      const p48Keys = window.V12.keys('portraits48/');
+      for (let i = 0; i < p48Keys.length; i++) {
+        const k = p48Keys[i];
+        if (!k.endsWith('.webp')) continue;
+        const id = k.slice('portraits48/'.length, -5);
+        const u = window.V12.url(k);
+        if (!u) continue;
+        if (typeof PORTRAIT_URLS !== 'undefined') PORTRAIT_URLS[id] = u;
+        if (typeof ASSETS !== 'undefined' && ASSETS && ASSETS.portraits) ASSETS.portraits[id] = u;
+        const pi = new Image();
+        pi.onload = () => {
+          if (typeof IMG_PORTRAITS !== 'undefined') IMG_PORTRAITS[id] = pi;
+          document.querySelectorAll('img[data-pid="' + id + '"]').forEach(el => {
+            if (el.getAttribute('src') !== u) el.src = u;
+            el.classList.add('hd-portrait');
+            el.style.imageRendering = 'auto';
+          });
+        };
+        pi.src = u;
+        if (typeof IMG_PORTRAITS !== 'undefined') IMG_PORTRAITS[id] = pi;
+      }
+    }
 """
 
 
@@ -121,11 +146,16 @@ def inject(html: str, ctx) -> str:
             if hd_p.exists():
                 ctx.add_asset(f'anim48/{fid}.webp', hd_p, mime='image/webp', single_src=sg_p)
                 count48 += 1
+    count_p48 = 0
+    if PORTRAITS48_DIR.exists():
+        for p in sorted(PORTRAITS48_DIR.glob('*.webp')):
+            ctx.add_asset(f'portraits48/{p.stem}.webp', p, mime='image/webp')
+            count_p48 += 1
     js = RUNTIME_JS.read_text(encoding='utf8')
     ctx.add_script('anim_v12', js)
     if hasattr(ctx, 'add_main_tail'):
         ctx.add_main_tail('anim_glue', ANIM_TAIL_JS)
-    ctx.log(f'anim_v12 injected ({count} 8f forms, {count48} 48f HD forms, mode={ctx.mode})')
+    ctx.log(f'anim_v12 injected ({count} 8f forms, {count48} 48f HD forms, {count_p48} HD portraits, mode={ctx.mode})')
     return html
 
 
@@ -155,10 +185,16 @@ def main():
             if p.exists():
                 emb[f'anim48/{fid}.webp'] = ['image/webp', base64.b64encode(p.read_bytes()).decode('ascii')]
                 count48 += 1
+    count_p48 = 0
+    if PORTRAITS48_DIR.exists():
+        for p in sorted(PORTRAITS48_DIR.glob('*.webp')):
+            emb[f'portraits48/{p.stem}.webp'] = ['image/webp', base64.b64encode(p.read_bytes()).decode('ascii')]
+            count_p48 += 1
     shim = (
         '<script>window.__ANIM_EMB__=' + json.dumps(emb, separators=(',', ':')) + ';'
         'if(!window.V12){const E=window.__ANIM_EMB__,C={};window.V12={'
-        'has:k=>!!E[k],url:k=>E[k]?("data:"+E[k][0]+";base64,"+E[k][1]):null,'
+        'has:k=>!!E[k],keys:p=>Object.keys(E).filter(k=>!p||k.indexOf(p)===0),'
+        'url:k=>E[k]?("data:"+E[k][0]+";base64,"+E[k][1]):null,'
         'json:k=>Promise.resolve(JSON.parse(atob(E[k][1]))),'
         'image:k=>{if(C[k])return C[k].complete?C[k]:null;if(!E[k])return null;'
         'const i=new Image();i.src="data:"+E[k][0]+";base64,"+E[k][1];C[k]=i;return i.complete?i:null;}};}'
@@ -175,7 +211,7 @@ def main():
     else:
         html = html.replace('</body>', shim + '</body>', 1)
     Path(sys.argv[2]).write_text(html, encoding='utf8')
-    print(f'Legacy injected {len(emb) - 1 - (1 if count48 else 0)} 8f + {count48} 48f forms -> {sys.argv[2]} ({len(html)} bytes)')
+    print(f'Legacy injected {len(emb) - 1 - (1 if count48 else 0) - count_p48} 8f + {count48} 48f forms + {count_p48} HD portraits -> {sys.argv[2]} ({len(html)} bytes)')
 
 
 if __name__ == '__main__':

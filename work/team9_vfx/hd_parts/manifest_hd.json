@@ -1,0 +1,558 @@
+{
+  "version": "13.1",
+  "count": 55,
+  "total_bytes": 344348,
+  "total_kb": 336.3,
+  "parts": {
+    "amaterasu_hd.webp": {
+      "filename": "amaterasu_hd.webp",
+      "key": "amaterasu_hd",
+      "width": 116,
+      "height": 126,
+      "bytes": 4812,
+      "category": "fire",
+      "orientation": "up",
+      "source": "itachi:36"
+    },
+    "beam_cyan_hd.webp": {
+      "filename": "beam_cyan_hd.webp",
+      "key": "beam_cyan_hd",
+      "width": 144,
+      "height": 46,
+      "bytes": 1584,
+      "category": "beam",
+      "orientation": "right",
+      "source": "karma_boruto:27"
+    },
+    "beam_fire_hd.webp": {
+      "filename": "beam_fire_hd.webp",
+      "key": "beam_fire_hd",
+      "width": 160,
+      "height": 128,
+      "bytes": 7232,
+      "category": "beam",
+      "orientation": "right",
+      "source": "war_obito:30"
+    },
+    "beam_gold_hd.webp": {
+      "filename": "beam_gold_hd.webp",
+      "key": "beam_gold_hd",
+      "width": 164,
+      "height": 96,
+      "bytes": 6636,
+      "category": "beam",
+      "orientation": "right",
+      "source": "kurama_naruto:45"
+    },
+    "beam_lightning_hd.webp": {
+      "filename": "beam_lightning_hd.webp",
+      "key": "beam_lightning_hd",
+      "width": 160,
+      "height": 128,
+      "bytes": 7124,
+      "category": "beam",
+      "orientation": "right",
+      "source": "kakuzu:31"
+    },
+    "bijuudama_hd.webp": {
+      "filename": "bijuudama_hd.webp",
+      "key": "bijuudama_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 6874,
+      "category": "orb",
+      "orientation": "radial",
+      "source": "kurama_naruto:39"
+    },
+    "buddha_hd.webp": {
+      "filename": "buddha_hd.webp",
+      "key": "buddha_hd",
+      "width": 152,
+      "height": 120,
+      "bytes": 7082,
+      "category": "summon",
+      "orientation": "up",
+      "source": "sage_hashirama:42"
+    },
+    "burst_chakra_hd.webp": {
+      "filename": "burst_chakra_hd.webp",
+      "key": "burst_chakra_hd",
+      "width": 124,
+      "height": 118,
+      "bytes": 5118,
+      "category": "burst",
+      "orientation": "radial",
+      "source": "jiraiya:39"
+    },
+    "burst_crimson_hd.webp": {
+      "filename": "burst_crimson_hd.webp",
+      "key": "burst_crimson_hd",
+      "width": 160,
+      "height": 128,
+      "bytes": 8800,
+      "category": "burst",
+      "orientation": "radial",
+      "source": "momoshiki:44"
+    },
+    "burst_gold_hd.webp": {
+      "filename": "burst_gold_hd.webp",
+      "key": "burst_gold_hd",
+      "width": 146,
+      "height": 124,
+      "bytes": 4070,
+      "category": "burst",
+      "orientation": "radial",
+      "source": "kcm_naruto:45"
+    },
+    "burst_green_hd.webp": {
+      "filename": "burst_green_hd.webp",
+      "key": "burst_green_hd",
+      "width": 124,
+      "height": 118,
+      "bytes": 5014,
+      "category": "burst",
+      "orientation": "radial",
+      "source": "jiraiya:39->emerald_green"
+    },
+    "clay_birds_hd.webp": {
+      "filename": "clay_birds_hd.webp",
+      "key": "clay_birds_hd",
+      "width": 104,
+      "height": 106,
+      "bytes": 3422,
+      "category": "projectile",
+      "orientation": "right",
+      "source": "deidara:27"
+    },
+    "crater_rocks_hd.webp": {
+      "filename": "crater_rocks_hd.webp",
+      "key": "crater_rocks_hd",
+      "width": 164,
+      "height": 76,
+      "bytes": 6812,
+      "category": "earth",
+      "orientation": "up",
+      "source": "sakura:45"
+    },
+    "crows_hd.webp": {
+      "filename": "crows_hd.webp",
+      "key": "crows_hd",
+      "width": 130,
+      "height": 112,
+      "bytes": 3660,
+      "category": "summon",
+      "orientation": "radial",
+      "source": "itachi:31"
+    },
+    "dragon_crimson_hd.webp": {
+      "filename": "dragon_crimson_hd.webp",
+      "key": "dragon_crimson_hd",
+      "width": 164,
+      "height": 118,
+      "bytes": 10284,
+      "category": "summon",
+      "orientation": "right",
+      "source": "guy_gate8:43"
+    },
+    "dragon_fire_hd.webp": {
+      "filename": "dragon_fire_hd.webp",
+      "key": "dragon_fire_hd",
+      "width": 164,
+      "height": 94,
+      "bytes": 8088,
+      "category": "summon",
+      "orientation": "right",
+      "source": "hiruzen:27"
+    },
+    "dragon_water_hd.webp": {
+      "filename": "dragon_water_hd.webp",
+      "key": "dragon_water_hd",
+      "width": 160,
+      "height": 128,
+      "bytes": 6836,
+      "category": "summon",
+      "orientation": "right",
+      "source": "tobirama:28"
+    },
+    "dust_puff_hd.webp": {
+      "filename": "dust_puff_hd.webp",
+      "key": "dust_puff_hd",
+      "width": 128,
+      "height": 104,
+      "bytes": 4112,
+      "category": "smoke",
+      "orientation": "radial",
+      "source": "sixpaths_naruto:45"
+    },
+    "explosion_hd.webp": {
+      "filename": "explosion_hd.webp",
+      "key": "explosion_hd",
+      "width": 146,
+      "height": 122,
+      "bytes": 6108,
+      "category": "fire",
+      "orientation": "radial",
+      "source": "tobirama:44"
+    },
+    "fireball_hd.webp": {
+      "filename": "fireball_hd.webp",
+      "key": "fireball_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 10016,
+      "category": "fire",
+      "orientation": "radial",
+      "source": "war_obito:31"
+    },
+    "hit_spark_hd.webp": {
+      "filename": "hit_spark_hd.webp",
+      "key": "hit_spark_hd",
+      "width": 126,
+      "height": 118,
+      "bytes": 3476,
+      "category": "impact",
+      "orientation": "radial",
+      "source": "deidara:45"
+    },
+    "ice_crystal_hd.webp": {
+      "filename": "ice_crystal_hd.webp",
+      "key": "ice_crystal_hd",
+      "width": 96,
+      "height": 114,
+      "bytes": 3098,
+      "category": "ice",
+      "orientation": "up",
+      "source": "haku:36"
+    },
+    "ice_shatter_hd.webp": {
+      "filename": "ice_shatter_hd.webp",
+      "key": "ice_shatter_hd",
+      "width": 118,
+      "height": 114,
+      "bytes": 6092,
+      "category": "ice",
+      "orientation": "radial",
+      "source": "haku:45"
+    },
+    "kamui_hd.webp": {
+      "filename": "kamui_hd.webp",
+      "key": "kamui_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 8132,
+      "category": "vortex",
+      "orientation": "radial",
+      "source": "obito:45"
+    },
+    "katsuyu_hd.webp": {
+      "filename": "katsuyu_hd.webp",
+      "key": "katsuyu_hd",
+      "width": 96,
+      "height": 116,
+      "bytes": 3796,
+      "category": "summon",
+      "orientation": "up",
+      "source": "tsunade:41[isolated_katsuyu+smoke]"
+    },
+    "kirin_hd.webp": {
+      "filename": "kirin_hd.webp",
+      "key": "kirin_hd",
+      "width": 146,
+      "height": 130,
+      "bytes": 6994,
+      "category": "lightning",
+      "orientation": "up",
+      "source": "cm2_sasuke:44"
+    },
+    "lava_hd.webp": {
+      "filename": "lava_hd.webp",
+      "key": "lava_hd",
+      "width": 132,
+      "height": 120,
+      "bytes": 5302,
+      "category": "fire",
+      "orientation": "up",
+      "source": "sixpaths_naruto:31"
+    },
+    "lightning_hd.webp": {
+      "filename": "lightning_hd.webp",
+      "key": "lightning_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 8422,
+      "category": "lightning",
+      "orientation": "radial",
+      "source": "cm2_sasuke:31"
+    },
+    "log_hd.webp": {
+      "filename": "log_hd.webp",
+      "key": "log_hd",
+      "width": 128,
+      "height": 128,
+      "bytes": 3054,
+      "category": "utility",
+      "orientation": "up",
+      "source": "hokage_naruto:47"
+    },
+    "magatama_hd.webp": {
+      "filename": "magatama_hd.webp",
+      "key": "magatama_hd",
+      "width": 66,
+      "height": 90,
+      "bytes": 2214,
+      "category": "fire",
+      "orientation": "right",
+      "source": "itachi:43[x>=94]"
+    },
+    "meteor_hd.webp": {
+      "filename": "meteor_hd.webp",
+      "key": "meteor_hd",
+      "width": 164,
+      "height": 128,
+      "bytes": 11122,
+      "category": "fire",
+      "orientation": "right",
+      "source": "madara:42"
+    },
+    "mushroom_blast_hd.webp": {
+      "filename": "mushroom_blast_hd.webp",
+      "key": "mushroom_blast_hd",
+      "width": 140,
+      "height": 124,
+      "bytes": 5452,
+      "category": "fire",
+      "orientation": "up",
+      "source": "tobirama:45"
+    },
+    "paper_storm_hd.webp": {
+      "filename": "paper_storm_hd.webp",
+      "key": "paper_storm_hd",
+      "width": 122,
+      "height": 108,
+      "bytes": 4594,
+      "category": "wind",
+      "orientation": "radial",
+      "source": "konan:46[papers_only]"
+    },
+    "rasengan_hd.webp": {
+      "filename": "rasengan_hd.webp",
+      "key": "rasengan_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 8520,
+      "category": "orb",
+      "orientation": "radial",
+      "source": "hokage_naruto:31"
+    },
+    "rasenshuriken_hd.webp": {
+      "filename": "rasenshuriken_hd.webp",
+      "key": "rasenshuriken_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 9408,
+      "category": "orb",
+      "orientation": "radial",
+      "source": "sage_naruto:44"
+    },
+    "sand_wave_hd.webp": {
+      "filename": "sand_wave_hd.webp",
+      "key": "sand_wave_hd",
+      "width": 164,
+      "height": 114,
+      "bytes": 6600,
+      "category": "earth",
+      "orientation": "right",
+      "source": "gaara:37"
+    },
+    "shark_hd.webp": {
+      "filename": "shark_hd.webp",
+      "key": "shark_hd",
+      "width": 160,
+      "height": 128,
+      "bytes": 7950,
+      "category": "summon",
+      "orientation": "right",
+      "source": "kisame:30"
+    },
+    "shuriken_storm_hd.webp": {
+      "filename": "shuriken_storm_hd.webp",
+      "key": "shuriken_storm_hd",
+      "width": 164,
+      "height": 118,
+      "bytes": 14042,
+      "category": "projectile",
+      "orientation": "radial",
+      "source": "hiruzen:38"
+    },
+    "slash_blue_hd.webp": {
+      "filename": "slash_blue_hd.webp",
+      "key": "slash_blue_hd",
+      "width": 112,
+      "height": 144,
+      "bytes": 4224,
+      "category": "slash",
+      "orientation": "right",
+      "source": "slash_cyan_hd->blue"
+    },
+    "slash_crimson_hd.webp": {
+      "filename": "slash_crimson_hd.webp",
+      "key": "slash_crimson_hd",
+      "width": 112,
+      "height": 144,
+      "bytes": 4250,
+      "category": "slash",
+      "orientation": "right",
+      "source": "slash_cyan_hd->crimson"
+    },
+    "slash_cyan_hd.webp": {
+      "filename": "slash_cyan_hd.webp",
+      "key": "slash_cyan_hd",
+      "width": 112,
+      "height": 144,
+      "bytes": 4648,
+      "category": "slash",
+      "orientation": "right",
+      "source": "existing_hd:slash_cyan"
+    },
+    "slash_fire_hd.webp": {
+      "filename": "slash_fire_hd.webp",
+      "key": "slash_fire_hd",
+      "width": 112,
+      "height": 144,
+      "bytes": 4344,
+      "category": "slash",
+      "orientation": "right",
+      "source": "slash_cyan_hd->fire"
+    },
+    "slash_gold_hd.webp": {
+      "filename": "slash_gold_hd.webp",
+      "key": "slash_gold_hd",
+      "width": 112,
+      "height": 144,
+      "bytes": 4206,
+      "category": "slash",
+      "orientation": "right",
+      "source": "slash_cyan_hd->gold"
+    },
+    "slash_violet_hd.webp": {
+      "filename": "slash_violet_hd.webp",
+      "key": "slash_violet_hd",
+      "width": 112,
+      "height": 144,
+      "bytes": 4288,
+      "category": "slash",
+      "orientation": "right",
+      "source": "slash_cyan_hd->violet"
+    },
+    "slash_wind_hd.webp": {
+      "filename": "slash_wind_hd.webp",
+      "key": "slash_wind_hd",
+      "width": 112,
+      "height": 144,
+      "bytes": 4160,
+      "category": "slash",
+      "orientation": "right",
+      "source": "slash_cyan_hd->wind"
+    },
+    "smoke_hd.webp": {
+      "filename": "smoke_hd.webp",
+      "key": "smoke_hd",
+      "width": 128,
+      "height": 128,
+      "bytes": 4834,
+      "category": "smoke",
+      "orientation": "radial",
+      "source": "hokage_naruto:46"
+    },
+    "snake_hd.webp": {
+      "filename": "snake_hd.webp",
+      "key": "snake_hd",
+      "width": 126,
+      "height": 106,
+      "bytes": 4152,
+      "category": "summon",
+      "orientation": "right",
+      "source": "orochimaru:42"
+    },
+    "toad_hd.webp": {
+      "filename": "toad_hd.webp",
+      "key": "toad_hd",
+      "width": 160,
+      "height": 144,
+      "bytes": 7622,
+      "category": "summon",
+      "orientation": "up",
+      "source": "sage_naruto:38"
+    },
+    "tso_orb_hd.webp": {
+      "filename": "tso_orb_hd.webp",
+      "key": "tso_orb_hd",
+      "width": 164,
+      "height": 122,
+      "bytes": 8772,
+      "category": "orb",
+      "orientation": "radial",
+      "source": "kaguya:45"
+    },
+    "water_beam_hd.webp": {
+      "filename": "water_beam_hd.webp",
+      "key": "water_beam_hd",
+      "width": 160,
+      "height": 124,
+      "bytes": 5086,
+      "category": "beam",
+      "orientation": "right",
+      "source": "neji:30"
+    },
+    "water_hd.webp": {
+      "filename": "water_hd.webp",
+      "key": "water_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 9394,
+      "category": "water",
+      "orientation": "up",
+      "source": "existing_hd:water"
+    },
+    "water_splash_hd.webp": {
+      "filename": "water_splash_hd.webp",
+      "key": "water_splash_hd",
+      "width": 164,
+      "height": 118,
+      "bytes": 9212,
+      "category": "water",
+      "orientation": "up",
+      "source": "kisame:45"
+    },
+    "wind_hd.webp": {
+      "filename": "wind_hd.webp",
+      "key": "wind_hd",
+      "width": 144,
+      "height": 144,
+      "bytes": 7554,
+      "category": "wind",
+      "orientation": "up",
+      "source": "temari:39"
+    },
+    "wolf_lightning_hd.webp": {
+      "filename": "wolf_lightning_hd.webp",
+      "key": "wolf_lightning_hd",
+      "width": 164,
+      "height": 88,
+      "bytes": 8908,
+      "category": "lightning",
+      "orientation": "right",
+      "source": "kakashi:35"
+    },
+    "wood_spike_hd.webp": {
+      "filename": "wood_spike_hd.webp",
+      "key": "wood_spike_hd",
+      "width": 140,
+      "height": 106,
+      "bytes": 6742,
+      "category": "wood",
+      "orientation": "up",
+      "source": "sage_hashirama:38"
+    }
+  }
+}

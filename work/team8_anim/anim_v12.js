@@ -721,7 +721,7 @@
   function mem(f) {
     let m = f.__v12;
     if (!m) {
-      m = f.__v12 = { st: null, timer: -1, tick: -1, tChange: now(), trail: [], lastP: null, land: 0, prevState: '', rim: null, lag: 0, last: null, entered: false };
+      m = f.__v12 = { st: null, timer: -1, tick: -1, lastDur: -1, maxP: 0, tChange: now(), trail: [], lastP: null, land: 0, holdFrames: 0, holdCell: -1, prevState: '', rim: null, lag: 0, last: null, entered: false };
     }
     return m;
   }
@@ -729,12 +729,27 @@
     const t = now();
     m.entered = false;
     if (f.state !== m.st || f.stateTimer !== m.timer || f.animTick !== m.tick) {
+      const curDur = f.stateDur > 0 ? f.stateDur : 0;
       if (f.state !== m.st) {
         if ((m.st === 'fall' || m.st === 'jump' || m.st === 'airDownAtk') && (f.state === 'idle' || f.state === 'walk')) m.land = 9;
+        // Brief visual follow-through hold (~7f) when returning cleanly to idle after a 48f special/super
+        if (SPECIAL_STATES[m.st] && f.state === 'idle' && m.last && m.last.is48 && m.last.c >= 24 && Math.abs(f.vx || 0) < 0.25 && Math.abs(f.vy || 0) < 0.25) {
+          m.holdFrames = 7;
+          m.holdCell = m.last.c;
+        } else if (f.state !== 'idle') {
+          m.holdFrames = 0;
+        }
         m.prevState = m.st;
+        m.maxP = 0;
+        m.entered = true;
+      } else if (f.stateTimer > m.timer + 1 && curDur > 0 && curDur <= m.lastDur) {
+        // Fresh recast of the same attack state (not a whiff-recovery stateDur += 5 extension)
+        m.maxP = 0;
         m.entered = true;
       }
-      m.st = f.state; m.timer = f.stateTimer; m.tick = f.animTick; m.tChange = t;
+      if (f.state !== 'idle' || Math.abs(f.vx || 0) >= 0.25 || Math.abs(f.vy || 0) >= 0.25) m.holdFrames = 0;
+      else if (m.holdFrames > 0 && !m.entered) m.holdFrames--;
+      m.st = f.state; m.timer = f.stateTimer; m.tick = f.animTick; m.lastDur = curDur; m.tChange = t;
       if (m.land > 0) m.land--;
       if (m.rim && m.rim.frames > 0) m.rim.frames--;
       return 0;
@@ -1245,6 +1260,48 @@
     const idx = Math.min(arr.length - 1, Math.max(0, Math.floor(p * arr.length)));
     return arr[idx];
   }
+  // Release-weighted pacing: plays every frame in sequence without skipping,
+  // zips briskly through early windup frames (1.0x) and lingers ~1.8x-2.2x on
+  // the peak release/climax frames (the last 2-3 frames of the move).
+  function pickSeqWeighted(arr, p) {
+    const n = arr ? arr.length : 0;
+    if (n <= 1) return n === 1 ? arr[0] : 0;
+    const clamped = p <= 0 ? 0 : (p >= 1 ? 1 : p);
+    if (clamped >= 1) return arr[n - 1];
+    let total = 0;
+    for (let i = 0; i < n; i++) {
+      let w = 1.0;
+      if (n === 2) w = i === 1 ? 2.0 : 1.0;
+      else if (n === 3) w = i === 2 ? 2.1 : (i === 1 ? 1.45 : 1.0);
+      else if (n >= 6) {
+        if (i === n - 1) w = 2.2;
+        else if (i === n - 2) w = 1.9;
+        else if (i === n - 3) w = 1.55;
+      } else {
+        if (i === n - 1) w = 2.15;
+        else if (i === n - 2) w = 1.85;
+      }
+      total += w;
+    }
+    const target = clamped * total;
+    let acc = 0;
+    for (let i = 0; i < n; i++) {
+      let w = 1.0;
+      if (n === 2) w = i === 1 ? 2.0 : 1.0;
+      else if (n === 3) w = i === 2 ? 2.1 : (i === 1 ? 1.45 : 1.0);
+      else if (n >= 6) {
+        if (i === n - 1) w = 2.2;
+        else if (i === n - 2) w = 1.9;
+        else if (i === n - 3) w = 1.55;
+      } else {
+        if (i === n - 1) w = 2.15;
+        else if (i === n - 2) w = 1.85;
+      }
+      acc += w;
+      if (target < acc) return arr[i];
+    }
+    return arr[n - 1];
+  }
   function pickLoop(arr, tick, stepFrames) {
     const n = arr.length;
     const idx = ((Math.floor(tick / stepFrames) % n) + n) % n;
@@ -1277,10 +1334,28 @@
       fx: '',
     };
   }
+  const SEQ48_ATK1 = [0, 16, 17];
+  const SEQ48_ATK2 = [16, 17, 18];
+  const SEQ48_ATK3 = [17, 18, 19];
+  const SEQ48_ATK4 = [18, 19, 23];
+  const SEQ48_FWDATK = [16, 17, 23];
+  const SEQ48_UPATK1 = [12, 20, 21];
+  const SEQ48_UPATK2 = [20, 21, 22];
+  const SEQ48_UPATK3 = [21, 22, 23];
+  const SEQ48_DOWNATK1 = [12, 18, 19];
+  const SEQ48_DOWNATK2 = [18, 19, 23];
+  const SEQ48_DOWNATK3 = [20, 22, 23];
+  const SEQ48_AIRATK1 = [10, 20, 21];
+  const SEQ48_AIRATK2 = [20, 21, 22];
+  const SEQ48_AIRATK3 = [21, 22, 23];
+  const SEQ48_AIRDOWN = [10, 22, 12];
+
   function sample48(f, f48, sub, m) {
     const st = f.state || 'idle';
     const dur = f.stateDur > 0 ? f.stateDur : 0;
-    const p = dur ? Math.max(0, Math.min(1, 1 - ((f.stateTimer || 0) - sub) / dur)) : 0;
+    const rawP = dur ? Math.max(0, Math.min(1, 1 - ((f.stateTimer || 0) - sub) / dur)) : 0;
+    // Monotonic progress per state: prevents whiff-recovery (+5f stateDur extension) from jumping p backward
+    const p = (m && dur > 0) ? (m.maxP = Math.max(m.maxP || 0, rawP)) : rawP;
     const tick = (f.animTick || 0) + sub;
     let frame = 0, x = 0, y = 0, r = 0, sx = 1, sy = 1, fx = '';
 
@@ -1288,6 +1363,11 @@
       if (m && m.land > 4) {
         const k = (m.land - 4) / 5;
         frame = 12; sx = 1 + 0.08 * k; sy = 1 - 0.1 * k; y = 2 * k;
+      } else if (m && m.holdFrames > 0 && m.holdCell >= 0 && Math.abs(f.vx || 0) < 0.25 && Math.abs(f.vy || 0) < 0.25) {
+        // Post-move visual follow-through hold: lingers cleanly on the final jutsu release pose
+        frame = m.holdCell;
+        const hk = m.holdFrames / 7;
+        sx = 1 + 0.015 * hk; sy = 1 - 0.01 * hk;
       } else {
         frame = pickLoop(SEQ48_IDLE, tick, 10);
         const br = Math.sin(tick * 0.12) * 0.012;
@@ -1345,89 +1425,101 @@
         sy = 0.9 + 0.1 * rk; sx = 1.08 - 0.08 * rk;
       }
     } else if (st === 'atk1') {
-      frame = 16;
+      frame = pickSeqWeighted(SEQ48_ATK1, p);
       const mm = meleeMicro(p, 8, 0, -4, false);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'atk2') {
-      frame = 17;
+      frame = pickSeqWeighted(SEQ48_ATK2, p);
       const mm = meleeMicro(p, 10, 0, -4, false);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'atk3') {
-      frame = 18;
+      frame = pickSeqWeighted(SEQ48_ATK3, p);
       const mm = meleeMicro(p, 12, 0, -6, true);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'atk4') {
-      frame = 19;
+      frame = pickSeqWeighted(SEQ48_ATK4, p);
       const mm = meleeMicro(p, 15, 0, -7, true);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'fwdAtk') {
-      frame = p < 0.26 ? 17 : 23;
+      frame = pickSeqWeighted(SEQ48_FWDATK, p);
       const mm = meleeMicro(p, 18, 0, -8, true);
       x = mm.x; y = mm.y; r = mm.r + (p >= 0.26 ? 4 : 0); sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'upAtk') {
-      frame = 20;
+      frame = pickSeqWeighted(SEQ48_UPATK1, p);
       const mm = meleeMicro(p, 4, -14, -3, false);
       x = mm.x; y = mm.y; r = -mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'upAtk2') {
-      frame = 21;
+      frame = pickSeqWeighted(SEQ48_UPATK2, p);
       const mm = meleeMicro(p, 6, -18, -3, false);
       x = mm.x; y = mm.y; r = -mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'upAtk3') {
-      frame = 22;
+      frame = pickSeqWeighted(SEQ48_UPATK3, p);
       const mm = meleeMicro(p, 8, -22, -4, true);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'downAtk') {
-      frame = p < 0.24 ? 12 : 18;
+      frame = pickSeqWeighted(SEQ48_DOWNATK1, p);
       const mm = meleeMicro(p, 9, 3, -4, false);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'downAtk2') {
-      frame = p < 0.26 ? 18 : 19;
+      frame = pickSeqWeighted(SEQ48_DOWNATK2, p);
       const mm = meleeMicro(p, 11, 2, -4, false);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'downAtk3') {
-      frame = pickSeq(SEQ48_DOWN3, p);
+      frame = pickSeqWeighted(SEQ48_DOWNATK3, p);
       const mm = meleeMicro(p, 10, 4, -4, true);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = p >= 0.36 && p <= 0.78 ? 'sak' : mm.fx;
     } else if (st === 'airAtk') {
-      frame = 20;
+      frame = pickSeqWeighted(SEQ48_AIRATK1, p);
       const mm = meleeMicro(p, 6, 0, -3, false);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'airAtk2') {
-      frame = 21;
+      frame = pickSeqWeighted(SEQ48_AIRATK2, p);
       const mm = meleeMicro(p, 8, -3, -3, false);
       x = mm.x; y = mm.y; r = -mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'airAtk3') {
-      frame = 22;
+      frame = pickSeqWeighted(SEQ48_AIRATK3, p);
       const mm = meleeMicro(p, 12, 2, -4, true);
       x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
     } else if (st === 'airDownAtk') {
-      frame = 22;
+      frame = pickSeqWeighted(SEQ48_AIRDOWN, p);
       if (p < 0.28) { r = -12; y = -5; fx = 'k'; }
       else { r = 24; x = 10; y = 6; sx = 1.08; sy = 0.94; fx = 'sa'; }
     } else if (st === 'spec' || st === 'airSpec') {
+      const mv = f48 && f48.moves;
       const row3 = (f48 && f48.hasVfx31 === false) ? SEQ48_ROW3_8 : SEQ48_ROW3_7;
-      frame = pickSeq(row3, p);
+      const seq = (mv && ((st === 'airSpec' && mv.airSpec) || mv.U)) || row3;
+      frame = pickSeqWeighted(seq, p);
       if (p >= 0.5 && p <= 0.82) x = 10 * Math.sin(Math.min(1, (p - 0.5) / 0.32) * Math.PI);
       fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.8 ? 'ag' : ''));
     } else if (st === 'upSpec' || st === 'subSpec') {
-      frame = pickSeq(SEQ48_ROW4, p);
+      const mv = f48 && f48.moves;
+      const seq = (mv && (st === 'upSpec' ? mv.WU : mv.SU)) || SEQ48_ROW4;
+      frame = pickSeqWeighted(seq, p);
       if (st === 'upSpec' && p >= 0.5 && p <= 0.84) y = -18 * Math.sin(((p - 0.5) / 0.34) * Math.PI);
       fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.82 ? 'sag' : ''));
     } else if (st === 'super') {
+      const mv = f48 && f48.moves;
       const row3 = (f48 && f48.hasVfx31 === false) ? SEQ48_ROW3_8 : SEQ48_ROW3_7;
-      frame = pickSeq(row3, p);
+      const seq = (mv && mv.I) || row3;
+      frame = pickSeqWeighted(seq, p);
       if (p >= 0.5 && p <= 0.82) x = 14 * Math.sin(Math.min(1, (p - 0.5) / 0.32) * Math.PI);
       fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.82 ? 'ag' : 'g'));
     } else if (st === 'upSuper') {
-      frame = pickSeq(SEQ48_ROW4, p);
+      const mv = f48 && f48.moves;
+      const seq = (mv && mv.WI) || SEQ48_ROW4;
+      frame = pickSeqWeighted(seq, p);
       if (p >= 0.5 && p <= 0.84) y = -22 * Math.sin(((p - 0.5) / 0.34) * Math.PI);
       fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.84 ? 'sag' : 'g'));
     } else if (st === 'downSuper') {
-      frame = pickSeq(SEQ48_ROW5, p);
+      const mv = f48 && f48.moves;
+      const seq = (mv && mv.SI) || SEQ48_ROW5;
+      frame = pickSeqWeighted(seq, p);
       if (p >= 0.5 && p <= 0.84) y = 3;
       fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.84 ? 'sag' : 'g'));
     } else if (st === 'awaken') {
-      frame = pickSeq(SEQ48_AWAKEN, p);
+      const mv = f48 && f48.moves;
+      const seq = (mv && mv.awaken) || SEQ48_AWAKEN;
+      frame = pickSeqWeighted(seq, p);
       fx = p < 0.55 ? 'kg' : 'ag';
     } else if (st === 'charge') {
       frame = pickLoop(SEQ48_CHARGE, tick, 10);
@@ -1538,8 +1630,8 @@
       drawAuraAndSparkles(ctx, (f.animTick || 0) + sub, scale, col || styleCol, isVictory);
     }
 
-    // --- directional special/super/melee FX behind fighter
-    if (!reflect) {
+    // --- directional melee FX behind fighter (skip heavy geometric pillars/rings on 48f specials/supers so hand-drawn Row 3/4/5 art stays 100% crisp & unobstructed!)
+    if (!reflect && !SPECIAL_STATES[f.state]) {
       drawBehindFighterFX(ctx, id, f.state, s48.p, scale, facing, alpha, col, styleCol);
     }
 

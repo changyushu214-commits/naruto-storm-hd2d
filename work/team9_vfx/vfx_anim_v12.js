@@ -8,14 +8,21 @@
   'use strict';
   var TAU = Math.PI * 2, MAX_FX = 56, MAX_PART = 420;
 
-  // ---------- v13 HD VFX sprite parts (V12 asset bundle + preview fallback) ----------
-  var HD_NAMES = [
-    'smoke_hd', 'log_hd', 'rasengan_hd', 'rasenshuriken_hd', 'fireball_hd',
-    'lightning_hd', 'water_hd', 'wind_hd', 'kamui_hd', 'bijuudama_hd',
-    'slash_blue_hd', 'slash_cyan_hd', 'slash_violet_hd',
-    'beam_fire_hd', 'beam_lightning_hd', 'burst_chakra_hd', 'burst_crimson_hd',
-    'dragon_water_hd', 'shark_hd', 'sand_wave_hd', 'toad_hd', 'buddha_hd'
+  // ---------- v13.1 HD VFX sprite parts (55 hand-drawn WebP parts in vfx_hd/) ----------
+  var HD_PART_KEYS = [
+    'amaterasu_hd', 'beam_cyan_hd', 'beam_fire_hd', 'beam_gold_hd', 'beam_lightning_hd',
+    'bijuudama_hd', 'buddha_hd', 'burst_chakra_hd', 'burst_crimson_hd', 'burst_gold_hd',
+    'burst_green_hd', 'clay_birds_hd', 'crater_rocks_hd', 'crows_hd', 'dragon_crimson_hd',
+    'dragon_fire_hd', 'dragon_water_hd', 'dust_puff_hd', 'explosion_hd', 'fireball_hd',
+    'hit_spark_hd', 'ice_crystal_hd', 'ice_shatter_hd', 'kamui_hd', 'katsuyu_hd',
+    'kirin_hd', 'lava_hd', 'lightning_hd', 'log_hd', 'magatama_hd',
+    'meteor_hd', 'mushroom_blast_hd', 'paper_storm_hd', 'rasengan_hd', 'rasenshuriken_hd',
+    'sand_wave_hd', 'shark_hd', 'shuriken_storm_hd', 'slash_blue_hd', 'slash_crimson_hd',
+    'slash_cyan_hd', 'slash_fire_hd', 'slash_gold_hd', 'slash_violet_hd', 'slash_wind_hd',
+    'smoke_hd', 'snake_hd', 'toad_hd', 'tso_orb_hd', 'water_beam_hd',
+    'water_hd', 'water_splash_hd', 'wind_hd', 'wolf_lightning_hd', 'wood_spike_hd'
   ];
+  var HD_NAMES = HD_PART_KEYS;
   var hdFallback = {}, hdPreloaded = false;
   function hdImg(name) {
     if (!name) return null;
@@ -42,6 +49,10 @@
     }
     return (fb && fb.complete && fb.naturalWidth > 0) ? fb : null;
   }
+  function easeOutBack(u) {
+    var x = clamp(u, 0, 1) - 1;
+    return 1 + 2.70158 * x * x * x + 1.70158 * x * x;
+  }
   function drawHdSprite(c, name, x, y, w, h, rot, alpha, comp) {
     var im = hdImg(name);
     if (!im) return false;
@@ -56,15 +67,42 @@
     c.restore();
     return true;
   }
+  // Derivative 1: Multi-layer counter-rotating core + lighter breathing halo
+  function drawHdSpinCore(c, name, x, y, w, h, rot, alpha, isDark, haloScale) {
+    if (!drawHdSprite(c, name, x, y, w, h, rot, alpha, 'source-over')) return false;
+    var hs = haloScale || 1.1;
+    var ha = isDark ? alpha * .18 : alpha * .34;
+    drawHdSprite(c, name, x, y, w * hs, h * hs, -rot * .52, ha, 'lighter');
+    return true;
+  }
+  // Derivative 2: Directional stretch + 2-3 trailing motion-echo ghost copies
+  function drawHdGhostTrail(c, name, x, y, w, h, rot, alpha, dx, dy, count, isDark) {
+    if (!hdImg(name)) return false;
+    var n = count || 2;
+    var alphas = [.45, .22, .11];
+    for (var i = n; i >= 1; i--) {
+      var sc = 1 - i * .07;
+      drawHdSprite(c, name, x - dx * i, y - dy * i, w * sc, h * sc, rot, alpha * (alphas[i - 1] || .12), 'source-over');
+    }
+    drawHdSprite(c, name, x, y, w, h, rot, alpha, 'source-over');
+    if (!isDark) {
+      drawHdSprite(c, name, x + 2, y, w * 1.05, h * 1.05, rot, alpha * .28, 'lighter');
+    }
+    return true;
+  }
   function orbHdName(d) {
     if (d.hd) return d.hd;
     if (d.el === 'chakra' || d.el === 'holy') return 'rasengan_hd';
-    if (d.el === 'wind') return 'rasenshuriken_hd';
-    if (d.el === 'fire' || d.el === 'lava') return 'fireball_hd';
+    if (d.el === 'wind' || d.el === 'chakraG' || d.el === 'wood') return 'rasenshuriken_hd';
+    if (d.el === 'fire') return 'fireball_hd';
+    if (d.el === 'lava') return 'lava_hd';
     if (d.el === 'lightning') return 'lightning_hd';
     if (d.el === 'water') return 'water_hd';
-    if (d.el === 'dark' || d.el === 'ink' || d.el === 'chakraP' || d.el === 'chakraR') return 'bijuudama_hd';
-    return null;
+    if (d.el === 'ink') return 'tso_orb_hd';
+    if (d.el === 'earth' || d.el === 'sand') return 'meteor_hd';
+    if (d.el === 'steel') return 'shuriken_storm_hd';
+    if (d.el === 'dark' || d.el === 'chakraP' || d.el === 'chakraR') return 'bijuudama_hd';
+    return 'rasengan_hd';
   }
 
   // element palettes: [core, mid, edge, rim]
@@ -159,9 +197,10 @@
 
   // ---------- shapes ----------
   var S = {};
-  S.orb = function (c, d, o) { // charged sphere / projectile body (v13 HD sprite + ink-edged fallback)
+  S.orb = function (c, d, o) { // charged sphere / projectile body (v13.1 HD derivatives + ink-edged fallback)
     var baseR = Math.max(11, d.r * o.scale);
-    var r = baseR * (0.88 + .12 * Math.sin(o.age * .5)) * (.58 + .42 * o.E), P = PAL[d.el] || PAL.chakra;
+    var breathe = 0.90 + .10 * Math.sin(o.age * .45);
+    var r = baseR * breathe * (.58 + .42 * o.E), P = PAL[d.el] || PAL.chakra;
     var isDark = (d.el === 'ink' || d.el === 'dark');
     glow(c, 0, 0, r * 2.3, isDark ? P[3] : P[2], (isDark ? .48 : .55) * o.E);
     glow(c, 0, 0, r * 1.45, P[1], (isDark ? .65 : .82) * o.E);
@@ -176,14 +215,28 @@
     }
     var hdName = orbHdName(d);
     if (hdName && hdImg(hdName)) {
-      var sz = r * (hdName === 'rasenshuriken_hd' ? 2.85 : (hdName === 'bijuudama_hd' ? 2.75 : 2.55));
-      var rot = hdName === 'rasenshuriken_hd' ? o.age * .34
-        : (hdName === 'lightning_hd' ? Math.floor(o.age / 2) * 1.15
-          : (hdName === 'water_hd' ? Math.sin(o.age * .25) * .18
-            : (hdName === 'fireball_hd' ? o.age * .14 : o.age * .22)));
-      drawHdSprite(c, hdName, 0, 0, sz, sz, rot, o.E * .98, 'source-over');
-      if (!isDark) {
-        drawHdSprite(c, hdName, 0, 0, sz * 1.06, sz * 1.06, -rot * .45, o.E * .32, 'lighter');
+      var isDir = (hdName === 'fireball_hd' || hdName === 'meteor_hd' || hdName === 'magatama_hd' || hdName === 'lava_hd' || hdName === 'water_hd' || hdName === 'amaterasu_hd');
+      var sz = r * (hdName === 'rasenshuriken_hd' ? 2.9 : (hdName === 'bijuudama_hd' || hdName === 'tso_orb_hd' ? 2.8 : (hdName === 'meteor_hd' ? 2.85 : 2.6)));
+      if (isDir) {
+        var dw = sz * (hdName === 'meteor_hd' ? 1.24 : 1.14), dh = sz * (hdName === 'amaterasu_hd' ? 1.15 : .94);
+        var drot = (hdName === 'fireball_hd' || hdName === 'magatama_hd') ? o.age * .16 : Math.sin(o.age * .25) * .12;
+        drawHdGhostTrail(c, hdName, 0, 0, dw, dh, drot, o.E * .98, r * .55, 0, 2, isDark);
+      } else {
+        var rot = hdName === 'rasenshuriken_hd' ? o.age * .36
+          : (hdName === 'lightning_hd' ? Math.floor(o.age / 2) * 1.15
+            : (hdName === 'tso_orb_hd' ? o.age * .16 : o.age * .24));
+        drawHdSpinCore(c, hdName, 0, 0, sz, sz, rot, o.E * .98, isDark, 1.10);
+        // subtle ink-crisp orbiting sparks around spinning core
+        c.save();
+        c.globalCompositeOperation = isDark ? 'source-over' : 'lighter';
+        c.globalAlpha = o.E * .85;
+        for (var sp = 0; sp < 4; sp++) {
+          var sa = o.age * .28 + sp * TAU * .25;
+          var sr = r * (1.12 + .18 * Math.sin(o.age * .4 + sp));
+          c.fillStyle = sp % 2 ? P[0] : (isDark ? P[3] : P[1]);
+          c.beginPath(); c.arc(Math.cos(sa) * sr, Math.sin(sa) * sr, Math.max(1.6, r * .08), 0, TAU); c.fill();
+        }
+        c.restore();
       }
       if (o.looping && o.age % 3 === 0) emit(o.wx - o.dir * r, o.wy + (Math.random() - .5) * r, -o.dir * 1.5, (Math.random() - .5) * 1.5, 16, 2 + Math.random() * 3, isDark ? P[3] : P[1], 2);
       return;
@@ -222,40 +275,73 @@
     c.globalCompositeOperation = prevOp;
     if (o.looping && o.age % 3 === 0) emit(o.wx - o.dir * r, o.wy + (Math.random() - .5) * r, -o.dir * 1.5, (Math.random() - .5) * 1.5, 16, 2 + Math.random() * 3, isDark ? P[3] : P[1], 2);
   };
-  S.burst = function (c, d, o) { // explosion (v13 HD burst sprites + shockwave)
-    var P = PAL[d.el], R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
-    var rr = R * (1 - Math.pow(1 - clamp(t * 2.2, 0, 1), 3));
+  S.burst = function (c, d, o) { // explosion / impact burst (v13.1 HD sprites + easeOutBack punch + debris)
+    var P = PAL[d.el] || PAL.chakra, R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
+    var punch = easeOutBack(clamp(t * 4.5, 0, 1));
+    var rr = R * Math.min(1.22, punch * (0.85 + t * .28));
     if (t < .18) glow(c, 0, 0, R * 1.6, P[0], 1 - t / .18);
-    glow(c, 0, 0, rr * 1.3, P[2], .6 * o.E); glow(c, 0, 0, rr * .9, P[1], .8 * o.E);
-    var bHd = d.hd || (d.el === 'fire' || d.el === 'lava' || d.el === 'holy' ? 'fireball_hd'
-      : (d.el === 'lightning' ? 'lightning_hd'
-        : (d.el === 'water' ? 'water_hd'
-          : (d.el === 'chakra' ? 'burst_chakra_hd'
-            : ((d.el === 'chakraR' || d.el === 'chakraP' || d.el === 'dark' || d.el === 'ink') ? 'burst_crimson_hd' : null)))));
+    glow(c, 0, 0, rr * 1.3, P[2], .55 * o.E); glow(c, 0, 0, rr * .9, P[1], .75 * o.E);
+    var bHd = d.hd || (d.el === 'fire' ? 'explosion_hd'
+      : (d.el === 'lava' ? 'lava_hd'
+        : (d.el === 'holy' ? 'burst_gold_hd'
+          : (d.el === 'lightning' ? 'lightning_hd'
+            : (d.el === 'water' ? 'water_splash_hd'
+              : (d.el === 'chakra' ? 'burst_chakra_hd'
+                : (d.el === 'chakraG' ? 'burst_green_hd'
+                  : (d.el === 'earth' || d.el === 'sand' ? 'crater_rocks_hd'
+                    : (d.el === 'wood' ? 'wood_spike_hd'
+                      : (d.el === 'steel' ? 'hit_spark_hd'
+                        : 'burst_crimson_hd'))))))))));
     if (bHd && hdImg(bHd)) {
-      var isWide = (bHd === 'burst_chakra_hd' || bHd === 'burst_crimson_hd');
-      var bw = rr * (isWide ? 2.45 : 2.15), bh = rr * (isWide ? 1.95 : 2.15);
-      var rot = isWide ? 0 : ((rnd() - .5) * 1.2 + t * .5);
-      drawHdSprite(c, bHd, 0, isWide ? -rr * .12 : 0, bw, bh, rot, o.E * .96, 'source-over');
-      drawHdSprite(c, bHd, 0, isWide ? -rr * .12 : 0, bw * 1.08, bh * 1.08, isWide ? 0 : t * -.4, o.E * .32, 'lighter');
+      var isGround = (bHd === 'crater_rocks_hd' || bHd === 'water_splash_hd' || bHd === 'wood_spike_hd' || bHd === 'mushroom_blast_hd');
+      var isWide = (bHd === 'burst_chakra_hd' || bHd === 'burst_crimson_hd' || bHd === 'burst_gold_hd' || bHd === 'burst_green_hd' || bHd === 'explosion_hd');
+      var bw = rr * (isGround ? 2.55 : (isWide ? 2.45 : 2.2)), bh = rr * (isGround ? 1.65 : (isWide ? 2.05 : 2.2));
+      var by = isGround ? -bh * .18 : (isWide ? -rr * .08 : 0);
+      var rot = (isGround || isWide) ? 0 : ((rnd() - .5) * .9 + t * .45);
+      // Secondary hand-drawn dust/debris burst behind main explosion
+      if (t > .08 && hdImg('dust_puff_hd')) {
+        var dsz = rr * (1.2 + t * .85);
+        drawHdSprite(c, 'dust_puff_hd', 0, by + rr * .18, dsz * 1.15, dsz * .85, (rnd() - .5) * .5, o.E * .42 * (1 - t * .4), 'source-over');
+      }
+      drawHdSpinCore(c, bHd, 0, by, bw, bh, rot, o.E * .98, d.el === 'ink' || d.el === 'dark', 1.10);
+      // Secondary expanding shockwave ring
+      c.globalAlpha = o.E * (1 - t * .75); c.strokeStyle = P[0]; c.lineWidth = Math.max(1.5, 6 * (1 - t));
+      c.beginPath(); c.arc(0, 0, rr * (1.02 + t * .32), 0, TAU); c.stroke();
+      if (o.age === 1) for (var j2 = 0; j2 < 12; j2++) { var aa2 = rnd() * TAU, v2 = 2.5 + rnd() * 5; emit(o.wx, o.wy, Math.cos(aa2) * v2, Math.sin(aa2) * v2 - 1, 20 + rnd() * 18, 2 + rnd() * 3, P[j2 % 3], j2 % 3 ? 2 : 3, .12); }
+      return;
     }
     c.globalAlpha = o.E; c.strokeStyle = P[0]; c.lineWidth = Math.max(1, 8 * (1 - t)); c.beginPath(); c.arc(0, 0, rr * 1.05, 0, TAU); c.stroke();
     for (var i = 0; i < 12; i++) { var a = i / 12 * TAU + rnd() * .3, l = rr * (.7 + rnd() * .6); c.lineWidth = 3 * (1 - t) + 1; c.strokeStyle = P[i % 2]; c.beginPath(); c.moveTo(Math.cos(a) * rr * .5, Math.sin(a) * rr * .5); c.lineTo(Math.cos(a) * l, Math.sin(a) * l); c.stroke(); }
-    if (!bHd || !hdImg(bHd)) decor(c, d.el, rr, o.age, rnd, o.E, 12);
+    decor(c, d.el, rr, o.age, rnd, o.E, 12);
     if (o.age === 1) for (var j = 0; j < 14; j++) { var aa = rnd() * TAU, v = 2 + rnd() * 5; emit(o.wx, o.wy, Math.cos(aa) * v, Math.sin(aa) * v - 1, 22 + rnd() * 20, 2 + rnd() * 3, P[j % 3], j % 3 ? 2 : 3, .12); }
   };
-  S.slash = function (c, d, o) { // crescent sword/blade energy arc (v13 HD 劍氣 + ink-edged fallback)
+  S.slash = function (c, d, o) { // crescent blade / projectile slash (v13.1 7-color HD slashes + twin echoing afterimage)
     var P = PAL[d.el] || PAL.steel, R = d.r * o.scale, t = o.t, sw = clamp(t * 3.2, 0, 1), a0 = -1.25, a1 = a0 + 2.5 * sw, a2 = Math.max(a0, a1 - 1.85);
     c.rotate(d.tilt || 0);
-    var sHd = d.hd || ((d.el === 'ink' || d.el === 'dark' || d.el === 'chakraP' || d.el === 'chakraR') ? 'slash_violet_hd'
-      : ((d.el === 'water' || d.el === 'steel' || d.el === 'wind') ? 'slash_blue_hd' : 'slash_cyan_hd'));
+    var sHd = d.hd || ((d.el === 'fire' || d.el === 'lava') ? 'slash_fire_hd'
+      : ((d.el === 'holy' || d.el === 'sand' || d.el === 'earth') ? 'slash_gold_hd'
+        : (d.el === 'chakraR' ? 'slash_crimson_hd'
+          : ((d.el === 'wind' || d.el === 'wood' || d.el === 'chakraG') ? 'slash_wind_hd'
+            : ((d.el === 'ink' || d.el === 'dark' || d.el === 'chakraP') ? 'slash_violet_hd'
+              : ((d.el === 'water' || d.el === 'steel') ? 'slash_blue_hd' : 'slash_cyan_hd'))))));
     if (hdImg(sHd)) {
-      var pop = .68 + .46 * sw;
+      var isStorm = (sHd === 'shuriken_storm_hd' || sHd === 'paper_storm_hd' || sHd === 'ice_crystal_hd' || sHd === 'wood_spike_hd' || sHd === 'amaterasu_hd');
+      if (isStorm) {
+        var stW = R * 1.95 * (.75 + .35 * sw), stH = R * 1.55 * (.75 + .35 * sw);
+        var stRot = (sHd === 'shuriken_storm_hd' || sHd === 'paper_storm_hd') ? o.age * .25 : 0;
+        drawHdGhostTrail(c, sHd, R * (.15 + sw * .25), 0, stW, stH, stRot, o.E * .98, R * .38, 0, 2, d.el === 'ink' || d.el === 'dark');
+        if (o.age % 2 === 0 && sw < 1) emit(o.wx + o.dir * R * .4, o.wy, o.dir * 2, (Math.random() - .5) * 1.5, 14, 2.2, P[0], 2, .05);
+        return;
+      }
+      var pop = .72 + .42 * easeOutBack(sw);
       var sx = R * (.1 + sw * .28), swW = R * 1.48 * pop, swH = R * 1.98 * pop;
-      var sRot = -.22 + sw * .34;
+      var sRot = -.24 + sw * .38;
+      // Twin echoing slash afterimages trailing behind the blade sweep
+      drawHdSprite(c, sHd, sx - R * .22, 0, swW * .90, swH * .90, sRot - .30, o.E * .22, 'source-over');
+      drawHdSprite(c, sHd, sx - R * .11, 0, swW * .95, swH * .95, sRot - .15, o.E * .45, 'source-over');
       drawHdSprite(c, sHd, sx, 0, swW, swH, sRot, o.E * .98, 'source-over');
       if (d.el !== 'ink' && d.el !== 'dark') {
-        drawHdSprite(c, sHd, sx + 2, 0, swW * 1.06, swH * 1.06, sRot, o.E * .38, 'lighter');
+        drawHdSprite(c, sHd, sx + 2, 0, swW * 1.07, swH * 1.07, sRot + .03, o.E * .38, 'lighter');
       }
       var txHd = sx + swW * .25, tyHd = Math.sin(sRot) * R * .6;
       glow(c, txHd, tyHd, R * .35, P[0], o.E * .75);
@@ -421,15 +507,22 @@
       c.stroke();
     }
   };
-  S.beam = function (c, d, o) {
-    var P = PAL[d.el], L = d.r * o.scale * 3.2 * clamp(o.t * 6 + .15, 0, 1), W = d.r * .55 * o.scale * o.E, rnd = mul(o.seed + Math.floor(o.age / 2));
-    glow(c, 0, 0, W * 2.2, P[1], .8 * o.E);
-    var bmHd = d.hd || ((d.el === 'fire' || d.el === 'lava' || d.el === 'chakraR') ? 'beam_fire_hd'
-      : ((d.el === 'lightning' || d.el === 'holy' || d.el === 'steel' || d.el === 'chakra') ? 'beam_lightning_hd' : null));
+  S.beam = function (c, d, o) { // v13.1 HD beams + muzzle burst & tip impact spark
+    var P = PAL[d.el] || PAL.chakra, L = d.r * o.scale * 3.2 * clamp(o.t * 6 + .15, 0, 1), W = d.r * .55 * o.scale * o.E, rnd = mul(o.seed + Math.floor(o.age / 2));
+    glow(c, 0, 0, W * 2.2, P[1], .75 * o.E);
+    var bmHd = d.hd || ((d.el === 'fire' || d.el === 'lava') ? 'beam_fire_hd'
+      : ((d.el === 'holy' || d.el === 'sand' || d.el === 'chakraR') ? 'beam_gold_hd'
+        : (d.el === 'water' ? 'water_beam_hd'
+          : ((d.el === 'lightning' || d.el === 'steel') ? 'beam_lightning_hd' : 'beam_cyan_hd'))));
     if (bmHd && hdImg(bmHd)) {
-      var bh = Math.max(W * 2.8, d.r * o.scale * 1.45);
-      drawHdSprite(c, bmHd, L * .5, 0, Math.max(L, bh * 1.15), bh, 0, o.E * .98, 'source-over');
-      drawHdSprite(c, bmHd, L * .5, 0, Math.max(L, bh * 1.15) * 1.04, bh * 1.08, 0, o.E * .35, 'lighter');
+      var pulse = 0.94 + .09 * Math.sin(o.age * .65);
+      var bh = Math.max(W * 2.8, d.r * o.scale * 1.48) * pulse;
+      var bw = Math.max(L, bh * 1.2);
+      var muzHd = (d.el === 'fire' || d.el === 'lava') ? 'fireball_hd' : (d.el === 'holy' || d.el === 'chakraR' ? 'burst_gold_hd' : 'burst_chakra_hd');
+      if (hdImg(muzHd)) drawHdSprite(c, muzHd, 0, 0, bh * 1.05, bh * 1.05, o.age * .2, o.E * .82, 'source-over');
+      drawHdSprite(c, bmHd, L * .5, 0, bw, bh, 0, o.E * .98, 'source-over');
+      drawHdSprite(c, bmHd, L * .5, 0, bw * 1.04, bh * 1.10, 0, o.E * .36, 'lighter');
+      if (hdImg('hit_spark_hd')) drawHdSprite(c, 'hit_spark_hd', L, 0, bh * .85, bh * .85, o.age * .35, o.E * .85, 'lighter');
       glow(c, L, 0, W * 1.6, P[0], o.E * .8);
       return;
     }
@@ -439,13 +532,22 @@
     else decor(c, d.el, W * 1.5, o.age, rnd, o.E, 6);
     glow(c, L, 0, W * 1.6, P[0], o.E * .8);
   };
-  S.wave = function (c, d, o) { // ground crest sweeping forward
-    var P = PAL[d.el], R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
-    var wHd = (d.el === 'water') ? 'water_hd' : ((d.el === 'sand' || d.el === 'earth') ? 'sand_wave_hd' : null);
+  S.wave = function (c, d, o) { // ground crest sweeping forward (v13.1 HD waves + ghost echoes + dust base)
+    var P = PAL[d.el] || PAL.water, R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
+    var wHd = d.hd || ((d.el === 'water') ? 'water_splash_hd'
+      : (d.el === 'sand' ? 'sand_wave_hd'
+        : ((d.el === 'earth' || d.el === 'chakraR' || d.el === 'ink') ? 'crater_rocks_hd'
+          : ((d.el === 'lava' || d.el === 'fire') ? 'lava_hd'
+            : (d.el === 'wood' ? 'wood_spike_hd'
+              : (d.el === 'wind' ? 'wind_hd'
+                : (d.el === 'lightning' ? 'beam_lightning_hd' : 'burst_chakra_hd')))))));
     if (wHd && hdImg(wHd)) {
-      var wx = R * (.45 + t * .9), wz = R * (1.85 + .25 * Math.sin(o.age * .25));
-      drawHdSprite(c, wHd, wx, -wz * .38, wz * 1.25, wz * .95, 0, o.E * .96, 'source-over');
-      if (wHd === 'water_hd') drawHdSprite(c, wHd, wx * .45, -wz * .26, wz * .82, wz * .72, 0, o.E * .72, 'source-over');
+      var punch = easeOutBack(clamp(t * 4, 0, 1));
+      var wx = R * (.42 + t * .92), wz = R * (1.85 + .2 * Math.sin(o.age * .25)) * Math.min(1.15, .65 + .45 * punch);
+      if (hdImg('dust_puff_hd')) {
+        drawHdSprite(c, 'dust_puff_hd', wx * .55, -wz * .14, wz * 1.1, wz * .58, 0, o.E * .45, 'source-over');
+      }
+      drawHdGhostTrail(c, wHd, wx, -wz * .36, wz * 1.32, wz * .96, 0, o.E * .98, R * .48, 0, 2, d.el === 'ink' || d.el === 'dark');
       glow(c, wx, -R * .2, R, P[1], .32 * o.E);
       if (o.age % 2 === 0) emit(o.wx + o.dir * rnd() * R * 1.2, o.wy - rnd() * R * .4, o.dir * 1.2, -1.5 - rnd() * 1.5, 18, 2 + rnd() * 2, P[1], 2, .05);
       return;
@@ -459,41 +561,104 @@
     glow(c, R * .5, -R * .2, R, P[1], .35 * o.E);
     if (o.age % 2 === 0) emit(o.wx + o.dir * rnd() * R * 1.2, o.wy - rnd() * R * .4, o.dir * 1.2, -1.5 - rnd() * 1.5, 18, 2 + rnd() * 2, P[1], 2, .05);
   };
-  S.column = function (c, d, o) {
-    var P = PAL[d.el], R = d.r * o.scale, h = R * 2.6 * clamp(o.t * 5, 0, 1), w = R * .55 * o.E, rnd = mul(o.seed);
-    if (d.el === 'wind' && hdImg('wind_hd')) {
-      var tw = R * 2.35 * (.88 + .12 * Math.sin(o.age * .35)), th = Math.max(R * 1.8, h * 1.05);
-      glow(c, 0, -th * .35, R * 1.15, P[1], .45 * o.E);
-      drawHdSprite(c, 'wind_hd', 0, -th * .44, tw, th, Math.sin(o.age * .22) * .06, o.E * .96, 'source-over');
+  S.column = function (c, d, o) { // pillar / strike / eruption (v13.1 HD pillars + crater base)
+    var P = PAL[d.el] || PAL.chakra, R = d.r * o.scale, punch = easeOutBack(clamp(o.t * 4.5, 0, 1));
+    var h = R * 2.6 * clamp(o.t * 5, 0, 1), w = R * .55 * o.E, rnd = mul(o.seed);
+    var colHd = d.hd || (d.el === 'lightning' ? 'kirin_hd'
+      : ((d.el === 'ink' || d.el === 'dark') ? 'amaterasu_hd'
+        : ((d.el === 'fire' || d.el === 'chakraR') ? 'mushroom_blast_hd'
+          : (d.el === 'lava' ? 'lava_hd'
+            : (d.el === 'water' ? 'water_splash_hd'
+              : (d.el === 'wind' ? 'wind_hd'
+                : (d.el === 'wood' ? 'wood_spike_hd'
+                  : ((d.el === 'earth' || d.el === 'sand') ? 'crater_rocks_hd'
+                    : (d.el === 'steel' ? 'ice_crystal_hd'
+                      : (d.el === 'holy' ? 'burst_gold_hd' : 'burst_chakra_hd'))))))))));
+    if (colHd && hdImg(colHd)) {
+      var isDark = (d.el === 'ink' || d.el === 'dark');
+      var tw = R * 2.35 * (.90 + .10 * Math.sin(o.age * .35)) * Math.min(1.16, .62 + .46 * punch);
+      var th = Math.max(R * 1.95, h * 1.02) * Math.min(1.12, .65 + .42 * punch);
+      glow(c, 0, -th * .36, R * 1.25, P[1], .45 * o.E);
+      if (colHd !== 'crater_rocks_hd' && hdImg('crater_rocks_hd')) {
+        drawHdSprite(c, 'crater_rocks_hd', 0, -R * .18, tw * 1.05, R * 1.05, 0, o.E * .72, 'source-over');
+      }
+      var sway = Math.sin(o.age * .22) * .05;
+      drawHdSprite(c, colHd, 0, -th * .46, tw, th, sway, o.E * .98, 'source-over');
+      if (!isDark) {
+        drawHdSprite(c, colHd, 0, -th * .48, tw * 1.07, th * 1.05, -sway, o.E * .30, 'lighter');
+      }
       return;
     }
     var g = c.createLinearGradient(0, 0, 0, -h); g.addColorStop(0, P[2]); g.addColorStop(.5, P[1]); g.addColorStop(1, 'rgba(0,0,0,0)');
     c.globalAlpha = o.E; c.fillStyle = g; c.beginPath(); c.moveTo(-w, 0); c.quadraticCurveTo(-w * .4, -h * .5, -w * .2, -h); c.lineTo(w * .2, -h); c.quadraticCurveTo(w * .4, -h * .5, w, 0); c.fill();
     glow(c, 0, 0, R, P[0], .7 * o.E); c.save(); c.translate(0, -h * .45); decor(c, d.el, w * 1.6, o.age, rnd, o.E, 9); c.restore();
   };
-  S.ring = function (c, d, o) { // dome / array
-    var P = PAL[d.el], R = d.r * o.scale * (.6 + .4 * Math.min(1, o.t * 5)), rnd = mul(o.seed);
+  S.ring = function (c, d, o) { // dome / array / shield / regen (v13.1 HD core + crisp dual chakra rings)
+    var P = PAL[d.el] || PAL.chakra, R = d.r * o.scale * (.6 + .4 * Math.min(1, o.t * 5)), rnd = mul(o.seed);
+    var isDark = (d.el === 'ink' || d.el === 'dark');
+    var rHd = d.hd || (d.el === 'water' ? 'water_splash_hd'
+      : ((d.el === 'sand' || d.el === 'earth') ? 'sand_wave_hd'
+        : (d.el === 'lava' ? 'lava_hd'
+          : (d.el === 'fire' ? 'explosion_hd'
+            : (d.el === 'lightning' ? 'lightning_hd'
+              : ((d.el === 'chakraG' || d.el === 'wood') ? 'burst_green_hd'
+                : (d.el === 'holy' ? 'burst_gold_hd'
+                  : ((d.el === 'chakraR' || d.el === 'chakraP') ? 'burst_crimson_hd'
+                    : (isDark ? 'kamui_hd' : 'burst_chakra_hd')))))))));
     c.save(); if (d.flat) c.scale(1, .35);
-    glow(c, 0, 0, R * 1.2, P[2], .4 * o.E);
+    glow(c, 0, 0, R * 1.2, P[2], .38 * o.E);
+    if (rHd && hdImg(rHd)) {
+      var rsz = R * 2.15 * (.94 + .06 * Math.sin(o.age * .3));
+      var rRot = (rHd === 'water_splash_hd' || rHd === 'sand_wave_hd' || rHd === 'katsuyu_hd' || rHd === 'lava_hd') ? 0 : o.age * .12;
+      drawHdSpinCore(c, rHd, 0, 0, rsz, rsz * (rHd === 'sand_wave_hd' ? .78 : 1), rRot, o.E * .88, isDark, 1.08);
+      c.globalAlpha = o.E * .85;
+      for (var k2 = 0; k2 < 2; k2++) {
+        c.strokeStyle = P[k2]; c.lineWidth = 4 - k2 * 1.5;
+        c.beginPath(); c.arc(0, 0, R * (1.02 - k2 * .08), o.age * .07 * (k2 % 2 ? -1 : 1), o.age * .07 * (k2 % 2 ? -1 : 1) + TAU * .78); c.stroke();
+      }
+      c.restore();
+      return;
+    }
     c.globalAlpha = o.E; for (var k = 0; k < 3; k++) { c.strokeStyle = P[k]; c.lineWidth = 6 - k * 2; c.beginPath(); c.arc(0, 0, R * (1 - k * .06), o.age * .05 * (k % 2 ? -1 : 1), o.age * .05 * (k % 2 ? -1 : 1) + TAU * .8); c.stroke(); }
     decor(c, d.el, R * .8, o.age, rnd, o.E, 10); c.restore();
   };
-  S.shatter = function (c, d, o) { // guard shield break
-    var P = PAL[d.el], R = d.r * o.scale, t = o.t;
+  S.shatter = function (c, d, o) { // guard shield break (v13.1 HD ice_shatter_hd + scale-punch)
+    var P = PAL[d.el] || PAL.chakra, R = d.r * o.scale, t = o.t;
     if (o.age === 1) for (var i = 0; i < 16; i++) { var a = i / 16 * TAU, v = 3 + Math.random() * 4; emit(o.wx + Math.cos(a) * R * .7, o.wy + Math.sin(a) * R * .8, Math.cos(a) * v, Math.sin(a) * v - 1, 34, 5 + Math.random() * 5, P[i % 3], 3, .2); }
+    var shHd = d.hd || 'ice_shatter_hd';
+    if (hdImg(shHd)) {
+      var punch = easeOutBack(clamp(t * 5, 0, 1));
+      var ssz = R * (2.1 + t * .9) * Math.min(1.2, punch);
+      drawHdSpinCore(c, shHd, 0, 0, ssz, ssz, t * .45, o.E * (1 - t * .55), false, 1.12);
+      if (t < .25 && hdImg('hit_spark_hd')) drawHdSprite(c, 'hit_spark_hd', 0, 0, R * 1.9, R * 1.9, t * 2, (1 - t / .25) * .9, 'lighter');
+      c.globalAlpha = o.E * (1 - t); c.strokeStyle = P[0]; c.lineWidth = Math.max(1.5, 4 * (1 - t));
+      c.beginPath(); c.arc(0, 0, R * (1 + t * .65), 0, TAU); c.stroke();
+      return;
+    }
     c.globalAlpha = o.E * (1 - t); c.strokeStyle = P[0]; c.lineWidth = 3;
     var rr = R * (1 + t * .5), rnd = mul(o.seed); c.beginPath();
     for (var j = 0; j < 12; j++) { var aa = j / 12 * TAU, rj = rr * (.9 + rnd() * .15); c.lineTo(Math.cos(aa) * rj, Math.sin(aa) * rj * 1.15); } c.closePath(); c.stroke();
     for (var k = 0; k < 6; k++) { var ak = k / 6 * TAU + rnd(); c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(ak) * rr * t * 3, Math.sin(ak) * rr * t * 3); c.stroke(); }
     if (t < .15) glow(c, 0, 0, R * 1.5, P[0], 1 - t / .15);
   };
-  S.spark = function (c, d, o) {
-    var P = PAL[d.el], R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
-    if (d.hd && hdImg(d.hd)) {
-      glow(c, 0, 0, R * 1.85, P[1], o.E * .65);
-      var ssz = R * 2.85;
-      drawHdSprite(c, d.hd, 0, 0, ssz, ssz, o.age * .34, o.E * .98, 'source-over');
-      drawHdSprite(c, d.hd, 0, 0, ssz * 1.08, ssz * 1.08, -o.age * .15, o.E * .35, 'lighter');
+  S.spark = function (c, d, o) { // hit sparks & star projectiles (v13.1 HD hit_spark_hd / rasenshuriken_hd / magatama_hd / shuriken_storm_hd)
+    var P = PAL[d.el] || PAL.steel, R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
+    var spHd = d.hd || (d.el === 'lightning' ? 'lightning_hd' : (d.el === 'chakra' ? 'burst_chakra_hd' : 'hit_spark_hd'));
+    if (spHd && hdImg(spHd)) {
+      var isProj = (spHd === 'rasenshuriken_hd' || spHd === 'kamui_hd' || spHd === 'shuriken_storm_hd' || spHd === 'paper_storm_hd' || spHd === 'magatama_hd');
+      glow(c, 0, 0, R * (isProj ? 1.85 : 1.35), P[1], o.E * .6);
+      if (spHd === 'magatama_hd') {
+        drawHdGhostTrail(c, spHd, 0, 0, R * 2.1, R * 2.6, o.age * .22, o.E * .98, R * .5, 0, 2, false);
+      } else if (isProj) {
+        var ssz = R * 2.85;
+        drawHdSpinCore(c, spHd, 0, 0, ssz, ssz, o.age * .34, o.E * .98, d.el === 'dark' || d.el === 'ink', 1.10);
+      } else {
+        var punch = easeOutBack(clamp(t * 5.2, 0, 1));
+        var hsz = R * 2.45 * Math.min(1.22, punch);
+        var hRot = rnd() * TAU + t * .4;
+        drawHdSpinCore(c, spHd, 0, 0, hsz, hsz, hRot, o.E * .98, false, 1.12);
+      }
+      if (o.age === 1 && !isProj) for (var j2 = 0; j2 < (d.sparks || 7); j2++) { var aa2 = rnd() * TAU, v2 = 3 + rnd() * 5; emit(o.wx, o.wy, Math.cos(aa2) * v2, Math.sin(aa2) * v2, 12 + rnd() * 8, 2, P[j2 % 2], 1, .1); }
       return;
     }
     glow(c, 0, 0, R * (.8 + t), P[1], o.E * .8); c.globalAlpha = o.E; c.fillStyle = P[0];
@@ -501,25 +666,56 @@
     for (var i = 0; i < n * 2; i++) { var a = i / (n * 2) * TAU, rr = i % 2 ? R * .12 : R * (.9 + t * .5) * (i % 4 === 0 ? 1 : .6); c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.fill(); c.restore();
     if (o.age === 1) for (var j = 0; j < (d.sparks || 7); j++) { var aa = rnd() * TAU, v = 3 + rnd() * 5; emit(o.wx, o.wy, Math.cos(aa) * v, Math.sin(aa) * v, 12 + rnd() * 8, 2, P[j % 2], 1, .1); }
   };
-  S.dust = function (c, d, o) {
+  S.dust = function (c, d, o) { // landing & dash dust (v13.1 HD dust_puff_hd billowing clouds)
+    var R = d.r * o.scale, t = clamp(o.t, 0, 1);
+    if (hdImg('dust_puff_hd')) {
+      var a = t < .55 ? .82 : clamp((1 - (t - .55) / .45) * .82, 0, .82);
+      if (a > .02) {
+        var sp = (d.spread || 1) * R * (.55 + t * 1.35);
+        var sz = R * (1.85 + t * 1.15);
+        drawHdSprite(c, 'dust_puff_hd', -sp, -sz * .22 - t * 8, sz, sz * .78, -t * .35, a, 'source-over');
+        drawHdSprite(c, 'dust_puff_hd', sp, -sz * .22 - t * 8, sz * .92, sz * .72, t * .35, a * .88, 'source-over');
+      }
+    }
     if (o.age === 1) for (var i = 0; i < (d.n || 9); i++) emit(o.wx + (Math.random() - .5) * 24, o.wy, (Math.random() - .5) * 3 * (d.spread || 1), -Math.random() * 1.8, 30 + Math.random() * 20, 6 + Math.random() * 8, d.col || '#cbb797', 0, -.02, false);
   };
   S.speed = function (c, d, o) {
     var P = PAL[d.el], R = d.r * o.scale, rnd = mul(o.seed); c.globalAlpha = o.E * .8;
     for (var i = 0; i < 14; i++) { var y = (rnd() - .5) * R * 1.4, l = R * (.6 + rnd()), x0 = -R * .3 + (rnd() * R) - o.age * (6 + rnd() * 4); x0 = ((x0 % (R * 2)) + R * 2) % (R * 2) - R; c.strokeStyle = P[i % 2]; c.lineWidth = 1 + rnd() * 2; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 - l * .5, y); c.stroke(); }
   };
-  S.summon = function (c, d, o) { // stylized silhouette rising/lunging (v13 HD summons!)
-    var P = PAL[d.el], R = d.r * o.scale, t = o.t, rise = clamp(t * 4, 0, 1), an = d.animal;
+  S.summon = function (c, d, o) { // stylized summons & beasts (v13.1 full HD summon roster + lunge ghost echoes)
+    var P = PAL[d.el] || PAL.chakra, R = d.r * o.scale, t = o.t, rise = clamp(t * 4, 0, 1), an = d.animal;
     var lunge = Math.sin(clamp((t - .15) / .5, 0, 1) * Math.PI) * R * .4;
-    var sumHd = (an === 'shark') ? 'shark_hd'
-      : (an === 'toad' ? 'toad_hd'
-        : (an === 'hands' ? 'buddha_hd'
-          : ((an === 'dragon' && (d.el === 'water' || d.el === 'wind' || d.el === 'chakra')) ? 'dragon_water_hd' : null)));
+    var sumHd = d.hd || (an === 'slug' ? 'katsuyu_hd'
+      : (an === 'shark' ? 'shark_hd'
+        : (an === 'toad' ? 'toad_hd'
+          : (an === 'hands' ? 'buddha_hd'
+            : (an === 'snake' ? 'snake_hd'
+              : (an === 'wolf' ? (d.el === 'lightning' ? 'wolf_lightning_hd' : (d.el === 'water' ? 'dragon_water_hd' : (d.el === 'wind' ? 'wind_hd' : 'dragon_crimson_hd')))
+                : (an === 'bird' ? (d.el === 'ink' ? 'crows_hd' : (d.el === 'holy' ? 'clay_birds_hd' : (d.el === 'steel' ? 'paper_storm_hd' : 'dragon_fire_hd')))
+                  : (an === 'dragon' ? ((d.el === 'water' || d.el === 'wind' || d.el === 'chakra') ? 'dragon_water_hd' : (d.el === 'chakraR' ? 'dragon_crimson_hd' : (d.el === 'wood' ? 'wood_spike_hd' : 'dragon_fire_hd')))
+                    : 'crows_hd'))))))));
     if (sumHd && hdImg(sumHd)) {
-      c.save(); c.translate(lunge, (1 - rise) * R * .55);
+      var isRising = (sumHd === 'toad_hd' || sumHd === 'buddha_hd' || sumHd === 'katsuyu_hd' || sumHd === 'wood_spike_hd');
+      var isLunging = (sumHd === 'shark_hd' || sumHd === 'dragon_water_hd' || sumHd === 'dragon_fire_hd' || sumHd === 'dragon_crimson_hd' || sumHd === 'wolf_lightning_hd' || sumHd === 'snake_hd' || sumHd === 'clay_birds_hd');
+      var punch = easeOutBack(rise);
+      c.save();
+      c.translate(isRising ? lunge * .25 : lunge, isRising ? (1 - rise) * R * .48 : 0);
       glow(c, 0, -R * .38, R * 1.15, P[2], .42 * o.E);
-      var sw = R * 2.25, sh = R * (sumHd === 'toad_hd' || sumHd === 'buddha_hd' ? 2.05 : 1.8);
-      drawHdSprite(c, sumHd, 0, -sh * .38, sw, sh, Math.sin(o.age * .18) * .04, o.E * .98, 'source-over');
+      if (isRising && t < .45 && hdImg('smoke_hd')) {
+        drawHdSprite(c, 'smoke_hd', 0, -R * .12, R * 1.9 * (1 + t), R * 1.25 * (1 + t), 0, (1 - t / .45) * .68, 'source-over');
+      }
+      var sw = R * (isLunging ? 2.4 : 2.2) * Math.min(1.12, .68 + .38 * punch);
+      var sh = R * (isRising ? 2.1 : 1.78) * Math.min(1.12, .68 + .38 * punch);
+      var wobRot = Math.sin(o.age * .18) * .045;
+      if (isLunging) {
+        drawHdGhostTrail(c, sumHd, 0, -sh * .38, sw, sh, wobRot, o.E * .98, R * .42, 0, 2, d.el === 'ink' || d.el === 'dark');
+      } else {
+        drawHdSprite(c, sumHd, 0, -sh * .38, sw, sh, wobRot, o.E * .98, 'source-over');
+        if (sumHd === 'crows_hd' || sumHd === 'paper_storm_hd') {
+          drawHdSprite(c, sumHd, -R * .28, -sh * .48, sw * .82, sh * .82, -o.age * .09, o.E * .55, 'source-over');
+        }
+      }
       c.restore();
       return;
     }
@@ -567,12 +763,19 @@
     c.restore();
     decor(c, d.el, R * .9, o.age, mul(o.seed), o.E * .6, 6);
   };
-  S.eyes = function (c, d, o) { // kamui / sharingan-like swirl vortex (v13 HD kamui_hd / wind_hd)
-    var P = PAL[d.el], R = d.r * o.scale;
-    var vHd = d.el === 'wind' ? 'wind_hd' : ((d.el === 'dark' || d.el === 'ink' || d.el === 'chakraP' || d.el === 'chakraR') ? 'kamui_hd' : null);
+  S.eyes = function (c, d, o) { // kamui / vortex / kaiten / lotus (v13.1 HD counter-rotating vortex)
+    var P = PAL[d.el] || PAL.dark, R = d.r * o.scale;
+    var isDark = (d.el === 'dark' || d.el === 'ink');
+    var vHd = d.hd || ((d.el === 'wind' || d.el === 'chakraG') ? 'wind_hd'
+      : (d.el === 'fire' ? 'fireball_hd'
+        : (d.el === 'sand' ? 'sand_wave_hd'
+          : ((d.el === 'chakra' || d.el === 'steel') ? 'rasengan_hd'
+            : (d.el === 'chakraR' ? 'burst_crimson_hd' : 'kamui_hd')))));
     if (vHd && hdImg(vHd)) {
-      glow(c, 0, 0, R * 1.35, P[2], .6 * o.E);
-      drawHdSprite(c, vHd, 0, 0, R * 2.25, R * 2.25, o.age * (vHd === 'kamui_hd' ? .18 : .08), o.E * .98, 'source-over');
+      var breathe = 1 + .08 * Math.sin(o.age * .35);
+      var vsz = R * 2.3 * breathe;
+      glow(c, 0, 0, R * 1.35, P[2], .58 * o.E);
+      drawHdSpinCore(c, vHd, 0, 0, vsz, vsz, o.age * (vHd === 'kamui_hd' ? .20 : .14), o.E * .98, isDark, 1.12);
       glow(c, 0, 0, R * .35, P[0], o.E * .65);
       return;
     }
@@ -639,8 +842,81 @@
     def(k, v[0], v[1], v[2], v[3], ex);
   });
   // __V12_KINDS_END__
-  ['rasenshuriken', 'lavaRasenShuriken', 'sageRasenShuriken', 'sixPathsUltraShuriken'].forEach(function (k) {
-    if (D[k]) D[k].hd = 'rasenshuriken_hd';
+  var SIGNATURE_HD = {
+    // Rasengan / Rasenshuriken
+    rasenshuriken: 'rasenshuriken_hd', lavaRasenShuriken: 'rasenshuriken_hd',
+    sageRasenShuriken: 'rasenshuriken_hd', sixPathsUltraShuriken: 'rasenshuriken_hd',
+    kidRasengan: 'rasengan_hd', upRasengan: 'rasengan_hd', odamaRasengan: 'rasengan_hd',
+    rasenBarrage: 'rasengan_hd', massiveRasengan: 'rasengan_hd', sageDoubleRasen: 'rasengan_hd',
+    raijinRasengan: 'rasengan_hd', hokageRasenFlash: 'rasengan_hd', vanishingRasengan: 'rasengan_hd',
+    highCompressionRasen: 'rasengan_hd', karmaRasen: 'rasengan_hd', magnetRasen: 'rasengan_hd',
+    vermilionRasengan: 'bijuudama_hd', kcmMiniBijuudama: 'bijuudama_hd', kcmMinatoBijuudama: 'bijuudama_hd',
+    sixTailsOrb: 'bijuudama_hd',
+    // Truth-Seeker Orbs & Dark / Kamui
+    truthSeekerOrb: 'tso_orb_hd', expansiveTruthOrb: 'tso_orb_hd', juubitoTruthShield: 'tso_orb_hd',
+    tenseiganOrbs: 'tso_orb_hd',
+    kamuiWarp: 'kamui_hd', kamuiPhaseStrike: 'kamui_hd', kamuiShuriken: 'kamui_hd',
+    universalPull: 'kamui_hd', izanamiLoop: 'kamui_hd',
+    // Itachi / Sasuke / Uchiha / Fire / Explosions
+    amaterasuFlames: 'amaterasu_hd', kagutsuchiSpikes: 'amaterasu_hd', adultFlameSword: 'amaterasu_hd',
+    yasakaMagatama: 'magatama_hd', crowCloneFeint: 'crows_hd',
+    kirinStrike: 'kirin_hd', twinMeteors: 'meteor_hd', chibakuCore: 'meteor_hd', planetaryChibaku: 'meteor_hd',
+    dragonFlameJutsu: 'dragon_fire_hd',
+    grandFireball: 'fireball_hd', majesticDestroyerFlame: 'fireball_hd', saradaFireball: 'fireball_hd',
+    haloDanceFlame: 'fireball_hd', toadFlameBullet: 'fireball_hd', gamabuntaOilFlame: 'fireball_hd',
+    phoenixFlowerShuriken: 'fireball_hd', searingMigraine: 'fireball_hd', mudDragonFlame: 'fireball_hd',
+    tandemPaperBombs: 'mushroom_blast_hd', baryonFinalFlare: 'mushroom_blast_hd', tenTailsCataclysm: 'mushroom_blast_hd',
+    paperBombTrap: 'explosion_hd', logDecoyExplosion: 'explosion_hd', c4Karura: 'explosion_hd', claySpider: 'explosion_hd',
+    // Kakashi / Tobirama / Minato / Lightning / Water / Shuriken
+    lightningHound: 'wolf_lightning_hd',
+    waterDragonBullet: 'dragon_water_hd', waterDragonFang: 'dragon_water_hd', waterDragonWall: 'dragon_water_hd',
+    waterSeveringWave: 'water_beam_hd',
+    waterSharkBullet: 'shark_hd', fiveFeedingSharks: 'shark_hd', megaShark: 'shark_hd',
+    waterPrisonSharkDome: 'water_splash_hd', waterPrisonOrb: 'water_splash_hd', waterArmCrush: 'water_splash_hd',
+    waterPillarWall: 'water_splash_hd', hydrificationDash: 'water_splash_hd', waterBlobGuard: 'water_splash_hd',
+    ftgKunaiThrow: 'shuriken_storm_hd', shurikenShadowClone: 'shuriken_storm_hd',
+    kunaiBarrage: 'shuriken_storm_hd', kunaiFanRain: 'shuriken_storm_hd', kunaiTrapWire: 'shuriken_storm_hd',
+    // Tsunade / Sakura / Guy / Lee / Earth Craters
+    katsuyuSummonUlt: 'katsuyu_hd', katsuyuAcid: 'katsuyu_hd',
+    mitoticRegen: 'burst_green_hd', gateSteamAura: 'burst_green_hd', dynamicEntry: 'burst_green_hd', hiddenLotus: 'burst_green_hd',
+    hundredHealingsBurst: 'burst_crimson_hd', baryonRasenBurst: 'burst_crimson_hd', sekizoCannon: 'burst_crimson_hd',
+    heavenlyKick: 'crater_rocks_hd', cherryGroundShatter: 'crater_rocks_hd', cherryBlossomImpactUlt: 'crater_rocks_hd',
+    cherryBlossomPunch: 'crater_rocks_hd', saradaShannaroSlam: 'crater_rocks_hd', superExpansionSlam: 'crater_rocks_hd',
+    earthSpearFist: 'crater_rocks_hd', lightBoulderFist: 'crater_rocks_hd', mudWallGuard: 'crater_rocks_hd',
+    nightGuyDragon: 'dragon_crimson_hd', hokageKuramaAvatar: 'dragon_crimson_hd',
+    // Haku / Ice
+    iceSenbonRain: 'ice_crystal_hd', iceMirrorDash: 'ice_crystal_hd', crystalIceMirrorsUlt: 'ice_crystal_hd',
+    iceDomeShield: 'ice_shatter_hd',
+    // Hashirama / Yamato / Gaara / Temari / Konan / Deidara / Orochimaru / Jiraiya
+    buddhaHands: 'buddha_hd', ashuraAvatarArms: 'buddha_hd', welcomingApproach: 'buddha_hd',
+    woodDragon: 'wood_spike_hd', woodBeamSnare: 'wood_spike_hd', woodDomedWall: 'wood_spike_hd',
+    woodFourPillar: 'wood_spike_hd', woodHokageSeal: 'wood_spike_hd', woodCuttingSprigs: 'wood_spike_hd',
+    woodGolemPunch: 'wood_spike_hd', deepForestBloom: 'wood_spike_hd',
+    sandWave: 'sand_wave_hd', sandTsunami: 'sand_wave_hd', sandShieldRing: 'sand_wave_hd',
+    sandCoffin: 'sand_wave_hd', sandMausoleum: 'sand_wave_hd', shukakuSandSpear: 'sand_wave_hd',
+    windScytheFan: 'slash_wind_hd', windNetGust: 'wind_hd', windSeaDragon: 'wind_hd',
+    leafHurricane: 'wind_hd', primaryLotus: 'wind_hd',
+    paperShuriken: 'paper_storm_hd', paperWingDive: 'paper_storm_hd', paperLance: 'paper_storm_hd', paperOceanUlt: 'paper_storm_hd',
+    clayBird: 'clay_birds_hd', c2ClayDragon: 'clay_birds_hd', c3Dragon: 'clay_birds_hd',
+    mandaStrike: 'snake_hd', hiddenShadowSnakes: 'snake_hd', eightBranchesHydra: 'snake_hd',
+    inkSnakeBind: 'snake_hd', gedoChainBind: 'snake_hd', sageSnakeDragonUlt: 'snake_hd',
+    // Beams & Lava
+    kcmKuramaBeam: 'beam_gold_hd', goldenWheelSlice: 'beam_gold_hd', nagatoLaserCannon: 'beam_gold_hd',
+    fiveElementsCombo: 'beam_gold_hd', raijinFlash: 'beam_gold_hd',
+    karmaRasenDan: 'beam_cyan_hd', ftgMutualSlash: 'beam_cyan_hd', stormReleaseFang: 'beam_cyan_hd',
+    dustBeam: 'beam_cyan_hd', kawakiKarmaBlast: 'beam_cyan_hd',
+    goemonOilFire: 'beam_fire_hd', maskBeam: 'beam_fire_hd',
+    chidoriSpear: 'beam_lightning_hd', chidoriThrust: 'beam_lightning_hd', indrasArrow: 'beam_lightning_hd',
+    raikiriDash: 'beam_lightning_hd', falseDarkness: 'beam_lightning_hd', borutoStream: 'beam_lightning_hd',
+    saradaChidoriBurst: 'beam_lightning_hd', cm2BlackChidori: 'beam_lightning_hd',
+    lavaMonsterGlob: 'lava_hd', lavaCorrosiveWave: 'lava_hd', lavaBoilCataclysm: 'lava_hd',
+    boilMistCloud: 'lava_hd', boilAcidVapor: 'lava_hd',
+    // Generic / Legacy aliases
+    orb_ink: 'tso_orb_hd', guard_shatter: 'ice_shatter_hd',
+    hit_light: 'hit_spark_hd', hit_heavy: 'hit_spark_hd', hit_counter: 'burst_chakra_hd', hit_lightning: 'lightning_hd'
+  };
+  Object.keys(SIGNATURE_HD).forEach(function (k) {
+    if (D[k]) D[k].hd = SIGNATURE_HD[k];
   });
 
   function resolve(kind) { return D[kind] ? kind : REG[kind]; }
@@ -1057,6 +1333,60 @@
     }
   }
 
+  // v13.1 Zero-Occlusion helpers for 48-frame HD characters (NEVER draw over face/torso)
+  function drawTrailingDash48FX(c, cx, cy, dir, st, rp, maxAlpha, seed) {
+    var P = st.pal, P2 = st.pal2;
+    var envR = Math.sin(clamp(rp, 0, 1) * Math.PI);
+    if (envR <= .04) return;
+    var rnd = mul((seed ^ (tick >> 1) * 257) >>> 0);
+    var len = 56 * (.75 + .35 * envR);
+    var isDark = (st.el === 'ink' || st.el === 'dark');
+    c.save();
+    c.translate(cx, cy);
+    c.scale(dir, 1);
+    for (var i = 0; i < 4; i++) {
+      var ly = ((i / 3) - .5) * 44 + (rnd() - .5) * 5;
+      // Strictly behind the character's back (xLead <= -24px), NEVER touching torso/face
+      var xLead = -24 - Math.abs(ly) * .2;
+      var xTail = xLead - len * (.55 + rnd() * .5);
+      var hw = (i % 2 === 0 ? 2.0 : 1.3);
+      c.globalCompositeOperation = isDark ? 'source-over' : 'lighter';
+      c.globalAlpha = envR * maxAlpha;
+      c.fillStyle = (i % 2 === 0) ? P[0] : (P2[1] || P[1]);
+      c.beginPath();
+      c.moveTo(xLead, ly);
+      c.lineTo(xLead - 7, ly - hw);
+      c.lineTo(xTail, ly);
+      c.lineTo(xLead - 7, ly + hw);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+  }
+
+  function drawPeripheralAwaken48FX(c, fx, fy, dir, st, cp) {
+    var P = st.pal;
+    var a = clamp((.18 + .17 * cp), 0, .35);
+    if (a <= .02) return;
+    c.save();
+    c.translate(fx, fy - 4);
+    // Subtle peripheral ground ring & outer rim burst outside torso center
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = a;
+    c.strokeStyle = P[1];
+    c.lineWidth = 3;
+    var rx = 44 + 14 * cp + Math.sin(tick * .35) * 3;
+    c.beginPath();
+    c.ellipse(0, 0, rx, rx * .26, 0, 0, TAU);
+    c.stroke();
+    c.strokeStyle = P[0];
+    c.lineWidth = 1.6;
+    c.globalAlpha = a * .85;
+    c.beginPath();
+    c.ellipse(0, 0, rx * 1.18, rx * .30, 0, tick * .12, tick * .12 + TAU * .72);
+    c.stroke();
+    c.restore();
+  }
+
   function drawFighterSync(c, fs) {
     if (!fs || !fs.length) return;
     var A = root.ANIM_V12;
@@ -1073,9 +1403,31 @@
       var isAwaken = stName === 'awaken';
       var isDash = stName === 'dash' || stName === 'airdash';
       if (!isSkill && !isAwaken && !isDash) continue;
+      var is48 = !!(f.__v12 && f.__v12.last && f.__v12.last.is48);
       var style = getCharStyle(f);
       var dir = f.facing < 0 ? -1 : 1;
       var seed = (j + 1) * 4099;
+
+      // CRITICAL v13.1: Zero occlusion on native 48-frame HD characters!
+      // 48f sheets already contain the character's hand-drawn jutsu art — never cover face/torso.
+      if (is48) {
+        if (isDash && ph.phase === 'release') {
+          var chest48 = anchorPos(f, 'chest');
+          var rp48 = clamp((ph.p - .15) / .70, 0, 1);
+          if (chest48) drawTrailingDash48FX(c, chest48.x, chest48.y, dir, style, rp48, .55, seed);
+        } else if (isAwaken && (ph.phase === 'charge' || ph.phase === 'release')) {
+          var cp48 = clamp((ph.p - .20) / .50, 0, 1);
+          drawPeripheralAwaken48FX(c, f.x, f.y, dir, style, cp48);
+        } else if (isSkill && ph.phase === 'release' && Math.abs(f.vx || 0) > 7) {
+          // Ultra-subtle trailing speedlines strictly behind -24px during fast dash-lunge specials
+          var chestLunge = anchorPos(f, 'chest');
+          var rpLunge = clamp((ph.p - .50) / .30, 0, 1);
+          if (chestLunge) drawTrailingDash48FX(c, chestLunge.x, chestLunge.y, dir, style, rpLunge, .28, seed);
+        }
+        continue;
+      }
+
+      // Legacy non-48f characters (remaining 2 playable chars + 8f forms): full charge + lunge-wrap
       if (ph.phase === 'charge' && (isSkill || isAwaken)) {
         var anc = anchorPos(f, isAwaken ? 'chest' : style.anchor);
         var cp = isAwaken ? clamp((ph.p - .25) / .30, 0, 1) : clamp((ph.p - .26) / .24, 0, 1);
@@ -1149,9 +1501,64 @@
     for (k = 0; k < MAX_FX; k++) { e = fx[k]; if (!e.on || !e.d.rim) continue; for (var j = 0; j < fs.length; j++) if (fs[j]) rim(c, e, fs[j]); }
     c.restore();
   }
-  // Existing projectiles: draws with p.kind via registry. Returns true when drawn.
+  // v13.1 Universal V12_KIND_STYLE -> HD VFX mapper (100% coverage for all U/WU/SU/I/WI/SI/Air-I projectiles)
+  var KS_PAL_MAP = {
+    gold: 'holy', kurama: 'chakraR', red: 'chakraR', blood: 'chakraR', pink: 'chakraR',
+    purple: 'chakraP', green: 'chakraG', slime: 'chakraG', poison: 'chakraG',
+    black: 'ink', ink: 'ink', dark: 'dark', fire: 'fire', lava: 'lava', boil: 'lava',
+    lightning: 'lightning', water: 'water', mist: 'water', ice: 'water', steam: 'water',
+    wind: 'wind', sand: 'sand', earth: 'earth', wood: 'wood',
+    steel: 'steel', white: 'steel', bone: 'steel', paper: 'steel', chakra: 'chakra'
+  };
+  function synthFromKindStyle(p) {
+    if (!p || !p.kind) return null;
+    var k = p.kind;
+    if (D[k]) return D[k];
+    var ks = root.V12_KIND_STYLE && root.V12_KIND_STYLE[k];
+    var ksShape = ks ? ks[0] : ((p.w || 0) > (p.h || 50) * 2.2 ? 'beam' : 'orb');
+    var ksPal = ks ? ks[1] : 'chakra';
+    var el = KS_PAL_MAP[ksPal] || 'chakra';
+    var shape = 'orb', r = 42, dur = 44, ex = { rim: 1, trail: 1 };
+    if (ksShape === 'flame') { shape = 'orb'; r = 34; ex.hd = (ksPal === 'black') ? 'amaterasu_hd' : 'fireball_hd'; }
+    else if (ksShape === 'crescent' || ksShape === 'sword') { shape = 'slash'; r = 64; dur = 22; ex.trail = 0; }
+    else if (ksShape === 'shard' || ksShape === 'rain') {
+      shape = 'slash'; r = 56; dur = 22; ex.trail = 0;
+      ex.hd = (ksPal === 'ice') ? 'ice_crystal_hd' : (ksPal === 'wood' ? 'wood_spike_hd' : (ksPal === 'black' ? 'amaterasu_hd' : 'shuriken_storm_hd'));
+    } else if (ksShape === 'star') {
+      shape = 'spark'; r = 34; dur = 24; ex.trail = 0;
+      ex.hd = (ksPal === 'paper') ? 'paper_storm_hd' : (ksPal === 'dark' ? 'kamui_hd' : (ksPal === 'kurama' ? 'magatama_hd' : 'rasenshuriken_hd'));
+    } else if (ksShape === 'beam' || ksShape === 'bolt') { shape = 'beam'; r = 48; dur = 40; ex.trail = 0; }
+    else if (ksShape === 'burst' || ksShape === 'fist' || ksShape === 'skull' || ksShape === 'tag') {
+      shape = 'burst'; r = 64; dur = 38; ex.trail = 0;
+      if (ksShape === 'tag') ex.hd = 'explosion_hd';
+    } else if (ksShape === 'ring' || ksShape === 'bubble') {
+      shape = 'ring'; r = 64; dur = 48; ex.trail = 0;
+      if (ksPal === 'slime') ex.hd = 'katsuyu_hd';
+    } else if (ksShape === 'gwave' || ksShape === 'leaves') { shape = 'wave'; r = 64; dur = 46; ex.trail = 0; }
+    else if (ksShape === 'column' || ksShape === 'wall') {
+      shape = 'column'; r = 48; dur = 48; ex.trail = 0;
+      if (ksPal === 'ice') ex.hd = 'ice_crystal_hd';
+      else if (ksPal === 'paper') ex.hd = 'paper_storm_hd';
+    } else if (ksShape === 'vortex') { shape = 'eyes'; r = 50; dur = 48; ex.trail = 0; }
+    else if (ksShape === 'beast') {
+      shape = 'summon'; r = 66; dur = 52; ex.trail = 0;
+      ex.animal = (ksPal === 'slime') ? 'slug' : (ksPal === 'water' ? 'shark' : 'wolf');
+    } else if (ksShape === 'serpent') {
+      shape = 'summon'; r = 66; dur = 52; ex.trail = 0;
+      ex.animal = (ksPal === 'water' || ksPal === 'fire' || ksPal === 'wood' || ksPal === 'blood') ? 'dragon' : 'snake';
+    } else if (ksShape === 'bird') { shape = 'summon'; r = 64; dur = 50; ex.trail = 0; ex.animal = 'bird'; }
+    else if (ksShape === 'hand') { shape = 'summon'; r = 66; dur = 50; ex.trail = 0; ex.animal = 'hands'; }
+    else if (ksShape === 'swarm') { shape = 'summon'; r = 64; dur = 50; ex.trail = 0; ex.animal = (ksPal === 'water') ? 'shark' : 'bugs'; }
+    def(k, shape, el, r, dur, ex);
+    return D[k];
+  }
+
+  // Existing projectiles: draws with p.kind via registry + universal V12_KIND_STYLE HD mapper. Returns true when drawn.
   function drawProjectile(c, p, tk) {
-    var id = resolve(p.kind); if (!id) return false; var d = D[id];
+    if (!p) return false;
+    var id = resolve(p.kind);
+    var d = id ? D[id] : synthFromKindStyle(p);
+    if (!d) return false;
     var dir = p.vx < 0 ? -1 : (p.vx > 0 ? 1 : (p.followOwner ? p.followOwner.facing : 1));
     var sc = ((p.w || 50) / (d.r * 1.6)) * (SCALE[p.kind] ? 1 : 1); sc = clamp(sc, .6, 2.6);
     var age = (p.age !== undefined ? p.age : tk) | 0;

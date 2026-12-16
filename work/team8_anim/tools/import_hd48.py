@@ -75,20 +75,36 @@ def _find_sheet_path(in_dir: Path, char_id: str, green: bool = False) -> Optiona
     if green:
         pat = str(in_dir / f'{char_id}_sheet_raw_*.jpg')
         rx = re.compile(rf'^{re.escape(char_id)}_sheet_raw_\d+\.jpg$')
-    else:
-        pat = str(in_dir / f'sheet_{char_id}_*.jpg')
-        rx = re.compile(rf'^sheet_{re.escape(char_id)}_\d+\.jpg$')
+        matches = [Path(p) for p in sorted(glob.glob(pat)) if rx.match(os.path.basename(p))]
+        if matches:
+            return matches[-1]
+        direct = in_dir / f'{char_id}.jpg'
+        return direct if direct.exists() else None
+    pat = str(in_dir / f'sheet_{char_id}_*.jpg')
+    rx = re.compile(rf'^sheet_{re.escape(char_id)}_\d+\.jpg$')
     matches = [Path(p) for p in sorted(glob.glob(pat)) if rx.match(os.path.basename(p))]
-    return matches[-1] if matches else None
+    if matches:
+        return matches[-1]
+    direct = in_dir / f'{char_id}.jpg'
+    return direct if direct.exists() else None
 
 
 def _list_all_48_ids(in_dir: Path) -> List[str]:
+    seen = set()
     ids = []
     rx = re.compile(r'^sheet_(.+)_\d+\.jpg$')
     for p in sorted(in_dir.glob('sheet_*.jpg')):
         m = rx.match(p.name)
-        if m:
+        if m and m.group(1) not in seen:
+            seen.add(m.group(1))
             ids.append(m.group(1))
+    for p in sorted(in_dir.glob('*.jpg')):
+        if p.name.startswith('sheet_') or '_sheet_raw_' in p.name:
+            continue
+        cid = p.stem
+        if cid not in seen:
+            seen.add(cid)
+            ids.append(cid)
     return ids
 
 

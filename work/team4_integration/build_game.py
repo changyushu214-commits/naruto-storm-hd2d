@@ -514,16 +514,24 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         '<div id="rosterGrid" class="roster-grid"></div>',
-        """<div id="rivalBar" class="rival-bar">
-          <span style="color:#fb923c;font-weight:900;">⚡宿命對決：</span>
-          <button class="rival-btn" data-rival="pain_assault">培因襲擊</button>
-          <button class="rival-btn" data-rival="final_valley">終結之谷</button>
-          <button class="rival-btn" data-rival="chunin_exam">中忍考試</button>
-          <button class="rival-btn" data-rival="shinobi_war">忍界大戰</button>
-          <button class="rival-btn" data-rival="kannabi">神無毘橋</button>
+        """<div id="rivalBar" class="rival-bar" style="justify-content:space-between;flex-wrap:wrap;gap:4px;">
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:nowrap;">
+            <span style="color:#fb923c;font-weight:900;">⚡宿命：</span>
+            <button class="rival-btn" data-rival="pain_assault">培因襲擊</button>
+            <button class="rival-btn" data-rival="final_valley">終結之谷</button>
+            <button class="rival-btn" data-rival="chunin_exam">中忍考試</button>
+            <button class="rival-btn" data-rival="shinobi_war">忍界大戰</button>
+            <button class="rival-btn" data-rival="kannabi">神無毘橋</button>
+          </div>
+          <div id="matchRulesBar" style="display:flex;align-items:center;gap:4px;flex-wrap:nowrap;">
+            <button id="ruleGimmickBtn" class="rival-btn" title="開關場地陷阱與機關">⚠️陷阱:開</button>
+            <button id="ruleTimeBtn" class="rival-btn" title="切換對戰時間 (60/99/180/無限)">⏱99秒</button>
+            <button id="ruleHpBtn" class="rival-btn" title="切換血條數 (1/2/3條)">❤️血條×1</button>
+            <button id="ruleRoundsBtn" class="rival-btn" title="切換勝場賽制 (1戰/3戰2勝/5戰3勝)">🏆3戰2勝</button>
+          </div>
         </div>
         <div id="rosterGrid" class="roster-grid"></div>""",
-        'rival bar'
+        'rival bar + match rules bar'
     )
     html = must_replace(
         html,
@@ -717,12 +725,12 @@ def build_html(assets_json_str: str):
         'STAGES 18 merge'
     )
 
-    # Update appState default teams (by ID, not stale index!) + onlineIsTurns + hoverCharIdx + tutorial text
+    # Update appState default teams (by ID, not stale index!) + onlineIsTurns + hoverCharIdx + match rules + tutorial text
     html = must_replace(
         html,
         "    p1Team:[1, 2, 7], p2Team:[16, 12, 51], p1AssistIdx:0, p2AssistIdx:5,\n    stageIdx: -1, // -1 = RANDOM STAGE!",
-        "    p1Team:[findCharIdx('naruto'), findCharIdx('sasuke'), findCharIdx('sakura')],\n    p2Team:[findCharIdx('itachi'), findCharIdx('pain'), findCharIdx('madara')],\n    p1AssistIdx:0, p2AssistIdx:5, onlineIsTurns:false, hoverCharIdx:-1,\n    stageIdx: -1, // -1 = RANDOM STAGE!",
-        'appState default teams'
+        "    p1Team:[findCharIdx('naruto'), findCharIdx('sasuke'), findCharIdx('sakura')],\n    p2Team:[findCharIdx('itachi'), findCharIdx('pain'), findCharIdx('madara')],\n    p1AssistIdx:0, p2AssistIdx:5, onlineIsTurns:false, hoverCharIdx:-1,\n    trainGimmicks:false, matchTimeSec:99, hpBars:1, roundsToWin:2,\n    stageIdx: -1, // -1 = RANDOM STAGE!",
+        'appState default teams + match rules'
     )
     html = must_replace(
         html,
@@ -776,12 +784,62 @@ def build_html(assets_json_str: str):
     # -------------------------------------------------------------------------
     html = must_replace(
         html,
+        "      hp: charDef.maxHp, displayHp: charDef.maxHp, maxHp: charDef.maxHp,",
+        "      hp: Math.round(charDef.maxHp * (appState.hpBars || 1)), displayHp: Math.round(charDef.maxHp * (appState.hpBars || 1)), maxHp: Math.round(charDef.maxHp * (appState.hpBars || 1)),",
+        'createFighter hpBars multiplier'
+    )
+    html = must_replace(
+        html,
         "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0\n    };",
-        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, airComboUsed: false, airHoverUsed: false, airAtkCd: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,\n      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false, moveFeed: null, lastExchangeTag: ''\n    };",
+        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, airComboUsed: false, airHoverUsed: false, airAtkCd: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,\n      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false, moveFeed: null, lastExchangeTag: '',\n      comboLinkStep: 0, comboLinkTimer: 0, dirLinkState: '', dirLinkTimer: 0\n    };",
         'createFighter extra fields'
     )
-    new_start_match = """  function startBattleMatch() {
+    new_start_match = """  function isGimmicksActive() {
+    return appState.mode === 'train' ? !!appState.trainGimmicks : !!appState.gimmicksEnabled;
+  }
+  const _preloadedV12Keys = new Set();
+  function preloadCharForms(charList, assistList) {
+    const seen = new Set();
+    const ids = [];
+    const pushId = (id) => {
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      ids.push(id);
+    };
+    (charList || []).forEach(c => {
+      if (!c) return;
+      if (typeof c === 'string') { pushId(c); return; }
+      pushId(c.id);
+      if (c.awakenSpriteId) pushId(c.awakenSpriteId);
+    });
+    (assistList || []).forEach(a => {
+      if (!a) return;
+      pushId(typeof a === 'string' ? a : a.id);
+    });
+    if (!ids.length) return;
+    if (window.ANIM_V12 && typeof window.ANIM_V12.preload === 'function') {
+      try { window.ANIM_V12.preload(ids); } catch (e) {}
+    }
+    if (window.V12 && typeof window.V12.preload === 'function' && typeof window.V12.has === 'function') {
+      const keys = [];
+      for (let i = 0; i < ids.length; i++) {
+        const k48 = 'anim48/' + ids[i] + '.webp';
+        const k8 = 'anim/' + ids[i] + '.webp';
+        if (!_preloadedV12Keys.has(k48) && window.V12.has(k48)) { _preloadedV12Keys.add(k48); keys.push(k48); }
+        if (!_preloadedV12Keys.has(k8) && window.V12.has(k8)) { _preloadedV12Keys.add(k8); keys.push(k8); }
+      }
+      if (keys.length) {
+        try { window.V12.preload(keys); } catch (e) {}
+      }
+    }
+  }
+  function startBattleMatch() {
     const isTurns = appState.mode === 'turns' || (appState.mode === 'online' && !!appState.onlineIsTurns);
+    const _matchChars = [
+      ...(appState.p1Team || []).map(i => CHARACTERS[i]).filter(Boolean),
+      ...(appState.p2Team || []).map(i => CHARACTERS[i]).filter(Boolean)
+    ];
+    preloadCharForms(_matchChars, [ASSISTS[appState.p1AssistIdx], ASSISTS[appState.p2AssistIdx]]);
     const stage = resolveStageForMatch();
     if (typeof resetNewStageState === 'function') resetNewStageState(stage);
     const teams = isTurns ? {
@@ -791,9 +849,10 @@ def build_html(assets_json_str: str):
     const p1F = createFighter(1, CHARACTERS[appState.p1Team[0]], ASSISTS[appState.p1AssistIdx], WORLD_W * 0.5 - 200, 1);
     const p2F = createFighter(2, CHARACTERS[appState.p2Team[0]], ASSISTS[appState.p2AssistIdx], WORLD_W * 0.5 + 200, -1);
     if (SILKY_MOD && SILKY_MOD.initSilkyState) { SILKY_MOD.initSilkyState(p1F); SILKY_MOD.initSilkyState(p2F); }
+    const initTimer = (appState.matchTimeSec == null ? 99 : appState.matchTimeSec) > 0 ? (appState.matchTimeSec == null ? 99 : appState.matchTimeSec) * 60 : -1;
     battle = {
       stage, isTurns, teams, round: 1, p1Wins: 0, p2Wins: 0, p1TeamIdx: 0, p2TeamIdx: 0,
-      timerFrames: 99 * 60, phase: 'intro', phaseTimer: 72, hitstop: 0, slowMo: 0, shake: 0, flashAlpha: 0, flashColor: '#fff',
+      timerFrames: initTimer, phase: 'intro', phaseTimer: 72, hitstop: 0, slowMo: 0, shake: 0, flashAlpha: 0, flashColor: '#fff',
       impactFrame: 0, clashCooldown: 0,
       cutIn: null, cinematic: null, camPunch: 0, ultFinish: null,
       bannerText: appState.mode === 'train' ? 'TRAINING MODE' : (isTurns ? '3V3 LEADER BATTLE' : 'ROUND 1'),
@@ -808,7 +867,15 @@ def build_html(assets_json_str: str):
     const isTrain = appState.mode === 'train';
     document.getElementById('dockNormalBar').style.display = isTrain ? 'none' : 'flex';
     document.getElementById('dockTrainBar').style.display = isTrain ? 'flex' : 'none';
-    if (isTrain) { refreshTrainGuide(); renderTutorialList(); }
+    if (isTrain) {
+      const tpGm = document.getElementById('tpGimmick');
+      if (tpGm) {
+        const gmOn = isGimmicksActive();
+        tpGm.textContent = gmOn ? '⚠️陷阱:開' : '🛡️陷阱:關';
+        tpGm.classList.toggle('on', gmOn);
+      }
+      refreshTrainGuide(); renderTutorialList();
+    }
   }
   function nextRoundOrTurn(winnerSlot) {
     const s1 = { maxCombo: battle.p1.maxCombo, totalDamage: battle.p1.totalDamage, supersUsed: battle.p1.supersUsed };
@@ -818,16 +885,18 @@ def build_html(assets_json_str: str):
       battle.phase = 'matchOver'; showResultModal(winnerSlot); return;
     } else {
       if (winnerSlot === 1) battle.p1Wins++; else battle.p2Wins++;
-      if (battle.p1Wins >= 2 || battle.p2Wins >= 2) { battle.phase = 'matchOver'; showResultModal(winnerSlot); return; }
+      const reqWins = appState.roundsToWin || 2;
+      if (battle.p1Wins >= reqWins || battle.p2Wins >= reqWins) { battle.phase = 'matchOver'; showResultModal(winnerSlot); return; }
       battle.round++;
       if (typeof resetNewStageState === 'function') resetNewStageState(battle.stage);
       battle.p1 = createFighter(1, CHARACTERS[appState.p1Team[0]], ASSISTS[appState.p1AssistIdx], WORLD_W * 0.5 - 200, 1, s1);
       battle.p2 = createFighter(2, CHARACTERS[appState.p2Team[0]], ASSISTS[appState.p2AssistIdx], WORLD_W * 0.5 + 200, -1, s2);
       if (SILKY_MOD && SILKY_MOD.initSilkyState) { SILKY_MOD.initSilkyState(battle.p1); SILKY_MOD.initSilkyState(battle.p2); }
-      battle.bannerText = `ROUND ${battle.round}`; battle.bannerSub = battle.round === 3 ? 'FINAL ROUND!' : 'READY';
+      battle.bannerText = `ROUND ${battle.round}`; battle.bannerSub = battle.round >= (reqWins * 2 - 1) ? 'FINAL ROUND!' : 'READY';
     }
+    const initTimer = (appState.matchTimeSec == null ? 99 : appState.matchTimeSec) > 0 ? (appState.matchTimeSec == null ? 99 : appState.matchTimeSec) * 60 : -1;
     battle.projectiles = []; battle.assists = []; battle.particles = []; battle.vfxBursts = []; battle.floatingTexts = []; battle.groundCracks = []; battle.skyDarken = 0; battle.hazards = []; battle.pickups = []; battle.weaponArcs = []; battle.telegraphs = [];
-    battle.timerFrames = 99 * 60; battle.phase = 'intro'; battle.phaseTimer = 72; battle.cutIn = null; battle.cinematic = null; battle.slowMo = 0; battle.hitstop = 0; battle.impactFrame = 0; battle.bannerTimer = 72;
+    battle.timerFrames = initTimer; battle.phase = 'intro'; battle.phaseTimer = 72; battle.cutIn = null; battle.cinematic = null; battle.slowMo = 0; battle.hitstop = 0; battle.impactFrame = 0; battle.bannerTimer = 72;
   }
 """
     html = replace_block(html, '  function startBattleMatch() {', '  function spawnVfxBurst(', new_start_match, 'startBattleMatch + nextRoundOrTurn')
@@ -1352,13 +1421,19 @@ def build_html(assets_json_str: str):
         html,
         "  function updateStageGimmicks() {\n    if (!appState.gimmicksEnabled || battle.phase !== 'fight') return;\n    const gm = battle.stage.gimmick;",
         """  function updateStageGimmicks() {
-    if (!appState.gimmicksEnabled || battle.phase !== 'fight') return;
+    if (!isGimmicksActive() || battle.phase !== 'fight') return;
     if (typeof updateNewStageGimmicks === 'function') {
-      const handled = updateNewStageGimmicks(battle, { WORLD_W, GROUND_Y, gimmicksEnabled: appState.gimmicksEnabled, sfx, spawnVfxBurst, spawnGroundCrack, spawnParticles, spawnMangaSfx });
+      const handled = updateNewStageGimmicks(battle, { WORLD_W, GROUND_Y, gimmicksEnabled: isGimmicksActive(), sfx, spawnVfxBurst, spawnGroundCrack, spawnParticles, spawnMangaSfx });
       if (handled) return;
     }
     const gm = battle.stage.gimmick;""",
         'updateStageGimmicks hook'
+    )
+    html = must_replace(
+        html,
+        "    if (!appState.gimmicksEnabled) return;\n    if (stage.gimmick === 'trampoline') {",
+        "    if (!isGimmicksActive()) return;\n    if (stage.gimmick === 'trampoline') {",
+        'drawHD2DStage isGimmicksActive'
     )
     html = must_replace(html, "spawnText(640, GROUND_Y - 35, '彈簧起飛！', '#fde047', 13);", "spawnMangaSfx(640, GROUND_Y - 40, 'シュン!!', '#fde047', 20);", 'clean trampoline text')
     html = must_replace(
@@ -1459,8 +1534,10 @@ def build_html(assets_json_str: str):
     if (battle.phase === 'intro') { battle.phaseTimer--; if (battle.phaseTimer === 24) { battle.bannerText = 'FIGHT!'; battle.bannerSub = 'BATTLE START'; battle.bannerTimer = 34; sfx.play('super'); } if (battle.phaseTimer <= 0) battle.phase = 'fight'; }
     else if (battle.phase === 'fight') {
       if (appState.mode !== 'train') {
-        battle.timerFrames = Math.max(0, battle.timerFrames - 1);
-        if (battle.timerFrames === 0) { const w = (battle.p1.hp/battle.p1.maxHp)>=(battle.p2.hp/battle.p2.maxHp)?battle.p1:battle.p2; battle.phase = 'ko'; battle.phaseTimer = 156; battle.bannerText = 'TIME UP!'; battle.bannerSub = `${w.def.name} WIN`; battle.bannerTimer = 100; sfx.play('ko'); if (window.V12_VICTORY) V12_VICTORY(w); }
+        if (battle.timerFrames > 0) {
+          battle.timerFrames = Math.max(0, battle.timerFrames - 1);
+          if (battle.timerFrames === 0) { const w = (battle.p1.hp/battle.p1.maxHp)>=(battle.p2.hp/battle.p2.maxHp)?battle.p1:battle.p2; battle.phase = 'ko'; battle.phaseTimer = 156; battle.bannerText = 'TIME UP!'; battle.bannerSub = `${w.def.name} WIN`; battle.bannerTimer = 100; sfx.play('ko'); if (window.V12_VICTORY) V12_VICTORY(w); }
+        }
       } else {
         if (battle.p2.state === 'idle' || battle.p2.state === 'guard') battle.p2.hp = Math.min(battle.p2.maxHp, battle.p2.hp + 12);
         if (battle.p1.state === 'idle') battle.p1.hp = Math.min(battle.p1.maxHp, battle.p1.hp + 12);
@@ -1476,10 +1553,37 @@ def build_html(assets_json_str: str):
       updateFighter(battle.p1, battle.p2);
       updateFighter(battle.p2, battle.p1);
     }
-    const dx = battle.p2.x - battle.p1.x, dy = Math.abs(battle.p2.y - battle.p1.y);
-    if (Math.abs(dx) < 38 && dy < 66 && battle.p1.state !== 'dash' && battle.p2.state !== 'dash') {
-      const push = (38 - Math.abs(dx)) * 0.3, s = dx >= 0 ? 1 : -1;
-      battle.p1.x = Math.max(48, Math.min(WORLD_W - 48, battle.p1.x - s * push)); battle.p2.x = Math.max(48, Math.min(WORLD_W - 48, battle.p2.x + s * push));
+    const p1 = battle.p1, p2 = battle.p2;
+    const dx = p2.x - p1.x, dy = Math.abs(p2.y - p1.y);
+    const nudgeCornered = (other, amt) => {
+      if (other.x <= 84) other.x = Math.min(WORLD_W - 48, other.x + amt);
+      else if (other.x >= WORLD_W - 84) other.x = Math.max(48, other.x - amt);
+    };
+    if (Math.abs(dx) < 48 && dy < 72) {
+      if (p1.state === 'dash' && p2.state !== 'dash') nudgeCornered(p2, 9);
+      else if (p2.state === 'dash' && p1.state !== 'dash') nudgeCornered(p1, 9);
+    }
+    if (Math.abs(dx) < 48) {
+      if (p1.y < p2.y - 16 && (p2.x <= 88 || p2.x >= WORLD_W - 88)) {
+        p2.x = p2.x <= 88 ? Math.min(WORLD_W - 48, p2.x + 6) : Math.max(48, p2.x - 6);
+      } else if (p2.y < p1.y - 16 && (p1.x <= 88 || p1.x >= WORLD_W - 88)) {
+        p1.x = p1.x <= 88 ? Math.min(WORLD_W - 48, p1.x + 6) : Math.max(48, p1.x - 6);
+      }
+    }
+    const dx2 = p2.x - p1.x;
+    if (Math.abs(dx2) < 38 && dy < 54 && p1.state !== 'dash' && p2.state !== 'dash') {
+      const push = (38 - Math.abs(dx2)) * 0.3;
+      const s = dx2 > 0 ? 1 : (dx2 < 0 ? -1 : ((p2.vx - p1.vx) !== 0 ? ((p2.vx - p1.vx) > 0 ? 1 : -1) : (p1.facing >= 0 ? 1 : -1)));
+      const p1AtL = p1.x <= 52, p1AtR = p1.x >= WORLD_W - 52;
+      const p2AtL = p2.x <= 52, p2AtR = p2.x >= WORLD_W - 52;
+      if ((p2AtR && (p1.vx > 0.5 || p1.y < p2.y - 4)) || (p2AtL && (p1.vx < -0.5 || p1.y < p2.y - 4))) {
+        p2.x = p2AtR ? Math.max(48, p2.x - Math.max(push * 2, 6)) : Math.min(WORLD_W - 48, p2.x + Math.max(push * 2, 6));
+      } else if ((p1AtR && (p2.vx > 0.5 || p2.y < p1.y - 4)) || (p1AtL && (p2.vx < -0.5 || p2.y < p1.y - 4))) {
+        p1.x = p1AtR ? Math.max(48, p1.x - Math.max(push * 2, 6)) : Math.min(WORLD_W - 48, p1.x + Math.max(push * 2, 6));
+      } else {
+        p1.x = Math.max(48, Math.min(WORLD_W - 48, p1.x - s * push));
+        p2.x = Math.max(48, Math.min(WORLD_W - 48, p2.x + s * push));
+      }
     }
     updateAssists(); updateProjectiles(); updateParticles();
     if (SILKY_MOD && SILKY_MOD.updateWeaponArcs) SILKY_MOD.updateWeaponArcs(battle);
@@ -1507,6 +1611,11 @@ def build_html(assets_json_str: str):
     if (f.invuln > 0) f.invuln--; if (f.assistCd > 0) f.assistCd--; if (f.dropThroughTimer > 0) f.dropThroughTimer--;
     if (f.subGauge < 400 && battle.phase === 'fight') f.subGauge = Math.min(400, f.subGauge + 0.38);
     if (f.moveHintTimer > 0) f.moveHintTimer--;
+    if (f.comboLinkTimer > 0) { f.comboLinkTimer--; if (f.comboLinkTimer === 0) f.comboLinkStep = 0; }
+    if (f.dirLinkTimer > 0) { f.dirLinkTimer--; if (f.dirLinkTimer === 0) f.dirLinkState = ''; }
+    if (f.state === 'hurt' || f.state === 'knockdown' || f.state === 'guardBreak') {
+      f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
+    }
     if (f.comboDisplayTimer > 0) { f.comboDisplayTimer--; if (f.comboDisplayTimer === 0) f.comboCount = 0; }
     if (f.awakened) {
       f.awakenTimer--; f.awakenGauge = Math.max(0, (f.awakenTimer / 840) * 100);
@@ -1610,30 +1719,31 @@ def build_html(assets_json_str: str):
       if (canAct && inp.awakenTap && !f.awakened && f.awakenGauge >= 100 && onGround) triggerAwakening(f, opp, false);
       else if (f.buf.sup > 0 && f.energy >= reqSupCost) {
         if (dirInput !== 0) f.facing = dirInput;
+        const _airSupVx = (!onGround && holdingFwd) ? (f.facing * 5) : 0;
         if (f.awakened) {
           if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
-          startAttack(f, 'super', 26, 0); f.invuln = 0; f.vx = 0; sfx.play('awaken');
+          startAttack(f, 'super', 26, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('awaken');
           setMoveHint(f, '覺醒專屬爆發技！');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.awkI || f.def.moves.i, f.def.awakenedName || f.def.name, f.def.awakenColor);
         } else if (inp.down) {
           if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
           useBuf('sup'); f.energy -= sCost; f.supersUsed++;
-          startAttack(f, 'downSuper', 32, 0); f.invuln = 0; f.vx = 0; sfx.play('awaken');
+          startAttack(f, 'downSuper', 32, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('awaken');
           setMoveHint(f, 'S+I 同視窗真奧義！');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'downSuper');
           triggerCutIn(f, f.def.moves.si, f.def.name, f.def.themeColor);
         } else if (inp.up) {
           useBuf('sup'); f.energy -= wCost; f.supersUsed++;
-          startAttack(f, 'upSuper', 30, 0); f.invuln = 0; f.vx = 0; sfx.play('super');
+          startAttack(f, 'upSuper', 30, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('super');
           setMoveHint(f, 'W+I 對空奧義');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'upSuper');
           triggerCutIn(f, f.def.moves.wi, f.def.name, f.def.themeColor);
         } else {
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
-          startAttack(f, 'super', 28, 0); f.invuln = 0; f.vx = 0; sfx.play('super');
-          setMoveHint(f, 'I 招牌奧義');
+          startAttack(f, 'super', 28, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('super');
+          setMoveHint(f, !onGround ? '空中 I 奧義' : 'I 招牌奧義');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.i, f.def.name, f.def.themeColor);
         }
@@ -1660,6 +1770,7 @@ def build_html(assets_json_str: str):
       else if (canHitCancel && inp.down && onGround && !f.buf.atk && !f.buf.dash) {
         if (dirInput !== 0) f.facing = dirInput;
         f.state = 'guard'; f.stateTimer = 0; f.vx *= 0.65; f.subReactTimer = 0;
+        f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
       }
       else if (canHitCancel && f.buf.dash > 0 && f.dashCd <= 0 && (onGround || f.airDashesUsed < V12_TUNING.AIR_DASHES)) {
         useBuf('dash');
@@ -1710,36 +1821,85 @@ def build_html(assets_json_str: str):
         }
         else if (inp.down && f.onPlatform && useBuf('jump')) {
           f.dropThroughTimer = 14; f.onPlatform = false; f.y += 4; f.vy = 4.5; f.state = 'fall'; f.fastFall = false; f.subReactTimer = 0;
+          f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
           setMoveHint(f, 'S+K 穿過平台下跳');
         }
         else if (f.buf.atk > 0 && (onGround || (!f.airComboUsed && (f.airAtkCd || 0) <= 0))) {
           useBuf('atk');
           if (!onGround) {
-            if (inp.down) { launchMove('airDownAtk', 20, 0, 6.5, 16.5); setMoveHint(f, '空中下+J 流星重砸！'); }
-            else { launchMove('airAtk', 15, 0, 4.5, V12_TUNING.AIR_HOVER_VY); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir'); }
+            if (inp.up && f.dirLinkTimer > 0 && (f.dirLinkState === 'upAtk2' || f.dirLinkState === 'upAtk3')) {
+              const nextUp = f.dirLinkState;
+              f.dirLinkTimer = 0; f.dirLinkState = ''; f.comboLinkTimer = 0; f.comboLinkStep = 0;
+              if (nextUp === 'upAtk2') { launchMove('upAtk2', 16, 0, 5.2, -6.8); setMoveHint(f, 'W+J 升龍 2段！'); }
+              else { launchMove('upAtk3', 20, 0, 6.5, -4.5); setMoveHint(f, 'W+J 升龍終結！'); }
+            } else if (inp.down) {
+              f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
+              launchMove('airDownAtk', 20, 0, 6.5, 16.5); setMoveHint(f, '空中下+J 流星重砸！');
+            } else {
+              f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
+              launchMove('airAtk', 15, 0, 4.5, V12_TUNING.AIR_HOVER_VY); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir');
+            }
           } else if (inp.up) {
-            launchMove('upAtk', 20, 0, 4.8, -8.6); setMoveHint(f, 'W+J 升龍浮空挑飛！');
+            if (f.dirLinkTimer > 0 && f.dirLinkState === 'upAtk2') {
+              f.dirLinkTimer = 0; f.dirLinkState = ''; f.comboLinkTimer = 0; f.comboLinkStep = 0;
+              launchMove('upAtk2', 16, 0, 5.2, -6.8); setMoveHint(f, 'W+J 升龍 2段！');
+            } else if (f.dirLinkTimer > 0 && f.dirLinkState === 'upAtk3') {
+              f.dirLinkTimer = 0; f.dirLinkState = ''; f.comboLinkTimer = 0; f.comboLinkStep = 0;
+              launchMove('upAtk3', 20, 0, 6.5, -4.5); setMoveHint(f, 'W+J 升龍終結！');
+            } else {
+              f.dirLinkTimer = 0; f.dirLinkState = ''; f.comboLinkTimer = 0; f.comboLinkStep = 0;
+              launchMove('upAtk', 20, 0, 4.8, -8.6); setMoveHint(f, 'W+J 升龍浮空挑飛！');
+            }
           } else if (inp.down) {
-            launchMove('downAtk', 18, 0, 10.5, null); setMoveHint(f, 'S+J 下段破防連段！'); if (f.slot === 1) completeTut('sweep');
+            if (f.dirLinkTimer > 0 && f.dirLinkState === 'downAtk2') {
+              f.dirLinkTimer = 0; f.dirLinkState = ''; f.comboLinkTimer = 0; f.comboLinkStep = 0;
+              launchMove('downAtk2', 16, 0, 8.5, null); setMoveHint(f, 'S+J 下段 2段！');
+            } else if (f.dirLinkTimer > 0 && f.dirLinkState === 'downAtk3') {
+              f.dirLinkTimer = 0; f.dirLinkState = ''; f.comboLinkTimer = 0; f.comboLinkStep = 0;
+              launchMove('downAtk3', 22, 0, 10, null); setMoveHint(f, 'S+J 下段終結！');
+            } else {
+              f.dirLinkTimer = 0; f.dirLinkState = ''; f.comboLinkTimer = 0; f.comboLinkStep = 0;
+              launchMove('downAtk', 18, 0, 10.5, null); setMoveHint(f, 'S+J 下段破防連段！'); if (f.slot === 1) completeTut('sweep');
+            }
           } else if (holdingFwd) {
+            f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
             launchMove('fwdAtk', 19, 0, 15.5, null); f.invuln = Math.max(f.invuln, 6); setMoveHint(f, '前+J 突進斬！'); if (f.slot === 1) completeTut('fwd');
           } else {
-            launchMove('atk1', 13, 0, 4.2, null); f.comboStep = 1; setMoveHint(f, 'J 專屬連擊 1段');
+            if (f.comboLinkTimer > 0 && f.comboLinkStep === 1) {
+              f.comboLinkTimer = 0; f.comboLinkStep = 0; f.dirLinkTimer = 0; f.dirLinkState = '';
+              launchMove('atk2', 14, 0, 6.5, null); f.comboStep = 2; setMoveHint(f, 'J 專屬連擊 2段');
+            } else if (f.comboLinkTimer > 0 && f.comboLinkStep === 2) {
+              f.comboLinkTimer = 0; f.comboLinkStep = 0; f.dirLinkTimer = 0; f.dirLinkState = '';
+              launchMove('atk3', 15, 0, 7.5, null); f.comboStep = 3; setMoveHint(f, 'J 專屬連擊 3段');
+            } else if (f.comboLinkTimer > 0 && f.comboLinkStep === 3) {
+              f.comboLinkTimer = 0; f.comboLinkStep = 0; f.dirLinkTimer = 0; f.dirLinkState = '';
+              launchMove('atk4', 20, 0, 10.5, null); f.comboStep = 4; setMoveHint(f, 'J 專屬連擊 4段終結！'); if (f.slot === 1) completeTut('combo4');
+            } else {
+              f.comboLinkTimer = 0; f.comboLinkStep = 0; f.dirLinkTimer = 0; f.dirLinkState = '';
+              launchMove('atk1', 13, 0, 4.2, null); f.comboStep = 1; setMoveHint(f, 'J 專屬連擊 1段');
+            }
           }
         } else if (useBuf('jump') && (f.jumpsLeft > 0 || f.coyoteTimer > 0)) {
           f.vy = -f.def.jumpPower; if (f.coyoteTimer > 0 && !onGround) { f.coyoteTimer = 0; f.jumpsLeft = Math.max(1, f.jumpsLeft - 1); } else f.jumpsLeft--;
           f.onPlatform = false; f.state = 'jump'; f.fastFall = false; f.subReactTimer = 0; f.visSx = 0.8; f.visSy = 1.26;
+          f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
           if (f.jumpsLeft === 0) f.visRot = f.facing * 0.55;
           sfx.play('jump'); spawnParticles(f.x, f.y, 7, '#cbd5e1', 3.5, 3.5, 0.1, 14);
         } else if (inp.down && onGround) {
-          f.state = 'guard'; f.stateTimer = 0; f.vx *= 0.65; f.subReactTimer = 0; if (f.slot === 1) { setMoveHint(f, 'S 防禦盾（前7幀完美格擋彈反！）'); completeTut('guard'); }
+          f.state = 'guard'; f.stateTimer = 0; f.vx *= 0.65; f.subReactTimer = 0;
+          f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
+          if (f.slot === 1) { setMoveHint(f, 'S 防禦盾（前7幀完美格擋彈反！）'); completeTut('guard'); }
         } else if (isBaseCanAct) {
           const fric = (battle.stage.friction && onGround) ? battle.stage.friction : (onGround ? 0.72 : 0.93);
           if (dirInput !== 0) {
             const accel = onGround ? ((f.vx * dirInput < 0) ? 0.60 : 0.42) : 0.25;
             f.vx += (dirInput * moveSpd - f.vx) * accel;
             f.facing = dirInput;
-            if (onGround) { f.state = 'walk'; if (f.animTick % 9 === 0) spawnParticles(f.x - dirInput * 12, f.y, 2, '#cbd5e1', 1.8, 3, 0.05, 12); }
+            if (onGround) {
+              f.state = 'walk';
+              f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0;
+              if (f.animTick % 9 === 0) spawnParticles(f.x - dirInput * 12, f.y, 2, '#cbd5e1', 1.8, 3, 0.05, 12);
+            }
           }
           else { f.vx *= fric; if (Math.abs(f.vx) < 0.18) f.vx = 0; if (onGround) f.state = 'idle'; }
           // V12 Fast-fall: in air, pressing S (2P Down) alone after short buffer or past apex
@@ -1852,8 +2012,11 @@ def build_html(assets_json_str: str):
       else if (f.state === 'fwdAtk') f.vx *= 0.91;
       else if (f.state === 'hurt') f.vx *= onGround ? 0.84 : 0.97;
       else if (f.state === 'knockdown') f.vx *= onGround ? 0.76 : 0.94;
-      else if (f.state !== 'super' && f.state !== 'downSuper') f.vx *= 0.82;
+      else if (f.state !== 'super' && f.state !== 'upSuper' && f.state !== 'downSuper') f.vx *= 0.82;
       else f.vx *= 0.92;
+      if (!onGround && !f.hitChecked && (f.state === 'super' || f.state === 'upSuper' || f.state === 'downSuper')) {
+        f.vy = Math.min(f.vy, 0.4);
+      }
       if (f.state === 'hurt' && f.pendingKnockdown && onGround && f.vy > 3.5) {
         f.state = 'knockdown';
         f.stateTimer = 30;
@@ -1891,6 +2054,16 @@ def build_html(assets_json_str: str):
             f.pendingKnockdown = false;
           }
           if (f.state === 'dash') f.airDash = false;
+          // Post-recovery combo link memory for shadowboxing/whiff chains (!f.hitConnected)
+          // (only after full recovery/whiff penalty finishes -> preserves V12.2 whiff rule & hit-reset anti-infinite behavior!)
+          if (!f.hitConnected && (f.state === 'atk1' || f.state === 'fwdAtk')) { f.comboLinkStep = 1; f.comboLinkTimer = 26; f.dirLinkState = ''; f.dirLinkTimer = 0; }
+          else if (!f.hitConnected && f.state === 'atk2') { f.comboLinkStep = 2; f.comboLinkTimer = 26; f.dirLinkState = ''; f.dirLinkTimer = 0; }
+          else if (!f.hitConnected && f.state === 'atk3') { f.comboLinkStep = 3; f.comboLinkTimer = 26; f.dirLinkState = ''; f.dirLinkTimer = 0; }
+          else if (!f.hitConnected && f.state === 'upAtk') { f.dirLinkState = 'upAtk2'; f.dirLinkTimer = 24; f.comboLinkStep = 0; f.comboLinkTimer = 0; }
+          else if (!f.hitConnected && f.state === 'upAtk2') { f.dirLinkState = 'upAtk3'; f.dirLinkTimer = 24; f.comboLinkStep = 0; f.comboLinkTimer = 0; }
+          else if (!f.hitConnected && f.state === 'downAtk') { f.dirLinkState = 'downAtk2'; f.dirLinkTimer = 24; f.comboLinkStep = 0; f.comboLinkTimer = 0; }
+          else if (!f.hitConnected && f.state === 'downAtk2') { f.dirLinkState = 'downAtk3'; f.dirLinkTimer = 24; f.comboLinkStep = 0; f.comboLinkTimer = 0; }
+          else { f.comboLinkStep = 0; f.comboLinkTimer = 0; f.dirLinkState = ''; f.dirLinkTimer = 0; }
           f.state = onGround ? 'idle' : 'fall';
         }
       }
@@ -2070,8 +2243,80 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "    const port = IMG_PORTRAITS[f.def.id];\n    if (port && port.complete) {\n      c.save(); c.imageSmoothingEnabled = false; c.beginPath(); c.rect(x + 2, y + 2, size - 4, size - 4); c.clip();",
-        "    const activePid = (f.awakened && f.def.awakenSpriteId && IMG_PORTRAITS[f.def.awakenSpriteId]) ? f.def.awakenSpriteId : f.def.id;\n    const port = IMG_PORTRAITS[activePid] || IMG_PORTRAITS[f.def.id];\n    if (port && port.complete) {\n      c.save(); c.imageSmoothingEnabled = false; c.beginPath(); c.rect(x + 2, y + 2, size - 4, size - 4); c.clip();",
+        "    const activePid = (f.awakened && f.def.awakenSpriteId && IMG_PORTRAITS[f.def.awakenSpriteId]) ? f.def.awakenSpriteId : f.def.id;\n    const port = IMG_PORTRAITS[activePid] || IMG_PORTRAITS[f.def.id];\n    if (port && port.complete) {\n      const _isHDPort = (port.naturalWidth || port.width || 0) >= 64;\n      c.save(); c.imageSmoothingEnabled = _isHDPort; if (_isHDPort) c.imageSmoothingQuality = 'high'; c.beginPath(); c.rect(x + 2, y + 2, size - 4, size - 4); c.clip();",
         'drawHUDPortrait HD + awaken swap'
+    )
+    html = must_replace(
+        html,
+        "    drawSlantedBar(c, 84, topY, barW, barH, p1.displayHp / p1.maxHp, '#dc2626', 'rgba(8,10,16,0.92)', '#94a3b8', false);\n    const g1 = c.createLinearGradient(84, 0, 84 + barW, 0); g1.addColorStop(0, '#f59e0b'); g1.addColorStop(1, '#4ade80');\n    drawSlantedBar(c, 84, topY, barW, barH, p1.hp / p1.maxHp, p1.hp < p1.maxHp * 0.25 ? '#ef4444' : g1, 'transparent', p1.awakened ? '#fde047' : '#e2e8f0', false);",
+        """    const drawFighterHpBar = (bx, f, alignRight) => {
+      const bars = Math.max(1, appState.hpBars || 1);
+      const borderCol = f.awakened ? '#fde047' : '#e2e8f0';
+      if (bars <= 1) {
+        drawSlantedBar(c, bx, topY, barW, barH, f.displayHp / f.maxHp, '#dc2626', 'rgba(8,10,16,0.92)', '#94a3b8', alignRight);
+        const g = c.createLinearGradient(bx, 0, bx + barW, 0);
+        if (alignRight) { g.addColorStop(0, '#4ade80'); g.addColorStop(1, '#f59e0b'); }
+        else { g.addColorStop(0, '#f59e0b'); g.addColorStop(1, '#4ade80'); }
+        drawSlantedBar(c, bx, topY, barW, barH, f.hp / f.maxHp, f.hp < f.maxHp * 0.25 ? '#ef4444' : g, 'transparent', borderCol, alignRight);
+        return;
+      }
+      const perBar = f.maxHp / bars;
+      const curIdx = f.hp <= 0 ? 0 : Math.min(bars - 1, Math.floor((f.hp - 0.001) / perBar));
+      const curFrac = Math.max(0, Math.min(1, (f.hp - curIdx * perBar) / perBar));
+      const dispFrac = Math.max(0, Math.min(1, (f.displayHp - curIdx * perBar) / perBar));
+      const layerCol = (idx) => {
+        if (idx === 0) {
+          if (f.hp < perBar * 0.25) return '#ef4444';
+          const g = c.createLinearGradient(bx, 0, bx + barW, 0);
+          if (alignRight) { g.addColorStop(0, '#4ade80'); g.addColorStop(1, '#f59e0b'); }
+          else { g.addColorStop(0, '#f59e0b'); g.addColorStop(1, '#4ade80'); }
+          return g;
+        }
+        if (idx === 1) {
+          const g = c.createLinearGradient(bx, 0, bx + barW, 0);
+          if (alignRight) { g.addColorStop(0, '#34d399'); g.addColorStop(1, '#06b6d4'); }
+          else { g.addColorStop(0, '#06b6d4'); g.addColorStop(1, '#34d399'); }
+          return g;
+        }
+        const g = c.createLinearGradient(bx, 0, bx + barW, 0);
+        if (alignRight) { g.addColorStop(0, '#fde047'); g.addColorStop(1, '#fb923c'); }
+        else { g.addColorStop(0, '#fb923c'); g.addColorStop(1, '#fde047'); }
+        return g;
+      };
+      const underBg = curIdx > 0 ? layerCol(curIdx - 1) : 'rgba(8,10,16,0.92)';
+      drawSlantedBar(c, bx, topY, barW, barH, dispFrac, '#dc2626', underBg, '#94a3b8', alignRight);
+      drawSlantedBar(c, bx, topY, barW, barH, curFrac, layerCol(curIdx), 'transparent', borderCol, alignRight);
+      const remBars = curIdx + 1;
+      c.save();
+      c.font = '900 11px ui-monospace, monospace';
+      c.fillStyle = remBars >= 3 ? '#fde047' : (remBars === 2 ? '#67e8f9' : '#fca5a5');
+      c.strokeStyle = '#090c16'; c.lineWidth = 3;
+      c.textAlign = alignRight ? 'left' : 'right';
+      const tagX = alignRight ? (bx + 6) : (bx + barW - 6);
+      c.strokeText('×' + remBars, tagX, topY + 14);
+      c.fillText('×' + remBars, tagX, topY + 14);
+      c.restore();
+    };
+    drawFighterHpBar(84, p1, false);""",
+        'drawHUD p1 multi-bar HP'
+    )
+    html = must_replace(
+        html,
+        "    drawSlantedBar(c, p2X, topY, barW, barH, p2.displayHp / p2.maxHp, '#dc2626', 'rgba(8,10,16,0.92)', '#94a3b8', true);\n    const g2 = c.createLinearGradient(p2X, 0, p2X + barW, 0); g2.addColorStop(0, '#4ade80'); g2.addColorStop(1, '#f59e0b');\n    drawSlantedBar(c, p2X, topY, barW, barH, p2.hp / p2.maxHp, p2.hp < p2.maxHp * 0.25 ? '#ef4444' : g2, 'transparent', p2.awakened ? '#fde047' : '#e2e8f0', true);",
+        "    drawFighterHpBar(p2X, p2, true);",
+        'drawHUD p2 multi-bar HP'
+    )
+    html = must_replace(
+        html,
+        "c.fillText(appState.mode === 'train' ? '∞' : String(Math.ceil(battle.timerFrames / 60)).padStart(2, '0'), CANVAS_W * 0.5, 41);",
+        "c.fillText((appState.mode === 'train' || battle.timerFrames < 0) ? '∞' : String(Math.ceil(battle.timerFrames / 60)).padStart(2, '0'), CANVAS_W * 0.5, 41);",
+        'drawHUD infinite timer display'
+    )
+    html = must_replace(
+        html,
+        "else { const wins = slot === 1 ? battle.p1Wins : battle.p2Wins; for (let i = 0; i < 2; i++) {",
+        "else { const wins = slot === 1 ? battle.p1Wins : battle.p2Wins; const reqW = appState.roundsToWin || 2; for (let i = 0; i < reqW; i++) {",
+        'drawTeamOrWins dynamic roundsToWin pips'
     )
     # Add 3v3 Bench HUD in drawHUD & remove legacy battle.cutIn popup block!
     html = must_replace(
@@ -2269,6 +2514,7 @@ def build_html(assets_json_str: str):
       card.title = `${ch.name} (${eraTxt}${ch.awakenSpriteId ? '・覺醒變身' : ''})`;
       card.innerHTML = `${is1 ? '<span class="p-badge b1">P1</span>' : ''}${is2 ? '<span class="p-badge b2">P2</span>' : ''}<span class="era-badge era-dot" style="background:${dotCol};" title="${eraTxt}"></span>${awkHtml}<div class="p-img-wrap"><img class="${hasHD ? 'hd-portrait' : 'sprite-fallback'}" data-pid="${ch.id}" src="${PORTRAIT_URLS[ch.id] || ''}" alt="${ch.name}" /></div>`;
       card.onmouseenter = () => {
+        preloadCharForms([ch]);
         if (appState.hoverCharIdx !== idx) {
           appState.hoverCharIdx = idx;
           updateSidePreviewText();
@@ -2338,10 +2584,38 @@ def build_html(assets_json_str: str):
     });
     document.getElementById('stageGimmickInfo').textContent = appState.stageIdx === -1 ? '🎲 隨機場地 (18座)' : `${STAGES[appState.stageIdx].name}・${STAGES[appState.stageIdx].gimmickDesc}`;
     updateSidePreviewText();
+    // Preload 48f/HD sheets for current P1/P2 team + assists so preview & battle start with zero first-frame flash
+    preloadCharForms(
+      [...(appState.p1Team || []).map(i => CHARACTERS[i]), ...(appState.p2Team || []).map(i => CHARACTERS[i])],
+      [ASSISTS[appState.p1AssistIdx], ASSISTS[appState.p2AssistIdx]]
+    );
     document.getElementById('p1CardPanel').classList.toggle('picking', appState.pickTarget === 1);
     document.getElementById('p2CardPanel').classList.toggle('picking', appState.pickTarget === 2);
     const dt = document.getElementById('dockRoleTip');
     if (dt) dt.textContent = appState.pickTarget === 1 ? '▶ 選擇 1P' : '▶ 選擇 2P';
+    const rgBtn = document.getElementById('ruleGimmickBtn');
+    if (rgBtn) {
+      const gmOn = isGimmicksActive();
+      rgBtn.textContent = gmOn ? '⚠️陷阱:開' : '🛡️陷阱:關';
+      rgBtn.style.borderColor = gmOn ? '#facc15' : '#64748b';
+      rgBtn.style.color = gmOn ? '#fef08a' : '#94a3b8';
+    }
+    const rtBtn = document.getElementById('ruleTimeBtn');
+    if (rtBtn) {
+      const ts = appState.matchTimeSec == null ? 99 : appState.matchTimeSec;
+      rtBtn.textContent = ts > 0 ? `⏱${ts}秒` : '⏱無限';
+    }
+    const rhBtn = document.getElementById('ruleHpBtn');
+    if (rhBtn) {
+      const hb = appState.hpBars || 1;
+      rhBtn.textContent = `❤️血條×${hb}`;
+      rhBtn.style.borderColor = hb > 1 ? '#34d399' : '';
+    }
+    const rrBtn = document.getElementById('ruleRoundsBtn');
+    if (rrBtn) {
+      const rw = appState.roundsToWin || 2;
+      rrBtn.textContent = rw === 1 ? '🏆1戰決勝' : (rw === 3 ? '🏆5戰3勝' : '🏆3戰2勝');
+    }
   }
   function renderSelectPreviews(tick) {
     if (appState.screen !== 'select') return;
@@ -2352,15 +2626,19 @@ def build_html(assets_json_str: str):
       pctx.clearRect(0, 0, pc.width, pc.height);
       const ch = CHARACTERS[idx] || CHARACTERS[0];
       const port = IMG_PORTRAITS[ch.id];
-      const hasHDPort = !!(port && port.complete && ASSETS && ASSETS.portraits && ASSETS.portraits[ch.id]);
+      const hasHDPort = !!(port && port.complete && (port.naturalWidth > 0 || port.width > 0) && ((ASSETS && ASSETS.portraits && ASSETS.portraits[ch.id]) || PORTRAIT_URLS[ch.id]));
 
-      // LEFT HALF: Crisp 2x Exact Integer-Scaled 48x48 -> 96x96 Cute Pixel Portrait inside Arcade Frame!
+      // LEFT HALF: Crisp 96x96 HD Portrait inside Arcade Frame (high-quality smoothing for >=64px HD portraits!)
       const pBox = 96, px = 6, py = Math.round((pc.height - pBox) * 0.5);
       if (hasHDPort) {
         pctx.save();
-        pctx.fillStyle = '#475e80';
+        const pbg = pctx.createLinearGradient(px, py, px, py + pBox);
+        pbg.addColorStop(0, '#5a7296'); pbg.addColorStop(1, '#334663');
+        pctx.fillStyle = pbg;
         pctx.fillRect(px, py, pBox, pBox);
-        pctx.imageSmoothingEnabled = false;
+        const _isHDPort = (port.naturalWidth || port.width || 0) >= 64;
+        pctx.imageSmoothingEnabled = _isHDPort;
+        if (_isHDPort) pctx.imageSmoothingQuality = 'high';
         pctx.beginPath(); pctx.rect(px + 2, py + 2, pBox - 4, pBox - 4); pctx.clip();
         if (facing < 0) {
           pctx.translate(px + pBox, py); pctx.scale(-1, 1);
@@ -2375,9 +2653,7 @@ def build_html(assets_json_str: str):
         pctx.restore();
       }
 
-      // RIGHT HALF: Live Animated HD-2D Combat Sprite (dynamically supports 512x64, 768x96 & 400x44!)
-      const sh = IMG_SPRITES[ch.id]; if (!sh || !sh.complete) return;
-      const { fw, fh } = getSpriteFrameDims(sh);
+      // RIGHT HALF: Live Animated 48-frame / HD-2D Combat Preview via ANIM_V12.drawForm (with clean IMG_SPRITES fallback!)
       const spCenterX = hasHDPort ? (px + pBox + (pc.width - (px + pBox)) * 0.52) : (pc.width * 0.5);
       const spBaseY = pc.height - 8;
       pctx.save();
@@ -2387,21 +2663,56 @@ def build_html(assets_json_str: str):
       // Ground shadow
       pctx.fillStyle = 'rgba(0,0,0,0.45)';
       pctx.beginPath(); pctx.ellipse(spCenterX, spBaseY, 26, 5.5, 0, 0, Math.PI * 2); pctx.fill();
-      pctx.imageSmoothingEnabled = false;
-      pctx.translate(Math.round(spCenterX), spBaseY); pctx.scale(facing, 1);
-      const sy = 1 + Math.sin(tick * 0.13) * 0.03;
-      const targetPrevH = 104, aspect = fw / fh;
-      const dw = Math.min(108, Math.round(targetPrevH * aspect)), dh = Math.round(dw / aspect);
-      pctx.scale(1, sy);
-      const pose = (Math.floor(tick / 110) % 4 === 3) ? 6 : 0;
-      pctx.drawImage(sh, pose * fw, 0, fw, fh, -dw * 0.5, -dh + 4, dw, dh);
       pctx.restore();
+
+      const cycleTick = tick % 156;
+      const inTease = cycleTick >= 116;
+      const prevState = inTease ? ((Math.floor(tick / 156) % 2 === 0) ? 'atk1' : 'spec') : 'idle';
+      const prevP = inTease ? Math.min(1, (cycleTick - 116) / 40) : 0;
+      let drawnV12 = false;
+      if (window.ANIM_V12 && window.ANIM_V12.enabled && typeof window.ANIM_V12.drawForm === 'function') {
+        pctx.save();
+        drawnV12 = !!window.ANIM_V12.drawForm(pctx, ch.id, Math.round(spCenterX), spBaseY, {
+          state: prevState,
+          p: prevP,
+          tick,
+          facing,
+          height: 104,
+          noTrail: true,
+          key: cid,
+          color: ch.themeColor || '#9ad7ff',
+        });
+        pctx.restore();
+      }
+      if (!drawnV12) {
+        const sh = IMG_SPRITES[ch.id]; if (!sh || !sh.complete) return;
+        const { fw, fh } = getSpriteFrameDims(sh);
+        pctx.save();
+        const _isHDSp = fh >= 64;
+        pctx.imageSmoothingEnabled = _isHDSp;
+        if (_isHDSp) pctx.imageSmoothingQuality = 'high';
+        pctx.translate(Math.round(spCenterX), spBaseY); pctx.scale(facing, 1);
+        const sy = 1 + Math.sin(tick * 0.13) * 0.03;
+        const targetPrevH = 104, aspect = fw / fh;
+        const dw = Math.min(108, Math.round(targetPrevH * aspect)), dh = Math.round(dw / aspect);
+        pctx.scale(1, sy);
+        const pose = (Math.floor(tick / 110) % 4 === 3) ? 6 : 0;
+        pctx.drawImage(sh, pose * fw, 0, fw, fh, -dw * 0.5, -dh + 4, dw, dh);
+        pctx.restore();
+      }
     });
   }
 """
     html = replace_block(html, '  function renderSelectUI() {', "  document.querySelectorAll('#dockTrainBar [data-dummy]')", new_select_ui, 'renderSelectUI + renderSelectPreviews')
 
-    # Update presets to use findCharIdx / findStageIdx + bind Rival Matchup buttons + Online Format toggle!
+    html = must_replace(
+        html,
+        "  document.getElementById('tpGimmick').onclick = (e) => { appState.gimmicksEnabled = !appState.gimmicksEnabled; e.target.textContent = `機關:${appState.gimmicksEnabled ? '開' : '關'}`; e.target.classList.toggle('on', appState.gimmicksEnabled); canvas.focus(); };",
+        "  document.getElementById('tpGimmick').onclick = (e) => { if (appState.mode === 'train') appState.trainGimmicks = !appState.trainGimmicks; else appState.gimmicksEnabled = !appState.gimmicksEnabled; const on = isGimmicksActive(); e.target.textContent = on ? '⚠️陷阱:開' : '🛡️陷阱:關'; e.target.classList.toggle('on', on); canvas.focus(); };",
+        'tpGimmick train mode toggle'
+    )
+
+    # Update presets to use findCharIdx / findStageIdx + bind Rival Matchup buttons + Match Rules + Online Format toggle!
     old_presets = """  document.getElementById('prevPageBtn').onclick = () => { sfx.play('select'); appState.rosterPage = (appState.rosterPage + 4) % 5; renderSelectUI(); };
   document.getElementById('nextPageBtn').onclick = () => { sfx.play('select'); appState.rosterPage = (appState.rosterPage + 1) % 5; renderSelectUI(); };
   for (let p = 0; p < 5; p++) { const el = document.getElementById('pgTab' + p); if (el) el.onclick = () => { sfx.play('select'); appState.rosterPage = p; renderSelectUI(); }; }
@@ -2426,6 +2737,33 @@ def build_html(assets_json_str: str):
       renderSelectUI();
     };
   }
+  const _rgBtn = document.getElementById('ruleGimmickBtn');
+  if (_rgBtn) _rgBtn.onclick = () => {
+    sfx.play('select');
+    if (appState.mode === 'train') appState.trainGimmicks = !appState.trainGimmicks;
+    else appState.gimmicksEnabled = !appState.gimmicksEnabled;
+    renderSelectUI();
+  };
+  const _rtBtn = document.getElementById('ruleTimeBtn');
+  if (_rtBtn) _rtBtn.onclick = () => {
+    sfx.play('select');
+    const opts = [60, 99, 180, 0];
+    const cur = appState.matchTimeSec == null ? 99 : appState.matchTimeSec;
+    appState.matchTimeSec = opts[(opts.indexOf(cur) + 1) % opts.length];
+    renderSelectUI();
+  };
+  const _rhBtn = document.getElementById('ruleHpBtn');
+  if (_rhBtn) _rhBtn.onclick = () => {
+    sfx.play('select');
+    appState.hpBars = ((appState.hpBars || 1) % 3) + 1;
+    renderSelectUI();
+  };
+  const _rrBtn = document.getElementById('ruleRoundsBtn');
+  if (_rrBtn) _rrBtn.onclick = () => {
+    sfx.play('select');
+    appState.roundsToWin = ((appState.roundsToWin || 2) % 3) + 1;
+    renderSelectUI();
+  };
   document.querySelectorAll('#rivalBar [data-rival]').forEach(btn => {
     btn.onclick = () => {
       const rv = RIVAL_MATCHUPS.find(r => r.id === btn.dataset.rival);
@@ -2449,7 +2787,7 @@ def build_html(assets_json_str: str):
       startBattleMatch();
     }
   };"""
-    html = must_replace(html, old_presets, new_presets, 'presets + rival bar + startBattleBtn')
+    html = must_replace(html, old_presets, new_presets, 'presets + rival bar + match rules + startBattleBtn')
 
     # -------------------------------------------------------------------------
     # 19. REPLACE L3050-3520 NETWORKING WITH TEAM 5 NETCODE V2 + 3V3 SYNC +
@@ -2745,6 +3083,10 @@ def build_html(assets_json_str: str):
     renderBattle(); renderSelectPreviews(previewTick);
     requestAnimationFrame(mainLoop);
   }}
+  preloadCharForms(
+    [...(appState.p1Team || []).map(i => CHARACTERS[i]), ...(appState.p2Team || []).map(i => CHARACTERS[i])],
+    [ASSISTS[appState.p1AssistIdx], ASSISTS[appState.p2AssistIdx]]
+  );
   requestAnimationFrame(mainLoop);
 }})();
 </script>
