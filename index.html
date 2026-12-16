@@ -1038,34 +1038,44 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
   P('sj2_w', 5, { sy: 0.87, sx: 1.07 });
   P('sj2_s', 2, { sy: 0.84, sx: 1.16, y: 6, r: 12, af: 6 });
   P('sj3_s', 6, { sy: 0.86, sx: 1.18, y: 5, t: 5 });
-  P('air_w', 4, { r: -10, af: 7, sy: 1.04 });
-  P('air_s', 2, { r: 12, sx: 1.12, af: -7, w: -7 });
-  P('air2_s', 3, { r: 16, sx: 1.1, lf: -8, af: -6 });
-  P('air3_w', 4, { r: -12, ab: -8, af: -8 });
-  P('air3_s', 6, { r: 18, sx: 1.14, sy: 0.93, af: -9 });
-  P('slam_w', 4, { r: -18, y: -8, sy: 1.1, af: -10, ab: -10 });
-  P('slam_s', 3, { r: 36, sy: 0.9, sx: 1.13, af: 8 });
-  // ninjutsu (U) / supers (I) — 4-phase choreography with tear-free whole-body dynamics
-  P('u_w', 5, { sy: 0.87, sx: 1.08, y: 2, t: 4, h: 3, af: 6, ab: -5 });
-  P('u_c', 6, { sy: 0.89, sx: 1.07, y: 2, r: 5, t: 5, h: -2, af: 8, ab: -9 });
-  P('u_s', 6, { x: 16, r: 15, sx: 1.18, sy: 0.89, t: 5, h: -4, af: -8, ab: -10, lb: 8, lf: -6 });
+  // air combo (distinct horizontal -> reverse diagonal -> overhead finisher) vs steep diving slam
+  P('air_w', 4, { r: -10, y: -2, af: 7, sy: 1.04 });
+  P('air_s', 2, { x: 6, r: 10, sx: 1.1, sy: 0.96, af: -7, w: -7 });
+  P('air2_w', 4, { r: 8, y: -4, af: 6, sy: 1.03 });
+  P('air2_s', 3, { x: 8, y: -5, r: -12, sx: 1.08, sy: 1.04, lf: -8, af: -6 });
+  P('air3_w', 4, { y: -10, r: -20, sy: 1.1, sx: 0.94, ab: -8, af: -8 });
+  P('air3_s', 3, { x: 14, y: 4, r: 24, sx: 1.16, sy: 0.9, af: -9 });
+  P('slam_w', 4, { y: -16, r: -28, sy: 1.14, sx: 0.9, af: -10, ab: -10 });
+  P('slam_s', 6, { x: 10, y: 8, r: 46, sy: 0.86, sx: 1.16, af: 8 });
+  // ninjutsu (U) / supers (I) — unmistakably distinct 3-way directional choreography (horizontal lunge / skyward anti-air leap / aerial-hop ground slam)
+  // Neutral U / I: crouch gather -> horizontal forward lunge thrust
+  P('u_w', 5, { x: -5, y: 3, r: -4, sy: 0.86, sx: 1.09, t: 4, h: 3, af: 6, ab: -5 });
+  P('u_c', 6, { x: -2, y: 3, r: 7, sy: 0.88, sx: 1.08, t: 5, h: -2, af: 8, ab: -9 });
+  P('u_s', 6, { x: 20, y: 0, r: 16, sx: 1.2, sy: 0.88, t: 5, h: -4, af: -8, ab: -10, lb: 8, lf: -6 });
   P('u_throw', 2, { x: 10, r: 8, t: 5, af: -8, ab: -6, sx: 1.1 });
   P('u_r', 2, { x: 6, r: 5, t: 2, af: -4 });
-  P('wu_s', 6, { r: -15, y: -12, af: -10, ab: -10, sy: 1.12, sx: 0.93 });
-  P('su_w', 5, { sy: 0.85, sx: 1.1, y: 3, t: 5, af: 6 });
-  P('su_c', 6, { sy: 0.84, sx: 1.11, y: 4, t: 6, af: 8, ab: -8 });
-  P('su_s', 6, { x: 11, sy: 0.86, sx: 1.18, y: 5, r: 12, t: 6, af: -7, ab: -10 });
+  // Up W+U / W+I: deep coil -> high skyward anti-air rising leap
+  P('wu_w', 5, { y: 5, r: 6, sy: 0.8, sx: 1.14, t: 5, af: 6 });
+  P('wu_c', 5, { y: 4, r: -8, sy: 0.84, sx: 1.1, t: -4, af: -8 });
+  P('wu_s', 6, { x: 4, y: -28, r: -21, sy: 1.15, sx: 0.9, af: -10, ab: -10 });
+  // Down S+U / S+I: brief aerial hop -> heavy downward ground-slam / earth-shatter crouch
+  P('su_w', 5, { y: 2, sy: 0.88, sx: 1.08, t: 4, af: 6 });
+  P('su_c', 4, { x: 4, y: -18, r: -12, sy: 1.08, sx: 0.94, t: -4, af: -8, ab: -8 });
+  P('su_s', 6, { x: 8, y: 5, r: 12, sx: 1.22, sy: 0.82, t: 6, af: -7, ab: -10 });
   P('airu_w', 4, { r: -11, sy: 1.04, af: 6, ab: -6 });
   P('airu_c', 6, { r: -5, sy: 0.96, sx: 1.05, af: 8, ab: -9 });
   P('airu_s', 6, { r: 16, x: 14, sx: 1.18, sy: 0.88, af: -8, ab: -10, lf: -7, lb: 8 });
-  P('i_w', 5, { sy: 0.84, sx: 1.11, y: 3, t: 5, h: 3, af: 7, ab: -6 });
-  P('i_c', 6, { sy: 0.87, sx: 1.1, y: 3, r: 7, t: 6, h: -3, af: 9, ab: -10, lf: -5, lb: 6 });
-  P('i_s', 6, { x: 20, r: 18, sx: 1.22, sy: 0.86, t: 6, h: -5, af: -10, ab: -10, lb: 10, lf: -7 });
-  P('i_h', 2, { x: 11, r: 8, t: 3, af: -6, sx: 1.06 });
-  P('wi_s', 6, { r: -18, y: -15, sy: 1.16, sx: 0.9, ab: -10, af: -10 });
-  P('si_w', 5, { sy: 0.82, sx: 1.13, y: 4, t: 5, af: 7 });
-  P('si_c', 6, { sy: 0.8, sx: 1.14, y: 5, t: 6, af: 9, ab: -9 });
-  P('si_s', 6, { x: 13, sy: 0.83, sx: 1.22, y: 6, r: 16, t: 6, af: -8, ab: -10 });
+  // Supers (I / W+I / S+I)
+  P('i_w', 5, { x: -6, y: 3, r: -5, sy: 0.84, sx: 1.11, t: 5, h: 3, af: 7, ab: -6 });
+  P('i_c', 6, { x: -3, y: 3, r: 8, sy: 0.87, sx: 1.1, t: 6, h: -3, af: 9, ab: -10, lf: -5, lb: 6 });
+  P('i_s', 6, { x: 24, y: 0, r: 18, sx: 1.24, sy: 0.86, t: 6, h: -5, af: -10, ab: -10, lb: 10, lf: -7 });
+  P('i_h', 2, { x: 12, r: 8, t: 3, af: -6, sx: 1.06 });
+  P('wi_w', 5, { y: 6, r: 7, sy: 0.78, sx: 1.16, t: 6, af: 7 });
+  P('wi_c', 5, { y: 4, r: -10, sy: 0.82, sx: 1.12, t: -5, af: -9 });
+  P('wi_s', 6, { x: 4, y: -34, r: -24, sy: 1.18, sx: 0.88, ab: -10, af: -10 });
+  P('si_w', 5, { y: 3, sy: 0.86, sx: 1.1, t: 5, af: 7 });
+  P('si_c', 4, { x: 5, y: -22, r: -14, sy: 1.1, sx: 0.92, t: -5, af: -9, ab: -9 });
+  P('si_s', 6, { x: 10, y: 6, r: 14, sx: 1.24, sy: 0.8, t: 6, af: -8, ab: -10 });
   // victory poses (v12.2: 100% intact full-body cells 0/5/2/4 ONLY, ZERO cell 6 clutter, ZERO limb rotation!)
   P('v_turn', 0, { sy: 0.98, sx: 1.02 });
   P('v_crouch', 5, { sy: 0.91, sx: 1.06, y: 2 });
@@ -1104,18 +1114,18 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
     downAtk2: [W(0, 'sj_r'), W(0.16, 'sj2_w', 'out'), W(0.38, 'sj2_s', 'back', 's'), W(0.72, 'sj2_s', 'lin', 's'), W(1, 'run_1', 'io')],
     downAtk3: [W(0, 'sj2_w'), W(0.22, 'sj2_w', 'sine', 'kg'), W(0.44, 'sj3_s', 'expo', 'sa'), W(0.78, 'sj3_s', 'lin', 's'), W(1, 'idle_a', 'io')],
     airAtk: [W(0, 'jump_apex'), W(0.18, 'air_w', 'out'), W(0.4, 'air_s', 'back', 's'), W(0.82, 'air_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
-    airAtk2: [W(0, 'air_s'), W(0.16, 'air_w', 'out'), W(0.38, 'air2_s', 'back', 's'), W(0.84, 'air2_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
+    airAtk2: [W(0, 'air_s'), W(0.16, 'air2_w', 'out'), W(0.38, 'air2_s', 'back', 's'), W(0.84, 'air2_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
     airAtk3: [W(0, 'air2_s'), W(0.2, 'air3_w', 'out', 'g'), W(0.42, 'air3_s', 'expo', 'sa'), W(0.84, 'air3_s', 'lin', 's'), W(1, 'fall', 'io')],
-    airDownAtk: [W(0, 'jump_apex'), W(0.22, 'slam_w', 'out', 'k'), W(0.42, 'slam_s', 'expo', 'sa'), W(0.85, 'slam_s', 'lin', 'sa'), W(1, 'slam_s', 'lin')],
+    airDownAtk: [W(0, 'jump_apex'), W(0.22, 'slam_w', 'out', 'k'), W(0.4, 'slam_s', 'expo', 'sa'), W(0.86, 'slam_s', 'lin', 'sa'), W(1, 'slam_s', 'lin')],
     // 4-phase specials & supers: windup (<0.26) -> charge (0.26..0.50) -> release (0.50..0.80) -> recover (0.80..1.0)
     spec: [W(0, 'idle_a'), W(0.14, 'u_w', 'out'), W(0.26, 'u_w', 'sine', 'k'), W(0.5, 'u_c', 'sine', 'kg'), W(0.62, 'u_s', 'expo', 'sag'), W(0.8, 'u_s', 'lin', 'ag'), W(0.92, 'u_r', 'io'), W(1, 'idle_a')],
     specThrow: [W(0, 'idle_a'), W(0.14, 'u_w', 'out'), W(0.26, 'u_w', 'sine'), W(0.48, 'u_c', 'sine', 'g'), W(0.6, 'u_throw', 'expo', 's'), W(0.8, 'u_throw', 'lin'), W(1, 'u_r')],
     airSpec: [W(0, 'jump_apex'), W(0.14, 'airu_w', 'out'), W(0.26, 'airu_w', 'sine', 'k'), W(0.5, 'airu_c', 'sine', 'kg'), W(0.62, 'airu_s', 'expo', 'sag'), W(0.8, 'airu_s', 'lin', 'ag'), W(1, 'fall', 'io')],
-    upSpec: [W(0, 'idle_a'), W(0.14, 'u_w', 'out'), W(0.26, 'u_w', 'sine', 'k'), W(0.5, 'u_c', 'sine', 'kg'), W(0.62, 'wu_s', 'expo', 'sag'), W(0.8, 'wu_s', 'lin', 'ag'), W(1, 'jump_apex', 'io')],
-    subSpec: [W(0, 'idle_a'), W(0.14, 'su_w', 'out'), W(0.26, 'su_w', 'sine', 'k'), W(0.5, 'su_c', 'sine', 'kg'), W(0.62, 'su_s', 'expo', 'sag'), W(0.8, 'su_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
+    upSpec: [W(0, 'idle_a'), W(0.14, 'wu_w', 'out'), W(0.26, 'wu_w', 'sine', 'k'), W(0.48, 'wu_c', 'sine', 'kg'), W(0.62, 'wu_s', 'expo', 'sag'), W(0.82, 'wu_s', 'lin', 'sag'), W(1, 'jump_apex', 'io')],
+    subSpec: [W(0, 'idle_a'), W(0.14, 'su_w', 'out'), W(0.26, 'su_w', 'sine', 'k'), W(0.48, 'su_c', 'out', 'kg'), W(0.6, 'su_s', 'expo', 'sag'), W(0.82, 'su_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
     super: [W(0, 'idle_a'), W(0.12, 'i_w', 'out'), W(0.26, 'i_w', 'sine', 'k'), W(0.5, 'i_c', 'sine', 'kg'), W(0.6, 'i_s', 'expo', 'sag'), W(0.8, 'i_s', 'lin', 'ag'), W(0.9, 'i_h', 'io', 'g'), W(1, 'idle_a')],
-    upSuper: [W(0, 'idle_a'), W(0.12, 'i_w', 'out'), W(0.26, 'i_w', 'sine', 'k'), W(0.5, 'i_c', 'sine', 'kg'), W(0.6, 'wi_s', 'expo', 'sag'), W(0.8, 'wi_s', 'lin', 'ag'), W(1, 'jump_apex', 'io')],
-    downSuper: [W(0, 'idle_a'), W(0.12, 'si_w', 'out'), W(0.26, 'si_w', 'sine', 'k'), W(0.5, 'si_c', 'sine', 'kg'), W(0.6, 'si_s', 'expo', 'sag'), W(0.8, 'si_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
+    upSuper: [W(0, 'idle_a'), W(0.12, 'wi_w', 'out'), W(0.26, 'wi_w', 'sine', 'k'), W(0.48, 'wi_c', 'sine', 'kg'), W(0.6, 'wi_s', 'expo', 'sag'), W(0.82, 'wi_s', 'lin', 'sag'), W(1, 'jump_apex', 'io')],
+    downSuper: [W(0, 'idle_a'), W(0.12, 'si_w', 'out'), W(0.26, 'si_w', 'sine', 'k'), W(0.48, 'si_c', 'out', 'kg'), W(0.6, 'si_s', 'expo', 'sag'), W(0.82, 'si_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
     awaken: [W(0, 'idle_a'), W(0.25, 'aw_crouch', 'out', 'k'), W(0.55, 'aw_crouch', 'sine', 'kg'), W(0.7, 'aw_burst', 'expo', 'ag'), W(0.85, 'aw_burst', 'lin', 'g'), W(1, 'aw_hold', 'io', 'g')],
     hurt: [W(0, 'hurt_a'), W(0.35, 'hurt_a', 'lin', 'k'), W(1, 'hurt_b', 'out')],
     knockdown: [W(0, 'kd_fly'), W(0.3, 'kd_ground', 'in'), W(0.36, 'kd_ground', 'lin', 'k'), W(0.82, 'kd_ground', 'lin'), W(1, 'kd_rise', 'out')],
@@ -1306,10 +1316,17 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
     downAtk: [-22, 92, 48, 15, -28, 12, 1],
     downAtk2: [88, -28, 52, 16, -30, 12, -1],
     downAtk3: [-34, 100, 60, 19, -32, 16, 1],
-    airAtk: [-78, 60, 48, 14, -54, 10, 1],
-    airAtk2: [70, -70, 52, 15, -56, 10, -1],
-    airAtk3: [-102, 78, 60, 18, -56, 14, 1],
-    airDownAtk: [-132, 92, 64, 21, -48, 12, 1],
+    airAtk: [-72, 56, 48, 14, -52, 10, 1],
+    airAtk2: [74, -76, 52, 15, -58, 10, -1],
+    airAtk3: [-128, 92, 62, 20, -54, 14, 1],
+    airDownAtk: [-148, 104, 68, 22, -42, 12, 1],
+  };
+  // Directional special/super crescent smear arcs (active during release phase p: 0.48..0.86)
+  const SPECIAL_ARCS = {
+    upSpec: [70, -118, 60, 18, -76, 8, -1],
+    upSuper: [74, -126, 70, 22, -84, 10, -1],
+    subSpec: [-120, 88, 56, 18, -32, 12, 1],
+    downSuper: [-132, 96, 66, 22, -34, 14, 1],
   };
 
   // Clone / summon super users (trigger anime smoke puff on super/subSpec entry)
@@ -1516,12 +1533,14 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
     ctx.closePath();
   }
   function drawCrescentSmear(ctx, id, f, form, cell, P, s, scale, alpha, col) {
-    const spec = MELEE_ARCS[f.state];
+    const isSpec = !MELEE_ARCS[f.state] && !!SPECIAL_ARCS[f.state];
+    const spec = MELEE_ARCS[f.state] || SPECIAL_ARCS[f.state];
     if (!spec) return;
     const p = s.p != null ? s.p : 0.5;
-    // active strike window
-    if (p < 0.24 || p > 0.84) return;
-    const t = Math.max(0, Math.min(1, (p - 0.24) / 0.56));
+    // active strike window (melee: 0.24..0.84, directional special/super: 0.48..0.86)
+    const p0 = isSpec ? 0.48 : 0.24, p1 = isSpec ? 0.86 : 0.84;
+    if (p < p0 || p > p1) return;
+    const t = Math.max(0, Math.min(1, (p - p0) / (p1 - p0)));
     const fade = t < 0.16 ? (t / 0.16) : (1 - Math.pow((t - 0.16) / 0.84, 1.35));
     if (fade <= 0.03) return;
 
@@ -1749,6 +1768,97 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
     if (!reflect && (isVictory || (glow && (awk || col)))) {
       drawAuraAndSparkles(ctx, (f.animTick || 0) + sub, scale, col || styleCol, isVictory);
     }
+    // --- directional special/super/dive choreography FX behind fighter (zero sprite blur/ghosting!)
+    if (!reflect) {
+      const st = f.state, sp = s.p != null ? s.p : 0;
+      const fs = FORM_STYLE[id] || { col: styleCol, core: '#ffffff', ink: '#111827' };
+      const fxCol = col || fs.col || styleCol;
+      const fxCore = fs.core || '#ffffff';
+      if ((st === 'upSuper' || st === 'upSpec') && sp >= 0.46 && sp <= 0.88) {
+        // Rising vertical aura pillar + skyward launch streaks
+        const t = (sp - 0.46) / 0.42;
+        const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+        const isSup = st === 'upSuper';
+        const pw = (isSup ? 42 : 30) * scale * (0.7 + 0.4 * fade);
+        const ph = (isSup ? 175 : 140) * scale * Math.min(1, t * 2.4);
+        ctx.save();
+        ctx.globalAlpha = alpha * fade * 0.42;
+        ctx.fillStyle = fxCol;
+        ctx.fillRect(-pw * 0.5, -ph, pw, ph + 6 * scale);
+        ctx.globalAlpha = alpha * fade * 0.7;
+        ctx.fillStyle = fxCore;
+        ctx.fillRect(-pw * 0.2, -ph * 0.95, pw * 0.4, ph * 0.95);
+        // Rising crisp speedlines
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 2 * scale;
+        ctx.globalAlpha = alpha * fade * 0.85;
+        for (let i = -2; i <= 2; i++) {
+          const lx = i * (isSup ? 16 : 12) * scale;
+          const ly = (-20 - ((i * 29 + sp * 180) % 95)) * scale;
+          ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 32 * scale); ctx.stroke();
+        }
+        ctx.restore();
+      } else if ((st === 'downSuper' || st === 'subSpec') && sp >= 0.50 && sp <= 0.90) {
+        // Heavy downward ground-slam: expanding floor shockwave rings + earth-shatter spikes
+        const t = (sp - 0.50) / 0.40;
+        const fade = t < 0.15 ? t / 0.15 : Math.max(0, 1 - (t - 0.15) / 0.85);
+        const isSup = st === 'downSuper';
+        const rx = ((isSup ? 34 : 26) + t * (isSup ? 76 : 56)) * scale;
+        const ry = ((isSup ? 9 : 7) + t * (isSup ? 16 : 12)) * scale;
+        ctx.save();
+        ctx.strokeStyle = fs.ink || '#111827';
+        ctx.lineWidth = (isSup ? 6.5 : 5) * scale;
+        ctx.globalAlpha = alpha * fade * 0.7;
+        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fxCol;
+        ctx.lineWidth = (isSup ? 4 : 3) * scale;
+        ctx.globalAlpha = alpha * fade * 0.92;
+        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 1.8 * scale;
+        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx * 0.72, ry * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+        // Radiating ground impact spikes
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 2.2 * scale;
+        for (let i = -2; i <= 2; i++) {
+          const sx = i * (isSup ? 18 : 13) * scale;
+          const sh = (18 + (2 - Math.abs(i)) * 10) * scale * fade;
+          ctx.beginPath(); ctx.moveTo(sx, 2 * scale); ctx.lineTo(sx + i * 7 * scale, -sh); ctx.stroke();
+        }
+        ctx.restore();
+      } else if ((st === 'super' || st === 'spec') && sp >= 0.50 && sp <= 0.84) {
+        // Horizontal forward lunge thrust speedlines
+        const t = (sp - 0.50) / 0.34;
+        const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+        const isSup = st === 'super';
+        ctx.save();
+        ctx.scale(facing, 1);
+        ctx.strokeStyle = fxCol;
+        ctx.lineWidth = (isSup ? 3.2 : 2.4) * scale;
+        ctx.globalAlpha = alpha * fade * 0.85;
+        for (let i = 0; i < 4; i++) {
+          const ly = (-24 - i * 16) * scale;
+          const x0 = (-48 - i * 8) * scale;
+          const x1 = (38 + (isSup ? 22 : 10)) * scale;
+          ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(x1, ly); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (st === 'airDownAtk' && sp >= 0.36 && sp <= 0.88) {
+        // Steep diving slam speed-streaks
+        const t = (sp - 0.36) / 0.52;
+        const fade = 1 - t * 0.7;
+        ctx.save();
+        ctx.scale(facing, 1);
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 2.2 * scale;
+        ctx.globalAlpha = alpha * fade * 0.8;
+        for (let i = -1; i <= 1; i++) {
+          const ox = i * 16 * scale;
+          ctx.beginPath(); ctx.moveTo(ox - 18 * scale, -110 * scale); ctx.lineTo(ox + 12 * scale, -18 * scale); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
     // --- body (100% single-cell, pixel-crisp, zero crossfade, zero blurry offset halo)
     ctx.save();
     rootTransform(ctx, P, ds, scale, facing);
@@ -1766,8 +1876,8 @@ window.__V12_BOOT__ = {"mode":"pages","version":"v12","manifest":{"anim/adult_sa
       ctx.save(); ctx.globalAlpha *= 0.65; renderSample(ctx, id, form, tinted(id, img, '#ffffff'), s, P, { lag: m.lag, intact: true }); ctx.restore();
     }
     ctx.restore();
-    // --- crisp anime crescent smear arc overlaid on active melee strikes
-    if (!reflect && MELEE_ARCS[f.state] && s.fx.indexOf('s') >= 0) {
+    // --- crisp anime crescent smear arc overlaid on active melee strikes & directional specials/supers
+    if (!reflect && (MELEE_ARCS[f.state] || SPECIAL_ARCS[f.state]) && s.fx.indexOf('s') >= 0) {
       ctx.save();
       ctx.scale(facing, 1);
       drawCrescentSmear(ctx, id, f, form, activeCell, P, s, scale, alpha, col);
@@ -2448,6 +2558,11 @@ class SoundEngineLegacy {
 }
 
 
+// Auto-generated from work/team6_audit/moves_audit_v12.md by work/team11_audio/build_jp_moves.py
+// 6 DISTINCT canon Japanese move names (spec/upSpec/subSpec/super/upSuper/downSuper) + awaken for all 99 forms.
+const V12_JP_MOVES={"naruto":{"spec":"多重影分身連撃","upSpec":"昇天螺旋丸","subSpec":"クナイ乱舞","super":"螺旋丸!!","upSuper":"風遁・螺旋手裏剣!!","downSuper":"超大玉螺旋丸!!","awaken":"九尾の力だ！"},"sasuke":{"spec":"火遁・豪火球の術","upSpec":"千鳥鋭槍","subSpec":"千鳥流し","super":"千鳥!!","upSuper":"麒麟!!","downSuper":"須佐能乎・炎雷!!","awaken":"写輪眼の力を見せてやる！"},"sakura":{"spec":"桜花衝","upSpec":"桜花衝・昇","subSpec":"しゃーんなろー砕撃・裏","super":"しゃーんなろー砕撃!!","upSuper":"忍法創造再生・百豪の術!!","downSuper":"桜花衝・極!!","awaken":"百豪の印、解放！"},"kakashi":{"spec":"雷遁・雷獣追牙・壱","upSpec":"雷切・昇","subSpec":"土遁・土流壁","super":"雷切!!","upSuper":"雷遁・雷獣追牙!!","downSuper":"神威!!","awaken":"万華鏡写輪眼！"},"shikamaru":{"spec":"影真似の術","upSpec":"影縫い・昇","subSpec":"起爆札トラップ","super":"影縫い!!","upSuper":"影首縛りの術!!","downSuper":"影首縛り・起爆葬!!","awaken":"めんどくせぇな、本気出すか"},"hashirama":{"spec":"木遁・木龍の術・壱","upSpec":"木遁・花樹界降臨","subSpec":"仙法・明神門・裏","super":"木遁・木龍の術!!","upSuper":"木遁・木人の術!!","downSuper":"仙法・明神門!!","awaken":"仙人モード！"},"itachi":{"spec":"火遁・鳳仙花爪紅","upSpec":"烏分身の術","subSpec":"烏分身の術・裏","super":"天照!!","upSuper":"八坂ノ勾玉!!","downSuper":"月読!!","awaken":"万華鏡写輪眼！"},"pain":{"spec":"輪廻・黒棒連撃","upSpec":"万象天引","subSpec":"神羅天征・裏","super":"神羅天征!!","upSuper":"修羅道・怪腕ノ火矢!!","downSuper":"地爆天星!!","awaken":"世界に痛みを！"},"konan":{"spec":"紙手裏剣","upSpec":"式紙の舞・昇","subSpec":"式紙の舞・裏","super":"式紙・紙槍!!","upSuper":"式紙の舞!!","downSuper":"神の紙者の術!!","awaken":"紙の天使、降臨！"},"deidara":{"spec":"起爆粘土・鳥","upSpec":"起爆粘土・鳥・昇","subSpec":"起爆粘土・蜘蛛","super":"起爆粘土・C2ドラゴン!!","upSuper":"起爆粘土・C3!!","downSuper":"C4・カルラ!!","awaken":"究極の芸術を見せてやる！うん！"},"kisame":{"spec":"水遁・水鮫弾の術","upSpec":"鮫肌・削り斬り","subSpec":"鮫肌・削り斬り・裏","super":"水遁・五食鮫!!","upSuper":"水遁・大爆水衝波!!","downSuper":"水遁・大鮫弾の術!!","awaken":"鮫肌融合！"},"obito":{"spec":"火遁・豪火球の術","upSpec":"木遁・挿し木の術・昇","subSpec":"神威・虚体突撃","super":"木遁・挿し木の術!!","upSuper":"火遁・爆風乱舞!!","downSuper":"神威!!","awaken":"月の眼計画、遂行する！"},"hidan":{"spec":"三連大鎌・壱","upSpec":"三連大鎌・昇","subSpec":"死司憑血・儀式陣・裏","super":"三連大鎌!!","upSuper":"死司憑血・儀式陣!!","downSuper":"呪術・死司憑血!!","awaken":"儀式の時間だぜ！"},"kakuzu":{"spec":"火遁・頭刻苦・壱","upSpec":"雷遁・偽暗・昇","subSpec":"土遁・土矛","super":"雷遁・偽暗!!","upSuper":"火遁・頭刻苦!!","downSuper":"地怨虞・最終射撃!!","awaken":"地怨虞、全開放！"},"sasori":{"spec":"ヒルコ・毒尾撃","upSpec":"砂鉄時雨・昇","subSpec":"砂鉄時雨・裏","super":"砂鉄時雨!!","upSuper":"砂鉄界法!!","downSuper":"赤秘技・百機の操演!!","awaken":"俺の傑作を見せてやる！"},"shisui":{"spec":"うちは流・日暈舞・壱","upSpec":"瞬身・火炎斬","subSpec":"瞬身・火炎斬・裏","super":"うちは流・日暈舞!!","upSuper":"須佐能乎・九十九!!","downSuper":"別天神!!","awaken":"万華鏡写輪眼！"},"guy":{"spec":"木ノ葉旋風","upSpec":"木ノ葉昇風","subSpec":"ダイナミック・エントリー","super":"朝孔雀!!","upSuper":"昼虎!!","downSuper":"八門遁甲・蒸気爆!!","awaken":"八門遁甲、開！"},"jiraiya":{"spec":"火遁・蝦蟇油炎弾","upSpec":"昇天螺旋丸","subSpec":"針地蔵","super":"土遁・黄泉沼!!","upSuper":"仙法・超大玉螺旋丸!!","downSuper":"仙法・五右衛門!!","awaken":"仙人モード！"},"minato":{"spec":"飛雷神クナイ・壱","upSpec":"飛雷神・二の段・昇","subSpec":"飛雷神・導雷","super":"飛雷神・二の段!!","upSuper":"飛雷神クナイ!!","downSuper":"飛雷神・閃光連撃!!","awaken":"黄色い閃光、参る！"},"madara":{"spec":"火遁・豪火滅却・壱","upSpec":"完成体・須佐能乎・昇","subSpec":"うちは返し","super":"火遁・豪火滅却!!","upSuper":"完成体・須佐能乎!!","downSuper":"天碍震星!!","awaken":"輪廻眼の力を見せてやろう！"},"gaara":{"spec":"砂瀑送葬","upSpec":"砂手裏剣","subSpec":"砂の鎧","super":"砂縛柩!!","upSuper":"流砂瀑流!!","downSuper":"砂漠層大葬!!","awaken":"砂の守鶴、解放！"},"kaguya":{"spec":"共殺の灰骨・壱","upSpec":"八十神空撃・昇","subSpec":"神威","super":"共殺の灰骨!!","upSuper":"八十神空撃!!","downSuper":"膨張求道玉!!","awaken":"すべてのチャクラは我のもの！"},"indra":{"spec":"インドラ・紫雷雨・壱","upSpec":"須佐能乎・斬撃・昇","subSpec":"天照","super":"インドラ・紫雷雨!!","upSuper":"須佐能乎・斬撃!!","downSuper":"須佐能乎・インドラの矢!!","awaken":"写輪眼の極みだ！"},"ashura":{"spec":"風遁・螺旋連弾・壱","upSpec":"風遁・螺旋連弾・昇","subSpec":"木遁・樹海壁","super":"風遁・螺旋連弾!!","upSuper":"木遁・木龍の術!!","downSuper":"三面六臂・阿修羅掌!!","awaken":"みんなの想いを力に！"},"baryon":{"spec":"重粒子・削命掌・壱","upSpec":"重粒子・尾撃波","subSpec":"重粒子・尾撃波・裏","super":"重粒子・削命掌!!","upSuper":"重粒子・螺旋丸!!","downSuper":"重粒子・極光爆砕!!","awaken":"重粒子モード、全開！"},"boruto":{"spec":"消える螺旋丸","upSpec":"ボルトストリーム・昇","subSpec":"多重影分身連撃","super":"ボルトストリーム!!","upSuper":"圧縮螺旋丸!!","downSuper":"楔・螺旋丸!!","awaken":"楔、解放！"},"kawaki":{"spec":"科学忍具・変形刃・壱","upSpec":"科学忍具・変形刃・昇","subSpec":"楔・黒炎撃・裏","super":"科学忍具・変形刃!!","upSuper":"楔・黒炎撃!!","downSuper":"大黒天・黒立方!!","awaken":"楔、全開だ！"},"sarada":{"spec":"火遁・豪火球の術・壱","upSpec":"雷遁・千鳥・昇","subSpec":"しゃーんなろー桜花衝・裏","super":"しゃーんなろー桜花衝!!","upSuper":"火遁・豪火球の術!!","downSuper":"雷遁・千鳥!!","awaken":"写輪眼！"},"momoshiki":{"spec":"高皇産霊神・壱","upSpec":"犬飼健命・昇","subSpec":"高皇産霊神・裏","super":"犬飼健命!!","upSuper":"高皇産霊神!!","downSuper":"雉狩!!","awaken":"下等生物め、滅びよ！"},"isshiki":{"spec":"少名毘古那・黒棒雨・壱","upSpec":"少名毘古那・黒棒雨・昇","subSpec":"秘術・少名毘古那・裏","super":"少名毘古那・黒棒雨!!","upSuper":"大黒天!!","downSuper":"秘術・少名毘古那!!","awaken":"器よ、跪け！"},"hinata":{"spec":"八卦空掌","upSpec":"柔拳・点穴掌","subSpec":"守護八卦六十四掌・裏","super":"柔歩双獅拳!!","upSuper":"守護八卦六十四掌!!","downSuper":"八卦六十四掌!!","awaken":"白眼！"},"neji":{"spec":"八卦空掌","upSpec":"八卦破山撃・昇","subSpec":"八卦掌回天・裏","super":"八卦破山撃!!","upSuper":"八卦掌回天!!","downSuper":"八卦百二十八掌!!","awaken":"白眼！見切った！"},"tsunade":{"spec":"痛天脚・壱","upSpec":"乱身衝","subSpec":"舌歯粘酸","super":"痛天脚!!","upSuper":"怪力乱神掌!!","downSuper":"口寄せ・カツユ!!","awaken":"忍法創造再生・百豪の術！"},"orochimaru":{"spec":"潜影多蛇手","upSpec":"草薙の剣・空の太刀・昇","subSpec":"口寄せ・三重羅生門","super":"草薙の剣・空の太刀!!","upSuper":"口寄せ・マンダ!!","downSuper":"八岐の術!!","awaken":"白蛇の力を見せてあげるわ"},"killerbee":{"spec":"七刀流・アクロバット","upSpec":"七刀流・アクロバット・昇","subSpec":"墨分身・爆煙","super":"雷犂熱刀!!","upSuper":"八尾・尾獣八巻!!","downSuper":"八尾・尾獣玉!!","awaken":"八尾全開だぜ、バカヤロー！"},"toneri":{"spec":"転生眼・求道玉・壱","upSpec":"銀輪転生爆・昇","subSpec":"転生眼・求道玉・裏","super":"転生眼・求道玉!!","upSuper":"銀輪転生爆!!","downSuper":"金輪転生爆!!","awaken":"転生眼、覚醒！"},"rocklee":{"spec":"木ノ葉旋風","upSpec":"木ノ葉昇風","subSpec":"酔拳・乱舞","super":"表蓮華!!","upSuper":"裏蓮華!!","downSuper":"第六景門・孔雀連撃!!","awaken":"八門遁甲、第六景門・開！"},"tobirama":{"spec":"水遁・水断波","upSpec":"飛雷神斬り・昇","subSpec":"水遁・水陣壁","super":"水遁・水龍弾!!","upSuper":"飛雷神斬り!!","downSuper":"互乗起爆札!!","awaken":"二代目火影の力を見せてやる！"},"hiruzen":{"spec":"金剛如意・猿魔撃","upSpec":"手裏剣影分身の術・昇","subSpec":"火遁・土龍炎流","super":"手裏剣影分身の術!!","upSuper":"五遁・大連弾の術!!","downSuper":"屍鬼封尽!!","awaken":"三代目火影、推参！"},"raikage":{"spec":"雷遁・重流暴","upSpec":"雷遁・重流暴・昇","subSpec":"義雷沉怒雷斧・裏","super":"雷犂熱刀!!","upSuper":"義雷沉怒雷斧!!","downSuper":"雷我爆弾!!","awaken":"雷遁チャクラモード、全開！"},"onoki":{"spec":"土遁・加重岩の術","upSpec":"塵遁・原界立方陣・昇","subSpec":"土遁・土流壁","super":"塵遁・原界剥離の術!!","upSuper":"塵遁・原界立方陣!!","downSuper":"塵遁・限界剥離・極!!","awaken":"両天秤のオオノキじゃ！"},"mei":{"spec":"溶遁・溶怪の術","upSpec":"沸遁・溶酸霧","subSpec":"水遁・水陣柱","super":"溶遁・灼熱波!!","upSuper":"沸遁・巧霧の術!!","downSuper":"溶沸・二重血継爆!!","awaken":"五代目水影の実力よ！"},"zabuza":{"spec":"無音殺人術","upSpec":"断刀・首斬り包丁","subSpec":"霧隠れの術","super":"水牢の術!!","upSuper":"水遁・水龍弾の術!!","downSuper":"鬼人・霧斬り!!","awaken":"鬼人・再不斬の本気だ！"},"haku":{"spec":"千殺水翔・壱","upSpec":"魔鏡・閃光斬・昇","subSpec":"氷遁・氷牢壁","super":"千殺水翔!!","upSuper":"魔鏡・閃光斬!!","downSuper":"秘術・魔鏡氷晶!!","awaken":"魔鏡氷晶、展開！"},"kimimaro":{"spec":"十指穿弾","upSpec":"椿の舞・昇","subSpec":"唐松の舞","super":"椿の舞!!","upSuper":"鉄線花の舞・花!!","downSuper":"早蕨の舞!!","awaken":"呪印・状態二！"},"kabuto":{"spec":"チャクラメス","upSpec":"仙法・無機転生・昇","subSpec":"魔笛・夢幻音鎖","super":"仙法・無機転生!!","upSuper":"仙法・白激の術!!","downSuper":"仙法・白蛇龍撃!!","awaken":"龍地洞の仙人モードだ！"},"juubito":{"spec":"求道玉・壱","upSpec":"天沼矛・昇","subSpec":"求道玉・黒盾撃","super":"天沼矛!!","upSuper":"求道玉!!","downSuper":"六赤陽陣・尾獣玉!!","awaken":"十尾の人柱力の力だ！"},"mitsuki":{"spec":"風遁・鎌鼬・壱","upSpec":"雷遁・蛇雷・昇","subSpec":"潜影多蛇手","super":"風遁・鎌鼬!!","upSuper":"雷遁・蛇雷!!","downSuper":"仙人モード・蛇雷極!!","awaken":"仙人化！"},"kiba":{"spec":"牙通牙","upSpec":"通牙・昇","subSpec":"ダイナミック・マーキング","super":"通牙!!","upSuper":"牙狼牙!!","downSuper":"人獣混合変化・三頭狼!!","awaken":"いくぜ赤丸！"},"shino":{"spec":"寄壊蟲の術・壱","upSpec":"寄壊蟲の術・昇","subSpec":"寄壊蟲・攪乱陣","super":"寄壊蟲の術!!","upSuper":"寄壊蟲・蟲柱!!","downSuper":"秘術・蟲玉!!","awaken":"全ての蟲を解き放つ"},"choji":{"spec":"肉弾戦車","upSpec":"部分倍化の術","subSpec":"肉弾針戦車・裏","super":"肉弾針戦車!!","upSuper":"蝶弾爆撃!!","downSuper":"超倍化の術!!","awaken":"蝶モード、全開だ！"},"ino":{"spec":"花手裏剣乱舞・壱","upSpec":"花手裏剣乱舞・昇","subSpec":"花吹雪・毒霧","super":"心転身の術!!","upSuper":"花手裏剣乱舞!!","downSuper":"心乱身の術!!","awaken":"山中いの、本気よ！"},"tenten":{"spec":"操具・雨霰・壱","upSpec":"鎖鎌・旋風斬","subSpec":"起爆札トラップ","super":"操具・雨霰!!","upSuper":"双昇龍!!","downSuper":"芭蕉扇・五遁烈波!!","awaken":"忍具全開放！"},"sai":{"spec":"超獣偽画・大鳥","upSpec":"超獣偽画・大鳥・昇","subSpec":"超獣偽画・大蛇縛","super":"超獣偽画・獅子!!","upSuper":"封印術・虎視眈弾!!","downSuper":"超獣偽画・甲神!!","awaken":"墨の筆致、極まる！"},"yamato":{"spec":"木遁・木錠壁","upSpec":"木遁・木錠壁・昇","subSpec":"木遁・樹海壁・裏","super":"木遁・樹海壁!!","upSuper":"木遁・四柱牢の術!!","downSuper":"火影式耳順術・廓庵入鄽垂手!!","awaken":"木遁秘術、発動！"},"asuma":{"spec":"飛燕・風刃斬・壱","upSpec":"飛燕・風刃斬・昇","subSpec":"火遁・灰積焼・裏","super":"飛燕・風刃斬!!","upSuper":"火遁・灰積焼!!","downSuper":"来迎・千手殺!!","awaken":"チャクラ刀、全開だ！"},"temari":{"spec":"風遁・カマイタチの術・壱","upSpec":"風遁・掛け網","subSpec":"風遁・掛け網・裏","super":"風遁・カマイタチの術!!","upSuper":"口寄せ・斬り斬り舞!!","downSuper":"風遁・大カマイタチ!!","awaken":"吹き飛ばしてやるよ！"},"kankuro":{"spec":"傀儡・毒針雨","upSpec":"傀儡・毒針雨・昇","subSpec":"傀儡・山椒魚・裏","super":"黒秘技・黒蟻!!","upSuper":"傀儡・山椒魚!!","downSuper":"黒秘技・機々一発!!","awaken":"傀儡の真髄を見せてやるじゃん！"},"suigetsu":{"spec":"水鉄砲の術","upSpec":"水化・突進斬","subSpec":"水化の術","super":"水斬・首斬り包丁!!","upSuper":"水遁・豪水腕の術!!","downSuper":"水化・大津波!!","awaken":"水化の術、全開！"},"sixpaths_naruto":{"spec":"求道玉","upSpec":"仙法・磁遁螺旋丸・昇","subSpec":"求道玉・裏","super":"仙法・磁遁螺旋丸!!","upSuper":"仙法・熔遁螺旋手裏剣!!","downSuper":"六道・超大玉螺旋手裏剣!!","awaken":"六道仙人モード！"},"kurama_naruto":{"spec":"九尾・チャクラ爪撃・壱","upSpec":"九尾・チャクラ爪撃・昇","subSpec":"九尾・咆哮波・裏","super":"九尾・チャクラ爪撃!!","upSuper":"九尾・咆哮波!!","downSuper":"朱き螺旋丸!!","awaken":"九尾の衣、解放！"},"rinne_sasuke":{"spec":"炎遁・加具土命","upSpec":"千鳥鋭槍","subSpec":"天手力・一閃","super":"天照!!","upSuper":"地爆天星・極!!","downSuper":"インドラの矢!!","awaken":"輪廻眼の真の力だ！"},"cm2_sasuke":{"spec":"呪印・黒雷弾・壱","upSpec":"呪印・黒翼突撃・昇","subSpec":"呪印・黒翼突撃・裏","super":"呪印・黒翼突撃!!","upSuper":"呪印・黒雷弾!!","downSuper":"羽撃く千鳥!!","awaken":"呪印・状態二！"},"dms_kakashi":{"spec":"神威手裏剣・壱","upSpec":"神威雷切・昇","subSpec":"神威","super":"神威雷切!!","upSuper":"神威手裏剣!!","downSuper":"完成体須佐能乎・神威斬!!","awaken":"双万華鏡写輪眼！"},"edo_itachi":{"spec":"八坂ノ勾玉","upSpec":"十拳剣・昇","subSpec":"烏分身の術","super":"十拳剣!!","upSuper":"イザナミ!!","downSuper":"月読!!","awaken":"須佐能乎！"},"edo_minato":{"spec":"飛雷神・二の段・壱","upSpec":"九尾チャクラ手","subSpec":"飛雷神・導雷","super":"飛雷神・二の段!!","upSuper":"九喇嘛・尾獣玉!!","downSuper":"飛雷神・閃光連撃!!","awaken":"九喇嘛リンクモード！"},"juubidara":{"spec":"仙法・嵐遁光牙・壱","upSpec":"輪墓・辺獄・昇","subSpec":"求道玉","super":"輪墓・辺獄!!","upSuper":"仙法・嵐遁光牙!!","downSuper":"無限月読!!","awaken":"六道の力を手に入れたぞ！"},"edo_nagato":{"spec":"修羅道・怪腕ノ火矢","upSpec":"万象天引","subSpec":"神羅天征","super":"修羅ノ攻!!","upSuper":"幻龍九封尽!!","downSuper":"地爆天星!!","awaken":"輪廻眼、全開放！"},"naruto_kid":{"spec":"クナイ乱舞","upSpec":"昇天螺旋丸","subSpec":"多重影分身連撃","super":"螺旋丸!!","upSuper":"うずまきナルト連弾!!","downSuper":"朱き螺旋丸!!","awaken":"九尾のチャクラだ！"},"sage_naruto":{"spec":"蛙組手・仙掌","upSpec":"昇天螺旋丸","subSpec":"火遁・蝦蟇油炎弾・裏","super":"仙法・大玉螺旋連丸!!","upSuper":"火遁・蝦蟇油炎弾!!","downSuper":"仙法・風遁螺旋手裏剣!!","awaken":"仙人モード！"},"kcm_naruto":{"spec":"九尾チャクラ手","upSpec":"ミニ尾獣玉・昇","subSpec":"九尾チャクラ手・裏","super":"惑星螺旋丸!!","upSuper":"ミニ尾獣玉!!","downSuper":"九喇嘛・尾獣砲!!","awaken":"九喇嘛リンクモード！"},"hokage_naruto":{"spec":"火影・閃光螺旋丸","upSpec":"九尾・尾薙ぎ","subSpec":"九尾チャクラ手","super":"大玉螺旋丸!!","upSuper":"風遁・螺旋手裏剣!!","downSuper":"九喇嘛・顕現咆哮!!","awaken":"七代目火影の本気だ！"},"sasuke_kid":{"spec":"火遁・豪火球の術","upSpec":"獅子連弾・昇","subSpec":"クナイ乱舞","super":"千鳥!!","upSuper":"火遁・龍火の術!!","downSuper":"獅子連弾!!","awaken":"写輪眼、開眼！"},"taka_sasuke":{"spec":"天照","upSpec":"須佐能乎・斬撃・昇","subSpec":"炎遁・加具土命・裏","super":"須佐能乎・斬撃!!","upSuper":"炎遁・加具土命!!","downSuper":"須佐能乎・炎の矢!!","awaken":"万華鏡写輪眼！"},"ems_sasuke":{"spec":"天照","upSpec":"千鳥鋭槍","subSpec":"炎遁・加具土命","super":"炎遁・須佐能乎加具土命!!","upSuper":"須佐能乎・炎の矢!!","downSuper":"完成体須佐能乎・黒炎斬!!","awaken":"永遠の万華鏡写輪眼！"},"adult_sasuke":{"spec":"草薙・雷閃波","upSpec":"千鳥","subSpec":"天手力・一閃","super":"炎遁・加具土命の剣!!","upSuper":"完成体須佐能乎・双刀斬!!","downSuper":"インドラの矢!!","awaken":"輪廻眼、解放！"},"guy_gate6":{"spec":"木ノ葉剛力旋風","upSpec":"木ノ葉昇風","subSpec":"ダイナミック・エントリー","super":"朝孔雀!!","upSuper":"第六景門・孔雀昇連撃!!","downSuper":"第六景門・烈火墜撃!!","awaken":"第六景門、開！"},"guy_gate7":{"spec":"木ノ葉大旋風","upSpec":"朝孔雀・昇撃","subSpec":"第七驚門・気迫衝","super":"昼虎!!","upSuper":"第七驚門・蒼龍昇破!!","downSuper":"第七驚門・轟雷砕!!","awaken":"第七驚門、開！"},"guy_gate8":{"spec":"夕象・壱","upSpec":"夕象・昇","subSpec":"八門遁甲・蒸気爆・裏","super":"夕象!!","upSuper":"八門遁甲・蒸気爆!!","downSuper":"夜ガイ!!","awaken":"第八死門、開！紅き猛獣となれ！"},"anbu_kakashi":{"spec":"クナイ乱舞","upSpec":"雷切・昇","subSpec":"暗部・無音斬・裏","super":"暗部・無音斬!!","upSuper":"雷遁・雷獣追牙!!","downSuper":"雷切!!","awaken":"写輪眼のカカシ、参る！"},"war_obito":{"spec":"火遁・爆風乱舞","upSpec":"魔像の鎖・昇","subSpec":"うちは返し・裏","super":"魔像の鎖!!","upSuper":"うちは返し!!","downSuper":"十尾・天変地異!!","awaken":"輪廻眼と万華鏡の力だ！"},"valley_madara":{"spec":"完成体・須佐能乎・壱","upSpec":"火遁・豪火滅却","subSpec":"うちは返し","super":"完成体・須佐能乎!!","upSuper":"威装・須佐能乎!!","downSuper":"天碍震星!!","awaken":"九尾よ、我が力となれ！"},"sage_hashirama":{"spec":"木遁・木人の術・壱","upSpec":"仙法・明神門・昇","subSpec":"木遁・花樹界降臨","super":"木遁・木人の術!!","upSuper":"仙法・明神門!!","downSuper":"仙法・木遁・真数千手!!","awaken":"仙人モード、全開！"},"karma_boruto":{"spec":"螺旋弾・壱","upSpec":"ボルトストリーム","subSpec":"楔・螺旋丸・裏","super":"螺旋弾!!","upSuper":"消える螺旋丸!!","downSuper":"楔・螺旋丸!!","awaken":"楔、全開だ！"},"gate6_lee":{"spec":"第六景門・孔雀連撃","upSpec":"木ノ葉昇風","subSpec":"八門遁甲・蒸気爆","super":"表蓮華!!","upSuper":"裏蓮華!!","downSuper":"朝孔雀!!","awaken":"第六景門、開！"},"sakura_kid":{"spec":"操具・鋼線罠","upSpec":"内なるサクラ昇撃・昇","subSpec":"替身・起爆札罠・裏","super":"内なるサクラ昇撃!!","upSuper":"替身・起爆札罠!!","downSuper":"しゃーんなろー連撃!!","awaken":"絶対に負けないんだから！"},"kiba_kid":{"spec":"牙通牙・壱","upSpec":"通牙・昇","subSpec":"ダイナミック・マーキング","super":"牙通牙!!","upSuper":"通牙!!","downSuper":"牙狼牙!!","awaken":"いくぜ赤丸！"},"shino_kid":{"spec":"寄壊蟲の術・壱","upSpec":"寄壊蟲の術・昇","subSpec":"寄壊蟲・攪乱陣","super":"寄壊蟲の術!!","upSuper":"寄壊蟲・蟲柱!!","downSuper":"秘術・蟲玉!!","awaken":"俺の蟲から逃げられない"},"hinata_kid":{"spec":"八卦空掌","upSpec":"柔拳・点穴掌・昇","subSpec":"守護八卦六十四掌・裏","super":"柔拳・点穴掌!!","upSuper":"守護八卦六十四掌!!","downSuper":"八卦六十四掌!!","awaken":"白眼！"},"shikamaru_kid":{"spec":"影真似の術・壱","upSpec":"起爆札トラップ","subSpec":"起爆札トラップ・裏","super":"影真似の術!!","upSuper":"影首縛りの術!!","downSuper":"影首縛り・起爆葬!!","awaken":"めんどくせぇな…"},"choji_kid":{"spec":"肉弾戦車・壱","upSpec":"部分倍化の術・昇","subSpec":"肉弾針戦車","super":"肉弾戦車!!","upSuper":"部分倍化の術!!","downSuper":"蝶弾爆撃!!","awaken":"トンガラシ丸、いくぞ！"},"ino_kid":{"spec":"花手裏剣乱舞","upSpec":"花手裏剣乱舞・昇","subSpec":"花吹雪・毒霧・裏","super":"心転身の術!!","upSuper":"花吹雪・毒霧!!","downSuper":"心乱身の術!!","awaken":"負けないんだから！"},"rocklee_kid":{"spec":"木ノ葉旋風","upSpec":"木ノ葉昇風","subSpec":"酔拳・乱舞","super":"ダイナミック・エントリー!!","upSuper":"表蓮華!!","downSuper":"裏蓮華!!","awaken":"重りを外します！"},"neji_kid":{"spec":"八卦空掌・壱","upSpec":"柔拳・点穴掌","subSpec":"八卦掌回天・裏","super":"八卦空掌!!","upSuper":"八卦掌回天!!","downSuper":"八卦六十四掌!!","awaken":"白眼！全て見通す！"},"tenten_kid":{"spec":"操具・雨霰・壱","upSpec":"鎖鎌・旋風斬・昇","subSpec":"起爆札トラップ","super":"鎖鎌・旋風斬!!","upSuper":"操具・雨霰!!","downSuper":"双昇龍!!","awaken":"巻物全開よ！"},"gaara_kid":{"spec":"砂瀑送葬","upSpec":"砂手裏剣","subSpec":"砂の鎧","super":"砂縛柩!!","upSuper":"流砂瀑流!!","downSuper":"守鶴の矛!!","awaken":"血が足りない…！"},"kakashi_kid":{"spec":"クナイ乱舞","upSpec":"白牙の小太刀・昇","subSpec":"白牙の小太刀・裏","super":"白牙の小太刀!!","upSuper":"千鳥!!","downSuper":"雷切!!","awaken":"写輪眼、開眼！"},"obito_kid":{"spec":"火遁・豪火球の術・壱","upSpec":"火遁・龍火の術・昇","subSpec":"クナイ乱舞","super":"火遁・豪火球の術!!","upSuper":"火遁・鳳仙花爪紅!!","downSuper":"火遁・龍火の術!!","awaken":"仲間を守るんだ！"},"sixtails_naruto":{"spec":"六尾・尾獣玉","upSpec":"六尾・紅蓮爪撃・昇","subSpec":"六尾・骸骨砕撃・裏","super":"六尾・紅蓮爪撃!!","upSuper":"六尾・骸骨砕撃!!","downSuper":"六尾・極大尾獣玉!!","awaken":"グルォォォォッ！"}};
+if (typeof window !== 'undefined') window.V12_JP_MOVES = V12_JP_MOVES;
+
 /* =====================================================================
  * SoundEngine v12.2 — Naruto Storm HD-2D Audio & Japanese Jutsu Callout Upgrade
  *  - Original WebAudio martial-arts/jutsu SFX (warm low-mid punch, zero ear fatigue).
@@ -2608,7 +2723,7 @@ class SoundEngine extends SoundEngineLegacy {
     this._lastSuperSpeak = -10;
     this._jpVoice = null;
     this._jpVoiceBound = false;
-    this.voiceEnabled = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._voiceEnabled === 'boolean') ? SFX_V12._voiceEnabled : true;
+    this.voiceEnabled = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._voiceEnabled === 'boolean') ? SFX_V12._voiceEnabled : false;
     this.muted = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._muted === 'boolean') ? SFX_V12._muted : false;
     if (this.muted) this.sfxOn = false;
     this.vol = { master: 0.8, sfx: 0.88, voice: 0.9, bgm: 0.38, top: 0.95 };
@@ -3044,6 +3159,27 @@ class SoundEngine extends SoundEngineLegacy {
     return (this._profiles[id] = p);
   }
 
+  /** Return the exact distinct canon Japanese move name for (charId, slot).
+   *  slot: 'spec'|'upSpec'|'subSpec'|'airSpec'|'super'|'upSuper'|'downSuper'|'awaken' (also accepts U/WU/SU/I/WI/SI). */
+  getMoveNameJP(charId, slot = 'super') {
+    const id = String(charId || 'unknown');
+    const table = (typeof V12_JP_MOVES !== 'undefined' && V12_JP_MOVES)
+      || (typeof window !== 'undefined' && window.V12_JP_MOVES)
+      || {};
+    const entry = table[id] || table[id.replace(/_kid$/, '')];
+    const alias = { U: 'spec', WU: 'upSpec', SU: 'subSpec', I: 'super', WI: 'upSuper', SI: 'downSuper', airSpec: 'upSpec' };
+    const s = alias[slot] || slot || 'super';
+    if (entry && entry[s]) return entry[s];
+    const c = this.profile(id).callouts;
+    if (s === 'awaken') return c.aw || '覚醒!!';
+    if (s === 'upSuper') return (c.sp[1] || c.sp[0] || '奥義!!');
+    if (s === 'downSuper') return (c.sp[2] || c.sp[0] || '奥義!!');
+    if (s === 'super') return (c.sp[0] || '奥義!!');
+    if (s === 'upSpec') return (c.sk[1] || c.sk[0] || '忍術');
+    if (s === 'subSpec') return (c.sk[1] || c.sk[0] || '忍術');
+    return (c.sk[0] || '忍術');
+  }
+
   /** Return the exact Japanese callout string for (charId, kind, moveHint). */
   getCallout(charId, kind = 'super', moveHint = '') {
     const p = this.profile(charId);
@@ -3053,15 +3189,16 @@ class SoundEngine extends SoundEngineLegacy {
     const idx = this._calloutIdx[key] || 0;
     this._calloutIdx[key] = idx + 1;
     if (kind === 'victory') return c.v[idx % c.v.length];
-    if (kind === 'awaken') return c.aw || c.sp[0];
+    if (kind === 'awaken') return this.getMoveNameJP(charId, 'awaken');
     if (kind === 'spec') {
-      if (moveHint === 'upSpec' || moveHint === 'airSpec') return c.sk[1 % c.sk.length];
-      return c.sk[idx % c.sk.length];
+      const slot = (moveHint === 'spec' || moveHint === 'upSpec' || moveHint === 'subSpec' || moveHint === 'airSpec' || moveHint === 'U' || moveHint === 'WU' || moveHint === 'SU')
+        ? moveHint : 'spec';
+      return this.getMoveNameJP(charId, slot);
     }
     if (kind === 'super') {
-      if (moveHint === 'upSuper') return c.sp[1 % c.sp.length];
-      if (moveHint === 'downSuper') return c.sp[2 % c.sp.length];
-      return c.sp[idx % c.sp.length];
+      const slot = (moveHint === 'super' || moveHint === 'upSuper' || moveHint === 'downSuper' || moveHint === 'I' || moveHint === 'WI' || moveHint === 'SI')
+        ? moveHint : 'super';
+      return this.getMoveNameJP(charId, slot);
     }
     return '';
   }
@@ -3192,7 +3329,7 @@ class SoundEngine extends SoundEngineLegacy {
 /* Public facade: SFX_V12 (auto-binds to the engine the game creates, or lazily creates one). */
 var SFX_V12 = {
   _engine: null,
-  _voiceEnabled: true,
+  _voiceEnabled: false,
   _muted: false,
   engine() { if (!this._engine) new SoundEngine(); return this._engine; },
   attach(e) {
@@ -3210,12 +3347,14 @@ var SFX_V12 = {
   play(id) { this.engine().play(id); },
   jutsu(el, phase) { this.engine().jutsu(el, phase); },
   voice(charId, kind, moveHint) { return this.engine().voice(charId, kind, moveHint); },
+  getMoveNameJP(charId, slot) { return this.engine().getMoveNameJP(charId, slot); },
   getCallout(charId, kind, moveHint) { return this.engine().getCallout(charId, kind, moveHint); },
   profile(charId) { return this.engine().profile(charId); },
   duck(d, depth) { this.engine().duck(d, depth); },
   setVolume(o) { this.engine().setVolume(o); },
   getPeak() { return this.engine().getPeak(); },
-  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS, CALLOUTS: V12_CALLOUTS
+  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS, CALLOUTS: V12_CALLOUTS,
+  JP_MOVES: (typeof V12_JP_MOVES !== 'undefined' ? V12_JP_MOVES : null)
 };
 
 /* Optional state watcher: derives Japanese jutsu callouts / impact breaths / land / fast-fall from fighter state transitions. */
@@ -8405,7 +8544,8 @@ if (typeof window !== 'undefined') { window.SFX_V12 = SFX_V12; window.SoundEngin
         cs: f.comboStep || 0,
         sf: f.shieldFlash || 0,
         ct: f.comboTaken || 0,
-        hc: f.hitConnected ? 1 : 0
+        hc: f.hitConnected ? 1 : 0,
+        acu: f.airComboUsed ? 1 : 0
       });
 
       // Stage state (moving platforms px, breakable pillars broken/respawnTimer, hazards, pickups)
@@ -8758,6 +8898,7 @@ if (typeof window !== 'undefined') { window.SFX_V12 = SFX_V12; window.SoundEngin
         if (typeof d.sf === 'number') f.shieldFlash = d.sf;
         if (typeof d.ct === 'number') f.comboTaken = d.ct;
         if (typeof d.hc === 'number') f.hitConnected = !!d.hc;
+        if (typeof d.acu === 'number') f.airComboUsed = !!d.acu;
         f.animTick++;
 
         // Guard-break shatter FX + SFX on Guest
@@ -10587,6 +10728,11 @@ class SoundEngineLegacy {
 }
 
 
+// Auto-generated from work/team6_audit/moves_audit_v12.md by work/team11_audio/build_jp_moves.py
+// 6 DISTINCT canon Japanese move names (spec/upSpec/subSpec/super/upSuper/downSuper) + awaken for all 99 forms.
+const V12_JP_MOVES={"naruto":{"spec":"多重影分身連撃","upSpec":"昇天螺旋丸","subSpec":"クナイ乱舞","super":"螺旋丸!!","upSuper":"風遁・螺旋手裏剣!!","downSuper":"超大玉螺旋丸!!","awaken":"九尾の力だ！"},"sasuke":{"spec":"火遁・豪火球の術","upSpec":"千鳥鋭槍","subSpec":"千鳥流し","super":"千鳥!!","upSuper":"麒麟!!","downSuper":"須佐能乎・炎雷!!","awaken":"写輪眼の力を見せてやる！"},"sakura":{"spec":"桜花衝","upSpec":"桜花衝・昇","subSpec":"しゃーんなろー砕撃・裏","super":"しゃーんなろー砕撃!!","upSuper":"忍法創造再生・百豪の術!!","downSuper":"桜花衝・極!!","awaken":"百豪の印、解放！"},"kakashi":{"spec":"雷遁・雷獣追牙・壱","upSpec":"雷切・昇","subSpec":"土遁・土流壁","super":"雷切!!","upSuper":"雷遁・雷獣追牙!!","downSuper":"神威!!","awaken":"万華鏡写輪眼！"},"shikamaru":{"spec":"影真似の術","upSpec":"影縫い・昇","subSpec":"起爆札トラップ","super":"影縫い!!","upSuper":"影首縛りの術!!","downSuper":"影首縛り・起爆葬!!","awaken":"めんどくせぇな、本気出すか"},"hashirama":{"spec":"木遁・木龍の術・壱","upSpec":"木遁・花樹界降臨","subSpec":"仙法・明神門・裏","super":"木遁・木龍の術!!","upSuper":"木遁・木人の術!!","downSuper":"仙法・明神門!!","awaken":"仙人モード！"},"itachi":{"spec":"火遁・鳳仙花爪紅","upSpec":"烏分身の術","subSpec":"烏分身の術・裏","super":"天照!!","upSuper":"八坂ノ勾玉!!","downSuper":"月読!!","awaken":"万華鏡写輪眼！"},"pain":{"spec":"輪廻・黒棒連撃","upSpec":"万象天引","subSpec":"神羅天征・裏","super":"神羅天征!!","upSuper":"修羅道・怪腕ノ火矢!!","downSuper":"地爆天星!!","awaken":"世界に痛みを！"},"konan":{"spec":"紙手裏剣","upSpec":"式紙の舞・昇","subSpec":"式紙の舞・裏","super":"式紙・紙槍!!","upSuper":"式紙の舞!!","downSuper":"神の紙者の術!!","awaken":"紙の天使、降臨！"},"deidara":{"spec":"起爆粘土・鳥","upSpec":"起爆粘土・鳥・昇","subSpec":"起爆粘土・蜘蛛","super":"起爆粘土・C2ドラゴン!!","upSuper":"起爆粘土・C3!!","downSuper":"C4・カルラ!!","awaken":"究極の芸術を見せてやる！うん！"},"kisame":{"spec":"水遁・水鮫弾の術","upSpec":"鮫肌・削り斬り","subSpec":"鮫肌・削り斬り・裏","super":"水遁・五食鮫!!","upSuper":"水遁・大爆水衝波!!","downSuper":"水遁・大鮫弾の術!!","awaken":"鮫肌融合！"},"obito":{"spec":"火遁・豪火球の術","upSpec":"木遁・挿し木の術・昇","subSpec":"神威・虚体突撃","super":"木遁・挿し木の術!!","upSuper":"火遁・爆風乱舞!!","downSuper":"神威!!","awaken":"月の眼計画、遂行する！"},"hidan":{"spec":"三連大鎌・壱","upSpec":"三連大鎌・昇","subSpec":"死司憑血・儀式陣・裏","super":"三連大鎌!!","upSuper":"死司憑血・儀式陣!!","downSuper":"呪術・死司憑血!!","awaken":"儀式の時間だぜ！"},"kakuzu":{"spec":"火遁・頭刻苦・壱","upSpec":"雷遁・偽暗・昇","subSpec":"土遁・土矛","super":"雷遁・偽暗!!","upSuper":"火遁・頭刻苦!!","downSuper":"地怨虞・最終射撃!!","awaken":"地怨虞、全開放！"},"sasori":{"spec":"ヒルコ・毒尾撃","upSpec":"砂鉄時雨・昇","subSpec":"砂鉄時雨・裏","super":"砂鉄時雨!!","upSuper":"砂鉄界法!!","downSuper":"赤秘技・百機の操演!!","awaken":"俺の傑作を見せてやる！"},"shisui":{"spec":"うちは流・日暈舞・壱","upSpec":"瞬身・火炎斬","subSpec":"瞬身・火炎斬・裏","super":"うちは流・日暈舞!!","upSuper":"須佐能乎・九十九!!","downSuper":"別天神!!","awaken":"万華鏡写輪眼！"},"guy":{"spec":"木ノ葉旋風","upSpec":"木ノ葉昇風","subSpec":"ダイナミック・エントリー","super":"朝孔雀!!","upSuper":"昼虎!!","downSuper":"八門遁甲・蒸気爆!!","awaken":"八門遁甲、開！"},"jiraiya":{"spec":"火遁・蝦蟇油炎弾","upSpec":"昇天螺旋丸","subSpec":"針地蔵","super":"土遁・黄泉沼!!","upSuper":"仙法・超大玉螺旋丸!!","downSuper":"仙法・五右衛門!!","awaken":"仙人モード！"},"minato":{"spec":"飛雷神クナイ・壱","upSpec":"飛雷神・二の段・昇","subSpec":"飛雷神・導雷","super":"飛雷神・二の段!!","upSuper":"飛雷神クナイ!!","downSuper":"飛雷神・閃光連撃!!","awaken":"黄色い閃光、参る！"},"madara":{"spec":"火遁・豪火滅却・壱","upSpec":"完成体・須佐能乎・昇","subSpec":"うちは返し","super":"火遁・豪火滅却!!","upSuper":"完成体・須佐能乎!!","downSuper":"天碍震星!!","awaken":"輪廻眼の力を見せてやろう！"},"gaara":{"spec":"砂瀑送葬","upSpec":"砂手裏剣","subSpec":"砂の鎧","super":"砂縛柩!!","upSuper":"流砂瀑流!!","downSuper":"砂漠層大葬!!","awaken":"砂の守鶴、解放！"},"kaguya":{"spec":"共殺の灰骨・壱","upSpec":"八十神空撃・昇","subSpec":"神威","super":"共殺の灰骨!!","upSuper":"八十神空撃!!","downSuper":"膨張求道玉!!","awaken":"すべてのチャクラは我のもの！"},"indra":{"spec":"インドラ・紫雷雨・壱","upSpec":"須佐能乎・斬撃・昇","subSpec":"天照","super":"インドラ・紫雷雨!!","upSuper":"須佐能乎・斬撃!!","downSuper":"須佐能乎・インドラの矢!!","awaken":"写輪眼の極みだ！"},"ashura":{"spec":"風遁・螺旋連弾・壱","upSpec":"風遁・螺旋連弾・昇","subSpec":"木遁・樹海壁","super":"風遁・螺旋連弾!!","upSuper":"木遁・木龍の術!!","downSuper":"三面六臂・阿修羅掌!!","awaken":"みんなの想いを力に！"},"baryon":{"spec":"重粒子・削命掌・壱","upSpec":"重粒子・尾撃波","subSpec":"重粒子・尾撃波・裏","super":"重粒子・削命掌!!","upSuper":"重粒子・螺旋丸!!","downSuper":"重粒子・極光爆砕!!","awaken":"重粒子モード、全開！"},"boruto":{"spec":"消える螺旋丸","upSpec":"ボルトストリーム・昇","subSpec":"多重影分身連撃","super":"ボルトストリーム!!","upSuper":"圧縮螺旋丸!!","downSuper":"楔・螺旋丸!!","awaken":"楔、解放！"},"kawaki":{"spec":"科学忍具・変形刃・壱","upSpec":"科学忍具・変形刃・昇","subSpec":"楔・黒炎撃・裏","super":"科学忍具・変形刃!!","upSuper":"楔・黒炎撃!!","downSuper":"大黒天・黒立方!!","awaken":"楔、全開だ！"},"sarada":{"spec":"火遁・豪火球の術・壱","upSpec":"雷遁・千鳥・昇","subSpec":"しゃーんなろー桜花衝・裏","super":"しゃーんなろー桜花衝!!","upSuper":"火遁・豪火球の術!!","downSuper":"雷遁・千鳥!!","awaken":"写輪眼！"},"momoshiki":{"spec":"高皇産霊神・壱","upSpec":"犬飼健命・昇","subSpec":"高皇産霊神・裏","super":"犬飼健命!!","upSuper":"高皇産霊神!!","downSuper":"雉狩!!","awaken":"下等生物め、滅びよ！"},"isshiki":{"spec":"少名毘古那・黒棒雨・壱","upSpec":"少名毘古那・黒棒雨・昇","subSpec":"秘術・少名毘古那・裏","super":"少名毘古那・黒棒雨!!","upSuper":"大黒天!!","downSuper":"秘術・少名毘古那!!","awaken":"器よ、跪け！"},"hinata":{"spec":"八卦空掌","upSpec":"柔拳・点穴掌","subSpec":"守護八卦六十四掌・裏","super":"柔歩双獅拳!!","upSuper":"守護八卦六十四掌!!","downSuper":"八卦六十四掌!!","awaken":"白眼！"},"neji":{"spec":"八卦空掌","upSpec":"八卦破山撃・昇","subSpec":"八卦掌回天・裏","super":"八卦破山撃!!","upSuper":"八卦掌回天!!","downSuper":"八卦百二十八掌!!","awaken":"白眼！見切った！"},"tsunade":{"spec":"痛天脚・壱","upSpec":"乱身衝","subSpec":"舌歯粘酸","super":"痛天脚!!","upSuper":"怪力乱神掌!!","downSuper":"口寄せ・カツユ!!","awaken":"忍法創造再生・百豪の術！"},"orochimaru":{"spec":"潜影多蛇手","upSpec":"草薙の剣・空の太刀・昇","subSpec":"口寄せ・三重羅生門","super":"草薙の剣・空の太刀!!","upSuper":"口寄せ・マンダ!!","downSuper":"八岐の術!!","awaken":"白蛇の力を見せてあげるわ"},"killerbee":{"spec":"七刀流・アクロバット","upSpec":"七刀流・アクロバット・昇","subSpec":"墨分身・爆煙","super":"雷犂熱刀!!","upSuper":"八尾・尾獣八巻!!","downSuper":"八尾・尾獣玉!!","awaken":"八尾全開だぜ、バカヤロー！"},"toneri":{"spec":"転生眼・求道玉・壱","upSpec":"銀輪転生爆・昇","subSpec":"転生眼・求道玉・裏","super":"転生眼・求道玉!!","upSuper":"銀輪転生爆!!","downSuper":"金輪転生爆!!","awaken":"転生眼、覚醒！"},"rocklee":{"spec":"木ノ葉旋風","upSpec":"木ノ葉昇風","subSpec":"酔拳・乱舞","super":"表蓮華!!","upSuper":"裏蓮華!!","downSuper":"第六景門・孔雀連撃!!","awaken":"八門遁甲、第六景門・開！"},"tobirama":{"spec":"水遁・水断波","upSpec":"飛雷神斬り・昇","subSpec":"水遁・水陣壁","super":"水遁・水龍弾!!","upSuper":"飛雷神斬り!!","downSuper":"互乗起爆札!!","awaken":"二代目火影の力を見せてやる！"},"hiruzen":{"spec":"金剛如意・猿魔撃","upSpec":"手裏剣影分身の術・昇","subSpec":"火遁・土龍炎流","super":"手裏剣影分身の術!!","upSuper":"五遁・大連弾の術!!","downSuper":"屍鬼封尽!!","awaken":"三代目火影、推参！"},"raikage":{"spec":"雷遁・重流暴","upSpec":"雷遁・重流暴・昇","subSpec":"義雷沉怒雷斧・裏","super":"雷犂熱刀!!","upSuper":"義雷沉怒雷斧!!","downSuper":"雷我爆弾!!","awaken":"雷遁チャクラモード、全開！"},"onoki":{"spec":"土遁・加重岩の術","upSpec":"塵遁・原界立方陣・昇","subSpec":"土遁・土流壁","super":"塵遁・原界剥離の術!!","upSuper":"塵遁・原界立方陣!!","downSuper":"塵遁・限界剥離・極!!","awaken":"両天秤のオオノキじゃ！"},"mei":{"spec":"溶遁・溶怪の術","upSpec":"沸遁・溶酸霧","subSpec":"水遁・水陣柱","super":"溶遁・灼熱波!!","upSuper":"沸遁・巧霧の術!!","downSuper":"溶沸・二重血継爆!!","awaken":"五代目水影の実力よ！"},"zabuza":{"spec":"無音殺人術","upSpec":"断刀・首斬り包丁","subSpec":"霧隠れの術","super":"水牢の術!!","upSuper":"水遁・水龍弾の術!!","downSuper":"鬼人・霧斬り!!","awaken":"鬼人・再不斬の本気だ！"},"haku":{"spec":"千殺水翔・壱","upSpec":"魔鏡・閃光斬・昇","subSpec":"氷遁・氷牢壁","super":"千殺水翔!!","upSuper":"魔鏡・閃光斬!!","downSuper":"秘術・魔鏡氷晶!!","awaken":"魔鏡氷晶、展開！"},"kimimaro":{"spec":"十指穿弾","upSpec":"椿の舞・昇","subSpec":"唐松の舞","super":"椿の舞!!","upSuper":"鉄線花の舞・花!!","downSuper":"早蕨の舞!!","awaken":"呪印・状態二！"},"kabuto":{"spec":"チャクラメス","upSpec":"仙法・無機転生・昇","subSpec":"魔笛・夢幻音鎖","super":"仙法・無機転生!!","upSuper":"仙法・白激の術!!","downSuper":"仙法・白蛇龍撃!!","awaken":"龍地洞の仙人モードだ！"},"juubito":{"spec":"求道玉・壱","upSpec":"天沼矛・昇","subSpec":"求道玉・黒盾撃","super":"天沼矛!!","upSuper":"求道玉!!","downSuper":"六赤陽陣・尾獣玉!!","awaken":"十尾の人柱力の力だ！"},"mitsuki":{"spec":"風遁・鎌鼬・壱","upSpec":"雷遁・蛇雷・昇","subSpec":"潜影多蛇手","super":"風遁・鎌鼬!!","upSuper":"雷遁・蛇雷!!","downSuper":"仙人モード・蛇雷極!!","awaken":"仙人化！"},"kiba":{"spec":"牙通牙","upSpec":"通牙・昇","subSpec":"ダイナミック・マーキング","super":"通牙!!","upSuper":"牙狼牙!!","downSuper":"人獣混合変化・三頭狼!!","awaken":"いくぜ赤丸！"},"shino":{"spec":"寄壊蟲の術・壱","upSpec":"寄壊蟲の術・昇","subSpec":"寄壊蟲・攪乱陣","super":"寄壊蟲の術!!","upSuper":"寄壊蟲・蟲柱!!","downSuper":"秘術・蟲玉!!","awaken":"全ての蟲を解き放つ"},"choji":{"spec":"肉弾戦車","upSpec":"部分倍化の術","subSpec":"肉弾針戦車・裏","super":"肉弾針戦車!!","upSuper":"蝶弾爆撃!!","downSuper":"超倍化の術!!","awaken":"蝶モード、全開だ！"},"ino":{"spec":"花手裏剣乱舞・壱","upSpec":"花手裏剣乱舞・昇","subSpec":"花吹雪・毒霧","super":"心転身の術!!","upSuper":"花手裏剣乱舞!!","downSuper":"心乱身の術!!","awaken":"山中いの、本気よ！"},"tenten":{"spec":"操具・雨霰・壱","upSpec":"鎖鎌・旋風斬","subSpec":"起爆札トラップ","super":"操具・雨霰!!","upSuper":"双昇龍!!","downSuper":"芭蕉扇・五遁烈波!!","awaken":"忍具全開放！"},"sai":{"spec":"超獣偽画・大鳥","upSpec":"超獣偽画・大鳥・昇","subSpec":"超獣偽画・大蛇縛","super":"超獣偽画・獅子!!","upSuper":"封印術・虎視眈弾!!","downSuper":"超獣偽画・甲神!!","awaken":"墨の筆致、極まる！"},"yamato":{"spec":"木遁・木錠壁","upSpec":"木遁・木錠壁・昇","subSpec":"木遁・樹海壁・裏","super":"木遁・樹海壁!!","upSuper":"木遁・四柱牢の術!!","downSuper":"火影式耳順術・廓庵入鄽垂手!!","awaken":"木遁秘術、発動！"},"asuma":{"spec":"飛燕・風刃斬・壱","upSpec":"飛燕・風刃斬・昇","subSpec":"火遁・灰積焼・裏","super":"飛燕・風刃斬!!","upSuper":"火遁・灰積焼!!","downSuper":"来迎・千手殺!!","awaken":"チャクラ刀、全開だ！"},"temari":{"spec":"風遁・カマイタチの術・壱","upSpec":"風遁・掛け網","subSpec":"風遁・掛け網・裏","super":"風遁・カマイタチの術!!","upSuper":"口寄せ・斬り斬り舞!!","downSuper":"風遁・大カマイタチ!!","awaken":"吹き飛ばしてやるよ！"},"kankuro":{"spec":"傀儡・毒針雨","upSpec":"傀儡・毒針雨・昇","subSpec":"傀儡・山椒魚・裏","super":"黒秘技・黒蟻!!","upSuper":"傀儡・山椒魚!!","downSuper":"黒秘技・機々一発!!","awaken":"傀儡の真髄を見せてやるじゃん！"},"suigetsu":{"spec":"水鉄砲の術","upSpec":"水化・突進斬","subSpec":"水化の術","super":"水斬・首斬り包丁!!","upSuper":"水遁・豪水腕の術!!","downSuper":"水化・大津波!!","awaken":"水化の術、全開！"},"sixpaths_naruto":{"spec":"求道玉","upSpec":"仙法・磁遁螺旋丸・昇","subSpec":"求道玉・裏","super":"仙法・磁遁螺旋丸!!","upSuper":"仙法・熔遁螺旋手裏剣!!","downSuper":"六道・超大玉螺旋手裏剣!!","awaken":"六道仙人モード！"},"kurama_naruto":{"spec":"九尾・チャクラ爪撃・壱","upSpec":"九尾・チャクラ爪撃・昇","subSpec":"九尾・咆哮波・裏","super":"九尾・チャクラ爪撃!!","upSuper":"九尾・咆哮波!!","downSuper":"朱き螺旋丸!!","awaken":"九尾の衣、解放！"},"rinne_sasuke":{"spec":"炎遁・加具土命","upSpec":"千鳥鋭槍","subSpec":"天手力・一閃","super":"天照!!","upSuper":"地爆天星・極!!","downSuper":"インドラの矢!!","awaken":"輪廻眼の真の力だ！"},"cm2_sasuke":{"spec":"呪印・黒雷弾・壱","upSpec":"呪印・黒翼突撃・昇","subSpec":"呪印・黒翼突撃・裏","super":"呪印・黒翼突撃!!","upSuper":"呪印・黒雷弾!!","downSuper":"羽撃く千鳥!!","awaken":"呪印・状態二！"},"dms_kakashi":{"spec":"神威手裏剣・壱","upSpec":"神威雷切・昇","subSpec":"神威","super":"神威雷切!!","upSuper":"神威手裏剣!!","downSuper":"完成体須佐能乎・神威斬!!","awaken":"双万華鏡写輪眼！"},"edo_itachi":{"spec":"八坂ノ勾玉","upSpec":"十拳剣・昇","subSpec":"烏分身の術","super":"十拳剣!!","upSuper":"イザナミ!!","downSuper":"月読!!","awaken":"須佐能乎！"},"edo_minato":{"spec":"飛雷神・二の段・壱","upSpec":"九尾チャクラ手","subSpec":"飛雷神・導雷","super":"飛雷神・二の段!!","upSuper":"九喇嘛・尾獣玉!!","downSuper":"飛雷神・閃光連撃!!","awaken":"九喇嘛リンクモード！"},"juubidara":{"spec":"仙法・嵐遁光牙・壱","upSpec":"輪墓・辺獄・昇","subSpec":"求道玉","super":"輪墓・辺獄!!","upSuper":"仙法・嵐遁光牙!!","downSuper":"無限月読!!","awaken":"六道の力を手に入れたぞ！"},"edo_nagato":{"spec":"修羅道・怪腕ノ火矢","upSpec":"万象天引","subSpec":"神羅天征","super":"修羅ノ攻!!","upSuper":"幻龍九封尽!!","downSuper":"地爆天星!!","awaken":"輪廻眼、全開放！"},"naruto_kid":{"spec":"クナイ乱舞","upSpec":"昇天螺旋丸","subSpec":"多重影分身連撃","super":"螺旋丸!!","upSuper":"うずまきナルト連弾!!","downSuper":"朱き螺旋丸!!","awaken":"九尾のチャクラだ！"},"sage_naruto":{"spec":"蛙組手・仙掌","upSpec":"昇天螺旋丸","subSpec":"火遁・蝦蟇油炎弾・裏","super":"仙法・大玉螺旋連丸!!","upSuper":"火遁・蝦蟇油炎弾!!","downSuper":"仙法・風遁螺旋手裏剣!!","awaken":"仙人モード！"},"kcm_naruto":{"spec":"九尾チャクラ手","upSpec":"ミニ尾獣玉・昇","subSpec":"九尾チャクラ手・裏","super":"惑星螺旋丸!!","upSuper":"ミニ尾獣玉!!","downSuper":"九喇嘛・尾獣砲!!","awaken":"九喇嘛リンクモード！"},"hokage_naruto":{"spec":"火影・閃光螺旋丸","upSpec":"九尾・尾薙ぎ","subSpec":"九尾チャクラ手","super":"大玉螺旋丸!!","upSuper":"風遁・螺旋手裏剣!!","downSuper":"九喇嘛・顕現咆哮!!","awaken":"七代目火影の本気だ！"},"sasuke_kid":{"spec":"火遁・豪火球の術","upSpec":"獅子連弾・昇","subSpec":"クナイ乱舞","super":"千鳥!!","upSuper":"火遁・龍火の術!!","downSuper":"獅子連弾!!","awaken":"写輪眼、開眼！"},"taka_sasuke":{"spec":"天照","upSpec":"須佐能乎・斬撃・昇","subSpec":"炎遁・加具土命・裏","super":"須佐能乎・斬撃!!","upSuper":"炎遁・加具土命!!","downSuper":"須佐能乎・炎の矢!!","awaken":"万華鏡写輪眼！"},"ems_sasuke":{"spec":"天照","upSpec":"千鳥鋭槍","subSpec":"炎遁・加具土命","super":"炎遁・須佐能乎加具土命!!","upSuper":"須佐能乎・炎の矢!!","downSuper":"完成体須佐能乎・黒炎斬!!","awaken":"永遠の万華鏡写輪眼！"},"adult_sasuke":{"spec":"草薙・雷閃波","upSpec":"千鳥","subSpec":"天手力・一閃","super":"炎遁・加具土命の剣!!","upSuper":"完成体須佐能乎・双刀斬!!","downSuper":"インドラの矢!!","awaken":"輪廻眼、解放！"},"guy_gate6":{"spec":"木ノ葉剛力旋風","upSpec":"木ノ葉昇風","subSpec":"ダイナミック・エントリー","super":"朝孔雀!!","upSuper":"第六景門・孔雀昇連撃!!","downSuper":"第六景門・烈火墜撃!!","awaken":"第六景門、開！"},"guy_gate7":{"spec":"木ノ葉大旋風","upSpec":"朝孔雀・昇撃","subSpec":"第七驚門・気迫衝","super":"昼虎!!","upSuper":"第七驚門・蒼龍昇破!!","downSuper":"第七驚門・轟雷砕!!","awaken":"第七驚門、開！"},"guy_gate8":{"spec":"夕象・壱","upSpec":"夕象・昇","subSpec":"八門遁甲・蒸気爆・裏","super":"夕象!!","upSuper":"八門遁甲・蒸気爆!!","downSuper":"夜ガイ!!","awaken":"第八死門、開！紅き猛獣となれ！"},"anbu_kakashi":{"spec":"クナイ乱舞","upSpec":"雷切・昇","subSpec":"暗部・無音斬・裏","super":"暗部・無音斬!!","upSuper":"雷遁・雷獣追牙!!","downSuper":"雷切!!","awaken":"写輪眼のカカシ、参る！"},"war_obito":{"spec":"火遁・爆風乱舞","upSpec":"魔像の鎖・昇","subSpec":"うちは返し・裏","super":"魔像の鎖!!","upSuper":"うちは返し!!","downSuper":"十尾・天変地異!!","awaken":"輪廻眼と万華鏡の力だ！"},"valley_madara":{"spec":"完成体・須佐能乎・壱","upSpec":"火遁・豪火滅却","subSpec":"うちは返し","super":"完成体・須佐能乎!!","upSuper":"威装・須佐能乎!!","downSuper":"天碍震星!!","awaken":"九尾よ、我が力となれ！"},"sage_hashirama":{"spec":"木遁・木人の術・壱","upSpec":"仙法・明神門・昇","subSpec":"木遁・花樹界降臨","super":"木遁・木人の術!!","upSuper":"仙法・明神門!!","downSuper":"仙法・木遁・真数千手!!","awaken":"仙人モード、全開！"},"karma_boruto":{"spec":"螺旋弾・壱","upSpec":"ボルトストリーム","subSpec":"楔・螺旋丸・裏","super":"螺旋弾!!","upSuper":"消える螺旋丸!!","downSuper":"楔・螺旋丸!!","awaken":"楔、全開だ！"},"gate6_lee":{"spec":"第六景門・孔雀連撃","upSpec":"木ノ葉昇風","subSpec":"八門遁甲・蒸気爆","super":"表蓮華!!","upSuper":"裏蓮華!!","downSuper":"朝孔雀!!","awaken":"第六景門、開！"},"sakura_kid":{"spec":"操具・鋼線罠","upSpec":"内なるサクラ昇撃・昇","subSpec":"替身・起爆札罠・裏","super":"内なるサクラ昇撃!!","upSuper":"替身・起爆札罠!!","downSuper":"しゃーんなろー連撃!!","awaken":"絶対に負けないんだから！"},"kiba_kid":{"spec":"牙通牙・壱","upSpec":"通牙・昇","subSpec":"ダイナミック・マーキング","super":"牙通牙!!","upSuper":"通牙!!","downSuper":"牙狼牙!!","awaken":"いくぜ赤丸！"},"shino_kid":{"spec":"寄壊蟲の術・壱","upSpec":"寄壊蟲の術・昇","subSpec":"寄壊蟲・攪乱陣","super":"寄壊蟲の術!!","upSuper":"寄壊蟲・蟲柱!!","downSuper":"秘術・蟲玉!!","awaken":"俺の蟲から逃げられない"},"hinata_kid":{"spec":"八卦空掌","upSpec":"柔拳・点穴掌・昇","subSpec":"守護八卦六十四掌・裏","super":"柔拳・点穴掌!!","upSuper":"守護八卦六十四掌!!","downSuper":"八卦六十四掌!!","awaken":"白眼！"},"shikamaru_kid":{"spec":"影真似の術・壱","upSpec":"起爆札トラップ","subSpec":"起爆札トラップ・裏","super":"影真似の術!!","upSuper":"影首縛りの術!!","downSuper":"影首縛り・起爆葬!!","awaken":"めんどくせぇな…"},"choji_kid":{"spec":"肉弾戦車・壱","upSpec":"部分倍化の術・昇","subSpec":"肉弾針戦車","super":"肉弾戦車!!","upSuper":"部分倍化の術!!","downSuper":"蝶弾爆撃!!","awaken":"トンガラシ丸、いくぞ！"},"ino_kid":{"spec":"花手裏剣乱舞","upSpec":"花手裏剣乱舞・昇","subSpec":"花吹雪・毒霧・裏","super":"心転身の術!!","upSuper":"花吹雪・毒霧!!","downSuper":"心乱身の術!!","awaken":"負けないんだから！"},"rocklee_kid":{"spec":"木ノ葉旋風","upSpec":"木ノ葉昇風","subSpec":"酔拳・乱舞","super":"ダイナミック・エントリー!!","upSuper":"表蓮華!!","downSuper":"裏蓮華!!","awaken":"重りを外します！"},"neji_kid":{"spec":"八卦空掌・壱","upSpec":"柔拳・点穴掌","subSpec":"八卦掌回天・裏","super":"八卦空掌!!","upSuper":"八卦掌回天!!","downSuper":"八卦六十四掌!!","awaken":"白眼！全て見通す！"},"tenten_kid":{"spec":"操具・雨霰・壱","upSpec":"鎖鎌・旋風斬・昇","subSpec":"起爆札トラップ","super":"鎖鎌・旋風斬!!","upSuper":"操具・雨霰!!","downSuper":"双昇龍!!","awaken":"巻物全開よ！"},"gaara_kid":{"spec":"砂瀑送葬","upSpec":"砂手裏剣","subSpec":"砂の鎧","super":"砂縛柩!!","upSuper":"流砂瀑流!!","downSuper":"守鶴の矛!!","awaken":"血が足りない…！"},"kakashi_kid":{"spec":"クナイ乱舞","upSpec":"白牙の小太刀・昇","subSpec":"白牙の小太刀・裏","super":"白牙の小太刀!!","upSuper":"千鳥!!","downSuper":"雷切!!","awaken":"写輪眼、開眼！"},"obito_kid":{"spec":"火遁・豪火球の術・壱","upSpec":"火遁・龍火の術・昇","subSpec":"クナイ乱舞","super":"火遁・豪火球の術!!","upSuper":"火遁・鳳仙花爪紅!!","downSuper":"火遁・龍火の術!!","awaken":"仲間を守るんだ！"},"sixtails_naruto":{"spec":"六尾・尾獣玉","upSpec":"六尾・紅蓮爪撃・昇","subSpec":"六尾・骸骨砕撃・裏","super":"六尾・紅蓮爪撃!!","upSuper":"六尾・骸骨砕撃!!","downSuper":"六尾・極大尾獣玉!!","awaken":"グルォォォォッ！"}};
+if (typeof window !== 'undefined') window.V12_JP_MOVES = V12_JP_MOVES;
+
 /* =====================================================================
  * SoundEngine v12.2 — Naruto Storm HD-2D Audio & Japanese Jutsu Callout Upgrade
  *  - Original WebAudio martial-arts/jutsu SFX (warm low-mid punch, zero ear fatigue).
@@ -10747,7 +10893,7 @@ class SoundEngine extends SoundEngineLegacy {
     this._lastSuperSpeak = -10;
     this._jpVoice = null;
     this._jpVoiceBound = false;
-    this.voiceEnabled = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._voiceEnabled === 'boolean') ? SFX_V12._voiceEnabled : true;
+    this.voiceEnabled = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._voiceEnabled === 'boolean') ? SFX_V12._voiceEnabled : false;
     this.muted = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._muted === 'boolean') ? SFX_V12._muted : false;
     if (this.muted) this.sfxOn = false;
     this.vol = { master: 0.8, sfx: 0.88, voice: 0.9, bgm: 0.38, top: 0.95 };
@@ -11183,6 +11329,27 @@ class SoundEngine extends SoundEngineLegacy {
     return (this._profiles[id] = p);
   }
 
+  /** Return the exact distinct canon Japanese move name for (charId, slot).
+   *  slot: 'spec'|'upSpec'|'subSpec'|'airSpec'|'super'|'upSuper'|'downSuper'|'awaken' (also accepts U/WU/SU/I/WI/SI). */
+  getMoveNameJP(charId, slot = 'super') {
+    const id = String(charId || 'unknown');
+    const table = (typeof V12_JP_MOVES !== 'undefined' && V12_JP_MOVES)
+      || (typeof window !== 'undefined' && window.V12_JP_MOVES)
+      || {};
+    const entry = table[id] || table[id.replace(/_kid$/, '')];
+    const alias = { U: 'spec', WU: 'upSpec', SU: 'subSpec', I: 'super', WI: 'upSuper', SI: 'downSuper', airSpec: 'upSpec' };
+    const s = alias[slot] || slot || 'super';
+    if (entry && entry[s]) return entry[s];
+    const c = this.profile(id).callouts;
+    if (s === 'awaken') return c.aw || '覚醒!!';
+    if (s === 'upSuper') return (c.sp[1] || c.sp[0] || '奥義!!');
+    if (s === 'downSuper') return (c.sp[2] || c.sp[0] || '奥義!!');
+    if (s === 'super') return (c.sp[0] || '奥義!!');
+    if (s === 'upSpec') return (c.sk[1] || c.sk[0] || '忍術');
+    if (s === 'subSpec') return (c.sk[1] || c.sk[0] || '忍術');
+    return (c.sk[0] || '忍術');
+  }
+
   /** Return the exact Japanese callout string for (charId, kind, moveHint). */
   getCallout(charId, kind = 'super', moveHint = '') {
     const p = this.profile(charId);
@@ -11192,15 +11359,16 @@ class SoundEngine extends SoundEngineLegacy {
     const idx = this._calloutIdx[key] || 0;
     this._calloutIdx[key] = idx + 1;
     if (kind === 'victory') return c.v[idx % c.v.length];
-    if (kind === 'awaken') return c.aw || c.sp[0];
+    if (kind === 'awaken') return this.getMoveNameJP(charId, 'awaken');
     if (kind === 'spec') {
-      if (moveHint === 'upSpec' || moveHint === 'airSpec') return c.sk[1 % c.sk.length];
-      return c.sk[idx % c.sk.length];
+      const slot = (moveHint === 'spec' || moveHint === 'upSpec' || moveHint === 'subSpec' || moveHint === 'airSpec' || moveHint === 'U' || moveHint === 'WU' || moveHint === 'SU')
+        ? moveHint : 'spec';
+      return this.getMoveNameJP(charId, slot);
     }
     if (kind === 'super') {
-      if (moveHint === 'upSuper') return c.sp[1 % c.sp.length];
-      if (moveHint === 'downSuper') return c.sp[2 % c.sp.length];
-      return c.sp[idx % c.sp.length];
+      const slot = (moveHint === 'super' || moveHint === 'upSuper' || moveHint === 'downSuper' || moveHint === 'I' || moveHint === 'WI' || moveHint === 'SI')
+        ? moveHint : 'super';
+      return this.getMoveNameJP(charId, slot);
     }
     return '';
   }
@@ -11331,7 +11499,7 @@ class SoundEngine extends SoundEngineLegacy {
 /* Public facade: SFX_V12 (auto-binds to the engine the game creates, or lazily creates one). */
 var SFX_V12 = {
   _engine: null,
-  _voiceEnabled: true,
+  _voiceEnabled: false,
   _muted: false,
   engine() { if (!this._engine) new SoundEngine(); return this._engine; },
   attach(e) {
@@ -11349,12 +11517,14 @@ var SFX_V12 = {
   play(id) { this.engine().play(id); },
   jutsu(el, phase) { this.engine().jutsu(el, phase); },
   voice(charId, kind, moveHint) { return this.engine().voice(charId, kind, moveHint); },
+  getMoveNameJP(charId, slot) { return this.engine().getMoveNameJP(charId, slot); },
   getCallout(charId, kind, moveHint) { return this.engine().getCallout(charId, kind, moveHint); },
   profile(charId) { return this.engine().profile(charId); },
   duck(d, depth) { this.engine().duck(d, depth); },
   setVolume(o) { this.engine().setVolume(o); },
   getPeak() { return this.engine().getPeak(); },
-  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS, CALLOUTS: V12_CALLOUTS
+  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS, CALLOUTS: V12_CALLOUTS,
+  JP_MOVES: (typeof V12_JP_MOVES !== 'undefined' ? V12_JP_MOVES : null)
 };
 
 /* Optional state watcher: derives Japanese jutsu callouts / impact breaths / land / fast-fall from fighter state transitions. */
@@ -11396,7 +11566,7 @@ SFX_V12.watch = function (getFighters) {
 };
 if (typeof window !== 'undefined') { window.SFX_V12 = SFX_V12; window.SoundEngineV12 = SoundEngine; }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { SoundEngine, SoundEngineLegacy, SFX_V12 };
+  module.exports = { SoundEngine, SoundEngineLegacy, SFX_V12, V12_JP_MOVES: (typeof V12_JP_MOVES !== 'undefined' ? V12_JP_MOVES : null) };
 }
 
   const sfx = new (window.SoundEngineV12 || SoundEngine)(); if (window.SFX_V12) { SFX_V12.attach(sfx); SFX_V12.watch(() => { try { return (typeof battle !== 'undefined' && battle && battle.p1) ? [battle.p1, battle.p2] : null; } catch (e) { return null; } }); }
@@ -13899,8 +14069,8 @@ if (typeof module !== 'undefined' && module.exports) {
       buf: { atk:0, spec:0, sup:0, jump:0, dash:0 },
       visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,
       guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,
-      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,
-      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false
+      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, airComboUsed: false, airHoverUsed: false, airAtkCd: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,
+      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false, moveFeed: null, lastExchangeTag: ''
     };
   }
   function setMoveHint(f, text) { f.moveHint = text; f.moveHintTimer = 64; if (f.slot === 1) { const el = document.getElementById(appState.mode==='train'?'dockTrainHint':'dockLiveCallout'); if (el) el.textContent = text; } }
@@ -16868,7 +17038,11 @@ if (typeof module !== 'undefined' && module.exports) {
     WAKEUP_INVULN_FRAMES: 24,
     SUB_INVULN_FRAMES: 14,
     COMBO_DMG_SCALE_STEP: 0.08,
-    COMBO_DMG_SCALE_MIN: 0.45
+    COMBO_DMG_SCALE_MIN: 0.45,
+    AIR_ATK_CD: 12,
+    AIR_HOVER_VY: -1.5,
+    COUNTER_PUNISH_DMG_MULT: 1.12,
+    MOVE_FEED_FRAMES: 75
   };
   const V12_MELEE_HITSTUN_MIN = {
     atk1: 24, atk2: 26, atk3: 28, atk4: 35,
@@ -16892,6 +17066,9 @@ if (typeof module !== 'undefined' && module.exports) {
     f.airDashesUsed = 0;
     f.airDash = false;
     f.airTime = 0;
+    f.airComboUsed = false;
+    f.airHoverUsed = false;
+    f.airAtkCd = 0;
     f.fastFall = false;
     f.ffReq = false;
     f.prevDownHeld = false;
@@ -16899,6 +17076,8 @@ if (typeof module !== 'undefined' && module.exports) {
     f.comboTaken = 0;
     f.hurtGraceTimer = 0;
     f.whiffPenaltyApplied = false;
+    f.moveFeed = null;
+    f.lastExchangeTag = '';
     f.overTired = 0; f.rampage = 0;
     return f;
   }
@@ -16908,8 +17087,15 @@ if (typeof module !== 'undefined' && module.exports) {
     if (f.dashCd > 0) f.dashCd--;
     if (f.shieldFlash > 0) f.shieldFlash--;
     if (f.noChakraFlash > 0) f.noChakraFlash--;
-    if (onGround) { f.airTime = 0; f.airDashesUsed = 0; f.fastFall = false; f.ffReq = false; }
-    else f.airTime++;
+    if ((f.airAtkCd || 0) > 0) f.airAtkCd--;
+    if (f.moveFeed) {
+      f.moveFeed.timer--;
+      if (f.moveFeed.timer <= 0) f.moveFeed = null;
+    }
+    if (onGround) {
+      f.airTime = 0; f.airDashesUsed = 0; f.fastFall = false; f.ffReq = false;
+      f.airComboUsed = false; f.airHoverUsed = false; f.airAtkCd = 0;
+    } else f.airTime++;
     if (f.state === 'hurt' || f.state === 'guardBreak') {
       f.hurtGraceTimer = V12_TUNING.ANTI_INFINITE_GRACE_FRAMES;
     } else if (f.state === 'guard' || f.state === 'knockdown') {
@@ -16953,6 +17139,8 @@ if (typeof module !== 'undefined' && module.exports) {
     battle.flashAlpha = Math.max(battle.flashAlpha, 0.22); battle.flashColor = '#fca5a5';
     sfx.play('guard_break');
     if (window.SFX_V12 && typeof SFX_V12.voice === 'function') { try { SFX_V12.voice(f.def.id, 'guardbreak'); } catch (e) {} }
+    v12PushMoveFeed(f, 'ガードブレイク!!', 'BREAK', '#f87171');
+    if (attacker) v12PushMoveFeed(attacker, 'ガードブレイク!!', 'GUARD BREAK', '#facc15');
     spawnMangaSfx(f.x, f.y - 112, 'バキィィン!!', '#f87171', 30);
     spawnVfxBurst('impact_storm', 1, f.x + f.facing * 20, f.y - 48, 170, 16);
     spawnParticles(f.x + f.facing * 22, f.y - 50, 26, '#93c5fd', 8.5, 4.5, 0.18, 26);
@@ -16966,14 +17154,101 @@ if (typeof module !== 'undefined' && module.exports) {
     if (f.stateTimer <= 1) f.guardMeter = V12_TUNING.GUARD_MAX;
   }
 
-  // ---------------- SUPER FLASH CUT-IN (non-blocking freeze) ----------------
-  function SUPER_FLASH(f) {
+  // ---------------- V12.3 JAPANESE MOVE CALLOUT & HUD MOVE FEED ----------------
+  function v12GetMoveNameJP(f, slot) {
+    if (!f || !f.def) return 'オウギ!!';
+    const activeId = (f.awakened && f.def.awakenSpriteId) ? f.def.awakenSpriteId : f.def.id;
+    const normSlot = slot === 'airSpec' ? 'spec' : (slot || 'super');
+    if (window.SFX_V12 && typeof SFX_V12.getMoveNameJP === 'function') {
+      try {
+        const res = SFX_V12.getMoveNameJP(activeId, normSlot) || SFX_V12.getMoveNameJP(f.def.id, normSlot);
+        if (res) return res;
+      } catch (e) {}
+    }
+    if (window.V12_JP_MOVES) {
+      const rec = window.V12_JP_MOVES[activeId] || window.V12_JP_MOVES[f.def.id];
+      if (rec && rec[normSlot]) return rec[normSlot];
+    }
+    if (normSlot === 'upSuper') return 'テンショウ・オウギ!!';
+    if (normSlot === 'downSuper') return 'シン・オウギ!!';
+    if (normSlot === 'super') return 'オウギ!!';
+    if (normSlot === 'upSpec') return 'タイクウ・ニンジュツ!';
+    if (normSlot === 'subSpec') return 'ゲダン・ニンジュツ!';
+    if (normSlot === 'awaken') return 'カクセイ!!';
+    return 'ニンジュツ!';
+  }
+
+  function v12PushMoveFeed(f, text, tag, col) {
+    if (!f || !text) return;
+    f.moveFeed = {
+      text: String(text),
+      tag: tag ? String(tag) : '',
+      col: col || (f.awakened ? (f.def && f.def.awakenColor) : (f.def && f.def.themeColor)) || '#fde047',
+      timer: V12_TUNING.MOVE_FEED_FRAMES,
+      max: V12_TUNING.MOVE_FEED_FRAMES
+    };
+  }
+
+  function v12RenderMoveFeed(c, f, isRight) {
+    if (!f || !f.moveFeed) return;
+    const mf = f.moveFeed;
+    const prog = 1 - mf.timer / Math.max(1, mf.max);
+    const inP = Math.min(1, prog / 0.14);
+    const outP = prog > 0.78 ? (prog - 0.78) / 0.22 : 0;
+    const alpha = Math.max(0, Math.min(1, inP * (1 - outP)));
+    const slideX = (1 - inP) * (isRight ? 28 : -28);
+    const boxW = 216, boxH = 30;
+    const bx = (isRight ? (CANVAS_W - 18 - boxW) : 18) + slideX;
+    const by = 82;
+    c.save();
+    c.globalAlpha = alpha;
+    // Sleek dark-glass pill with colored accent bar
+    c.fillStyle = 'rgba(9,13,24,0.84)';
+    c.beginPath(); c.roundRect(bx, by, boxW, boxH, 5); c.fill();
+    c.strokeStyle = mf.col; c.lineWidth = 1.6;
+    c.beginPath(); c.roundRect(bx, by, boxW, boxH, 5); c.stroke();
+    c.fillStyle = mf.col;
+    c.fillRect(isRight ? bx + boxW - 5 : bx + 1, by + 2, 4, boxH - 4);
+    // Optional direction / action tag badge
+    let textX = isRight ? (bx + boxW - 12) : (bx + 12);
+    if (mf.tag) {
+      c.font = '900 10px "Noto Sans TC", sans-serif';
+      const tw = Math.min(72, Math.ceil(c.measureText(mf.tag).width) + 10);
+      const tx = isRight ? (bx + boxW - 10 - tw) : (bx + 10);
+      c.fillStyle = mf.col;
+      c.beginPath(); c.roundRect(tx, by + 6, tw, 18, 3); c.fill();
+      c.fillStyle = '#090d16'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(mf.tag, tx + tw * 0.5, by + 15.5);
+      textX = isRight ? (tx - 6) : (tx + tw + 6);
+    }
+    // Move name / action label (dynamic variable — zero hardcoded CJK!)
+    c.font = 'italic 900 14px "Noto Sans TC", sans-serif';
+    c.textAlign = isRight ? 'right' : 'left';
+    c.textBaseline = 'middle';
+    c.strokeStyle = '#000'; c.lineWidth = 3.5;
+    c.strokeText(mf.text, textX, by + 15.5, boxW - 24);
+    c.fillStyle = '#f8fafc';
+    c.fillText(mf.text, textX, by + 15.5, boxW - 24);
+    c.restore();
+  }
+
+  // ---------------- SUPER FLASH CUT-IN (non-blocking 3-way directional freeze) ----------------
+  function SUPER_FLASH(f, moveSlot) {
     if (!battle || !f) return;
+    const mSlot = moveSlot || (f.state === 'upSuper' || f.state === 'downSuper' ? f.state : 'super');
     const col = f.awakened ? (f.def.awakenColor || f.def.themeColor) : f.def.themeColor;
     const pid = (f.awakened && f.def.awakenSpriteId && IMG_PORTRAITS[f.def.awakenSpriteId]) ? f.def.awakenSpriteId : f.def.id;
-    battle.superFlash = { slot: f.slot, pid, col: col || '#fde047', side: f.slot === 1 ? 1 : -1, timer: V12_TUNING.SUPER_FLASH_FRAMES, max: V12_TUNING.SUPER_FLASH_FRAMES };
+    const activeId = (f.awakened && f.def.awakenSpriteId) ? f.def.awakenSpriteId : f.def.id;
+    const moveName = v12GetMoveNameJP(f, mSlot);
+    const dirBadge = mSlot === 'upSuper' ? 'W+I' : (mSlot === 'downSuper' ? 'S+I' : 'I');
+    battle.superFlash = {
+      slot: f.slot, moveSlot: mSlot, moveName, dirBadge, pid,
+      col: col || '#fde047', side: f.slot === 1 ? 1 : -1,
+      timer: V12_TUNING.SUPER_FLASH_FRAMES, max: V12_TUNING.SUPER_FLASH_FRAMES
+    };
+    v12PushMoveFeed(f, moveName, dirBadge, col);
     if (window.SFX_V12 && typeof SFX_V12.play === 'function') { try { SFX_V12.play('super_flash'); } catch (e) {} }
-    if (window.SFX_V12 && typeof SFX_V12.voice === 'function') { try { SFX_V12.voice(f.def.id, 'super'); } catch (e) {} }
+    if (window.SFX_V12 && typeof SFX_V12.voice === 'function') { try { SFX_V12.voice(activeId, 'super', mSlot); } catch (e) {} }
   }
   window.SUPER_FLASH = SUPER_FLASH;
 
@@ -16992,25 +17267,59 @@ if (typeof module !== 'undefined' && module.exports) {
     const t = 1 - sf.timer / sf.max;            // 0 -> 1
     const inP = Math.min(1, t / 0.28), outP = t > 0.8 ? (t - 0.8) / 0.2 : 0;
     const side = sf.side;
+    const isUp = sf.moveSlot === 'upSuper';
+    const isDown = sf.moveSlot === 'downSuper';
     c.save();
     // darken world
-    c.globalAlpha = 0.5 * (1 - outP); c.fillStyle = '#05060c'; c.fillRect(0, 0, W, H);
+    c.globalAlpha = 0.52 * (1 - outP); c.fillStyle = isDown ? '#120508' : (isUp ? '#040a18' : '#05060c');
+    c.fillRect(0, 0, W, H);
     c.globalAlpha = 1;
-    // diagonal slash band
-    const bandH = H * 0.34, cy = H * 0.5;
+
+    // Extra directional background motif: rising sky pillars (W+I) or floor shockwave (S+I)
+    if (isUp) {
+      c.save(); c.globalAlpha = 0.34 * (1 - outP);
+      for (let i = 0; i < 8; i++) {
+        const bx = ((i * 137 + sf.timer * 14) % W);
+        const bw2 = 16 + (i % 3) * 14;
+        const gUp = c.createLinearGradient(0, H, 0, 0);
+        gUp.addColorStop(0, sf.col); gUp.addColorStop(0.55, '#bae6fd'); gUp.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = gUp; c.fillRect(bx, 0, bw2, H);
+      }
+      c.restore();
+    } else if (isDown) {
+      c.save(); c.globalAlpha = 0.45 * (1 - outP);
+      const rad = 110 + t * 340;
+      c.strokeStyle = '#facc15'; c.lineWidth = 6 * (1 - t * 0.5);
+      c.beginPath(); c.ellipse(W * 0.5, H * 0.78, rad, rad * 0.26, 0, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = '#ef4444'; c.lineWidth = 3.5;
+      c.beginPath(); c.ellipse(W * 0.5, H * 0.78, rad * 0.74, rad * 0.19, 0, 0, Math.PI * 2); c.stroke();
+      c.restore();
+    }
+
+    // 3-way directional slash band angle & vertical anchor
+    const bandH = H * 0.34;
+    const cy = isUp ? H * 0.44 : (isDown ? H * 0.56 : H * 0.5);
+    const angle = isUp ? (-0.34 * side) : (isDown ? (0.26 * side) : (-0.05 * side));
     const slide = (1 - inP) * W * 1.1 * side;
-    c.translate(W * 0.5 - slide, cy); c.rotate(-0.16 * side);
-    const bw = W * 1.6;
+    c.translate(W * 0.5 - slide, cy); c.rotate(angle);
+    const bw = W * 1.65;
     c.globalAlpha = (1 - outP);
     const g = c.createLinearGradient(0, -bandH * 0.5, 0, bandH * 0.5);
-    g.addColorStop(0, '#000'); g.addColorStop(0.12, sf.col); g.addColorStop(0.5, '#111827'); g.addColorStop(0.88, sf.col); g.addColorStop(1, '#000');
+    if (isDown) {
+      g.addColorStop(0, '#000'); g.addColorStop(0.12, '#dc2626'); g.addColorStop(0.5, '#1c1014'); g.addColorStop(0.88, '#f59e0b'); g.addColorStop(1, '#000');
+    } else if (isUp) {
+      g.addColorStop(0, '#000'); g.addColorStop(0.12, '#38bdf8'); g.addColorStop(0.5, '#0f172a'); g.addColorStop(0.88, sf.col); g.addColorStop(1, '#000');
+    } else {
+      g.addColorStop(0, '#000'); g.addColorStop(0.12, sf.col); g.addColorStop(0.5, '#111827'); g.addColorStop(0.88, sf.col); g.addColorStop(1, '#000');
+    }
     c.fillStyle = g; c.fillRect(-bw * 0.5, -bandH * 0.5, bw, bandH);
     // speed lines
-    c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 2;
-    for (let i = 0; i < 26; i++) {
+    c.strokeStyle = isDown ? 'rgba(254,240,138,0.82)' : (isUp ? 'rgba(186,230,253,0.85)' : 'rgba(255,255,255,0.78)');
+    c.lineWidth = isDown ? 2.6 : 2;
+    for (let i = 0; i < 28; i++) {
       const yy = ((i * 37) % bandH) - bandH * 0.5;
-      const len = 80 + ((i * 53) % 160);
-      const xx = (((i * 97 + sf.timer * 46 * side) % bw) + bw) % bw - bw * 0.5;
+      const len = 80 + ((i * 53) % 170);
+      const xx = (((i * 97 + sf.timer * 48 * side) % bw) + bw) % bw - bw * 0.5;
       c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx - side * len, yy); c.stroke();
     }
     // portrait
@@ -17020,13 +17329,39 @@ if (typeof module !== 'undefined' && module.exports) {
       c.save();
       c.beginPath(); c.rect(-bw * 0.5, -bandH * 0.5 + 4, bw, bandH - 8); c.clip();
       c.imageSmoothingEnabled = true;
-      const px = -side * W * 0.18 - ps * 0.5;
+      const px = -side * W * 0.22 - ps * 0.5;
       if (side < 0) { c.translate(px + ps * 0.5, 0); c.scale(-1, 1); c.drawImage(port, -ps * 0.5, -ps * 0.5, ps, ps); }
       else c.drawImage(port, px, -ps * 0.5, ps, ps);
       c.restore();
     }
+    // Big anime brush Japanese jutsu name + direction badge (I / W+I / S+I)
+    const txCenter = side * W * 0.08;
+    const popSc = inP < 1 ? (0.72 + inP * 0.36) : 1.04;
+    c.save();
+    c.translate(txCenter, 0); c.scale(popSc, popSc);
+    // Direction badge pill
+    const badgeW = sf.dirBadge.length > 1 ? 58 : 34;
+    c.fillStyle = isDown ? '#ef4444' : (isUp ? '#38bdf8' : '#facc15');
+    c.beginPath(); c.roundRect(-badgeW * 0.5, -bandH * 0.37, badgeW, 22, 5); c.fill();
+    c.strokeStyle = '#090d16'; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(-badgeW * 0.5, -bandH * 0.37, badgeW, 22, 5); c.stroke();
+    c.font = '900 13px "Noto Sans TC", sans-serif';
+    c.fillStyle = '#090d16'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(sf.dirBadge, 0, -bandH * 0.37 + 11.5);
+    // Bold Japanese jutsu name
+    c.font = 'italic 900 38px "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.strokeStyle = '#000000'; c.lineWidth = 9; c.lineJoin = 'round';
+    c.strokeText(sf.moveName, 0, 12, W * 0.54);
+    const tg = c.createLinearGradient(0, -14, 0, 34);
+    tg.addColorStop(0, '#ffffff');
+    tg.addColorStop(0.55, isDown ? '#fde047' : (isUp ? '#bae6fd' : '#fef08a'));
+    tg.addColorStop(1, isDown ? '#f97316' : sf.col);
+    c.fillStyle = tg;
+    c.fillText(sf.moveName, 0, 12, W * 0.54);
+    c.restore();
     // bright slash edge
-    c.fillStyle = 'rgba(255,255,255,0.9)';
+    c.fillStyle = isDown ? 'rgba(253,224,71,0.95)' : 'rgba(255,255,255,0.92)';
     c.fillRect(-bw * 0.5, -bandH * 0.5 - 3, bw, 3); c.fillRect(-bw * 0.5, bandH * 0.5, bw, 3);
     c.restore();
     // white flash on entry
@@ -17319,6 +17654,10 @@ if (typeof module !== 'undefined' && module.exports) {
     // Check Awakening Super Armor (Bijuu / Eight Gates / Expansion resist light hits!)
     const hasArmor = !options.heavy && !options.guardBreak && !options.unblockable && !options.isUlt
       && (typeof hasAwakenSuperArmor === 'function' ? hasAwakenSuperArmor(defender) : false);
+    // V12.3 COUNTER / PUNISH detection (+12% bonus damage + Move Feed highlight)
+    const defAttacking = ['atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3','downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3','airDownAtk','spec','upSpec','subSpec','airSpec','super','upSuper','downSuper'].includes(defender.state);
+    const isCounter = !hasArmor && defAttacking && !defender.hitChecked;
+    const isPunish = !hasArmor && defAttacking && !!defender.hitChecked && !defender.hitConnected;
     // V12.2 Anti-Infinite Combo Protection: track comboTaken, damage scaling, hitstun decay, and hit-5+ hard knockdown
     const wasInCombo = (defender.state === 'hurt' || defender.state === 'guardBreak' || (defender.hurtGraceTimer || 0) > 0);
     const prevComboTaken = wasInCombo ? (defender.comboTaken || 0) : 0;
@@ -17328,10 +17667,16 @@ if (typeof module !== 'undefined' && module.exports) {
       defender.hurtGraceTimer = V12_TUNING.ANTI_INFINITE_GRACE_FRAMES;
     }
     const comboScale = Math.max(V12_TUNING.COMBO_DMG_SCALE_MIN, 1 - prevComboTaken * V12_TUNING.COMBO_DMG_SCALE_STEP);
-    const scaledDmg = Math.max(1, Math.round(finalDmg * comboScale));
+    const counterMult = (isCounter || isPunish) ? V12_TUNING.COUNTER_PUNISH_DMG_MULT : 1.0;
+    const scaledDmg = Math.max(1, Math.round(finalDmg * comboScale * counterMult));
     const appliedDmg = hasArmor ? Math.round(scaledDmg * 0.65) : scaledDmg;
     defender.hp = appState.mode === 'train' ? Math.max(1, defender.hp - appliedDmg) : Math.max(0, defender.hp - appliedDmg);
     attacker.totalDamage += appliedDmg;
+    if (isCounter || isPunish) {
+      attacker.lastExchangeTag = isCounter ? 'COUNTER' : 'PUNISH';
+      v12PushMoveFeed(attacker, isCounter ? 'カウンター!!' : 'パニッシュ!!', isCounter ? 'COUNTER +12%' : 'PUNISH +12%', isCounter ? '#facc15' : '#fb923c');
+      spawnMangaSfx(defender.x, defender.y - 108, isCounter ? 'カウンター!!' : 'パニッシュ!!', isCounter ? '#facc15' : '#fb923c', 24);
+    }
     if (defender.awakened && (defender.def.id === 'sakura' || defender.def.id === 'tsunade') && defender.hp > 0 && defender.energy >= 24) {
       const heal = Math.round(appliedDmg * 0.42); defender.hp = Math.min(defender.maxHp, defender.hp + heal); defender.energy -= 24;
       spawnParticles(defender.x, defender.y - 48, 10, '#4ade80', 4.5, 4, -0.06, 20);
@@ -17369,7 +17714,7 @@ if (typeof module !== 'undefined' && module.exports) {
       if (nextComboTaken >= 4) {
         effHitstun = Math.max(12, Math.round(hitstun * Math.max(0.55, 1 - (nextComboTaken - 3) * 0.15)));
       }
-      const isComboEnder = !!(options.knockdown || options.isComboEnder || attacker.state === 'atk4');
+      const isComboEnder = !!(options.knockdown || options.isComboEnder || options.downwardKnockdown || attacker.state === 'atk4');
       const forceKnockdown = isComboEnder || (!options.multiHitUlt && nextComboTaken >= V12_TUNING.ANTI_INFINITE_KNOCKDOWN_HIT);
       // Force-interrupt defender immediately so they CANNOT trade hits on the same tick!
       defender.state = forceKnockdown ? 'knockdown' : 'hurt';
@@ -17382,7 +17727,7 @@ if (typeof module !== 'undefined' && module.exports) {
       }
       if (forceKnockdown) {
         defender.vx = pushDir * Math.max(Math.abs(kbX), 9.5);
-        defender.vy = Math.min(kbY, -6.5);
+        defender.vy = options.downwardKnockdown ? Math.max(kbY, 9.5) : Math.min(kbY, -6.5);
         defender.hitstun = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.comboTaken = 0;
@@ -17466,6 +17811,7 @@ if (typeof module !== 'undefined' && module.exports) {
       try { VFX_V12.spawn('smoke_puff_anime', { x: oldX, y: oldY - 35, facing: f.facing, scale: 1.15 }); } catch (e) {}
     }
     sfx.play('sub_wood'); spawnMangaSfx(oldX, oldY - 72, 'ボフッ!!', '#e2e8f0', 22);
+    v12PushMoveFeed(f, 'カワリミ!!', 'SUB', '#38bdf8');
     const clampX = (x) => Math.max(64, Math.min(WORLD_W - 64, x));
     const awayDir = (oldX >= opp.x) ? 1 : -1;
     let newX = oldX, newY = Math.min(GROUND_Y, opp.y), newVy = 0, newState = 'idle';
@@ -17516,6 +17862,7 @@ if (typeof module !== 'undefined' && module.exports) {
     return true;
   }
   function triggerAwakening(f, opp, isBurst) {
+    v12PushMoveFeed(f, v12GetMoveNameJP(f, 'awaken'), 'AWAKEN', f.def.awakenColor);
     if (typeof triggerAwakeningV2 === 'function') {
       triggerAwakeningV2(f, opp, isBurst);
       return;
@@ -18015,8 +18362,20 @@ if (typeof module !== 'undefined' && module.exports) {
       const dur = spec ? spec.dur : fallbackDur;
       startAttack(f, moveState, dur, 0);
       f.vx = f.facing * (spec ? spec.vx : defaultVx);
-      if (spec && spec.vy !== undefined && spec.vy !== 0) f.vy = spec.vy;
-      else if (defaultVy !== null && defaultVy !== undefined) f.vy = defaultVy;
+      if (moveState === 'airAtk') {
+        // V12.3 Air hover cap: light upward stall (-1.5) at most ONCE per jump
+        if (!f.airHoverUsed) {
+          f.vy = Math.min(f.vy, V12_TUNING.AIR_HOVER_VY);
+          f.airHoverUsed = true;
+        }
+      } else if (moveState === 'airAtk2' || moveState === 'airAtk3') {
+        // airAtk2 neutral, airAtk3 obeys normal gravity (no infinite mid-air hover!)
+        f.vy = Math.max(f.vy, 0);
+      } else if (spec && spec.vy !== undefined && spec.vy !== 0) {
+        f.vy = spec.vy;
+      } else if (defaultVy !== null && defaultVy !== undefined) {
+        f.vy = defaultVy;
+      }
       if (spec && spec.invuln) f.invuln = Math.max(f.invuln, spec.invuln);
       sfx.play((spec && spec.swingSfx) ? spec.swingSfx : (moveState === 'atk1' ? 'swing' : 'slash'));
     };
@@ -18036,35 +18395,46 @@ if (typeof module !== 'undefined' && module.exports) {
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
           startAttack(f, 'super', 26, 0); f.invuln = isNeji ? 4 : 20; f.vx = 0; sfx.play('awaken');
           setMoveHint(f, '覺醒專屬爆發技！');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.awkI || f.def.moves.i, f.def.awakenedName || f.def.name, f.def.awakenColor);
         } else if (inp.down) {
           if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
           useBuf('sup'); f.energy -= sCost; f.supersUsed++;
           startAttack(f, 'downSuper', 32, 0); f.invuln = isNeji ? 4 : 26; f.vx = 0; sfx.play('awaken');
           setMoveHint(f, 'S+I 同視窗真奧義！');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'downSuper');
           triggerCutIn(f, f.def.moves.si, f.def.name, f.def.themeColor);
         } else if (inp.up) {
           useBuf('sup'); f.energy -= wCost; f.supersUsed++;
           startAttack(f, 'upSuper', 30, 0); f.invuln = isNeji ? 4 : 18; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'W+I 對空奧義');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'upSuper');
           triggerCutIn(f, f.def.moves.wi, f.def.name, f.def.themeColor);
         } else {
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
           startAttack(f, 'super', 28, 0); f.invuln = isNeji ? 4 : 16; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'I 招牌奧義');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.i, f.def.name, f.def.themeColor);
         }
       }
-      else if (!canSuperCancel && useBuf('spec')) {
+      else if (!canSuperCancel && f.buf.spec > 0 && (onGround || !f.airComboUsed)) {
+        useBuf('spec');
         if (canHitCancel && f.slot === 1) completeTut('cancel');
-        if (!onGround) startAttack(f, 'airSpec', 19, 0);
-        else if (inp.up) startAttack(f, 'upSpec', 22, 0);
-        else if (inp.down) startAttack(f, 'subSpec', 22, 0);
-        else { startAttack(f, 'spec', 20, 0); f.vx *= 0.2; }
+        const col = f.awakened ? f.def.awakenColor : f.def.themeColor;
+        if (!onGround) {
+          startAttack(f, 'airSpec', 19, 0);
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'spec'), 'AIR U', col);
+        } else if (inp.up) {
+          startAttack(f, 'upSpec', 22, 0);
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'upSpec'), 'W+U', col);
+        } else if (inp.down) {
+          startAttack(f, 'subSpec', 22, 0);
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'subSpec'), 'S+U', col);
+        } else {
+          startAttack(f, 'spec', 20, 0); f.vx *= 0.2;
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'spec'), 'U', col);
+        }
       }
       else if (canHitCancel && f.buf.dash > 0 && f.dashCd <= 0 && (onGround || f.airDashesUsed < V12_TUNING.AIR_DASHES)) {
         useBuf('dash');
@@ -18093,10 +18463,10 @@ if (typeof module !== 'undefined' && module.exports) {
           else launchMove('downAtk3', 22, 0, 10, null);
         } else if (f.state === 'airAtk') {
           if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5);
-          else launchMove('airAtk2', 15, 0, 5.5, -3.4);
+          else launchMove('airAtk2', 15, 0, 5.5, 0);
         } else if (f.state === 'airAtk2') {
           if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5);
-          else launchMove('airAtk3', 20, 0, 7.5, -1.5);
+          else launchMove('airAtk3', 20, 0, 7.5, 0);
         } else if (f.state === 'fwdAtk') {
           if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6);
           else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
@@ -18117,10 +18487,11 @@ if (typeof module !== 'undefined' && module.exports) {
           f.dropThroughTimer = 14; f.onPlatform = false; f.y += 4; f.vy = 4.5; f.state = 'fall'; f.fastFall = false;
           setMoveHint(f, 'S+K 穿過平台下跳');
         }
-        else if (useBuf('atk')) {
+        else if (f.buf.atk > 0 && (onGround || (!f.airComboUsed && (f.airAtkCd || 0) <= 0))) {
+          useBuf('atk');
           if (!onGround) {
             if (inp.down) { launchMove('airDownAtk', 20, 0, 6.5, 16.5); setMoveHint(f, '空中下+J 流星重砸！'); }
-            else { launchMove('airAtk', 15, 0, 4.5, Math.min(f.vy, -3.2)); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir'); }
+            else { launchMove('airAtk', 15, 0, 4.5, V12_TUNING.AIR_HOVER_VY); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir'); }
           } else if (inp.up) {
             launchMove('upAtk', 20, 0, 4.8, -8.6); setMoveHint(f, 'W+J 升龍浮空挑飛！');
           } else if (inp.down) {
@@ -18210,6 +18581,7 @@ if (typeof module !== 'undefined' && module.exports) {
             const isFinisher = (hi === hitFrames.length - 1);
             const heavy = isFinisher && !!(spec ? spec.heavy : ['atk4','fwdAtk','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state));
             const isComboEnder = isFinisher && ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state);
+            const downwardKnockdown = isFinisher && (f.state === 'airAtk3' || f.state === 'airDownAtk');
             const meleeHitstun = v12GetMeleeHitstun(f.state, spec ? spec.hitstun : 22);
             f.visOx = f.facing * (heavy ? 22 : 12);
             if (hi === 0 && SILKY_MOD && SILKY_MOD.spawnWeaponArc) SILKY_MOD.spawnWeaponArc(battle, f, f.state, rx, ry);
@@ -18227,6 +18599,7 @@ if (typeof module !== 'undefined' && module.exports) {
               isFinisher ? (spec ? spec.kbY : -4) : -1.8,
               meleeHitstun, heavy, {
                 isComboEnder,
+                downwardKnockdown,
                 guardBreak: !!(spec && spec.guardBreak),
                 drainChakra: (spec && spec.drainChakra) ? spec.drainChakra : 0,
                 burn: (spec && spec.burn) ? spec.burn : 0,
@@ -18260,6 +18633,10 @@ if (typeof module !== 'undefined' && module.exports) {
         } else if (f.state === 'knockdown' && f.hp <= 0) {
           f.stateTimer = 10;
         } else {
+          if (['airAtk','airAtk2','airAtk3','airDownAtk','airSpec'].includes(f.state) && !onGround) {
+            f.airComboUsed = true;
+            if (f.state === 'airAtk' || f.state === 'airAtk2') f.airAtkCd = V12_TUNING.AIR_ATK_CD;
+          }
           if (f.state === 'knockdown') {
             f.invuln = V12_TUNING.WAKEUP_INVULN_FRAMES;
             f.comboTaken = 0;
@@ -18832,6 +19209,8 @@ if (typeof module !== 'undefined' && module.exports) {
     c.fillText(appState.mode === 'train' ? '∞' : String(Math.ceil(battle.timerFrames / 60)).padStart(2, '0'), CANVAS_W * 0.5, 41);
     drawChakraBar(c, 20, CANVAS_H - 34, 275, p1, false);
     drawChakraBar(c, CANVAS_W - 295, CANVAS_H - 34, 275, p2, true);
+    v12RenderMoveFeed(c, p1, false);
+    v12RenderMoveFeed(c, p2, true);
     if (battle.isTurns && battle.teams) {
       drawTeam3v3BenchHUD(c, battle, 1, 14, 78, false, IMG_PORTRAITS);
       drawTeam3v3BenchHUD(c, battle, 2, CANVAS_W - 14, 78, true, IMG_PORTRAITS);
@@ -19397,6 +19776,7 @@ if (typeof module !== 'undefined' && module.exports) {
       p2ShieldFlash: battle && battle.p2 ? (battle.p2.shieldFlash || 0) : 0,
       p1DashCd: battle && battle.p1 ? (battle.p1.dashCd || 0) : 0,
       p1AirDashesUsed: battle && battle.p1 ? (battle.p1.airDashesUsed || 0) : 0,
+      p1AirComboUsed: !!(battle && battle.p1 && battle.p1.airComboUsed),
       p1FastFall: !!(battle && battle.p1 && battle.p1.fastFall),
       p1Vy: battle && battle.p1 ? Math.round(battle.p1.vy * 10) / 10 : 0,
       p2Vy: battle && battle.p2 ? Math.round(battle.p2.vy * 10) / 10 : 0,
@@ -19412,8 +19792,14 @@ if (typeof module !== 'undefined' && module.exports) {
       p2StateTimer: battle && battle.p2 ? (battle.p2.stateTimer || 0) : 0,
       p1SubGauge: battle && battle.p1 ? Math.round(battle.p1.subGauge || 0) : 0,
       p2SubGauge: battle && battle.p2 ? Math.round(battle.p2.subGauge || 0) : 0,
+      p1MoveFeed: battle && battle.p1 && battle.p1.moveFeed ? { text: battle.p1.moveFeed.text, tag: battle.p1.moveFeed.tag } : null,
+      p2MoveFeed: battle && battle.p2 && battle.p2.moveFeed ? { text: battle.p2.moveFeed.text, tag: battle.p2.moveFeed.tag } : null,
+      p1LastExchangeTag: battle && battle.p1 ? (battle.p1.lastExchangeTag || '') : '',
       camZoom: battle ? Math.round(battle.camZoom * 1000) / 1000 : 1,
       superFlashActive: !!(battle && battle.superFlash),
+      superFlashMoveSlot: battle && battle.superFlash ? (battle.superFlash.moveSlot || '') : '',
+      superFlashMoveName: battle && battle.superFlash ? (battle.superFlash.moveName || '') : '',
+      superFlashDirBadge: battle && battle.superFlash ? (battle.superFlash.dirBadge || '') : '',
       victoryActive: !!(battle && battle.v12Victory && battle.v12Victory.started),
       p1Awakened: !!(battle && battle.p1 && battle.p1.awakened),
       p2Awakened: !!(battle && battle.p2 && battle.p2.awakened),
@@ -19449,8 +19835,9 @@ if (typeof module !== 'undefined' && module.exports) {
       battle.p1.facing = 1; battle.p2.facing = -1;
       [battle.p1, battle.p2].forEach(f => {
         f.state = 'idle'; f.stateTimer = 0; f.stateDur = 0; f.hitChecked = false; f.hitConnected = false;
-        f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.fastFall = false;
+        f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.airComboUsed = false; f.airHoverUsed = false; f.airAtkCd = 0; f.fastFall = false;
         f.guardMeter = 100; f.shieldFlash = 0; f.comboTaken = 0; f.hurtGraceTimer = 0; f.whiffPenaltyApplied = false; f.subGauge = 400;
+        f.moveFeed = null; f.lastExchangeTag = '';
         f.buf = { atk:0, spec:0, sup:0, jump:0, dash:0 };
       });
       if (typeof p1Energy === 'number') { battle.p1.energy = p1Energy; if (appState.mode === 'online') battle.p2.energy = p1Energy; }
