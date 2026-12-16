@@ -777,7 +777,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0\n    };",
-        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,\n      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false\n    };",
+        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, airComboUsed: false, airHoverUsed: false, airAtkCd: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,\n      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false, moveFeed: null, lastExchangeTag: ''\n    };",
         'createFighter extra fields'
     )
     new_start_match = """  function startBattleMatch() {
@@ -1033,6 +1033,10 @@ def build_html(assets_json_str: str):
     // Check Awakening Super Armor (Bijuu / Eight Gates / Expansion resist light hits!)
     const hasArmor = !options.heavy && !options.guardBreak && !options.unblockable && !options.isUlt
       && (typeof hasAwakenSuperArmor === 'function' ? hasAwakenSuperArmor(defender) : false);
+    // V12.3 COUNTER / PUNISH detection (+12% bonus damage + Move Feed highlight)
+    const defAttacking = ['atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3','downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3','airDownAtk','spec','upSpec','subSpec','airSpec','super','upSuper','downSuper'].includes(defender.state);
+    const isCounter = !hasArmor && defAttacking && !defender.hitChecked;
+    const isPunish = !hasArmor && defAttacking && !!defender.hitChecked && !defender.hitConnected;
     // V12.2 Anti-Infinite Combo Protection: track comboTaken, damage scaling, hitstun decay, and hit-5+ hard knockdown
     const wasInCombo = (defender.state === 'hurt' || defender.state === 'guardBreak' || (defender.hurtGraceTimer || 0) > 0);
     const prevComboTaken = wasInCombo ? (defender.comboTaken || 0) : 0;
@@ -1042,10 +1046,16 @@ def build_html(assets_json_str: str):
       defender.hurtGraceTimer = V12_TUNING.ANTI_INFINITE_GRACE_FRAMES;
     }
     const comboScale = Math.max(V12_TUNING.COMBO_DMG_SCALE_MIN, 1 - prevComboTaken * V12_TUNING.COMBO_DMG_SCALE_STEP);
-    const scaledDmg = Math.max(1, Math.round(finalDmg * comboScale));
+    const counterMult = (isCounter || isPunish) ? V12_TUNING.COUNTER_PUNISH_DMG_MULT : 1.0;
+    const scaledDmg = Math.max(1, Math.round(finalDmg * comboScale * counterMult));
     const appliedDmg = hasArmor ? Math.round(scaledDmg * 0.65) : scaledDmg;
     defender.hp = appState.mode === 'train' ? Math.max(1, defender.hp - appliedDmg) : Math.max(0, defender.hp - appliedDmg);
     attacker.totalDamage += appliedDmg;
+    if (isCounter || isPunish) {
+      attacker.lastExchangeTag = isCounter ? 'COUNTER' : 'PUNISH';
+      v12PushMoveFeed(attacker, isCounter ? 'カウンター!!' : 'パニッシュ!!', isCounter ? 'COUNTER +12%' : 'PUNISH +12%', isCounter ? '#facc15' : '#fb923c');
+      spawnMangaSfx(defender.x, defender.y - 108, isCounter ? 'カウンター!!' : 'パニッシュ!!', isCounter ? '#facc15' : '#fb923c', 24);
+    }
     if (defender.awakened && (defender.def.id === 'sakura' || defender.def.id === 'tsunade') && defender.hp > 0 && defender.energy >= 24) {
       const heal = Math.round(appliedDmg * 0.42); defender.hp = Math.min(defender.maxHp, defender.hp + heal); defender.energy -= 24;
       spawnParticles(defender.x, defender.y - 48, 10, '#4ade80', 4.5, 4, -0.06, 20);
@@ -1083,7 +1093,7 @@ def build_html(assets_json_str: str):
       if (nextComboTaken >= 4) {
         effHitstun = Math.max(12, Math.round(hitstun * Math.max(0.55, 1 - (nextComboTaken - 3) * 0.15)));
       }
-      const isComboEnder = !!(options.knockdown || options.isComboEnder || attacker.state === 'atk4');
+      const isComboEnder = !!(options.knockdown || options.isComboEnder || options.downwardKnockdown || attacker.state === 'atk4');
       const forceKnockdown = isComboEnder || (!options.multiHitUlt && nextComboTaken >= V12_TUNING.ANTI_INFINITE_KNOCKDOWN_HIT);
       // Force-interrupt defender immediately so they CANNOT trade hits on the same tick!
       defender.state = forceKnockdown ? 'knockdown' : 'hurt';
@@ -1096,7 +1106,7 @@ def build_html(assets_json_str: str):
       }
       if (forceKnockdown) {
         defender.vx = pushDir * Math.max(Math.abs(kbX), 9.5);
-        defender.vy = Math.min(kbY, -6.5);
+        defender.vy = options.downwardKnockdown ? Math.max(kbY, 9.5) : Math.min(kbY, -6.5);
         defender.hitstun = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.comboTaken = 0;
@@ -1180,6 +1190,7 @@ def build_html(assets_json_str: str):
       try { VFX_V12.spawn('smoke_puff_anime', { x: oldX, y: oldY - 35, facing: f.facing, scale: 1.15 }); } catch (e) {}
     }
     sfx.play('sub_wood'); spawnMangaSfx(oldX, oldY - 72, 'ボフッ!!', '#e2e8f0', 22);
+    v12PushMoveFeed(f, 'カワリミ!!', 'SUB', '#38bdf8');
     const clampX = (x) => Math.max(64, Math.min(WORLD_W - 64, x));
     const awayDir = (oldX >= opp.x) ? 1 : -1;
     let newX = oldX, newY = Math.min(GROUND_Y, opp.y), newVy = 0, newState = 'idle';
@@ -1230,6 +1241,7 @@ def build_html(assets_json_str: str):
     return true;
   }
   function triggerAwakening(f, opp, isBurst) {
+    v12PushMoveFeed(f, v12GetMoveNameJP(f, 'awaken'), 'AWAKEN', f.def.awakenColor);
     if (typeof triggerAwakeningV2 === 'function') {
       triggerAwakeningV2(f, opp, isBurst);
       return;
@@ -1484,8 +1496,20 @@ def build_html(assets_json_str: str):
       const dur = spec ? spec.dur : fallbackDur;
       startAttack(f, moveState, dur, 0);
       f.vx = f.facing * (spec ? spec.vx : defaultVx);
-      if (spec && spec.vy !== undefined && spec.vy !== 0) f.vy = spec.vy;
-      else if (defaultVy !== null && defaultVy !== undefined) f.vy = defaultVy;
+      if (moveState === 'airAtk') {
+        // V12.3 Air hover cap: light upward stall (-1.5) at most ONCE per jump
+        if (!f.airHoverUsed) {
+          f.vy = Math.min(f.vy, V12_TUNING.AIR_HOVER_VY);
+          f.airHoverUsed = true;
+        }
+      } else if (moveState === 'airAtk2' || moveState === 'airAtk3') {
+        // airAtk2 neutral, airAtk3 obeys normal gravity (no infinite mid-air hover!)
+        f.vy = Math.max(f.vy, 0);
+      } else if (spec && spec.vy !== undefined && spec.vy !== 0) {
+        f.vy = spec.vy;
+      } else if (defaultVy !== null && defaultVy !== undefined) {
+        f.vy = defaultVy;
+      }
       if (spec && spec.invuln) f.invuln = Math.max(f.invuln, spec.invuln);
       sfx.play((spec && spec.swingSfx) ? spec.swingSfx : (moveState === 'atk1' ? 'swing' : 'slash'));
     };
@@ -1505,35 +1529,46 @@ def build_html(assets_json_str: str):
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
           startAttack(f, 'super', 26, 0); f.invuln = isNeji ? 4 : 20; f.vx = 0; sfx.play('awaken');
           setMoveHint(f, '覺醒專屬爆發技！');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.awkI || f.def.moves.i, f.def.awakenedName || f.def.name, f.def.awakenColor);
         } else if (inp.down) {
           if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
           useBuf('sup'); f.energy -= sCost; f.supersUsed++;
           startAttack(f, 'downSuper', 32, 0); f.invuln = isNeji ? 4 : 26; f.vx = 0; sfx.play('awaken');
           setMoveHint(f, 'S+I 同視窗真奧義！');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'downSuper');
           triggerCutIn(f, f.def.moves.si, f.def.name, f.def.themeColor);
         } else if (inp.up) {
           useBuf('sup'); f.energy -= wCost; f.supersUsed++;
           startAttack(f, 'upSuper', 30, 0); f.invuln = isNeji ? 4 : 18; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'W+I 對空奧義');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'upSuper');
           triggerCutIn(f, f.def.moves.wi, f.def.name, f.def.themeColor);
         } else {
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
           startAttack(f, 'super', 28, 0); f.invuln = isNeji ? 4 : 16; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'I 招牌奧義');
-          if (window.SUPER_FLASH) SUPER_FLASH(f);
+          if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.i, f.def.name, f.def.themeColor);
         }
       }
-      else if (!canSuperCancel && useBuf('spec')) {
+      else if (!canSuperCancel && f.buf.spec > 0 && (onGround || !f.airComboUsed)) {
+        useBuf('spec');
         if (canHitCancel && f.slot === 1) completeTut('cancel');
-        if (!onGround) startAttack(f, 'airSpec', 19, 0);
-        else if (inp.up) startAttack(f, 'upSpec', 22, 0);
-        else if (inp.down) startAttack(f, 'subSpec', 22, 0);
-        else { startAttack(f, 'spec', 20, 0); f.vx *= 0.2; }
+        const col = f.awakened ? f.def.awakenColor : f.def.themeColor;
+        if (!onGround) {
+          startAttack(f, 'airSpec', 19, 0);
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'spec'), 'AIR U', col);
+        } else if (inp.up) {
+          startAttack(f, 'upSpec', 22, 0);
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'upSpec'), 'W+U', col);
+        } else if (inp.down) {
+          startAttack(f, 'subSpec', 22, 0);
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'subSpec'), 'S+U', col);
+        } else {
+          startAttack(f, 'spec', 20, 0); f.vx *= 0.2;
+          v12PushMoveFeed(f, v12GetMoveNameJP(f, 'spec'), 'U', col);
+        }
       }
       else if (canHitCancel && f.buf.dash > 0 && f.dashCd <= 0 && (onGround || f.airDashesUsed < V12_TUNING.AIR_DASHES)) {
         useBuf('dash');
@@ -1562,10 +1597,10 @@ def build_html(assets_json_str: str):
           else launchMove('downAtk3', 22, 0, 10, null);
         } else if (f.state === 'airAtk') {
           if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5);
-          else launchMove('airAtk2', 15, 0, 5.5, -3.4);
+          else launchMove('airAtk2', 15, 0, 5.5, 0);
         } else if (f.state === 'airAtk2') {
           if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5);
-          else launchMove('airAtk3', 20, 0, 7.5, -1.5);
+          else launchMove('airAtk3', 20, 0, 7.5, 0);
         } else if (f.state === 'fwdAtk') {
           if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6);
           else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
@@ -1586,10 +1621,11 @@ def build_html(assets_json_str: str):
           f.dropThroughTimer = 14; f.onPlatform = false; f.y += 4; f.vy = 4.5; f.state = 'fall'; f.fastFall = false;
           setMoveHint(f, 'S+K 穿過平台下跳');
         }
-        else if (useBuf('atk')) {
+        else if (f.buf.atk > 0 && (onGround || (!f.airComboUsed && (f.airAtkCd || 0) <= 0))) {
+          useBuf('atk');
           if (!onGround) {
             if (inp.down) { launchMove('airDownAtk', 20, 0, 6.5, 16.5); setMoveHint(f, '空中下+J 流星重砸！'); }
-            else { launchMove('airAtk', 15, 0, 4.5, Math.min(f.vy, -3.2)); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir'); }
+            else { launchMove('airAtk', 15, 0, 4.5, V12_TUNING.AIR_HOVER_VY); setMoveHint(f, '空中J 滯空三連斬！'); if (f.slot === 1) completeTut('launchAir'); }
           } else if (inp.up) {
             launchMove('upAtk', 20, 0, 4.8, -8.6); setMoveHint(f, 'W+J 升龍浮空挑飛！');
           } else if (inp.down) {
@@ -1679,6 +1715,7 @@ def build_html(assets_json_str: str):
             const isFinisher = (hi === hitFrames.length - 1);
             const heavy = isFinisher && !!(spec ? spec.heavy : ['atk4','fwdAtk','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state));
             const isComboEnder = isFinisher && ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state);
+            const downwardKnockdown = isFinisher && (f.state === 'airAtk3' || f.state === 'airDownAtk');
             const meleeHitstun = v12GetMeleeHitstun(f.state, spec ? spec.hitstun : 22);
             f.visOx = f.facing * (heavy ? 22 : 12);
             if (hi === 0 && SILKY_MOD && SILKY_MOD.spawnWeaponArc) SILKY_MOD.spawnWeaponArc(battle, f, f.state, rx, ry);
@@ -1696,6 +1733,7 @@ def build_html(assets_json_str: str):
               isFinisher ? (spec ? spec.kbY : -4) : -1.8,
               meleeHitstun, heavy, {
                 isComboEnder,
+                downwardKnockdown,
                 guardBreak: !!(spec && spec.guardBreak),
                 drainChakra: (spec && spec.drainChakra) ? spec.drainChakra : 0,
                 burn: (spec && spec.burn) ? spec.burn : 0,
@@ -1729,6 +1767,10 @@ def build_html(assets_json_str: str):
         } else if (f.state === 'knockdown' && f.hp <= 0) {
           f.stateTimer = 10;
         } else {
+          if (['airAtk','airAtk2','airAtk3','airDownAtk','airSpec'].includes(f.state) && !onGround) {
+            f.airComboUsed = true;
+            if (f.state === 'airAtk' || f.state === 'airAtk2') f.airAtkCd = V12_TUNING.AIR_ATK_CD;
+          }
           if (f.state === 'knockdown') {
             f.invuln = V12_TUNING.WAKEUP_INVULN_FRAMES;
             f.comboTaken = 0;
@@ -1915,8 +1957,8 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "    drawChakraBar(c, 20, CANVAS_H - 34, 275, p1, false);\n    drawChakraBar(c, CANVAS_W - 295, CANVAS_H - 34, 275, p2, true);",
-        "    drawChakraBar(c, 20, CANVAS_H - 34, 275, p1, false);\n    drawChakraBar(c, CANVAS_W - 295, CANVAS_H - 34, 275, p2, true);\n    if (battle.isTurns && battle.teams) {\n      drawTeam3v3BenchHUD(c, battle, 1, 14, 78, false, IMG_PORTRAITS);\n      drawTeam3v3BenchHUD(c, battle, 2, CANVAS_W - 14, 78, true, IMG_PORTRAITS);\n    }",
-        'drawHUD 3v3 bench portraits'
+        "    drawChakraBar(c, 20, CANVAS_H - 34, 275, p1, false);\n    drawChakraBar(c, CANVAS_W - 295, CANVAS_H - 34, 275, p2, true);\n    v12RenderMoveFeed(c, p1, false);\n    v12RenderMoveFeed(c, p2, true);\n    if (battle.isTurns && battle.teams) {\n      drawTeam3v3BenchHUD(c, battle, 1, 14, 78, false, IMG_PORTRAITS);\n      drawTeam3v3BenchHUD(c, battle, 2, CANVAS_W - 14, 78, true, IMG_PORTRAITS);\n    }",
+        'drawHUD 3v3 bench portraits + v12.3 move feed'
     )
     html = replace_block(html, '    if (battle.cutIn) {', '  function drawTeamOrWins(', '  }\n', 'remove legacy battle.cutIn HUD block')
 
@@ -2411,6 +2453,7 @@ def build_html(assets_json_str: str):
       p2ShieldFlash: battle && battle.p2 ? (battle.p2.shieldFlash || 0) : 0,
       p1DashCd: battle && battle.p1 ? (battle.p1.dashCd || 0) : 0,
       p1AirDashesUsed: battle && battle.p1 ? (battle.p1.airDashesUsed || 0) : 0,
+      p1AirComboUsed: !!(battle && battle.p1 && battle.p1.airComboUsed),
       p1FastFall: !!(battle && battle.p1 && battle.p1.fastFall),
       p1Vy: battle && battle.p1 ? Math.round(battle.p1.vy * 10) / 10 : 0,
       p2Vy: battle && battle.p2 ? Math.round(battle.p2.vy * 10) / 10 : 0,
@@ -2426,8 +2469,14 @@ def build_html(assets_json_str: str):
       p2StateTimer: battle && battle.p2 ? (battle.p2.stateTimer || 0) : 0,
       p1SubGauge: battle && battle.p1 ? Math.round(battle.p1.subGauge || 0) : 0,
       p2SubGauge: battle && battle.p2 ? Math.round(battle.p2.subGauge || 0) : 0,
+      p1MoveFeed: battle && battle.p1 && battle.p1.moveFeed ? {{ text: battle.p1.moveFeed.text, tag: battle.p1.moveFeed.tag }} : null,
+      p2MoveFeed: battle && battle.p2 && battle.p2.moveFeed ? {{ text: battle.p2.moveFeed.text, tag: battle.p2.moveFeed.tag }} : null,
+      p1LastExchangeTag: battle && battle.p1 ? (battle.p1.lastExchangeTag || '') : '',
       camZoom: battle ? Math.round(battle.camZoom * 1000) / 1000 : 1,
       superFlashActive: !!(battle && battle.superFlash),
+      superFlashMoveSlot: battle && battle.superFlash ? (battle.superFlash.moveSlot || '') : '',
+      superFlashMoveName: battle && battle.superFlash ? (battle.superFlash.moveName || '') : '',
+      superFlashDirBadge: battle && battle.superFlash ? (battle.superFlash.dirBadge || '') : '',
       victoryActive: !!(battle && battle.v12Victory && battle.v12Victory.started),
       p1Awakened: !!(battle && battle.p1 && battle.p1.awakened),
       p2Awakened: !!(battle && battle.p2 && battle.p2.awakened),
@@ -2463,8 +2512,9 @@ def build_html(assets_json_str: str):
       battle.p1.facing = 1; battle.p2.facing = -1;
       [battle.p1, battle.p2].forEach(f => {{
         f.state = 'idle'; f.stateTimer = 0; f.stateDur = 0; f.hitChecked = false; f.hitConnected = false;
-        f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.fastFall = false;
+        f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.airComboUsed = false; f.airHoverUsed = false; f.airAtkCd = 0; f.fastFall = false;
         f.guardMeter = 100; f.shieldFlash = 0; f.comboTaken = 0; f.hurtGraceTimer = 0; f.whiffPenaltyApplied = false; f.subGauge = 400;
+        f.moveFeed = null; f.lastExchangeTag = '';
         f.buf = {{ atk:0, spec:0, sup:0, jump:0, dash:0 }};
       }});
       if (typeof p1Energy === 'number') {{ battle.p1.energy = p1Energy; if (appState.mode === 'online') battle.p2.energy = p1Energy; }}

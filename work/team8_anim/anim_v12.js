@@ -145,34 +145,44 @@
   P('sj2_w', 5, { sy: 0.87, sx: 1.07 });
   P('sj2_s', 2, { sy: 0.84, sx: 1.16, y: 6, r: 12, af: 6 });
   P('sj3_s', 6, { sy: 0.86, sx: 1.18, y: 5, t: 5 });
-  P('air_w', 4, { r: -10, af: 7, sy: 1.04 });
-  P('air_s', 2, { r: 12, sx: 1.12, af: -7, w: -7 });
-  P('air2_s', 3, { r: 16, sx: 1.1, lf: -8, af: -6 });
-  P('air3_w', 4, { r: -12, ab: -8, af: -8 });
-  P('air3_s', 6, { r: 18, sx: 1.14, sy: 0.93, af: -9 });
-  P('slam_w', 4, { r: -18, y: -8, sy: 1.1, af: -10, ab: -10 });
-  P('slam_s', 3, { r: 36, sy: 0.9, sx: 1.13, af: 8 });
-  // ninjutsu (U) / supers (I) — 4-phase choreography with tear-free whole-body dynamics
-  P('u_w', 5, { sy: 0.87, sx: 1.08, y: 2, t: 4, h: 3, af: 6, ab: -5 });
-  P('u_c', 6, { sy: 0.89, sx: 1.07, y: 2, r: 5, t: 5, h: -2, af: 8, ab: -9 });
-  P('u_s', 6, { x: 16, r: 15, sx: 1.18, sy: 0.89, t: 5, h: -4, af: -8, ab: -10, lb: 8, lf: -6 });
+  // air combo (distinct horizontal -> reverse diagonal -> overhead finisher) vs steep diving slam
+  P('air_w', 4, { r: -10, y: -2, af: 7, sy: 1.04 });
+  P('air_s', 2, { x: 6, r: 10, sx: 1.1, sy: 0.96, af: -7, w: -7 });
+  P('air2_w', 4, { r: 8, y: -4, af: 6, sy: 1.03 });
+  P('air2_s', 3, { x: 8, y: -5, r: -12, sx: 1.08, sy: 1.04, lf: -8, af: -6 });
+  P('air3_w', 4, { y: -10, r: -20, sy: 1.1, sx: 0.94, ab: -8, af: -8 });
+  P('air3_s', 3, { x: 14, y: 4, r: 24, sx: 1.16, sy: 0.9, af: -9 });
+  P('slam_w', 4, { y: -16, r: -28, sy: 1.14, sx: 0.9, af: -10, ab: -10 });
+  P('slam_s', 6, { x: 10, y: 8, r: 46, sy: 0.86, sx: 1.16, af: 8 });
+  // ninjutsu (U) / supers (I) — unmistakably distinct 3-way directional choreography (horizontal lunge / skyward anti-air leap / aerial-hop ground slam)
+  // Neutral U / I: crouch gather -> horizontal forward lunge thrust
+  P('u_w', 5, { x: -5, y: 3, r: -4, sy: 0.86, sx: 1.09, t: 4, h: 3, af: 6, ab: -5 });
+  P('u_c', 6, { x: -2, y: 3, r: 7, sy: 0.88, sx: 1.08, t: 5, h: -2, af: 8, ab: -9 });
+  P('u_s', 6, { x: 20, y: 0, r: 16, sx: 1.2, sy: 0.88, t: 5, h: -4, af: -8, ab: -10, lb: 8, lf: -6 });
   P('u_throw', 2, { x: 10, r: 8, t: 5, af: -8, ab: -6, sx: 1.1 });
   P('u_r', 2, { x: 6, r: 5, t: 2, af: -4 });
-  P('wu_s', 6, { r: -15, y: -12, af: -10, ab: -10, sy: 1.12, sx: 0.93 });
-  P('su_w', 5, { sy: 0.85, sx: 1.1, y: 3, t: 5, af: 6 });
-  P('su_c', 6, { sy: 0.84, sx: 1.11, y: 4, t: 6, af: 8, ab: -8 });
-  P('su_s', 6, { x: 11, sy: 0.86, sx: 1.18, y: 5, r: 12, t: 6, af: -7, ab: -10 });
+  // Up W+U / W+I: deep coil -> high skyward anti-air rising leap
+  P('wu_w', 5, { y: 5, r: 6, sy: 0.8, sx: 1.14, t: 5, af: 6 });
+  P('wu_c', 5, { y: 4, r: -8, sy: 0.84, sx: 1.1, t: -4, af: -8 });
+  P('wu_s', 6, { x: 4, y: -28, r: -21, sy: 1.15, sx: 0.9, af: -10, ab: -10 });
+  // Down S+U / S+I: brief aerial hop -> heavy downward ground-slam / earth-shatter crouch
+  P('su_w', 5, { y: 2, sy: 0.88, sx: 1.08, t: 4, af: 6 });
+  P('su_c', 4, { x: 4, y: -18, r: -12, sy: 1.08, sx: 0.94, t: -4, af: -8, ab: -8 });
+  P('su_s', 6, { x: 8, y: 5, r: 12, sx: 1.22, sy: 0.82, t: 6, af: -7, ab: -10 });
   P('airu_w', 4, { r: -11, sy: 1.04, af: 6, ab: -6 });
   P('airu_c', 6, { r: -5, sy: 0.96, sx: 1.05, af: 8, ab: -9 });
   P('airu_s', 6, { r: 16, x: 14, sx: 1.18, sy: 0.88, af: -8, ab: -10, lf: -7, lb: 8 });
-  P('i_w', 5, { sy: 0.84, sx: 1.11, y: 3, t: 5, h: 3, af: 7, ab: -6 });
-  P('i_c', 6, { sy: 0.87, sx: 1.1, y: 3, r: 7, t: 6, h: -3, af: 9, ab: -10, lf: -5, lb: 6 });
-  P('i_s', 6, { x: 20, r: 18, sx: 1.22, sy: 0.86, t: 6, h: -5, af: -10, ab: -10, lb: 10, lf: -7 });
-  P('i_h', 2, { x: 11, r: 8, t: 3, af: -6, sx: 1.06 });
-  P('wi_s', 6, { r: -18, y: -15, sy: 1.16, sx: 0.9, ab: -10, af: -10 });
-  P('si_w', 5, { sy: 0.82, sx: 1.13, y: 4, t: 5, af: 7 });
-  P('si_c', 6, { sy: 0.8, sx: 1.14, y: 5, t: 6, af: 9, ab: -9 });
-  P('si_s', 6, { x: 13, sy: 0.83, sx: 1.22, y: 6, r: 16, t: 6, af: -8, ab: -10 });
+  // Supers (I / W+I / S+I)
+  P('i_w', 5, { x: -6, y: 3, r: -5, sy: 0.84, sx: 1.11, t: 5, h: 3, af: 7, ab: -6 });
+  P('i_c', 6, { x: -3, y: 3, r: 8, sy: 0.87, sx: 1.1, t: 6, h: -3, af: 9, ab: -10, lf: -5, lb: 6 });
+  P('i_s', 6, { x: 24, y: 0, r: 18, sx: 1.24, sy: 0.86, t: 6, h: -5, af: -10, ab: -10, lb: 10, lf: -7 });
+  P('i_h', 2, { x: 12, r: 8, t: 3, af: -6, sx: 1.06 });
+  P('wi_w', 5, { y: 6, r: 7, sy: 0.78, sx: 1.16, t: 6, af: 7 });
+  P('wi_c', 5, { y: 4, r: -10, sy: 0.82, sx: 1.12, t: -5, af: -9 });
+  P('wi_s', 6, { x: 4, y: -34, r: -24, sy: 1.18, sx: 0.88, ab: -10, af: -10 });
+  P('si_w', 5, { y: 3, sy: 0.86, sx: 1.1, t: 5, af: 7 });
+  P('si_c', 4, { x: 5, y: -22, r: -14, sy: 1.1, sx: 0.92, t: -5, af: -9, ab: -9 });
+  P('si_s', 6, { x: 10, y: 6, r: 14, sx: 1.24, sy: 0.8, t: 6, af: -8, ab: -10 });
   // victory poses (v12.2: 100% intact full-body cells 0/5/2/4 ONLY, ZERO cell 6 clutter, ZERO limb rotation!)
   P('v_turn', 0, { sy: 0.98, sx: 1.02 });
   P('v_crouch', 5, { sy: 0.91, sx: 1.06, y: 2 });
@@ -211,18 +221,18 @@
     downAtk2: [W(0, 'sj_r'), W(0.16, 'sj2_w', 'out'), W(0.38, 'sj2_s', 'back', 's'), W(0.72, 'sj2_s', 'lin', 's'), W(1, 'run_1', 'io')],
     downAtk3: [W(0, 'sj2_w'), W(0.22, 'sj2_w', 'sine', 'kg'), W(0.44, 'sj3_s', 'expo', 'sa'), W(0.78, 'sj3_s', 'lin', 's'), W(1, 'idle_a', 'io')],
     airAtk: [W(0, 'jump_apex'), W(0.18, 'air_w', 'out'), W(0.4, 'air_s', 'back', 's'), W(0.82, 'air_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
-    airAtk2: [W(0, 'air_s'), W(0.16, 'air_w', 'out'), W(0.38, 'air2_s', 'back', 's'), W(0.84, 'air2_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
+    airAtk2: [W(0, 'air_s'), W(0.16, 'air2_w', 'out'), W(0.38, 'air2_s', 'back', 's'), W(0.84, 'air2_s', 'lin', 's'), W(1, 'jump_apex', 'io')],
     airAtk3: [W(0, 'air2_s'), W(0.2, 'air3_w', 'out', 'g'), W(0.42, 'air3_s', 'expo', 'sa'), W(0.84, 'air3_s', 'lin', 's'), W(1, 'fall', 'io')],
-    airDownAtk: [W(0, 'jump_apex'), W(0.22, 'slam_w', 'out', 'k'), W(0.42, 'slam_s', 'expo', 'sa'), W(0.85, 'slam_s', 'lin', 'sa'), W(1, 'slam_s', 'lin')],
+    airDownAtk: [W(0, 'jump_apex'), W(0.22, 'slam_w', 'out', 'k'), W(0.4, 'slam_s', 'expo', 'sa'), W(0.86, 'slam_s', 'lin', 'sa'), W(1, 'slam_s', 'lin')],
     // 4-phase specials & supers: windup (<0.26) -> charge (0.26..0.50) -> release (0.50..0.80) -> recover (0.80..1.0)
     spec: [W(0, 'idle_a'), W(0.14, 'u_w', 'out'), W(0.26, 'u_w', 'sine', 'k'), W(0.5, 'u_c', 'sine', 'kg'), W(0.62, 'u_s', 'expo', 'sag'), W(0.8, 'u_s', 'lin', 'ag'), W(0.92, 'u_r', 'io'), W(1, 'idle_a')],
     specThrow: [W(0, 'idle_a'), W(0.14, 'u_w', 'out'), W(0.26, 'u_w', 'sine'), W(0.48, 'u_c', 'sine', 'g'), W(0.6, 'u_throw', 'expo', 's'), W(0.8, 'u_throw', 'lin'), W(1, 'u_r')],
     airSpec: [W(0, 'jump_apex'), W(0.14, 'airu_w', 'out'), W(0.26, 'airu_w', 'sine', 'k'), W(0.5, 'airu_c', 'sine', 'kg'), W(0.62, 'airu_s', 'expo', 'sag'), W(0.8, 'airu_s', 'lin', 'ag'), W(1, 'fall', 'io')],
-    upSpec: [W(0, 'idle_a'), W(0.14, 'u_w', 'out'), W(0.26, 'u_w', 'sine', 'k'), W(0.5, 'u_c', 'sine', 'kg'), W(0.62, 'wu_s', 'expo', 'sag'), W(0.8, 'wu_s', 'lin', 'ag'), W(1, 'jump_apex', 'io')],
-    subSpec: [W(0, 'idle_a'), W(0.14, 'su_w', 'out'), W(0.26, 'su_w', 'sine', 'k'), W(0.5, 'su_c', 'sine', 'kg'), W(0.62, 'su_s', 'expo', 'sag'), W(0.8, 'su_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
+    upSpec: [W(0, 'idle_a'), W(0.14, 'wu_w', 'out'), W(0.26, 'wu_w', 'sine', 'k'), W(0.48, 'wu_c', 'sine', 'kg'), W(0.62, 'wu_s', 'expo', 'sag'), W(0.82, 'wu_s', 'lin', 'sag'), W(1, 'jump_apex', 'io')],
+    subSpec: [W(0, 'idle_a'), W(0.14, 'su_w', 'out'), W(0.26, 'su_w', 'sine', 'k'), W(0.48, 'su_c', 'out', 'kg'), W(0.6, 'su_s', 'expo', 'sag'), W(0.82, 'su_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
     super: [W(0, 'idle_a'), W(0.12, 'i_w', 'out'), W(0.26, 'i_w', 'sine', 'k'), W(0.5, 'i_c', 'sine', 'kg'), W(0.6, 'i_s', 'expo', 'sag'), W(0.8, 'i_s', 'lin', 'ag'), W(0.9, 'i_h', 'io', 'g'), W(1, 'idle_a')],
-    upSuper: [W(0, 'idle_a'), W(0.12, 'i_w', 'out'), W(0.26, 'i_w', 'sine', 'k'), W(0.5, 'i_c', 'sine', 'kg'), W(0.6, 'wi_s', 'expo', 'sag'), W(0.8, 'wi_s', 'lin', 'ag'), W(1, 'jump_apex', 'io')],
-    downSuper: [W(0, 'idle_a'), W(0.12, 'si_w', 'out'), W(0.26, 'si_w', 'sine', 'k'), W(0.5, 'si_c', 'sine', 'kg'), W(0.6, 'si_s', 'expo', 'sag'), W(0.8, 'si_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
+    upSuper: [W(0, 'idle_a'), W(0.12, 'wi_w', 'out'), W(0.26, 'wi_w', 'sine', 'k'), W(0.48, 'wi_c', 'sine', 'kg'), W(0.6, 'wi_s', 'expo', 'sag'), W(0.82, 'wi_s', 'lin', 'sag'), W(1, 'jump_apex', 'io')],
+    downSuper: [W(0, 'idle_a'), W(0.12, 'si_w', 'out'), W(0.26, 'si_w', 'sine', 'k'), W(0.48, 'si_c', 'out', 'kg'), W(0.6, 'si_s', 'expo', 'sag'), W(0.82, 'si_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
     awaken: [W(0, 'idle_a'), W(0.25, 'aw_crouch', 'out', 'k'), W(0.55, 'aw_crouch', 'sine', 'kg'), W(0.7, 'aw_burst', 'expo', 'ag'), W(0.85, 'aw_burst', 'lin', 'g'), W(1, 'aw_hold', 'io', 'g')],
     hurt: [W(0, 'hurt_a'), W(0.35, 'hurt_a', 'lin', 'k'), W(1, 'hurt_b', 'out')],
     knockdown: [W(0, 'kd_fly'), W(0.3, 'kd_ground', 'in'), W(0.36, 'kd_ground', 'lin', 'k'), W(0.82, 'kd_ground', 'lin'), W(1, 'kd_rise', 'out')],
@@ -413,10 +423,17 @@
     downAtk: [-22, 92, 48, 15, -28, 12, 1],
     downAtk2: [88, -28, 52, 16, -30, 12, -1],
     downAtk3: [-34, 100, 60, 19, -32, 16, 1],
-    airAtk: [-78, 60, 48, 14, -54, 10, 1],
-    airAtk2: [70, -70, 52, 15, -56, 10, -1],
-    airAtk3: [-102, 78, 60, 18, -56, 14, 1],
-    airDownAtk: [-132, 92, 64, 21, -48, 12, 1],
+    airAtk: [-72, 56, 48, 14, -52, 10, 1],
+    airAtk2: [74, -76, 52, 15, -58, 10, -1],
+    airAtk3: [-128, 92, 62, 20, -54, 14, 1],
+    airDownAtk: [-148, 104, 68, 22, -42, 12, 1],
+  };
+  // Directional special/super crescent smear arcs (active during release phase p: 0.48..0.86)
+  const SPECIAL_ARCS = {
+    upSpec: [70, -118, 60, 18, -76, 8, -1],
+    upSuper: [74, -126, 70, 22, -84, 10, -1],
+    subSpec: [-120, 88, 56, 18, -32, 12, 1],
+    downSuper: [-132, 96, 66, 22, -34, 14, 1],
   };
 
   // Clone / summon super users (trigger anime smoke puff on super/subSpec entry)
@@ -623,12 +640,14 @@
     ctx.closePath();
   }
   function drawCrescentSmear(ctx, id, f, form, cell, P, s, scale, alpha, col) {
-    const spec = MELEE_ARCS[f.state];
+    const isSpec = !MELEE_ARCS[f.state] && !!SPECIAL_ARCS[f.state];
+    const spec = MELEE_ARCS[f.state] || SPECIAL_ARCS[f.state];
     if (!spec) return;
     const p = s.p != null ? s.p : 0.5;
-    // active strike window
-    if (p < 0.24 || p > 0.84) return;
-    const t = Math.max(0, Math.min(1, (p - 0.24) / 0.56));
+    // active strike window (melee: 0.24..0.84, directional special/super: 0.48..0.86)
+    const p0 = isSpec ? 0.48 : 0.24, p1 = isSpec ? 0.86 : 0.84;
+    if (p < p0 || p > p1) return;
+    const t = Math.max(0, Math.min(1, (p - p0) / (p1 - p0)));
     const fade = t < 0.16 ? (t / 0.16) : (1 - Math.pow((t - 0.16) / 0.84, 1.35));
     if (fade <= 0.03) return;
 
@@ -856,6 +875,97 @@
     if (!reflect && (isVictory || (glow && (awk || col)))) {
       drawAuraAndSparkles(ctx, (f.animTick || 0) + sub, scale, col || styleCol, isVictory);
     }
+    // --- directional special/super/dive choreography FX behind fighter (zero sprite blur/ghosting!)
+    if (!reflect) {
+      const st = f.state, sp = s.p != null ? s.p : 0;
+      const fs = FORM_STYLE[id] || { col: styleCol, core: '#ffffff', ink: '#111827' };
+      const fxCol = col || fs.col || styleCol;
+      const fxCore = fs.core || '#ffffff';
+      if ((st === 'upSuper' || st === 'upSpec') && sp >= 0.46 && sp <= 0.88) {
+        // Rising vertical aura pillar + skyward launch streaks
+        const t = (sp - 0.46) / 0.42;
+        const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+        const isSup = st === 'upSuper';
+        const pw = (isSup ? 42 : 30) * scale * (0.7 + 0.4 * fade);
+        const ph = (isSup ? 175 : 140) * scale * Math.min(1, t * 2.4);
+        ctx.save();
+        ctx.globalAlpha = alpha * fade * 0.42;
+        ctx.fillStyle = fxCol;
+        ctx.fillRect(-pw * 0.5, -ph, pw, ph + 6 * scale);
+        ctx.globalAlpha = alpha * fade * 0.7;
+        ctx.fillStyle = fxCore;
+        ctx.fillRect(-pw * 0.2, -ph * 0.95, pw * 0.4, ph * 0.95);
+        // Rising crisp speedlines
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 2 * scale;
+        ctx.globalAlpha = alpha * fade * 0.85;
+        for (let i = -2; i <= 2; i++) {
+          const lx = i * (isSup ? 16 : 12) * scale;
+          const ly = (-20 - ((i * 29 + sp * 180) % 95)) * scale;
+          ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 32 * scale); ctx.stroke();
+        }
+        ctx.restore();
+      } else if ((st === 'downSuper' || st === 'subSpec') && sp >= 0.50 && sp <= 0.90) {
+        // Heavy downward ground-slam: expanding floor shockwave rings + earth-shatter spikes
+        const t = (sp - 0.50) / 0.40;
+        const fade = t < 0.15 ? t / 0.15 : Math.max(0, 1 - (t - 0.15) / 0.85);
+        const isSup = st === 'downSuper';
+        const rx = ((isSup ? 34 : 26) + t * (isSup ? 76 : 56)) * scale;
+        const ry = ((isSup ? 9 : 7) + t * (isSup ? 16 : 12)) * scale;
+        ctx.save();
+        ctx.strokeStyle = fs.ink || '#111827';
+        ctx.lineWidth = (isSup ? 6.5 : 5) * scale;
+        ctx.globalAlpha = alpha * fade * 0.7;
+        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fxCol;
+        ctx.lineWidth = (isSup ? 4 : 3) * scale;
+        ctx.globalAlpha = alpha * fade * 0.92;
+        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 1.8 * scale;
+        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx * 0.72, ry * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+        // Radiating ground impact spikes
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 2.2 * scale;
+        for (let i = -2; i <= 2; i++) {
+          const sx = i * (isSup ? 18 : 13) * scale;
+          const sh = (18 + (2 - Math.abs(i)) * 10) * scale * fade;
+          ctx.beginPath(); ctx.moveTo(sx, 2 * scale); ctx.lineTo(sx + i * 7 * scale, -sh); ctx.stroke();
+        }
+        ctx.restore();
+      } else if ((st === 'super' || st === 'spec') && sp >= 0.50 && sp <= 0.84) {
+        // Horizontal forward lunge thrust speedlines
+        const t = (sp - 0.50) / 0.34;
+        const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+        const isSup = st === 'super';
+        ctx.save();
+        ctx.scale(facing, 1);
+        ctx.strokeStyle = fxCol;
+        ctx.lineWidth = (isSup ? 3.2 : 2.4) * scale;
+        ctx.globalAlpha = alpha * fade * 0.85;
+        for (let i = 0; i < 4; i++) {
+          const ly = (-24 - i * 16) * scale;
+          const x0 = (-48 - i * 8) * scale;
+          const x1 = (38 + (isSup ? 22 : 10)) * scale;
+          ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(x1, ly); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (st === 'airDownAtk' && sp >= 0.36 && sp <= 0.88) {
+        // Steep diving slam speed-streaks
+        const t = (sp - 0.36) / 0.52;
+        const fade = 1 - t * 0.7;
+        ctx.save();
+        ctx.scale(facing, 1);
+        ctx.strokeStyle = fxCore;
+        ctx.lineWidth = 2.2 * scale;
+        ctx.globalAlpha = alpha * fade * 0.8;
+        for (let i = -1; i <= 1; i++) {
+          const ox = i * 16 * scale;
+          ctx.beginPath(); ctx.moveTo(ox - 18 * scale, -110 * scale); ctx.lineTo(ox + 12 * scale, -18 * scale); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
     // --- body (100% single-cell, pixel-crisp, zero crossfade, zero blurry offset halo)
     ctx.save();
     rootTransform(ctx, P, ds, scale, facing);
@@ -873,8 +983,8 @@
       ctx.save(); ctx.globalAlpha *= 0.65; renderSample(ctx, id, form, tinted(id, img, '#ffffff'), s, P, { lag: m.lag, intact: true }); ctx.restore();
     }
     ctx.restore();
-    // --- crisp anime crescent smear arc overlaid on active melee strikes
-    if (!reflect && MELEE_ARCS[f.state] && s.fx.indexOf('s') >= 0) {
+    // --- crisp anime crescent smear arc overlaid on active melee strikes & directional specials/supers
+    if (!reflect && (MELEE_ARCS[f.state] || SPECIAL_ARCS[f.state]) && s.fx.indexOf('s') >= 0) {
       ctx.save();
       ctx.scale(facing, 1);
       drawCrescentSmear(ctx, id, f, form, activeCell, P, s, scale, alpha, col);

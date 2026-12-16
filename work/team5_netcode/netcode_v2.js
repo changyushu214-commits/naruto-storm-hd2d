@@ -1052,7 +1052,8 @@
         cs: f.comboStep || 0,
         sf: f.shieldFlash || 0,
         ct: f.comboTaken || 0,
-        hc: f.hitConnected ? 1 : 0
+        hc: f.hitConnected ? 1 : 0,
+        acu: f.airComboUsed ? 1 : 0
       });
 
       // Stage state (moving platforms px, breakable pillars broken/respawnTimer, hazards, pickups)
@@ -1405,6 +1406,7 @@
         if (typeof d.sf === 'number') f.shieldFlash = d.sf;
         if (typeof d.ct === 'number') f.comboTaken = d.ct;
         if (typeof d.hc === 'number') f.hitConnected = !!d.hc;
+        if (typeof d.acu === 'number') f.airComboUsed = !!d.acu;
         f.animTick++;
 
         // Guard-break shatter FX + SFX on Guest

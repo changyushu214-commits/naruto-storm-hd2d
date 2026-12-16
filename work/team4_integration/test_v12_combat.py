@@ -264,7 +264,7 @@ def main():
           const api = window.__STORM_TEST_API__;
           const ins = window.__STORM_INSPECT__;
           const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
-          api.setupMatch('2p', 'naruto', 'sasuke', 'konoha');
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
           api.forceFightState(0, 1000, 1000, 70);
           // P2 holds ArrowDown (guard) for 10f so Just Guard (first 7f) window passes
           sendKey('keydown', 'ArrowDown');
@@ -597,6 +597,117 @@ def main():
         d_ok = res_dir_sub['down']['postX'] <= res_dir_sub['down']['preX'] - 140 and res_dir_sub['down']['postY'] >= 470
         assert_ok(n_ok and l_ok and r_ok and u_ok and d_ok and res_dir_sub['smokeSpawns'] == 5,
                   f"Directional Substitution works for Neutral/Left/Right/Up/Down + smoke_puff_anime ({res_dir_sub})", failures)
+
+        # ------------------------------------------------------------------
+        # 14. V12.3: AIR COMBO CAP (1 CHAIN PER AIRTIME) + NATURAL DESCENT + RESET ON LAND
+        # ------------------------------------------------------------------
+        res_air_cap = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 400);
+          // Place P1 high in the air and perform 1 airAtk (whiffs)
+          api.setPositions(440, 160, 840, 472, 1, -1);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          const firstAirState = ins().p1State;
+          // Wait for airAtk + whiff recovery to finish while keeping P1 airborne
+          for (let f = 0; f < 24; f++) {
+            if (ins().p1Y > 300) api.setPositions(440, 180, 840, 472, 1, -1);
+            api.stepFrames(1);
+            if (ins().p1State !== 'airAtk') break;
+          }
+          const after1 = ins();
+          // Try a 2nd airAtk while still airborne -> MUST be blocked by airComboUsed!
+          api.setPositions(440, 200, 840, 472, 1, -1);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(3); sendKey('keyup', 'KeyJ');
+          const secondAirAtkState = ins().p1State;
+          const vyFalling = ins().p1Vy;
+          // Try airSpec while still airborne -> MUST also be blocked by airComboUsed!
+          sendKey('keydown', 'KeyU'); api.stepFrames(3); sendKey('keyup', 'KeyU');
+          const secondAirSpecState = ins().p1State;
+          // Land on ground -> airComboUsed must reset to false!
+          api.setPositions(440, 472, 840, 472, 1, -1);
+          api.stepFrames(2);
+          const afterLandUsed = ins().p1AirComboUsed;
+          return { firstAirState, usedAfter1: after1.p1AirComboUsed, secondAirAtkState, vyFalling, secondAirSpecState, afterLandUsed };
+        }""")
+        assert_ok(
+            res_air_cap['firstAirState'] == 'airAtk'
+            and res_air_cap['usedAfter1']
+            and res_air_cap['secondAirAtkState'] != 'airAtk'
+            and res_air_cap['secondAirSpecState'] != 'airSpec'
+            and res_air_cap['vyFalling'] > 0
+            and (not res_air_cap['afterLandUsed']),
+            f"Air combo capped to 1 chain per airtime with natural descent & reset on landing ({res_air_cap})",
+            failures,
+        )
+
+        # ------------------------------------------------------------------
+        # 15. V12.3: DISTINCT 3-WAY SUPER_FLASH JAPANESE BANNERS (I / W+I / S+I)
+        # ------------------------------------------------------------------
+        res_sf3 = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          const probe = (keys) => {
+            api.forceFightState(300, 1000, 1000, 240);
+            for (const k of keys) sendKey('keydown', k);
+            api.stepFrames(1);
+            for (const k of keys) sendKey('keyup', k);
+            const st = ins();
+            return { active: st.superFlashActive, slot: st.superFlashMoveSlot, name: st.superFlashMoveName, badge: st.superFlashDirBadge, feed: st.p1MoveFeed };
+          };
+          return {
+            n: probe(['KeyI']),
+            u: probe(['KeyW', 'KeyI']),
+            d: probe(['KeyS', 'KeyI']),
+          };
+        }""")
+        sf_names = {res_sf3['n']['name'], res_sf3['u']['name'], res_sf3['d']['name']}
+        sf_ok = (
+            res_sf3['n']['active'] and res_sf3['n']['slot'] == 'super' and res_sf3['n']['badge'] == 'I'
+            and res_sf3['u']['active'] and res_sf3['u']['slot'] == 'upSuper' and res_sf3['u']['badge'] == 'W+I'
+            and res_sf3['d']['active'] and res_sf3['d']['slot'] == 'downSuper' and res_sf3['d']['badge'] == 'S+I'
+            and len(sf_names) == 3 and all(bool(x) for x in sf_names)
+        )
+        assert_ok(sf_ok, f"3-way SUPER_FLASH has distinct slots, badges & Japanese move names ({res_sf3})", failures)
+
+        # ------------------------------------------------------------------
+        # 16. V12.3: COUNTER / PUNISH (+12% BONUS DMG) & HUD MOVE FEED
+        # ------------------------------------------------------------------
+        res_counter = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          // Baseline neutral hit damage
+          api.forceFightState(300, 1000, 1000, 70);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          for (let f = 0; f < 16; f++) { api.stepFrames(1); if (ins().p2Hp < 1000) break; }
+          const normalDmg = 1000 - ins().p2Hp;
+          // COUNTER hit: P1 starts atk1 2f before P2 starts atk1 -> hits P2 during startup!
+          api.forceFightState(300, 1000, 1000, 70);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          sendKey('keydown', 'Digit1'); api.stepFrames(2); sendKey('keyup', 'Digit1');
+          for (let f = 0; f < 16; f++) { api.stepFrames(1); if (ins().p2Hp < 1000) break; }
+          const ctrSt = ins();
+          const counterDmg = 1000 - ctrSt.p2Hp;
+          // Special move feed check (KeyU)
+          api.forceFightState(300, 1000, 1000, 220);
+          sendKey('keydown', 'KeyU'); api.stepFrames(2); sendKey('keyup', 'KeyU');
+          const specFeed = ins().p1MoveFeed;
+          return { normalDmg, counterDmg, tag: ctrSt.p1LastExchangeTag, ctrFeed: ctrSt.p1MoveFeed, specFeed };
+        }""")
+        assert_ok(
+            res_counter['tag'] == 'COUNTER'
+            and res_counter['counterDmg'] > res_counter['normalDmg']
+            and res_counter['ctrFeed'] is not None and 'カウンター' in res_counter['ctrFeed']['text']
+            and res_counter['specFeed'] is not None and res_counter['specFeed']['tag'] == 'U' and bool(res_counter['specFeed']['text']),
+            f"COUNTER (+12% dmg) & HUD Move Feed work cleanly ({res_counter})",
+            failures,
+        )
 
         assert_ok(len(console_errors) == 0 and len(page_errors) == 0,
                   f"Zero console/page errors (console={len(console_errors)}, page={len(page_errors)})", failures)

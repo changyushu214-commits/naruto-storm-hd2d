@@ -159,7 +159,7 @@ class SoundEngine extends SoundEngineLegacy {
     this._lastSuperSpeak = -10;
     this._jpVoice = null;
     this._jpVoiceBound = false;
-    this.voiceEnabled = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._voiceEnabled === 'boolean') ? SFX_V12._voiceEnabled : true;
+    this.voiceEnabled = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._voiceEnabled === 'boolean') ? SFX_V12._voiceEnabled : false;
     this.muted = (typeof SFX_V12 !== 'undefined' && typeof SFX_V12._muted === 'boolean') ? SFX_V12._muted : false;
     if (this.muted) this.sfxOn = false;
     this.vol = { master: 0.8, sfx: 0.88, voice: 0.9, bgm: 0.38, top: 0.95 };
@@ -595,6 +595,27 @@ class SoundEngine extends SoundEngineLegacy {
     return (this._profiles[id] = p);
   }
 
+  /** Return the exact distinct canon Japanese move name for (charId, slot).
+   *  slot: 'spec'|'upSpec'|'subSpec'|'airSpec'|'super'|'upSuper'|'downSuper'|'awaken' (also accepts U/WU/SU/I/WI/SI). */
+  getMoveNameJP(charId, slot = 'super') {
+    const id = String(charId || 'unknown');
+    const table = (typeof V12_JP_MOVES !== 'undefined' && V12_JP_MOVES)
+      || (typeof window !== 'undefined' && window.V12_JP_MOVES)
+      || {};
+    const entry = table[id] || table[id.replace(/_kid$/, '')];
+    const alias = { U: 'spec', WU: 'upSpec', SU: 'subSpec', I: 'super', WI: 'upSuper', SI: 'downSuper', airSpec: 'upSpec' };
+    const s = alias[slot] || slot || 'super';
+    if (entry && entry[s]) return entry[s];
+    const c = this.profile(id).callouts;
+    if (s === 'awaken') return c.aw || '覚醒!!';
+    if (s === 'upSuper') return (c.sp[1] || c.sp[0] || '奥義!!');
+    if (s === 'downSuper') return (c.sp[2] || c.sp[0] || '奥義!!');
+    if (s === 'super') return (c.sp[0] || '奥義!!');
+    if (s === 'upSpec') return (c.sk[1] || c.sk[0] || '忍術');
+    if (s === 'subSpec') return (c.sk[1] || c.sk[0] || '忍術');
+    return (c.sk[0] || '忍術');
+  }
+
   /** Return the exact Japanese callout string for (charId, kind, moveHint). */
   getCallout(charId, kind = 'super', moveHint = '') {
     const p = this.profile(charId);
@@ -604,15 +625,16 @@ class SoundEngine extends SoundEngineLegacy {
     const idx = this._calloutIdx[key] || 0;
     this._calloutIdx[key] = idx + 1;
     if (kind === 'victory') return c.v[idx % c.v.length];
-    if (kind === 'awaken') return c.aw || c.sp[0];
+    if (kind === 'awaken') return this.getMoveNameJP(charId, 'awaken');
     if (kind === 'spec') {
-      if (moveHint === 'upSpec' || moveHint === 'airSpec') return c.sk[1 % c.sk.length];
-      return c.sk[idx % c.sk.length];
+      const slot = (moveHint === 'spec' || moveHint === 'upSpec' || moveHint === 'subSpec' || moveHint === 'airSpec' || moveHint === 'U' || moveHint === 'WU' || moveHint === 'SU')
+        ? moveHint : 'spec';
+      return this.getMoveNameJP(charId, slot);
     }
     if (kind === 'super') {
-      if (moveHint === 'upSuper') return c.sp[1 % c.sp.length];
-      if (moveHint === 'downSuper') return c.sp[2 % c.sp.length];
-      return c.sp[idx % c.sp.length];
+      const slot = (moveHint === 'super' || moveHint === 'upSuper' || moveHint === 'downSuper' || moveHint === 'I' || moveHint === 'WI' || moveHint === 'SI')
+        ? moveHint : 'super';
+      return this.getMoveNameJP(charId, slot);
     }
     return '';
   }
@@ -743,7 +765,7 @@ class SoundEngine extends SoundEngineLegacy {
 /* Public facade: SFX_V12 (auto-binds to the engine the game creates, or lazily creates one). */
 var SFX_V12 = {
   _engine: null,
-  _voiceEnabled: true,
+  _voiceEnabled: false,
   _muted: false,
   engine() { if (!this._engine) new SoundEngine(); return this._engine; },
   attach(e) {
@@ -761,12 +783,14 @@ var SFX_V12 = {
   play(id) { this.engine().play(id); },
   jutsu(el, phase) { this.engine().jutsu(el, phase); },
   voice(charId, kind, moveHint) { return this.engine().voice(charId, kind, moveHint); },
+  getMoveNameJP(charId, slot) { return this.engine().getMoveNameJP(charId, slot); },
   getCallout(charId, kind, moveHint) { return this.engine().getCallout(charId, kind, moveHint); },
   profile(charId) { return this.engine().profile(charId); },
   duck(d, depth) { this.engine().duck(d, depth); },
   setVolume(o) { this.engine().setVolume(o); },
   getPeak() { return this.engine().getPeak(); },
-  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS, CALLOUTS: V12_CALLOUTS
+  SFX_IDS: V12_SFX_IDS, ELEMENTS: V12_ELEMENTS, VOICE_KINDS: V12_VOICE_KINDS, CALLOUTS: V12_CALLOUTS,
+  JP_MOVES: (typeof V12_JP_MOVES !== 'undefined' ? V12_JP_MOVES : null)
 };
 
 /* Optional state watcher: derives Japanese jutsu callouts / impact breaths / land / fast-fall from fighter state transitions. */
@@ -808,5 +832,5 @@ SFX_V12.watch = function (getFighters) {
 };
 if (typeof window !== 'undefined') { window.SFX_V12 = SFX_V12; window.SoundEngineV12 = SoundEngine; }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { SoundEngine, SoundEngineLegacy, SFX_V12 };
+  module.exports = { SoundEngine, SoundEngineLegacy, SFX_V12, V12_JP_MOVES: (typeof V12_JP_MOVES !== 'undefined' ? V12_JP_MOVES : null) };
 }
