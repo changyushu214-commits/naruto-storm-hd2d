@@ -13,16 +13,40 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 JS = HERE / 'vfx_anim_v12.js'
+HD_PARTS_DIR = HERE / 'hd_parts'
 
 TAIL_GLUE = r"""
   (function () {
     const V = window.VFX_V12;
     if (!V) return;
+    if (window.V12 && typeof window.V12.preload === 'function') {
+      try { window.V12.preload('vfx_hd/'); } catch (e) {}
+    } else if (typeof V.preloadHd === 'function') {
+      try { V.preloadHd(); } catch (e) {}
+    }
     if (typeof drawCustomProjectiles === 'function') {
       const _dcp = drawCustomProjectiles;
       drawCustomProjectiles = function (c, p, tk) {
         if (p && !(p.telegraph > 0) && V.drawProjectile(c, p, tk)) return true;
         return _dcp.apply(this, arguments);
+      };
+    }
+    if (typeof spawnSmokeLog === 'function') {
+      const _sml = spawnSmokeLog;
+      let _lastSubLogFrame = -999;
+      spawnSmokeLog = function (x, y) {
+        if (V.hasHdPart && V.hasHdPart('log_hd')) {
+          const curF = (typeof battle !== 'undefined' && battle && typeof battle.frame === 'number') ? battle.frame : -1;
+          if (curF < 0 || curF !== _lastSubLogFrame) {
+            _lastSubLogFrame = curF;
+            try {
+              V.spawn('sub_log_hd', { x: x, y: y - 38, facing: 1, scale: 1.05 });
+              V.spawn('smoke_puff_anime', { x: x, y: y - 36, facing: 1, scale: 1.1 });
+            } catch (e) {}
+          }
+          return;
+        }
+        return _sml.apply(this, arguments);
       };
     }
     if (typeof spawnEnhancedHitVfx === 'function') {
@@ -55,6 +79,9 @@ TAIL_GLUE = r"""
 
 
 def inject(html: str, ctx) -> str:
+    if HD_PARTS_DIR.is_dir():
+        for p in sorted(HD_PARTS_DIR.glob('*.webp')):
+            ctx.add_asset(f'vfx_hd/{p.name}', p, mime='image/webp')
     ctx.add_script('vfx_anim_v12', JS.read_text(encoding='utf-8'))
     ctx.add_main_tail('vfx_glue', TAIL_GLUE)
     return html

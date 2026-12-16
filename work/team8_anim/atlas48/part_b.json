@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "cell": [
+    160,
+    144
+  ],
+  "cols": 8,
+  "rows": 6,
+  "baseline": 136,
+  "forms": {
+    "neji_kid": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 103,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "obito": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 113,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "obito_kid": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 102,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "onoki": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 104,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "orochimaru": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 106,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "pain": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 104,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "raikage": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 109,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "rinne_sasuke": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 113,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "rocklee": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 100,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "rocklee_kid": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 102,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sage_hashirama": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 104,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sage_naruto": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 107,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sai": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 111,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sakura_kid": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 101,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sarada": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 108,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "sasori": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 111,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "shikamaru": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 119,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "shikamaru_kid": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 111,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "shino": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 109,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "shino_kid": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 108,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "shisui": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 107,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "sixpaths_naruto": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 121,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sixtails_naruto": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 97,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "suigetsu": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 115,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "taka_sasuke": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 112,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "temari": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 109,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "tenten": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 102,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "tenten_kid": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 106,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "toneri": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 115,
+      "hasVfx31": true,
+      "vicCell": 45
+    },
+    "valley_madara": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 110,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "war_obito": {
+      "w": 1280,
+      "h": 864,
+      "bodyH": 96,
+      "hasVfx31": false,
+      "vicCell": 45
+    }
+  }
+}

@@ -1001,6 +1001,116 @@ def main():
             failures,
         )
 
+        # ------------------------------------------------------------------
+        # 22. V13 INSTANT FRAME-1 LEFT/RIGHT TURN + LAST-KEY-WINS SOCD
+        # ------------------------------------------------------------------
+        res_turn = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          const checkInstantTurn = (actionCode) => {
+            api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+            api.forceFightState(300, 1000, 1000, 300);
+            // P1 starts facing +1; press A + action simultaneously -> must flip to -1 on Frame 1!
+            sendKey('keydown', 'KeyA'); sendKey('keydown', actionCode);
+            api.stepFrames(1);
+            const st = ins();
+            sendKey('keyup', actionCode); sendKey('keyup', 'KeyA');
+            return { facing: st.p1Facing, state: st.p1State };
+          };
+          const aj = checkInstantTurn('KeyJ');
+          const au = checkInstantTurn('KeyU');
+          const ai = checkInstantTurn('KeyI');
+          // Turn while holding S guard
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 300);
+          sendKey('keydown', 'KeyS'); api.stepFrames(2);
+          sendKey('keydown', 'KeyA'); api.stepFrames(1);
+          const guardLeft = ins().p1Facing;
+          sendKey('keyup', 'KeyA');
+          sendKey('keydown', 'KeyD'); api.stepFrames(1);
+          const guardRight = ins().p1Facing;
+          sendKey('keyup', 'KeyD'); sendKey('keyup', 'KeyS');
+          // Last-key-wins SOCD: hold A, then also press D -> must face +1; release D -> back to -1
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 300);
+          sendKey('keydown', 'KeyA'); api.stepFrames(2);
+          const socdA = ins().p1Facing;
+          sendKey('keydown', 'KeyD'); api.stepFrames(1);
+          const socdAD = ins().p1Facing;
+          sendKey('keyup', 'KeyD'); api.stepFrames(1);
+          const socdBackA = ins().p1Facing;
+          sendKey('keyup', 'KeyA');
+          return { aj, au, ai, guardLeft, guardRight, socdA, socdAD, socdBackA };
+        }""")
+        assert_ok(
+            res_turn['aj']['facing'] == -1
+            and res_turn['au']['facing'] == -1
+            and res_turn['ai']['facing'] == -1
+            and res_turn['guardLeft'] == -1 and res_turn['guardRight'] == 1
+            and res_turn['socdA'] == -1 and res_turn['socdAD'] == 1 and res_turn['socdBackA'] == -1,
+            f"V13 Frame-1 instant turn (A+J/U/I, guard turn) & last-key-wins SOCD OK ({res_turn})",
+            failures,
+        )
+
+        # ------------------------------------------------------------------
+        # 23. V13 ANTI-SUBSTITUTION SNAP-TURN/GUARD & INTERRUPTIBLE SUPER STARTUP
+        # ------------------------------------------------------------------
+        res_v13_combat = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          // (A) Anti-Sub Snap-Turn & Guard: P1 hits P2 -> P2 substitutes behind P1 (Digit3) -> P1 is mid-attack and IMMEDIATELY snaps left & guards on Frame 1!
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 68);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          for (let f = 0; f < 14; f++) { api.stepFrames(1); if (ins().p2State === 'hurt') break; }
+          // P2 substitutes behind P1 while P1 is still in atk1 (step past 3f hitstop)
+          sendKey('keydown', 'Digit3');
+          for (let f = 0; f < 8; f++) { api.stepFrames(1); if (ins().p2X < ins().p1X) break; }
+          sendKey('keyup', 'Digit3');
+          const p2BehindP1 = ins().p2X < ins().p1X;
+          // P1 immediately presses A + S (snap-turn left + guard) on Frame 1!
+          sendKey('keydown', 'KeyA'); sendKey('keydown', 'KeyS'); api.stepFrames(1);
+          const afterSubGuard = ins();
+          sendKey('keyup', 'KeyA'); sendKey('keyup', 'KeyS');
+
+          // (B) Interruptible Super Startup: P1 starts KeyJ 2f BEFORE P2 starts super (Digit5 = 2P super) -> P1 interrupts P2!
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 68);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          sendKey('keydown', 'Digit5'); api.stepFrames(2); sendKey('keyup', 'Digit5');
+          // Wait out P2's 78f Super Flash, then step 12f -> P1's active atk1 interrupts P2's super startup!
+          for (let f = 0; f < 95; f++) {
+            api.stepFrames(1);
+            if (!ins().superFlashActive && ins().p2Hp < 1000) break;
+          }
+          const supIntSt = ins();
+          const p2Projs = api.getProjectiles().filter(p => p.owner === 2).length;
+          return {
+            p2BehindP1,
+            subGuardFacing: afterSubGuard.p1Facing,
+            subGuardState: afterSubGuard.p1State,
+            p2InterruptedState: supIntSt.p2State,
+            p2InterruptedHp: supIntSt.p2Hp,
+            p2SuperProjFired: p2Projs > 0
+          };
+        }""")
+        assert_ok(
+            res_v13_combat['p2BehindP1']
+            and res_v13_combat['subGuardFacing'] == -1
+            and res_v13_combat['subGuardState'] == 'guard',
+            f"V13 Anti-Substitution Frame-1 snap-turn & guard OK ({res_v13_combat})",
+            failures,
+        )
+        assert_ok(
+            res_v13_combat['p2InterruptedState'] == 'hurt'
+            and res_v13_combat['p2InterruptedHp'] < 1000
+            and not res_v13_combat['p2SuperProjFired'],
+            f"V13 Interruptible Super Startup (先手打斷大招) OK ({res_v13_combat})",
+            failures,
+        )
+
         assert_ok(len(console_errors) == 0 and len(page_errors) == 0,
                   f"Zero console/page errors (console={len(console_errors)}, page={len(page_errors)})", failures)
 

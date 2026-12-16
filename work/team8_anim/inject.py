@@ -18,6 +18,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ATLAS_HD = HERE / 'atlas'
 ATLAS_SINGLE = HERE / 'atlas_single'
+ATLAS48_HD = HERE / 'atlas48'
+ATLAS48_SINGLE = HERE / 'atlas48_single'
 RUNTIME_JS = HERE / 'anim_v12.js'
 
 ANIM_TAIL_JS = r"""
@@ -94,7 +96,7 @@ def _ensure_atlases():
 
 
 def inject(html: str, ctx) -> str:
-    """v12 plugin entrypoint for work/team4_integration/build_v12.py."""
+    """v12/v13 plugin entrypoint for work/team4_integration/build_v12.py."""
     _ensure_atlases()
     rig_hd = ATLAS_HD / 'rig.json'
     rig_single = (ATLAS_SINGLE / 'rig.json') if (ATLAS_SINGLE / 'rig.json').exists() else rig_hd
@@ -107,11 +109,23 @@ def inject(html: str, ctx) -> str:
         if hd_p.exists():
             ctx.add_asset(f'anim/{fid}.webp', hd_p, mime='image/webp', single_src=sg_p)
             count += 1
+    count48 = 0
+    m48_hd = ATLAS48_HD / 'manifest.json'
+    if m48_hd.exists():
+        m48_single = (ATLAS48_SINGLE / 'manifest.json') if (ATLAS48_SINGLE / 'manifest.json').exists() else m48_hd
+        ctx.add_asset('anim48/manifest.json', m48_hd, mime='application/json', single_src=m48_single)
+        m48 = json.loads(m48_hd.read_text(encoding='utf8'))
+        for fid in sorted(m48.get('forms', {}).keys()):
+            hd_p = ATLAS48_HD / f'{fid}.webp'
+            sg_p = (ATLAS48_SINGLE / f'{fid}.webp') if (ATLAS48_SINGLE / f'{fid}.webp').exists() else hd_p
+            if hd_p.exists():
+                ctx.add_asset(f'anim48/{fid}.webp', hd_p, mime='image/webp', single_src=sg_p)
+                count48 += 1
     js = RUNTIME_JS.read_text(encoding='utf8')
     ctx.add_script('anim_v12', js)
     if hasattr(ctx, 'add_main_tail'):
         ctx.add_main_tail('anim_glue', ANIM_TAIL_JS)
-    ctx.log(f'anim_v12 injected ({count} forms, mode={ctx.mode})')
+    ctx.log(f'anim_v12 injected ({count} 8f forms, {count48} 48f HD forms, mode={ctx.mode})')
     return html
 
 
@@ -129,6 +143,18 @@ def main():
         p = src_dir / f'{fid}.webp'
         if p.exists():
             emb[f'anim/{fid}.webp'] = ['image/webp', base64.b64encode(p.read_bytes()).decode('ascii')]
+    src48_dir = ATLAS48_SINGLE if (ATLAS48_SINGLE / 'manifest.json').exists() else ATLAS48_HD
+    m48_p = src48_dir / 'manifest.json'
+    count48 = 0
+    if m48_p.exists():
+        m48_txt = m48_p.read_text(encoding='utf8')
+        m48 = json.loads(m48_txt)
+        emb['anim48/manifest.json'] = ['application/json', base64.b64encode(m48_txt.encode('utf8')).decode('ascii')]
+        for fid in sorted(m48.get('forms', {}).keys()):
+            p = src48_dir / f'{fid}.webp'
+            if p.exists():
+                emb[f'anim48/{fid}.webp'] = ['image/webp', base64.b64encode(p.read_bytes()).decode('ascii')]
+                count48 += 1
     shim = (
         '<script>window.__ANIM_EMB__=' + json.dumps(emb, separators=(',', ':')) + ';'
         'if(!window.V12){const E=window.__ANIM_EMB__,C={};window.V12={'
@@ -149,7 +175,7 @@ def main():
     else:
         html = html.replace('</body>', shim + '</body>', 1)
     Path(sys.argv[2]).write_text(html, encoding='utf8')
-    print(f'Legacy injected {len(emb)-1} forms -> {sys.argv[2]} ({len(html)} bytes)')
+    print(f'Legacy injected {len(emb) - 1 - (1 if count48 else 0)} 8f + {count48} 48f forms -> {sys.argv[2]} ({len(html)} bytes)')
 
 
 if __name__ == '__main__':

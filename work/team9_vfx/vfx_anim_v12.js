@@ -8,6 +8,65 @@
   'use strict';
   var TAU = Math.PI * 2, MAX_FX = 56, MAX_PART = 420;
 
+  // ---------- v13 HD VFX sprite parts (V12 asset bundle + preview fallback) ----------
+  var HD_NAMES = [
+    'smoke_hd', 'log_hd', 'rasengan_hd', 'rasenshuriken_hd', 'fireball_hd',
+    'lightning_hd', 'water_hd', 'wind_hd', 'kamui_hd', 'bijuudama_hd',
+    'slash_blue_hd', 'slash_cyan_hd', 'slash_violet_hd',
+    'beam_fire_hd', 'beam_lightning_hd', 'burst_chakra_hd', 'burst_crimson_hd',
+    'dragon_water_hd', 'shark_hd', 'sand_wave_hd', 'toad_hd', 'buddha_hd'
+  ];
+  var hdFallback = {}, hdPreloaded = false;
+  function hdImg(name) {
+    if (!name) return null;
+    var key = 'vfx_hd/' + name + '.webp';
+    var V12 = root.V12;
+    if (V12 && typeof V12.image === 'function') {
+      if (!hdPreloaded && typeof V12.preload === 'function') {
+        hdPreloaded = true;
+        try { V12.preload('vfx_hd/'); } catch (e) {}
+      }
+      if (!V12.has || V12.has(key)) {
+        var im = V12.image(key);
+        if (im && im.complete && im.naturalWidth > 0) return im;
+        return null;
+      }
+    }
+    var fb = hdFallback[name];
+    if (fb === undefined && typeof Image !== 'undefined') {
+      fb = new Image();
+      fb.decoding = 'async';
+      fb.onerror = function () { hdFallback[name] = false; };
+      fb.src = 'hd_parts/' + name + '.webp';
+      hdFallback[name] = fb;
+    }
+    return (fb && fb.complete && fb.naturalWidth > 0) ? fb : null;
+  }
+  function drawHdSprite(c, name, x, y, w, h, rot, alpha, comp) {
+    var im = hdImg(name);
+    if (!im) return false;
+    c.save();
+    if (comp) c.globalCompositeOperation = comp;
+    c.globalAlpha = clamp(alpha === undefined ? 1 : alpha, 0, 1);
+    c.translate(x, y);
+    if (rot) c.rotate(rot);
+    c.imageSmoothingEnabled = true;
+    if (c.imageSmoothingQuality) c.imageSmoothingQuality = 'high';
+    c.drawImage(im, -w * .5, -h * .5, w, h);
+    c.restore();
+    return true;
+  }
+  function orbHdName(d) {
+    if (d.hd) return d.hd;
+    if (d.el === 'chakra' || d.el === 'holy') return 'rasengan_hd';
+    if (d.el === 'wind') return 'rasenshuriken_hd';
+    if (d.el === 'fire' || d.el === 'lava') return 'fireball_hd';
+    if (d.el === 'lightning') return 'lightning_hd';
+    if (d.el === 'water') return 'water_hd';
+    if (d.el === 'dark' || d.el === 'ink' || d.el === 'chakraP' || d.el === 'chakraR') return 'bijuudama_hd';
+    return null;
+  }
+
   // element palettes: [core, mid, edge, rim]
   var PAL = {
     fire: ['#fff7c2', '#ffb02e', '#e8431a', '#ff8a3c'],
@@ -100,7 +159,7 @@
 
   // ---------- shapes ----------
   var S = {};
-  S.orb = function (c, d, o) { // charged sphere / projectile body (v12.1 anime ink-edged contrast)
+  S.orb = function (c, d, o) { // charged sphere / projectile body (v13 HD sprite + ink-edged fallback)
     var baseR = Math.max(11, d.r * o.scale);
     var r = baseR * (0.88 + .12 * Math.sin(o.age * .5)) * (.58 + .42 * o.E), P = PAL[d.el] || PAL.chakra;
     var isDark = (d.el === 'ink' || d.el === 'dark');
@@ -114,6 +173,20 @@
       g.addColorStop(1, isDark ? P[3] : P[1]);
       c.fillStyle = g;
       c.beginPath(); c.moveTo(0, -r * .82); c.lineTo(-r * 4.2, 0); c.lineTo(0, r * .82); c.fill();
+    }
+    var hdName = orbHdName(d);
+    if (hdName && hdImg(hdName)) {
+      var sz = r * (hdName === 'rasenshuriken_hd' ? 2.85 : (hdName === 'bijuudama_hd' ? 2.75 : 2.55));
+      var rot = hdName === 'rasenshuriken_hd' ? o.age * .34
+        : (hdName === 'lightning_hd' ? Math.floor(o.age / 2) * 1.15
+          : (hdName === 'water_hd' ? Math.sin(o.age * .25) * .18
+            : (hdName === 'fireball_hd' ? o.age * .14 : o.age * .22)));
+      drawHdSprite(c, hdName, 0, 0, sz, sz, rot, o.E * .98, 'source-over');
+      if (!isDark) {
+        drawHdSprite(c, hdName, 0, 0, sz * 1.06, sz * 1.06, -rot * .45, o.E * .32, 'lighter');
+      }
+      if (o.looping && o.age % 3 === 0) emit(o.wx - o.dir * r, o.wy + (Math.random() - .5) * r, -o.dir * 1.5, (Math.random() - .5) * 1.5, 16, 2 + Math.random() * 3, isDark ? P[3] : P[1], 2);
+      return;
     }
     decor(c, d.el, r * 1.25, o.age, mul(o.seed), o.E, 8);
     // dark anime outer contour (source-over so it always pops over bright HD-2D stages)
@@ -149,19 +222,46 @@
     c.globalCompositeOperation = prevOp;
     if (o.looping && o.age % 3 === 0) emit(o.wx - o.dir * r, o.wy + (Math.random() - .5) * r, -o.dir * 1.5, (Math.random() - .5) * 1.5, 16, 2 + Math.random() * 3, isDark ? P[3] : P[1], 2);
   };
-  S.burst = function (c, d, o) { // explosion
+  S.burst = function (c, d, o) { // explosion (v13 HD burst sprites + shockwave)
     var P = PAL[d.el], R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
     var rr = R * (1 - Math.pow(1 - clamp(t * 2.2, 0, 1), 3));
     if (t < .18) glow(c, 0, 0, R * 1.6, P[0], 1 - t / .18);
     glow(c, 0, 0, rr * 1.3, P[2], .6 * o.E); glow(c, 0, 0, rr * .9, P[1], .8 * o.E);
+    var bHd = d.hd || (d.el === 'fire' || d.el === 'lava' || d.el === 'holy' ? 'fireball_hd'
+      : (d.el === 'lightning' ? 'lightning_hd'
+        : (d.el === 'water' ? 'water_hd'
+          : (d.el === 'chakra' ? 'burst_chakra_hd'
+            : ((d.el === 'chakraR' || d.el === 'chakraP' || d.el === 'dark' || d.el === 'ink') ? 'burst_crimson_hd' : null)))));
+    if (bHd && hdImg(bHd)) {
+      var isWide = (bHd === 'burst_chakra_hd' || bHd === 'burst_crimson_hd');
+      var bw = rr * (isWide ? 2.45 : 2.15), bh = rr * (isWide ? 1.95 : 2.15);
+      var rot = isWide ? 0 : ((rnd() - .5) * 1.2 + t * .5);
+      drawHdSprite(c, bHd, 0, isWide ? -rr * .12 : 0, bw, bh, rot, o.E * .96, 'source-over');
+      drawHdSprite(c, bHd, 0, isWide ? -rr * .12 : 0, bw * 1.08, bh * 1.08, isWide ? 0 : t * -.4, o.E * .32, 'lighter');
+    }
     c.globalAlpha = o.E; c.strokeStyle = P[0]; c.lineWidth = Math.max(1, 8 * (1 - t)); c.beginPath(); c.arc(0, 0, rr * 1.05, 0, TAU); c.stroke();
     for (var i = 0; i < 12; i++) { var a = i / 12 * TAU + rnd() * .3, l = rr * (.7 + rnd() * .6); c.lineWidth = 3 * (1 - t) + 1; c.strokeStyle = P[i % 2]; c.beginPath(); c.moveTo(Math.cos(a) * rr * .5, Math.sin(a) * rr * .5); c.lineTo(Math.cos(a) * l, Math.sin(a) * l); c.stroke(); }
-    decor(c, d.el, rr, o.age, rnd, o.E, 12);
+    if (!bHd || !hdImg(bHd)) decor(c, d.el, rr, o.age, rnd, o.E, 12);
     if (o.age === 1) for (var j = 0; j < 14; j++) { var aa = rnd() * TAU, v = 2 + rnd() * 5; emit(o.wx, o.wy, Math.cos(aa) * v, Math.sin(aa) * v - 1, 22 + rnd() * 20, 2 + rnd() * 3, P[j % 3], j % 3 ? 2 : 3, .12); }
   };
-  S.slash = function (c, d, o) { // crescent sweep (v12.1 crisp dark-ink outer contour + bright core)
+  S.slash = function (c, d, o) { // crescent sword/blade energy arc (v13 HD 劍氣 + ink-edged fallback)
     var P = PAL[d.el] || PAL.steel, R = d.r * o.scale, t = o.t, sw = clamp(t * 3.2, 0, 1), a0 = -1.25, a1 = a0 + 2.5 * sw, a2 = Math.max(a0, a1 - 1.85);
     c.rotate(d.tilt || 0);
+    var sHd = d.hd || ((d.el === 'ink' || d.el === 'dark' || d.el === 'chakraP' || d.el === 'chakraR') ? 'slash_violet_hd'
+      : ((d.el === 'water' || d.el === 'steel' || d.el === 'wind') ? 'slash_blue_hd' : 'slash_cyan_hd'));
+    if (hdImg(sHd)) {
+      var pop = .68 + .46 * sw;
+      var sx = R * (.1 + sw * .28), swW = R * 1.48 * pop, swH = R * 1.98 * pop;
+      var sRot = -.22 + sw * .34;
+      drawHdSprite(c, sHd, sx, 0, swW, swH, sRot, o.E * .98, 'source-over');
+      if (d.el !== 'ink' && d.el !== 'dark') {
+        drawHdSprite(c, sHd, sx + 2, 0, swW * 1.06, swH * 1.06, sRot, o.E * .38, 'lighter');
+      }
+      var txHd = sx + swW * .25, tyHd = Math.sin(sRot) * R * .6;
+      glow(c, txHd, tyHd, R * .35, P[0], o.E * .75);
+      if (o.age % 2 === 0 && sw < 1) emit(o.wx + o.dir * txHd, o.wy + tyHd, o.dir * 1.8, (Math.random() - .5) * 1.5, 14, 2.5, P[0], 2, .05);
+      return;
+    }
     var prevOp = c.globalCompositeOperation;
     // crisp dark-ink outer edge under the luminous sweep
     c.globalCompositeOperation = 'source-over';
@@ -187,9 +287,58 @@
     var tx = -R * .5 + Math.cos(a1) * R, ty = Math.sin(a1) * R; glow(c, tx, ty, R * .38, P[0], o.E);
     if (o.age % 2 === 0 && sw < 1) emit(o.wx + o.dir * tx, o.wy + ty, o.dir * 1.5, 1, 14, 2.5, P[0], 2, .05);
   };
-  // 6-frame anime billowy ninja smoke puff (substitution / clone / dash poof)
+  // Substitution spinning wood log (v13 HD log_hd.webp + physics arc & bounce)
+  S.log = function (c, d, o) {
+    var R = d.r * o.scale, t = clamp(o.t, 0, 1), rnd = mul(o.seed);
+    var vx = (rnd() - .5) * 3.4, vy0 = -5.8, g = 0.44, spin = (rnd() > .5 ? 1 : -1) * .25;
+    var age = o.age;
+    var dx = vx * age, dy = vy0 * age + 0.5 * g * age * age;
+    // gentle single bounce at ground offset (~36px below spawn)
+    if (dy > 36) {
+      var over = dy - 36;
+      dy = 36 - Math.min(18, over * .35) * Math.max(0, 1 - (t - .55) * 2.2);
+      if (dy > 36) dy = 36;
+    }
+    var alpha = t < .75 ? 1 : clamp(1 - (t - .75) / .25, 0, 1);
+    if (alpha <= .02) return;
+    var rot = age * spin;
+    if (drawHdSprite(c, 'log_hd', dx, dy, R * 1.95, R * 1.95, rot, alpha, 'source-over')) return;
+    // Procedural fallback while loading
+    c.save();
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = alpha;
+    c.translate(dx, dy); c.rotate(rot);
+    c.fillStyle = '#8b5a2b'; c.strokeStyle = '#1e140c'; c.lineWidth = 2;
+    c.fillRect(-R * .35, -R * .65, R * .7, R * 1.3);
+    c.strokeRect(-R * .35, -R * .65, R * .7, R * 1.3);
+    c.restore();
+  };
+  // 6-frame anime billowy ninja smoke puff (v13 HD smoke_hd.webp + procedural fallback)
   S.smoke = function (c, d, o) {
     var R = d.r * o.scale, t = clamp(o.t, 0, 1), rnd = mul(o.seed);
+    if (hdImg('smoke_hd')) {
+      var pop = t < .16 ? (.42 + .68 * Math.sin((t / .16) * Math.PI * .5))
+        : (t < .32 ? (1.10 - .05 * ((t - .16) / .16)) : (1.05 + .42 * ((t - .32) / .68)));
+      var alpha = t < .62 ? .98 : clamp(1 - (t - .62) / .38, 0, 1);
+      if (alpha <= .02) return;
+      var driftY = t < .22 ? 0 : -(t - .22) * R * .48;
+      var baseSz = R * 2.35 * pop;
+      var baseRot = (rnd() - .5) * .6 + (t * .35 * (rnd() > .5 ? 1 : -1));
+      // Secondary outer billowing puffs for multi-frame volumetric anime motion
+      if (t > .12 && t < .92) {
+        var subT = clamp((t - .12) / .80, 0, 1);
+        var spread = R * (.38 + .58 * subT);
+        var subSz = R * 1.18 * (1 - subT * .32);
+        var subA = alpha * .72 * (1 - subT * .35);
+        for (var k = 0; k < 2; k++) {
+          var ang = (k === 0 ? -2.35 : -0.78) + (rnd() - .5) * .4;
+          drawHdSprite(c, 'smoke_hd', Math.cos(ang) * spread, Math.sin(ang) * spread * .75 + driftY * 1.2, subSz, subSz, baseRot + k * 1.9 + subT * .7, subA, 'source-over');
+        }
+      }
+      // Hero center billowy anime smoke puff
+      drawHdSprite(c, 'smoke_hd', 0, driftY, baseSz, baseSz, baseRot, alpha, 'source-over');
+      return;
+    }
     var outW = Math.max(1.8, R * .065);
     c.globalCompositeOperation = 'source-over';
     // Frame 0 (0..0.14): compact ground/center poof burst
@@ -275,6 +424,15 @@
   S.beam = function (c, d, o) {
     var P = PAL[d.el], L = d.r * o.scale * 3.2 * clamp(o.t * 6 + .15, 0, 1), W = d.r * .55 * o.scale * o.E, rnd = mul(o.seed + Math.floor(o.age / 2));
     glow(c, 0, 0, W * 2.2, P[1], .8 * o.E);
+    var bmHd = d.hd || ((d.el === 'fire' || d.el === 'lava' || d.el === 'chakraR') ? 'beam_fire_hd'
+      : ((d.el === 'lightning' || d.el === 'holy' || d.el === 'steel' || d.el === 'chakra') ? 'beam_lightning_hd' : null));
+    if (bmHd && hdImg(bmHd)) {
+      var bh = Math.max(W * 2.8, d.r * o.scale * 1.45);
+      drawHdSprite(c, bmHd, L * .5, 0, Math.max(L, bh * 1.15), bh, 0, o.E * .98, 'source-over');
+      drawHdSprite(c, bmHd, L * .5, 0, Math.max(L, bh * 1.15) * 1.04, bh * 1.08, 0, o.E * .35, 'lighter');
+      glow(c, L, 0, W * 1.6, P[0], o.E * .8);
+      return;
+    }
     var g = c.createLinearGradient(0, -W, 0, W); g.addColorStop(0, P[2]); g.addColorStop(.5, P[0]); g.addColorStop(1, P[2]);
     c.globalAlpha = o.E; c.fillStyle = g; c.beginPath(); c.moveTo(0, -W * .4); c.lineTo(L, -W); c.lineTo(L, W); c.lineTo(0, W * .4); c.fill();
     if (d.el === 'lightning') { c.strokeStyle = P[0]; c.lineWidth = 2; for (var b = 0; b < 3; b++) { c.beginPath(); c.moveTo(0, 0); for (var x = 12; x < L; x += 18) c.lineTo(x, (rnd() - .5) * W * 2.2); c.stroke(); } }
@@ -283,6 +441,15 @@
   };
   S.wave = function (c, d, o) { // ground crest sweeping forward
     var P = PAL[d.el], R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
+    var wHd = (d.el === 'water') ? 'water_hd' : ((d.el === 'sand' || d.el === 'earth') ? 'sand_wave_hd' : null);
+    if (wHd && hdImg(wHd)) {
+      var wx = R * (.45 + t * .9), wz = R * (1.85 + .25 * Math.sin(o.age * .25));
+      drawHdSprite(c, wHd, wx, -wz * .38, wz * 1.25, wz * .95, 0, o.E * .96, 'source-over');
+      if (wHd === 'water_hd') drawHdSprite(c, wHd, wx * .45, -wz * .26, wz * .82, wz * .72, 0, o.E * .72, 'source-over');
+      glow(c, wx, -R * .2, R, P[1], .32 * o.E);
+      if (o.age % 2 === 0) emit(o.wx + o.dir * rnd() * R * 1.2, o.wy - rnd() * R * .4, o.dir * 1.2, -1.5 - rnd() * 1.5, 18, 2 + rnd() * 2, P[1], 2, .05);
+      return;
+    }
     c.globalAlpha = o.E;
     for (var i = 0; i < 9; i++) {
       var x = i * R * .28 * (.4 + t), h = R * (.5 + .5 * Math.sin(i * .9 + o.age * .25)) * (1 - i * .07) * o.E, w = R * .2;
@@ -294,6 +461,12 @@
   };
   S.column = function (c, d, o) {
     var P = PAL[d.el], R = d.r * o.scale, h = R * 2.6 * clamp(o.t * 5, 0, 1), w = R * .55 * o.E, rnd = mul(o.seed);
+    if (d.el === 'wind' && hdImg('wind_hd')) {
+      var tw = R * 2.35 * (.88 + .12 * Math.sin(o.age * .35)), th = Math.max(R * 1.8, h * 1.05);
+      glow(c, 0, -th * .35, R * 1.15, P[1], .45 * o.E);
+      drawHdSprite(c, 'wind_hd', 0, -th * .44, tw, th, Math.sin(o.age * .22) * .06, o.E * .96, 'source-over');
+      return;
+    }
     var g = c.createLinearGradient(0, 0, 0, -h); g.addColorStop(0, P[2]); g.addColorStop(.5, P[1]); g.addColorStop(1, 'rgba(0,0,0,0)');
     c.globalAlpha = o.E; c.fillStyle = g; c.beginPath(); c.moveTo(-w, 0); c.quadraticCurveTo(-w * .4, -h * .5, -w * .2, -h); c.lineTo(w * .2, -h); c.quadraticCurveTo(w * .4, -h * .5, w, 0); c.fill();
     glow(c, 0, 0, R, P[0], .7 * o.E); c.save(); c.translate(0, -h * .45); decor(c, d.el, w * 1.6, o.age, rnd, o.E, 9); c.restore();
@@ -316,6 +489,13 @@
   };
   S.spark = function (c, d, o) {
     var P = PAL[d.el], R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
+    if (d.hd && hdImg(d.hd)) {
+      glow(c, 0, 0, R * 1.85, P[1], o.E * .65);
+      var ssz = R * 2.85;
+      drawHdSprite(c, d.hd, 0, 0, ssz, ssz, o.age * .34, o.E * .98, 'source-over');
+      drawHdSprite(c, d.hd, 0, 0, ssz * 1.08, ssz * 1.08, -o.age * .15, o.E * .35, 'lighter');
+      return;
+    }
     glow(c, 0, 0, R * (.8 + t), P[1], o.E * .8); c.globalAlpha = o.E; c.fillStyle = P[0];
     var n = d.n || 4, rot = rnd() * TAU; c.save(); c.rotate(rot); c.beginPath();
     for (var i = 0; i < n * 2; i++) { var a = i / (n * 2) * TAU, rr = i % 2 ? R * .12 : R * (.9 + t * .5) * (i % 4 === 0 ? 1 : .6); c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.fill(); c.restore();
@@ -328,9 +508,21 @@
     var P = PAL[d.el], R = d.r * o.scale, rnd = mul(o.seed); c.globalAlpha = o.E * .8;
     for (var i = 0; i < 14; i++) { var y = (rnd() - .5) * R * 1.4, l = R * (.6 + rnd()), x0 = -R * .3 + (rnd() * R) - o.age * (6 + rnd() * 4); x0 = ((x0 % (R * 2)) + R * 2) % (R * 2) - R; c.strokeStyle = P[i % 2]; c.lineWidth = 1 + rnd() * 2; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 - l * .5, y); c.stroke(); }
   };
-  S.summon = function (c, d, o) { // stylized silhouette rising/lunging
+  S.summon = function (c, d, o) { // stylized silhouette rising/lunging (v13 HD summons!)
     var P = PAL[d.el], R = d.r * o.scale, t = o.t, rise = clamp(t * 4, 0, 1), an = d.animal;
     var lunge = Math.sin(clamp((t - .15) / .5, 0, 1) * Math.PI) * R * .4;
+    var sumHd = (an === 'shark') ? 'shark_hd'
+      : (an === 'toad' ? 'toad_hd'
+        : (an === 'hands' ? 'buddha_hd'
+          : ((an === 'dragon' && (d.el === 'water' || d.el === 'wind' || d.el === 'chakra')) ? 'dragon_water_hd' : null)));
+    if (sumHd && hdImg(sumHd)) {
+      c.save(); c.translate(lunge, (1 - rise) * R * .55);
+      glow(c, 0, -R * .38, R * 1.15, P[2], .42 * o.E);
+      var sw = R * 2.25, sh = R * (sumHd === 'toad_hd' || sumHd === 'buddha_hd' ? 2.05 : 1.8);
+      drawHdSprite(c, sumHd, 0, -sh * .38, sw, sh, Math.sin(o.age * .18) * .04, o.E * .98, 'source-over');
+      c.restore();
+      return;
+    }
     c.save(); c.translate(lunge, (1 - rise) * R * .6);
     glow(c, 0, -R * .3, R * 1.1, P[2], .45 * o.E);
     var body = rgba(P[2], .85 * o.E), lit = P[1];
@@ -375,8 +567,15 @@
     c.restore();
     decor(c, d.el, R * .9, o.age, mul(o.seed), o.E * .6, 6);
   };
-  S.eyes = function (c, d, o) { // kamui / sharingan-like swirl vortex (original spiral)
+  S.eyes = function (c, d, o) { // kamui / sharingan-like swirl vortex (v13 HD kamui_hd / wind_hd)
     var P = PAL[d.el], R = d.r * o.scale;
+    var vHd = d.el === 'wind' ? 'wind_hd' : ((d.el === 'dark' || d.el === 'ink' || d.el === 'chakraP' || d.el === 'chakraR') ? 'kamui_hd' : null);
+    if (vHd && hdImg(vHd)) {
+      glow(c, 0, 0, R * 1.35, P[2], .6 * o.E);
+      drawHdSprite(c, vHd, 0, 0, R * 2.25, R * 2.25, o.age * (vHd === 'kamui_hd' ? .18 : .08), o.E * .98, 'source-over');
+      glow(c, 0, 0, R * .35, P[0], o.E * .65);
+      return;
+    }
     glow(c, 0, 0, R * 1.3, P[2], .7 * o.E); c.globalAlpha = o.E; c.strokeStyle = P[1]; c.lineWidth = 3;
     for (var k = 0; k < 3; k++) { c.beginPath(); for (var q = 0; q < 28; q++) { var a = q * .28 + k * TAU / 3 + o.age * .12, r = R * q / 28 * .95; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.stroke(); }
     glow(c, 0, 0, R * .3, P[0], o.E);
@@ -396,8 +595,8 @@
     def('dome_' + e, 'ring', e, 70, 50, { rim: 1 });
   });
   def('slash_steel', 'slash', 'steel', 64, 18, { rim: 1 }); def('slash_chakra', 'slash', 'chakra', 70, 20, { rim: 1 });
-  def('sphere_blue', 'orb', 'chakra', 26, 50, { trail: 1 }); def('sphere_red', 'orb', 'chakraR', 26, 50, { trail: 1 });
-  def('sphere_purple', 'orb', 'chakraP', 26, 50, { trail: 1 }); def('sphere_green', 'orb', 'chakraG', 26, 50, { trail: 1 });
+  def('sphere_blue', 'orb', 'chakra', 26, 50, { trail: 1, hd: 'rasengan_hd' }); def('sphere_red', 'orb', 'chakraR', 26, 50, { trail: 1, hd: 'bijuudama_hd' });
+  def('sphere_purple', 'orb', 'chakraP', 26, 50, { trail: 1, hd: 'bijuudama_hd' }); def('sphere_green', 'orb', 'chakraG', 26, 50, { trail: 1, hd: 'rasenshuriken_hd' });
   def('summon_slug', 'summon', 'chakra', 64, 56, { animal: 'slug' }); def('summon_toad', 'summon', 'earth', 68, 56, { animal: 'toad' });
   def('summon_snake', 'summon', 'dark', 72, 56, { animal: 'snake' }); def('summon_shark', 'summon', 'water', 70, 50, { animal: 'shark' });
   def('summon_wolf', 'summon', 'wind', 60, 50, { animal: 'wolf' }); def('summon_dragon_fire', 'summon', 'fire', 78, 56, { animal: 'dragon' });
@@ -411,6 +610,7 @@
   def('speed_lines', 'speed', 'steel', 90, 24, {}); def('speed_wind', 'speed', 'wind', 90, 26, {});
   def('vortex_kamui', 'eyes', 'dark', 54, 50, { rim: 1 });
   def('smoke_puff_anime', 'smoke', 'steel', 46, 26, { opaque: 1 });
+  def('sub_log_hd', 'log', 'wood', 30, 46, { opaque: 1 });
 
   // existing projectile kinds -> animation (shape defs with overrides)
   var REG = {
@@ -422,8 +622,8 @@
     sandClawGrab: 'wave_sand', sandShieldRing: 'dome_sand', sandWave: 'wave_sand', shadowStitch: 'wave_ink', shadowStrangle: 'orb_ink', shuriken: 'slash_steel',
     sixTailsBijuudamaUlt: 'sphere_purple', sixTailsClaw: 'slash_chakra', sixTailsOrb: 'sphere_purple', summonBlastUlt: 'burst_chakra', twinDragonScrolls: 'summon_dragon_water',
     twinLions: 'slash_chakra', airPalm: 'wave_chakra', waterDragonV2: 'summon_dragon_water', wolfWhirlwind: 'summon_wolf',
-    // extra aliases for upcoming moves (summons, elements, smoke)
-    smoke_puff: 'smoke_puff_anime',
+    // extra aliases for upcoming moves (summons, elements, smoke, substitution log)
+    smoke_puff: 'smoke_puff_anime', sub_log: 'sub_log_hd',
     slug: 'summon_slug', toad: 'summon_toad', snake: 'summon_snake', shark: 'summon_shark', lava: 'wave_lava', sand: 'wave_sand', ink: 'orb_ink',
     rasenshuriken: 'orb_wind', susanoo: 'dome_chakra', explosion: 'burst_fire', kamui: 'vortex_kamui', lightning: 'beam_lightning', water: 'wave_water', fire: 'orb_fire'
   };
@@ -439,6 +639,9 @@
     def(k, v[0], v[1], v[2], v[3], ex);
   });
   // __V12_KINDS_END__
+  ['rasenshuriken', 'lavaRasenShuriken', 'sageRasenShuriken', 'sixPathsUltraShuriken'].forEach(function (k) {
+    if (D[k]) D[k].hd = 'rasenshuriken_hd';
+  });
 
   function resolve(kind) { return D[kind] ? kind : REG[kind]; }
 
@@ -591,43 +794,56 @@
     glow(c, 0, 0, r * 1.25, P[1], .7 * (.4 + .6 * cp));
 
     if (arch === 'rasengan') {
-      // Concentric glowing Rasengan sphere (like Naruto reference sheet)
-      c.globalCompositeOperation = 'source-over';
-      c.globalAlpha = .9; c.strokeStyle = '#121828'; c.lineWidth = 2.2;
-      c.beginPath(); c.arc(0, 0, r * 1.02, 0, TAU); c.stroke();
-      c.fillStyle = P[1]; c.beginPath(); c.arc(0, 0, r * .94, 0, TAU); c.fill();
-      c.globalCompositeOperation = 'lighter';
-      // spinning inner wind/chakra swirls
-      c.strokeStyle = P[0]; c.lineWidth = 2; c.globalAlpha = .9;
-      for (var k = 0; k < 3; k++) {
-        var a0 = tick * .22 + k * TAU / 3;
-        c.beginPath(); c.arc(0, 0, r * (.55 + k * .12), a0, a0 + 2.1); c.stroke();
+      if (hdImg('rasengan_hd')) {
+        var rsz = r * 2.7;
+        drawHdSprite(c, 'rasengan_hd', 0, 0, rsz, rsz, tick * .22, .96, 'source-over');
+        drawHdSprite(c, 'rasengan_hd', 0, 0, rsz * 1.12, rsz * 1.12, -tick * .12, .38, 'lighter');
+      } else {
+        // Concentric glowing Rasengan sphere (fallback while loading)
+        c.globalCompositeOperation = 'source-over';
+        c.globalAlpha = .9; c.strokeStyle = '#121828'; c.lineWidth = 2.2;
+        c.beginPath(); c.arc(0, 0, r * 1.02, 0, TAU); c.stroke();
+        c.fillStyle = P[1]; c.beginPath(); c.arc(0, 0, r * .94, 0, TAU); c.fill();
+        c.globalCompositeOperation = 'lighter';
+        // spinning inner wind/chakra swirls
+        c.strokeStyle = P[0]; c.lineWidth = 2; c.globalAlpha = .9;
+        for (var k = 0; k < 3; k++) {
+          var a0 = tick * .22 + k * TAU / 3;
+          c.beginPath(); c.arc(0, 0, r * (.55 + k * .12), a0, a0 + 2.1); c.stroke();
+        }
+        // outer pulsing energy ring + radial aura ticks
+        var pr = r * (1.28 + .18 * Math.sin(tick * .4));
+        c.strokeStyle = P2[1]; c.lineWidth = 1.8; c.globalAlpha = .78;
+        c.beginPath(); c.arc(0, 0, pr, 0, TAU); c.stroke();
+        c.strokeStyle = P[0]; c.lineWidth = 1.4;
+        for (var q = 0; q < 8; q++) {
+          var qa = q / 8 * TAU + tick * .08;
+          c.beginPath(); c.moveTo(Math.cos(qa) * r * 1.02, Math.sin(qa) * r * 1.02);
+          c.lineTo(Math.cos(qa) * pr * 1.15, Math.sin(qa) * pr * 1.15); c.stroke();
+        }
+        // pure white inner core
+        c.fillStyle = P[0]; c.globalAlpha = .98;
+        c.beginPath(); c.arc(0, 0, r * .46, 0, TAU); c.fill();
       }
-      // outer pulsing energy ring + radial aura ticks
-      var pr = r * (1.28 + .18 * Math.sin(tick * .4));
-      c.strokeStyle = P2[1]; c.lineWidth = 1.8; c.globalAlpha = .78;
-      c.beginPath(); c.arc(0, 0, pr, 0, TAU); c.stroke();
-      c.strokeStyle = P[0]; c.lineWidth = 1.4;
-      for (var q = 0; q < 8; q++) {
-        var qa = q / 8 * TAU + tick * .08;
-        c.beginPath(); c.moveTo(Math.cos(qa) * r * 1.02, Math.sin(qa) * r * 1.02);
-        c.lineTo(Math.cos(qa) * pr * 1.15, Math.sin(qa) * pr * 1.15); c.stroke();
-      }
-      // pure white inner core
-      c.fillStyle = P[0]; c.globalAlpha = .98;
-      c.beginPath(); c.arc(0, 0, r * .46, 0, TAU); c.fill();
     } else if (arch === 'chidori') {
-      // Crackling jagged Chidori lightning wrapping hand & forearm (like Sasuke reference sheet)
-      c.globalCompositeOperation = 'source-over';
-      c.globalAlpha = .85; c.fillStyle = '#101b36';
-      c.beginPath(); c.arc(0, 0, r * .72, 0, TAU); c.fill();
+      // Crackling jagged Chidori lightning wrapping hand & forearm (v13 HD lightning_hd + arcs)
+      if (hdImg('lightning_hd')) {
+        var lsz = r * 2.55;
+        drawHdSprite(c, 'lightning_hd', 0, 0, lsz, lsz, Math.floor(tick / 2) * 1.1, .95, 'source-over');
+        drawHdSprite(c, 'lightning_hd', 0, 0, lsz * 1.1, lsz * 1.1, Math.floor(tick / 3) * -.9, .4, 'lighter');
+      } else {
+        c.globalCompositeOperation = 'source-over';
+        c.globalAlpha = .85; c.fillStyle = '#101b36';
+        c.beginPath(); c.arc(0, 0, r * .72, 0, TAU); c.fill();
+        c.globalCompositeOperation = 'lighter';
+        c.fillStyle = P[1]; c.globalAlpha = .92;
+        c.beginPath(); c.arc(0, 0, r * .55, 0, TAU); c.fill();
+        c.fillStyle = P[0]; c.globalAlpha = 1;
+        c.beginPath(); c.arc(0, 0, r * .32, 0, TAU); c.fill();
+      }
       c.globalCompositeOperation = 'lighter';
-      c.fillStyle = P[1]; c.globalAlpha = .92;
-      c.beginPath(); c.arc(0, 0, r * .55, 0, TAU); c.fill();
-      c.fillStyle = P[0]; c.globalAlpha = 1;
-      c.beginPath(); c.arc(0, 0, r * .32, 0, TAU); c.fill();
-      // 7 jagged crackling lightning arcs (some wrapping back along forearm)
-      var nArcs = isSuper ? 8 : 6;
+      // jagged crackling lightning arcs (wrapping back along forearm)
+      var nArcs = hdImg('lightning_hd') ? (isSuper ? 5 : 4) : (isSuper ? 8 : 6);
       for (var i = 0; i < nArcs; i++) {
         var baseA = (i < 2) ? (Math.PI + (rnd() - .5) * .9) : (i / nArcs * TAU + rnd() * .6);
         var len = r * (1.25 + rnd() * 1.15);
@@ -681,18 +897,24 @@
       c.fillStyle = P[0]; c.globalAlpha = .92;
       c.beginPath(); c.arc(0, 0, r * .34, 0, TAU); c.fill();
     } else if (arch === 'flame') {
-      // Swirling flame / Amaterasu tongues circling hand
+      // Swirling flame / Amaterasu tongues circling hand (v13 HD fireball_hd)
       var darkCore = (st.el2 === 'ink' || st.el === 'dark');
-      for (var f = 0; f < 6; f++) {
-        var fa = f / 6 * TAU + tick * .14, fd = r * (.62 + .22 * Math.sin(tick * .3 + f));
-        var fx2 = Math.cos(fa) * fd, fy2 = Math.sin(fa) * fd, fs = r * .48;
-        c.globalCompositeOperation = darkCore ? 'source-over' : 'lighter';
-        c.fillStyle = darkCore ? '#100c18' : P[f % 2 ? 1 : 2];
-        c.strokeStyle = darkCore ? P[1] : P[0]; c.lineWidth = 1.6; c.globalAlpha = .9;
-        c.beginPath(); c.moveTo(fx2, fy2 - fs * 1.4); c.quadraticCurveTo(fx2 + fs * .75, fy2, fx2, fy2 + fs * .5); c.quadraticCurveTo(fx2 - fs * .75, fy2, fx2, fy2 - fs * 1.4); c.fill(); c.stroke();
+      if (!darkCore && hdImg('fireball_hd')) {
+        var fsz = r * 2.5;
+        drawHdSprite(c, 'fireball_hd', 0, 0, fsz, fsz, tick * .12, .94, 'source-over');
+        drawHdSprite(c, 'fireball_hd', 0, 0, fsz * 1.1, fsz * 1.1, -tick * .08, .35, 'lighter');
+      } else {
+        for (var f = 0; f < 6; f++) {
+          var fa = f / 6 * TAU + tick * .14, fd = r * (.62 + .22 * Math.sin(tick * .3 + f));
+          var fx2 = Math.cos(fa) * fd, fy2 = Math.sin(fa) * fd, fs = r * .48;
+          c.globalCompositeOperation = darkCore ? 'source-over' : 'lighter';
+          c.fillStyle = darkCore ? '#100c18' : P[f % 2 ? 1 : 2];
+          c.strokeStyle = darkCore ? P[1] : P[0]; c.lineWidth = 1.6; c.globalAlpha = .9;
+          c.beginPath(); c.moveTo(fx2, fy2 - fs * 1.4); c.quadraticCurveTo(fx2 + fs * .75, fy2, fx2, fy2 + fs * .5); c.quadraticCurveTo(fx2 - fs * .75, fy2, fx2, fy2 - fs * 1.4); c.fill(); c.stroke();
+        }
+        c.globalCompositeOperation = 'lighter';
+        c.fillStyle = P[0]; c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, r * .38, 0, TAU); c.fill();
       }
-      c.globalCompositeOperation = 'lighter';
-      c.fillStyle = P[0]; c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, r * .38, 0, TAU); c.fill();
     } else if (arch === 'water') {
       // Orbiting hydro ribbons + foam highlights + golden FTG glint if secondary is holy
       for (var w = 0; w < 3; w++) {
@@ -946,6 +1168,9 @@
     has: function (k) { return !!resolve(k); }, kinds: function () { return Object.keys(D); }, aliases: function () { return Object.keys(REG); },
     register: function (alias, id) { if (D[id]) REG[alias] = id; },
     fighters: function (fn) { root.__fighters = fn; }, palette: PAL, charStyle: getCharStyle,
+    hasHdPart: function (name) { return !!hdImg(name); },
+    hdParts: function () { return HD_NAMES.slice(); },
+    preloadHd: function () { for (var j = 0; j < HD_NAMES.length; j++) hdImg(HD_NAMES[j]); },
     activeCount: function () { var n = 0; for (var k = 0; k < MAX_FX; k++) n += fx[k].on; return n; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

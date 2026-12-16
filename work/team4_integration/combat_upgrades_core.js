@@ -82,6 +82,7 @@
     f.moveFeed = null;
     f.lastExchangeTag = '';
     f.updraftCd = 0;
+    f.subReactTimer = 0;
     f.overTired = 0; f.rampage = 0;
     return f;
   }
@@ -93,6 +94,7 @@
     if (f.noChakraFlash > 0) f.noChakraFlash--;
     if ((f.airAtkCd || 0) > 0) f.airAtkCd--;
     if ((f.updraftCd || 0) > 0) f.updraftCd--;
+    if ((f.subReactTimer || 0) > 0) f.subReactTimer--;
     if (f.moveFeed) {
       f.moveFeed.timer--;
       if (f.moveFeed.timer <= 0) f.moveFeed = null;

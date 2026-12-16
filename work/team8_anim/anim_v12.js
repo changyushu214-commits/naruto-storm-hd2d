@@ -13,18 +13,29 @@
  *   ANIM_V12.preload(ids) / ready(id) / stats(id) / formIds()
  *   ANIM_V12.ownsAfterimages(f) -> bool  (caller may skip its own afterimage ghosts)
  *   window.V12_VICTORY_POSE  victory timelines (data, editable)
- * Asset lookup order: window.V12 (integration loader, keys 'anim/rig.json', 'anim/<id>.webp'),
- * then ANIM_V12.base (default './atlas/') for the standalone preview.
+ * Asset lookup order: window.V12 (integration loader, keys 'anim48/manifest.json', 'anim48/<id>.webp',
+ * 'anim/rig.json', 'anim/<id>.webp'), then ANIM_V12.base48 / ANIM_V12.base for standalone preview.
  */
 (function () {
   'use strict';
   if (window.ANIM_V12 && window.ANIM_V12.__v) return;
   const D2R = Math.PI / 180;
-  const A = { __v: 12, base: (window.ANIM_V12_BASE || './atlas/'), enabled: true, debug: false };
+  const A = {
+    __v: 13,
+    base: (window.ANIM_V12_BASE || './atlas/'),
+    base48: (window.ANIM_V12_BASE48 || './atlas48/'),
+    enabled: true,
+    debug: false,
+  };
   let RIG = window.V12_ANIM_RIG || null;
   let rigLoading = false;
-  const imgs = {};        // formId -> HTMLImageElement|canvas
-  const tintCache = {};   // formId|color -> canvas
+  const imgs = {};          // formId -> HTMLImageElement|canvas (legacy 8-cell)
+  const tintCache = {};     // formId|color -> canvas (legacy 8-cell)
+  let MANIFEST48 = window.V12_ANIM48_MANIFEST || null;
+  let m48Loading = false;
+  let m48Failed = false;
+  const imgs48 = {};        // formId -> HTMLImageElement|canvas (48-frame 8x6)
+  const tintCache48 = {};   // formId|color -> canvas (48-frame 8x6)
   const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
   // ------------------------------------------------------------------ loading
@@ -40,6 +51,30 @@
     } catch (e) { }
     if (typeof fetch === 'function') fetch(A.base + 'rig.json').then(r => r.json()).then(done, fail);
     else rigLoading = false;
+  }
+  function loadManifest48() {
+    if (MANIFEST48 || m48Loading || m48Failed) return;
+    m48Loading = true;
+    const done = (j) => {
+      if (j && j.forms) MANIFEST48 = j;
+      else m48Failed = true;
+      m48Loading = false;
+    };
+    const fail = () => { m48Loading = false; m48Failed = true; };
+    try {
+      if (window.V12 && window.V12.has && window.V12.has('anim48/manifest.json')) {
+        window.V12.json('anim48/manifest.json').then(done, fail); return;
+      }
+    } catch (e) { }
+    // If window.V12 is active (bundled build) and does not contain anim48/manifest.json, do not 404 fetch
+    if (window.V12 && window.V12.has && !window.V12.has('anim48/manifest.json') && !window.ANIM_V12_BASE48) {
+      m48Loading = false; m48Failed = true; return;
+    }
+    if (typeof fetch === 'function') {
+      fetch(A.base48 + 'manifest.json').then(r => (r && r.ok ? r.json() : null)).then(done, fail);
+    } else {
+      m48Loading = false; m48Failed = true;
+    }
   }
   function formImg(id) {
     const cur = imgs[id];
@@ -57,14 +92,55 @@
     im.src = A.base + id + '.webp';
     return null;
   }
-  A.preload = function (ids) { loadRig(); (ids || []).forEach(formImg); };
-  A.ready = function (id) { loadRig(); return !!(RIG && RIG.forms[id] && formImg(id)); };
-  A.formIds = function () { return RIG ? Object.keys(RIG.forms) : []; };
+  function formImg48(id) {
+    if (!MANIFEST48 || !MANIFEST48.forms || !MANIFEST48.forms[id]) return null;
+    const cur = imgs48[id];
+    if (cur && cur !== 'loading' && cur !== 'err') {
+      return (cur.complete === false || (cur.naturalWidth === 0 && !cur.getContext)) ? null : cur;
+    }
+    if (window.V12 && window.V12.image && window.V12.has && window.V12.has('anim48/' + id + '.webp')) {
+      const im = window.V12.image('anim48/' + id + '.webp');
+      if (im) { imgs48[id] = im; return im; }
+      return null;
+    }
+    if (cur === 'loading' || cur === 'err') return null;
+    imgs48[id] = 'loading';
+    const im = new Image();
+    im.onload = () => { imgs48[id] = im; };
+    im.onerror = () => { imgs48[id] = 'err'; };
+    im.src = A.base48 + id + '.webp';
+    return null;
+  }
+  A.preload = function (ids) {
+    loadRig(); loadManifest48();
+    (ids || []).forEach(id => { formImg(id); formImg48(id); });
+  };
+  A.ready48 = function (id) {
+    loadManifest48();
+    return !!(MANIFEST48 && MANIFEST48.forms && MANIFEST48.forms[id] && formImg48(id));
+  };
+  A.has48 = function (id) {
+    loadManifest48();
+    return !!(MANIFEST48 && MANIFEST48.forms && MANIFEST48.forms[id]);
+  };
+  A.ready = function (id) {
+    loadRig(); loadManifest48();
+    return !!(A.ready48(id) || (RIG && RIG.forms[id] && formImg(id)));
+  };
+  A.formIds48 = function () { return (MANIFEST48 && MANIFEST48.forms) ? Object.keys(MANIFEST48.forms) : []; };
+  A.formIds = function () {
+    if (!RIG || !RIG.forms) return [];
+    const seen = Object.create(null), out = [];
+    for (const k in RIG.forms) { seen[k] = 1; out.push(k); }
+    if (MANIFEST48 && MANIFEST48.forms) for (const k in MANIFEST48.forms) { if (!seen[k]) { seen[k] = 1; out.push(k); } }
+    return out;
+  };
   A.setRig = function (j) { RIG = j; };
+  A.setManifest48 = function (j) { MANIFEST48 = j; m48Failed = false; };
 
-  function tinted(id, img, color) {
+  function tintedFrom(cache, id, img, color) {
     const k = id + '|' + color;
-    let c = tintCache[k];
+    let c = cache[k];
     if (c) return c;
     c = document.createElement('canvas');
     c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
@@ -73,9 +149,11 @@
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'source-in';
     x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
-    tintCache[k] = c;
+    cache[k] = c;
     return c;
   }
+  function tinted(id, img, color) { return tintedFrom(tintCache, id, img, color); }
+  function tinted48(id, img, color) { return tintedFrom(tintCache48, id, img, color); }
 
   // ------------------------------------------------------------- pose library
   // pose fields: c cell(0 idle,1 run,2 strike,3 strike2,4 jump,5 guard/brace,6 jutsu,7 hurt)
@@ -665,7 +743,12 @@
   }
   function formIdOf(f) {
     const d = f.def || {};
-    return (f.awakened && d.awakenSpriteId && RIG && RIG.forms[d.awakenSpriteId]) ? d.awakenSpriteId : d.id;
+    if (f.awakened && d.awakenSpriteId) {
+      if ((MANIFEST48 && MANIFEST48.forms && MANIFEST48.forms[d.awakenSpriteId]) || (RIG && RIG.forms && RIG.forms[d.awakenSpriteId])) {
+        return d.awakenSpriteId;
+      }
+    }
+    return d.id;
   }
 
   // Crisp razor-tapered anime crescent smear arc (parametric zero-cap tips, tailored per fighter archetype)
@@ -712,18 +795,23 @@
 
     // Anchor pivot near torso/limb midpoint in facing-aligned logical px
     const isLow = f.state === 'downAtk' || f.state === 'downAtk2' || f.state === 'downAtk3';
-    const pt = isLow ? (cell.j.foot_front || cell.j.hip) : (cell.j.weapon_tip || cell.j.hand_front || cell.j.chest);
-    const part = isLow ? 'leg_front' : (cell.j.weapon_tip ? 'weapon' : 'arm_front');
     let cx = spec[5] * scale, cy = spec[4] * scale;
-    if (pt) {
-      const q = cell.full ? pt : pointThrough(pt, chain(cell, part, P, 0));
-      const k = form.ds * scale;
-      const px = q[0] * P.sx * k, py = q[1] * P.sy * k;
-      const rr = P.r * D2R, cs = Math.cos(rr), sn = Math.sin(rr);
-      const ax = px * cs - py * sn + P.x * scale;
-      const ay = px * sn + py * cs + P.y * scale;
-      cx = ax * 0.42 + spec[5] * scale * 0.58;
-      cy = ay * 0.58 + spec[4] * scale * 0.42;
+    if (form && cell && cell.j) {
+      const pt = isLow ? (cell.j.foot_front || cell.j.hip) : (cell.j.weapon_tip || cell.j.hand_front || cell.j.chest);
+      const part = isLow ? 'leg_front' : (cell.j.weapon_tip ? 'weapon' : 'arm_front');
+      if (pt) {
+        const q = cell.full ? pt : pointThrough(pt, chain(cell, part, P, 0));
+        const k = form.ds * scale;
+        const px = q[0] * P.sx * k, py = q[1] * P.sy * k;
+        const rr = P.r * D2R, cs = Math.cos(rr), sn = Math.sin(rr);
+        const ax = px * cs - py * sn + P.x * scale;
+        const ay = px * sn + py * cs + P.y * scale;
+        cx = ax * 0.42 + spec[5] * scale * 0.58;
+        cy = ay * 0.58 + spec[4] * scale * 0.42;
+      }
+    } else if (P) {
+      cx += (P.x || 0) * scale * 0.5;
+      cy += (P.y || 0) * scale * 0.5;
     }
 
     const styleRad = fs.style === 'blade' ? 1.14 : (fs.style === 'chakra_palm' ? 1.05 : 0.96);
@@ -1067,11 +1155,443 @@
 
   const INTACT_STATES = { victory: 1, idle: 1, guard: 1, charge: 1, hurt: 1, guardBreak: 1, knockdown: 1, awaken: 1 };
 
+  // Shared directional special/super/melee FX behind fighter (used by both 48f HD and 8f legacy paths)
+  function drawBehindFighterFX(ctx, id, st, sp, scale, facing, alpha, col, styleCol) {
+    const fs = FORM_STYLE[id] || { col: styleCol, core: '#ffffff', ink: '#111827' };
+    const fxCol = col || fs.col || styleCol;
+    const fxCore = fs.core || '#ffffff';
+    if ((st === 'upSuper' || st === 'upSpec') && sp >= 0.46 && sp <= 0.88) {
+      const t = (sp - 0.46) / 0.42;
+      const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+      const isSup = st === 'upSuper';
+      const pw = (isSup ? 42 : 30) * scale * (0.7 + 0.4 * fade);
+      const ph = (isSup ? 175 : 140) * scale * Math.min(1, t * 2.4);
+      ctx.save();
+      ctx.globalAlpha = alpha * fade * 0.42;
+      ctx.fillStyle = fxCol;
+      ctx.fillRect(-pw * 0.5, -ph, pw, ph + 6 * scale);
+      ctx.globalAlpha = alpha * fade * 0.7;
+      ctx.fillStyle = fxCore;
+      ctx.fillRect(-pw * 0.2, -ph * 0.95, pw * 0.4, ph * 0.95);
+      ctx.strokeStyle = fxCore;
+      ctx.lineWidth = 2 * scale;
+      ctx.globalAlpha = alpha * fade * 0.85;
+      for (let i = -2; i <= 2; i++) {
+        const lx = i * (isSup ? 16 : 12) * scale;
+        const ly = (-20 - ((i * 29 + sp * 180) % 95)) * scale;
+        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 32 * scale); ctx.stroke();
+      }
+      ctx.restore();
+    } else if ((st === 'downSuper' || st === 'subSpec') && sp >= 0.50 && sp <= 0.90) {
+      const t = (sp - 0.50) / 0.40;
+      const fade = t < 0.15 ? t / 0.15 : Math.max(0, 1 - (t - 0.15) / 0.85);
+      const isSup = st === 'downSuper';
+      const rx = ((isSup ? 34 : 26) + t * (isSup ? 76 : 56)) * scale;
+      const ry = ((isSup ? 9 : 7) + t * (isSup ? 16 : 12)) * scale;
+      ctx.save();
+      ctx.strokeStyle = fs.ink || '#111827';
+      ctx.lineWidth = (isSup ? 6.5 : 5) * scale;
+      ctx.globalAlpha = alpha * fade * 0.7;
+      ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = fxCol;
+      ctx.lineWidth = (isSup ? 4 : 3) * scale;
+      ctx.globalAlpha = alpha * fade * 0.92;
+      ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = fxCore;
+      ctx.lineWidth = 1.8 * scale;
+      ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx * 0.72, ry * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = fxCore;
+      ctx.lineWidth = 2.2 * scale;
+      for (let i = -2; i <= 2; i++) {
+        const sx = i * (isSup ? 18 : 13) * scale;
+        const sh = (18 + (2 - Math.abs(i)) * 10) * scale * fade;
+        ctx.beginPath(); ctx.moveTo(sx, 2 * scale); ctx.lineTo(sx + i * 7 * scale, -sh); ctx.stroke();
+      }
+      ctx.restore();
+    } else if ((st === 'super' || st === 'spec') && sp >= 0.50 && sp <= 0.84) {
+      const t = (sp - 0.50) / 0.34;
+      const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
+      const isSup = st === 'super';
+      ctx.save();
+      ctx.scale(facing, 1);
+      ctx.strokeStyle = fxCol;
+      ctx.lineWidth = (isSup ? 3.2 : 2.4) * scale;
+      ctx.globalAlpha = alpha * fade * 0.85;
+      for (let i = 0; i < 4; i++) {
+        const ly = (-24 - i * 16) * scale;
+        const x0 = (-48 - i * 8) * scale;
+        const x1 = (38 + (isSup ? 22 : 10)) * scale;
+        ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(x1, ly); ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      drawDirectionalMeleeFX(ctx, st, sp, scale, facing, alpha, fxCol, fxCore, fs.ink || '#111827');
+    }
+  }
+
+  // ------------------------------------------------ Native 48-Frame HD-2D Engine (v13)
+  const SEQ48_IDLE = [0, 1, 2, 1];
+  const SEQ48_RUN = [3, 4, 5, 6, 7];
+  const SEQ48_DASH = [4, 5, 6, 7];
+  const SEQ48_ROW3_7 = [24, 25, 26, 27, 28, 29, 30];
+  const SEQ48_ROW3_8 = [24, 25, 26, 27, 28, 29, 30, 31];
+  const SEQ48_ROW4 = [32, 33, 34, 35, 36, 37, 38, 39];
+  const SEQ48_ROW5 = [40, 41, 42, 43, 44];
+  const SEQ48_AWAKEN = [40, 41, 44, 45];
+  const SEQ48_CHARGE = [40, 41];
+  const SEQ48_DOWN3 = [28, 29, 30];
+
+  function pickSeq(arr, p) {
+    const idx = Math.min(arr.length - 1, Math.max(0, Math.floor(p * arr.length)));
+    return arr[idx];
+  }
+  function pickLoop(arr, tick, stepFrames) {
+    const n = arr.length;
+    const idx = ((Math.floor(tick / stepFrames) % n) + n) % n;
+    return arr[idx];
+  }
+  function meleeMicro(p, lungeX, liftY, windupX, heavy) {
+    // Crisp windup -> explosive strike -> follow-through micro-motion
+    if (p < 0.22) {
+      const k = E.out(p / 0.22);
+      return { x: windupX * k, y: 0, r: -3 * k, sx: 1 - 0.04 * k, sy: 1 - 0.03 * k, fx: heavy ? 'k' : '' };
+    }
+    if (p < 0.72) {
+      const k = E.expo(Math.min(1, (p - 0.22) / 0.22));
+      return {
+        x: windupX + (lungeX - windupX) * k,
+        y: liftY * k,
+        r: (heavy ? 7 : 4) * k,
+        sx: 1 + (heavy ? 0.09 : 0.05) * k,
+        sy: 1 - (heavy ? 0.05 : 0.03) * k,
+        fx: heavy ? 'sa' : 's',
+      };
+    }
+    const k = E.io((p - 0.72) / 0.28);
+    return {
+      x: lungeX * (1 - 0.65 * k),
+      y: liftY * (1 - 0.7 * k),
+      r: (heavy ? 7 : 4) * (1 - k),
+      sx: 1 + (heavy ? 0.04 : 0.02) * (1 - k),
+      sy: 1,
+      fx: '',
+    };
+  }
+  function sample48(f, f48, sub, m) {
+    const st = f.state || 'idle';
+    const dur = f.stateDur > 0 ? f.stateDur : 0;
+    const p = dur ? Math.max(0, Math.min(1, 1 - ((f.stateTimer || 0) - sub) / dur)) : 0;
+    const tick = (f.animTick || 0) + sub;
+    let frame = 0, x = 0, y = 0, r = 0, sx = 1, sy = 1, fx = '';
+
+    if (st === 'idle') {
+      if (m && m.land > 4) {
+        const k = (m.land - 4) / 5;
+        frame = 12; sx = 1 + 0.08 * k; sy = 1 - 0.1 * k; y = 2 * k;
+      } else {
+        frame = pickLoop(SEQ48_IDLE, tick, 10);
+        const br = Math.sin(tick * 0.12) * 0.012;
+        sy = 1 - br; sx = 1 + br * 0.5;
+      }
+    } else if (st === 'walk') {
+      if (m && m.land > 6) {
+        frame = 12; sx = 1.06; sy = 0.92; y = 1;
+      } else {
+        frame = pickLoop(SEQ48_RUN, tick, 4);
+        r = 3.5;
+        y = -1.5 * Math.abs(Math.sin(tick * 0.42));
+      }
+    } else if ((st === 'dash' && f.airDash) || st === 'airdash') {
+      frame = 10; r = 12; sx = 1.08; sy = 0.93; fx = 'a';
+    } else if (st === 'dash') {
+      frame = pickLoop(SEQ48_DASH, tick, 3);
+      r = 10; sx = 1.1; sy = 0.92; fx = 'a';
+    } else if (st === 'jump') {
+      const vy = f.vy || 0;
+      frame = vy < -8 ? 8 : (vy < -2 ? 9 : 10);
+      if (vy < -2) { sy = 1.05; sx = 0.96; }
+    } else if (st === 'fall') {
+      if (f.fastFall) {
+        frame = 10; sy = 1.08; sx = 0.93; fx = 'a';
+      } else {
+        frame = 11;
+      }
+    } else if (st === 'guard') {
+      frame = 13;
+      if (f.guardHitT > 0) { x = -4 * f.guardHitT; sx = 0.97; fx = 'k'; }
+    } else if (st === 'hurt') {
+      frame = 14;
+      x = -6 * (1 - p); r = -5 * (1 - p);
+      fx = p < 0.35 ? 'k' : '';
+    } else if (st === 'guardBreak') {
+      frame = 14;
+      const sw = Math.sin(tick * 0.28);
+      x = sw * 3; r = sw * 4; fx = 'k';
+    } else if (st === 'knockdown') {
+      const kdDur = Math.max(dur || 38, f.stateTimer || 38);
+      let kp = Math.max(0, Math.min(1, 1 - ((f.stateTimer || 0) - sub) / kdDur));
+      const dead = f.hp != null && f.hp <= 0;
+      if (dead) kp = Math.min(kp, 0.78);
+      if (kp < 0.26) {
+        frame = 14;
+        y = -8 * (1 - kp / 0.26);
+        x = -4 * (kp / 0.26);
+      } else if (dead || kp < 0.84) {
+        frame = 15;
+        if (kp < 0.34) fx = 'k';
+      } else {
+        frame = 12;
+        const rk = (kp - 0.84) / 0.16;
+        sy = 0.9 + 0.1 * rk; sx = 1.08 - 0.08 * rk;
+      }
+    } else if (st === 'atk1') {
+      frame = 16;
+      const mm = meleeMicro(p, 8, 0, -4, false);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'atk2') {
+      frame = 17;
+      const mm = meleeMicro(p, 10, 0, -4, false);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'atk3') {
+      frame = 18;
+      const mm = meleeMicro(p, 12, 0, -6, true);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'atk4') {
+      frame = 19;
+      const mm = meleeMicro(p, 15, 0, -7, true);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'fwdAtk') {
+      frame = p < 0.26 ? 17 : 23;
+      const mm = meleeMicro(p, 18, 0, -8, true);
+      x = mm.x; y = mm.y; r = mm.r + (p >= 0.26 ? 4 : 0); sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'upAtk') {
+      frame = 20;
+      const mm = meleeMicro(p, 4, -14, -3, false);
+      x = mm.x; y = mm.y; r = -mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'upAtk2') {
+      frame = 21;
+      const mm = meleeMicro(p, 6, -18, -3, false);
+      x = mm.x; y = mm.y; r = -mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'upAtk3') {
+      frame = 22;
+      const mm = meleeMicro(p, 8, -22, -4, true);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'downAtk') {
+      frame = p < 0.24 ? 12 : 18;
+      const mm = meleeMicro(p, 9, 3, -4, false);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'downAtk2') {
+      frame = p < 0.26 ? 18 : 19;
+      const mm = meleeMicro(p, 11, 2, -4, false);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'downAtk3') {
+      frame = pickSeq(SEQ48_DOWN3, p);
+      const mm = meleeMicro(p, 10, 4, -4, true);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = p >= 0.36 && p <= 0.78 ? 'sak' : mm.fx;
+    } else if (st === 'airAtk') {
+      frame = 20;
+      const mm = meleeMicro(p, 6, 0, -3, false);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'airAtk2') {
+      frame = 21;
+      const mm = meleeMicro(p, 8, -3, -3, false);
+      x = mm.x; y = mm.y; r = -mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'airAtk3') {
+      frame = 22;
+      const mm = meleeMicro(p, 12, 2, -4, true);
+      x = mm.x; y = mm.y; r = mm.r; sx = mm.sx; sy = mm.sy; fx = mm.fx;
+    } else if (st === 'airDownAtk') {
+      frame = 22;
+      if (p < 0.28) { r = -12; y = -5; fx = 'k'; }
+      else { r = 24; x = 10; y = 6; sx = 1.08; sy = 0.94; fx = 'sa'; }
+    } else if (st === 'spec' || st === 'airSpec') {
+      const row3 = (f48 && f48.hasVfx31 === false) ? SEQ48_ROW3_8 : SEQ48_ROW3_7;
+      frame = pickSeq(row3, p);
+      if (p >= 0.5 && p <= 0.82) x = 10 * Math.sin(Math.min(1, (p - 0.5) / 0.32) * Math.PI);
+      fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.8 ? 'ag' : ''));
+    } else if (st === 'upSpec' || st === 'subSpec') {
+      frame = pickSeq(SEQ48_ROW4, p);
+      if (st === 'upSpec' && p >= 0.5 && p <= 0.84) y = -18 * Math.sin(((p - 0.5) / 0.34) * Math.PI);
+      fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.82 ? 'sag' : ''));
+    } else if (st === 'super') {
+      const row3 = (f48 && f48.hasVfx31 === false) ? SEQ48_ROW3_8 : SEQ48_ROW3_7;
+      frame = pickSeq(row3, p);
+      if (p >= 0.5 && p <= 0.82) x = 14 * Math.sin(Math.min(1, (p - 0.5) / 0.32) * Math.PI);
+      fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.82 ? 'ag' : 'g'));
+    } else if (st === 'upSuper') {
+      frame = pickSeq(SEQ48_ROW4, p);
+      if (p >= 0.5 && p <= 0.84) y = -22 * Math.sin(((p - 0.5) / 0.34) * Math.PI);
+      fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.84 ? 'sag' : 'g'));
+    } else if (st === 'downSuper') {
+      frame = pickSeq(SEQ48_ROW5, p);
+      if (p >= 0.5 && p <= 0.84) y = 3;
+      fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.84 ? 'sag' : 'g'));
+    } else if (st === 'awaken') {
+      frame = pickSeq(SEQ48_AWAKEN, p);
+      fx = p < 0.55 ? 'kg' : 'ag';
+    } else if (st === 'charge') {
+      frame = pickLoop(SEQ48_CHARGE, tick, 10);
+      const pulse = Math.sin(tick * 0.25) * 0.025;
+      sx = 1 + pulse; sy = 1 - pulse; fx = 'g';
+    } else if (st === 'victory') {
+      const vicCell = (f48 && f48.vicCell != null) ? f48.vicCell : 45;
+      const vp = dur ? p : 1;
+      frame = vp < 0.35 ? 40 : vicCell;
+      if (vp >= 0.55) {
+        const br = Math.sin(tick * 0.1) * 0.015;
+        sy = 1 + br; sx = 1 - br * 0.5;
+      }
+      fx = 'g';
+    } else {
+      frame = pickLoop(SEQ48_IDLE, tick, 10);
+    }
+    return { frame, x, y, r, sx, sy, fx, p };
+  }
+
+  function drawCell48(ctx, img, m48, frameIdx) {
+    const cols = m48.cols || 8;
+    const cw = (m48.cell && m48.cell[0]) || 160;
+    const ch = (m48.cell && m48.cell[1]) || 144;
+    const base = m48.baseline != null ? m48.baseline : Math.round(ch * 0.94);
+    const col = frameIdx % cols;
+    const row = (frameIdx / cols) | 0;
+    ctx.drawImage(img, col * cw, row * ch, cw, ch, -cw * 0.5, -base, cw, ch);
+  }
+
+  function ds48Of(m48, f48) {
+    const ch = (m48.cell && m48.cell[1]) || 144;
+    const bodyH = (f48 && f48.bodyH > 10) ? f48.bodyH : (ch * 0.67);
+    return Math.max(0.45, Math.min(2.6, BASE_FORM_H / bodyH));
+  }
+
+  function drawFighter48(ctx, f, id, f48, img, x, y, rawScale, opts) {
+    opts = opts || {};
+    const fs = FORM_SCALE[id] || 1;
+    const scale = (rawScale || 1) * fs;
+    const ds48 = ds48Of(MANIFEST48, f48);
+    const m = mem(f);
+    const reflect = !!opts.reflect;
+    const sub = reflect ? 0 : subframe(m, f);
+    const facing = f.facing || 1;
+    if (!reflect && !opts.noTrail && m.entered) maybeSpawnSmoke(f, id, x, y, facing);
+
+    const s48 = sample48(f, f48, sub, m);
+    const P = m.P || (m.P = Object.assign({}, Z));
+    P.c = s48.frame; P.x = s48.x; P.y = s48.y; P.r = s48.r; P.sx = s48.sx; P.sy = s48.sy;
+    const isVictory = f.state === 'victory';
+    const intact = !!INTACT_STATES[f.state];
+    let shake = 0;
+    if (!isVictory && s48.fx.indexOf('k') >= 0) shake = Math.sin(((f.animTick || 0) + sub) * 2.8) * 1.9;
+    const alpha = opts.alpha == null ? 1 : opts.alpha;
+
+    ctx.save();
+    // High-quality downscaling when shrinking large HD48 cells (160x144 -> ~114px); pixel-crisp when upscaling compact cells
+    const effScale = ds48 * scale;
+    if (effScale < 1.08) {
+      ctx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    } else {
+      ctx.imageSmoothingEnabled = false;
+    }
+    ctx.globalAlpha *= alpha;
+    ctx.translate(x + shake, y);
+    if (reflect) { ctx.scale(1, -0.5); ctx.translate(0, -10); }
+
+    const awk = !!f.awakened;
+    const extRim = !isVictory && m.rim && m.rim.frames > 0 ? m.rim.color : null;
+    const col = (awk && f.def.awakenColor) || extRim || null;
+    const styleCol = (FORM_STYLE[id] && FORM_STYLE[id].col) || f.def.color || '#facc15';
+    const glow = s48.fx.indexOf('g') >= 0 || awk;
+
+    // --- discrete afterimage trail (ONLY on dash / airDash / fastFall / heavy lunge; NEVER on victory/idle/guard!)
+    if (intact) {
+      m.trail.length = 0;
+    } else if (!reflect && !opts.noTrail) {
+      const wantTrail = s48.fx.indexOf('a') >= 0 || f.state === 'dash' || (f.fastFall && f.state === 'fall');
+      if (wantTrail) {
+        const prev = m.trail.length ? m.trail[m.trail.length - 1] : null;
+        if (!prev || Math.hypot(x - prev.x, y - prev.y) >= 10) {
+          m.trail.push({ x, y, P: Object.assign({}, P), frame: s48.frame, is48: true, facing, life: 1 });
+          if (m.trail.length > 4) m.trail.shift();
+        }
+      }
+      if (m.trail.length) {
+        const tcol = col || styleCol;
+        const timg = tinted48(id, img, tcol);
+        for (let i = 0; i < m.trail.length; i++) {
+          const tr = m.trail[i];
+          tr.life -= wantTrail ? 0.14 : 0.24;
+          if (tr.life <= 0 || !tr.is48) continue;
+          ctx.save();
+          ctx.translate(tr.x - x, tr.y - y);
+          ctx.globalAlpha = alpha * tr.life * 0.28 * ((i + 1) / m.trail.length);
+          rootTransform(ctx, tr.P, ds48, scale, tr.facing);
+          drawCell48(ctx, timg, MANIFEST48, tr.frame);
+          ctx.restore();
+        }
+        m.trail = m.trail.filter(t => t.life > 0 && t.is48);
+      }
+    }
+
+    // --- crisp non-overlapping aura ring + sparkles behind fighter (victory or awakened/chakra glow)
+    if (!reflect && (isVictory || (glow && (awk || col)))) {
+      drawAuraAndSparkles(ctx, (f.animTick || 0) + sub, scale, col || styleCol, isVictory);
+    }
+
+    // --- directional special/super/melee FX behind fighter
+    if (!reflect) {
+      drawBehindFighterFX(ctx, id, f.state, s48.p, scale, facing, alpha, col, styleCol);
+    }
+
+    // --- body (100% single HD-48 cell, ZERO crossfade ghosting, ZERO body splitting!)
+    ctx.save();
+    rootTransform(ctx, P, ds48, scale, facing);
+    if (!reflect && extRim) {
+      const rimg = tinted48(id, img, extRim);
+      ctx.save(); ctx.globalAlpha *= 0.45;
+      ctx.translate(-1.2 / ds48, -0.6 / ds48);
+      drawCell48(ctx, rimg, MANIFEST48, s48.frame);
+      ctx.restore();
+    }
+    drawCell48(ctx, img, MANIFEST48, s48.frame);
+    // crisp white hit flash
+    if (!reflect && f.state === 'hurt' && (f.stateTimer % 4) < 2) {
+      ctx.save(); ctx.globalAlpha *= 0.65;
+      drawCell48(ctx, tinted48(id, img, '#ffffff'), MANIFEST48, s48.frame);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // --- crisp anime crescent smear arc overlaid on active melee strikes (leave hand-drawn Row 3/4/5 jutsu art unobstructed!)
+    if (!reflect && MELEE_ARCS[f.state] && s48.fx.indexOf('s') >= 0) {
+      ctx.save();
+      ctx.scale(facing, 1);
+      drawCrescentSmear(ctx, id, f, null, null, P, s48, scale, alpha, col);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    if (!reflect) {
+      m.last = {
+        id, x: x + shake, y, scale, facing, P: Object.assign({}, P),
+        c: s48.frame, lag: 0, intact: true, is48: true,
+        state: f.state || 'idle', t: now(),
+      };
+    }
+    return true;
+  }
+
   A.drawFighter = function (ctx, f, x, y, scale, opts) {
     if (!A.enabled || !f || !f.def) return false;
+    loadManifest48();
     loadRig();
-    if (!RIG) return false;
     const id = formIdOf(f);
+    // Prefer native 48-frame HD-2D sprite sheet whenever present & loaded (progressive fallback to 8-cell while loading)
+    if (MANIFEST48 && MANIFEST48.forms && MANIFEST48.forms[id]) {
+      const img48 = formImg48(id);
+      if (img48) return drawFighter48(ctx, f, id, MANIFEST48.forms[id], img48, x, y, scale, opts);
+    }
+    if (!RIG) return false;
     const form = RIG.forms[id];
     if (!form) return false;
     const img = formImg(id);
@@ -1138,7 +1658,7 @@
         for (let i = 0; i < m.trail.length; i++) {
           const tr = m.trail[i];
           tr.life -= wantTrail ? 0.14 : 0.24;
-          if (tr.life <= 0) continue;
+          if (tr.life <= 0 || tr.is48) continue;
           ctx.save();
           ctx.translate(tr.x - x, tr.y - y);
           ctx.globalAlpha = alpha * tr.life * 0.28 * ((i + 1) / m.trail.length);
@@ -1146,7 +1666,7 @@
           renderSample(ctx, id, form, timg, tr, tr.P, { lag: 0, intact: true });
           ctx.restore();
         }
-        m.trail = m.trail.filter(t => t.life > 0);
+        m.trail = m.trail.filter(t => t.life > 0 && !t.is48);
       }
     }
     // --- crisp non-overlapping aura ring + sparkles behind fighter (victory or awakened/chakra glow)
@@ -1155,82 +1675,7 @@
     }
     // --- directional special/super/dive choreography FX behind fighter (zero sprite blur/ghosting!)
     if (!reflect) {
-      const st = f.state, sp = s.p != null ? s.p : 0;
-      const fs = FORM_STYLE[id] || { col: styleCol, core: '#ffffff', ink: '#111827' };
-      const fxCol = col || fs.col || styleCol;
-      const fxCore = fs.core || '#ffffff';
-      if ((st === 'upSuper' || st === 'upSpec') && sp >= 0.46 && sp <= 0.88) {
-        // Rising vertical aura pillar + skyward launch streaks
-        const t = (sp - 0.46) / 0.42;
-        const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
-        const isSup = st === 'upSuper';
-        const pw = (isSup ? 42 : 30) * scale * (0.7 + 0.4 * fade);
-        const ph = (isSup ? 175 : 140) * scale * Math.min(1, t * 2.4);
-        ctx.save();
-        ctx.globalAlpha = alpha * fade * 0.42;
-        ctx.fillStyle = fxCol;
-        ctx.fillRect(-pw * 0.5, -ph, pw, ph + 6 * scale);
-        ctx.globalAlpha = alpha * fade * 0.7;
-        ctx.fillStyle = fxCore;
-        ctx.fillRect(-pw * 0.2, -ph * 0.95, pw * 0.4, ph * 0.95);
-        // Rising crisp speedlines
-        ctx.strokeStyle = fxCore;
-        ctx.lineWidth = 2 * scale;
-        ctx.globalAlpha = alpha * fade * 0.85;
-        for (let i = -2; i <= 2; i++) {
-          const lx = i * (isSup ? 16 : 12) * scale;
-          const ly = (-20 - ((i * 29 + sp * 180) % 95)) * scale;
-          ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 32 * scale); ctx.stroke();
-        }
-        ctx.restore();
-      } else if ((st === 'downSuper' || st === 'subSpec') && sp >= 0.50 && sp <= 0.90) {
-        // Heavy downward ground-slam: expanding floor shockwave rings + earth-shatter spikes
-        const t = (sp - 0.50) / 0.40;
-        const fade = t < 0.15 ? t / 0.15 : Math.max(0, 1 - (t - 0.15) / 0.85);
-        const isSup = st === 'downSuper';
-        const rx = ((isSup ? 34 : 26) + t * (isSup ? 76 : 56)) * scale;
-        const ry = ((isSup ? 9 : 7) + t * (isSup ? 16 : 12)) * scale;
-        ctx.save();
-        ctx.strokeStyle = fs.ink || '#111827';
-        ctx.lineWidth = (isSup ? 6.5 : 5) * scale;
-        ctx.globalAlpha = alpha * fade * 0.7;
-        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = fxCol;
-        ctx.lineWidth = (isSup ? 4 : 3) * scale;
-        ctx.globalAlpha = alpha * fade * 0.92;
-        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = fxCore;
-        ctx.lineWidth = 1.8 * scale;
-        ctx.beginPath(); ctx.ellipse(0, 2 * scale, rx * 0.72, ry * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
-        // Radiating ground impact spikes
-        ctx.strokeStyle = fxCore;
-        ctx.lineWidth = 2.2 * scale;
-        for (let i = -2; i <= 2; i++) {
-          const sx = i * (isSup ? 18 : 13) * scale;
-          const sh = (18 + (2 - Math.abs(i)) * 10) * scale * fade;
-          ctx.beginPath(); ctx.moveTo(sx, 2 * scale); ctx.lineTo(sx + i * 7 * scale, -sh); ctx.stroke();
-        }
-        ctx.restore();
-      } else if ((st === 'super' || st === 'spec') && sp >= 0.50 && sp <= 0.84) {
-        // Horizontal forward lunge thrust speedlines
-        const t = (sp - 0.50) / 0.34;
-        const fade = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
-        const isSup = st === 'super';
-        ctx.save();
-        ctx.scale(facing, 1);
-        ctx.strokeStyle = fxCol;
-        ctx.lineWidth = (isSup ? 3.2 : 2.4) * scale;
-        ctx.globalAlpha = alpha * fade * 0.85;
-        for (let i = 0; i < 4; i++) {
-          const ly = (-24 - i * 16) * scale;
-          const x0 = (-48 - i * 8) * scale;
-          const x1 = (38 + (isSup ? 22 : 10)) * scale;
-          ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(x1, ly); ctx.stroke();
-        }
-        ctx.restore();
-      } else {
-        drawDirectionalMeleeFX(ctx, st, sp, scale, facing, alpha, fxCol, fxCore, fs.ink || '#111827');
-      }
+      drawBehindFighterFX(ctx, id, f.state, s.p != null ? s.p : 0, scale, facing, alpha, col, styleCol);
     }
     // --- body (100% single-cell, pixel-crisp, zero crossfade, zero blurry offset halo)
     ctx.save();
@@ -1289,13 +1734,39 @@
     return { phase, p, state: st };
   };
 
-  // anchors in world space from last drawn state
+  // anchors in world space from last drawn state (supports both 48-frame HD and 8-cell legacy forms)
   const ANCHOR_SRC = { hand_L: 'hand_back', hand_R: 'hand_front', weapon_tip: 'weapon_tip', chest: 'chest', head: 'head', feet: 'feet' };
   const ANCHOR_PART = { hand_L: 'arm_back', hand_R: 'arm_front', weapon_tip: 'weapon', chest: 'torso', head: 'head', feet: null };
+  const ANCHOR48_RATIOS = {
+    feet: [0, 0, 0],
+    chest: [0.04, -0.58, 0],
+    head: [0.03, -0.84, 0],
+    hand_R: [0.26, -0.55, 0],
+    hand_L: [-0.14, -0.54, Math.PI * 0.85],
+    weapon_tip: [0.44, -0.58, -0.12],
+  };
   A.getAnchor = function (f, name) {
-    if (!f || !RIG) return null;
+    if (!f) return null;
     const m = f.__v12; if (!m || !m.last) return null;
-    const L = m.last, form = RIG.forms[L.id]; if (!form) return null;
+    const L = m.last;
+    if (L.is48) {
+      const spec = ANCHOR48_RATIOS[name];
+      if (!spec) return null;
+      const H = BASE_FORM_H * L.scale;
+      const P = L.P;
+      const ext = (SPECIAL_STATES[L.state] || MELEE_ARCS[L.state]) && (name === 'hand_R' || name === 'weapon_tip') ? 0.1 : 0;
+      const px = (spec[0] + ext) * H * P.sx;
+      const py = spec[1] * H * P.sy;
+      const r = P.r * D2R, c = Math.cos(r), s = Math.sin(r);
+      let rx = px * c - py * s + P.x * L.scale;
+      const ry = px * s + py * c + P.y * L.scale;
+      rx *= L.facing;
+      let a2 = spec[2] + r;
+      if (L.facing < 0) a2 = Math.PI - a2;
+      return { x: L.x + rx, y: L.y + ry, angle: a2 };
+    }
+    if (!RIG) return null;
+    const form = RIG.forms[L.id]; if (!form) return null;
     const cell = form.cells[L.c] || form.cells[0];
     let src = ANCHOR_SRC[name] || name, part = ANCHOR_PART[name];
     let pt = cell.j[src];
@@ -1325,7 +1796,11 @@
   const fakeFighters = {};
   A.drawForm = function (ctx, id, x, y, o) {
     o = o || {};
-    loadRig(); if (!RIG || !RIG.forms[id]) return false;
+    loadManifest48();
+    loadRig();
+    const has48 = !!(MANIFEST48 && MANIFEST48.forms && MANIFEST48.forms[id]);
+    const has8 = !!(RIG && RIG.forms && RIG.forms[id]);
+    if (!has48 && !has8) return false;
     let ff = fakeFighters[id + '|' + (o.key || '')];
     if (!ff) ff = fakeFighters[id + '|' + (o.key || '')] = { def: { id, color: o.color || '#9ad7ff', awakenColor: o.awakenColor }, __v12: null };
     ff.state = o.state || 'idle';
@@ -1341,6 +1816,11 @@
     return A.drawFighter(ctx, ff, x, y, scale, { alpha: o.alpha, noTrail: o.noTrail });
   };
   A.frameDims = function (id) {
+    if (MANIFEST48 && MANIFEST48.forms && MANIFEST48.forms[id]) {
+      const fs = FORM_SCALE[id] || 1;
+      const h = BASE_FORM_H * fs;
+      return { w: h * 0.72, h };
+    }
     if (!RIG || !RIG.forms[id]) return null;
     const f = RIG.forms[id], c = f.cells[0];
     const top = c.j && c.j._top != null ? -c.j._top : 200;
@@ -1355,9 +1835,18 @@
     for (const k in LOOPS) LOOPS[k][1].forEach(n => names.add(n));
     ['jump_up', 'jump_apex', 'fall', 'fastfall', 'land', 'guard_hit', 'airdash'].forEach(n => names.add(n));
     const V = window.V12_VICTORY_POSE; for (const k in V.variants) V.variants[k].forEach(w => names.add(w[1]));
-    return { poses: names.size, moves: Object.keys(MOVES).length + Object.keys(LOOPS).length + 2, cells: RIG && RIG.forms[id] ? RIG.forms[id].cells.length : 0 };
+    const is48 = !!(MANIFEST48 && MANIFEST48.forms && MANIFEST48.forms[id]);
+    const cells48 = is48 ? ((MANIFEST48.cols || 8) * (MANIFEST48.rows || 6)) : 0;
+    return {
+      poses: names.size,
+      moves: Object.keys(MOVES).length + Object.keys(LOOPS).length + 2,
+      cells: is48 ? cells48 : (RIG && RIG.forms[id] ? RIG.forms[id].cells.length : 0),
+      is48,
+      cells48,
+    };
   };
   A.states = function () { return Object.keys(MOVES).concat(Object.keys(LOOPS), ['jump', 'fall', 'victory']); };
   window.ANIM_V12 = A;
+  loadManifest48();
   loadRig();
 })();

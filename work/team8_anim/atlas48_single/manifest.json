@@ -1,0 +1,558 @@
+{
+  "version": 1,
+  "cell": [
+    96,
+    86
+  ],
+  "cols": 8,
+  "rows": 6,
+  "baseline": 81,
+  "forms": {
+    "adult_sasuke": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "asuma": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "boruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "choji_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 60,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "cm2_sasuke": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": true,
+      "vicCell": 45
+    },
+    "dms_kakashi": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 65,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "edo_itachi": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "edo_minato": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "edo_nagato": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 68,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "gaara_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "gate6_lee": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "guy": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 61,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "guy_gate8": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 62,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "hinata_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "hokage_naruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": true,
+      "vicCell": 45
+    },
+    "ino_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "isshiki": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 67,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "itachi": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 67,
+      "hasVfx31": true,
+      "vicCell": 45
+    },
+    "juubidara": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 68,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "kaguya": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kakashi": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 70,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kakashi_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kakuzu": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 69,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "kankuro": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 59,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "karma_boruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "kawaki": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kcm_naruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 67,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kiba": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 49,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kiba_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "killerbee": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kimimaro": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 61,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "kisame": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 69,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "konan": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "kurama_naruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "madara": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 67,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "mei": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 69,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "minato": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "mitsuki": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "momoshiki": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "naruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 61,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "naruto_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "neji": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 61,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "neji_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 62,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "obito": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 67,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "obito_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 61,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "onoki": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 62,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "orochimaru": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "pain": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 62,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "raikage": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 65,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "rinne_sasuke": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 67,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "rocklee": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 60,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "rocklee_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 61,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sage_hashirama": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 62,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "sage_naruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sai": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "sakura": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 65,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "sakura_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 60,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "sarada": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "sasori": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "sasuke": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 65,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "sasuke_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 62,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "shikamaru": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 71,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "shikamaru_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "shino": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 65,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "shino_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "shisui": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 64,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "sixpaths_naruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 72,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "sixtails_naruto": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 58,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "suigetsu": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 69,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "taka_sasuke": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 67,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "temari": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 65,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "tenten": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 61,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "tenten_kid": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "tobirama": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 0
+    },
+    "toneri": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 69,
+      "hasVfx31": true,
+      "vicCell": 45
+    },
+    "tsunade": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 63,
+      "hasVfx31": false,
+      "vicCell": 45
+    },
+    "valley_madara": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 66,
+      "hasVfx31": true,
+      "vicCell": 0
+    },
+    "war_obito": {
+      "w": 768,
+      "h": 516,
+      "bodyH": 57,
+      "hasVfx31": true,
+      "vicCell": 0
+    }
+  }
+}

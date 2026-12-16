@@ -1180,6 +1180,7 @@ def build_html(assets_json_str: str):
   function startAttack(f, s, dur, rc = 0) {
     f.state = s; f.stateTimer = dur; f.stateDur = dur; f.hitChecked = false; f.hitConnected = false; f.comboWindow = 0; f.multiHitDone = {};
     f.whiffPenaltyApplied = false;
+    f.subReactTimer = 0;
     f.fastFall = false;
     f.visSx = 1.18; f.visSy = 0.86;
   }
@@ -1224,6 +1225,7 @@ def build_html(assets_json_str: str):
     f.facing = (opp.x >= f.x) ? 1 : -1;
     f.state = newState; f.stateTimer = 0; f.hitstun = 0;
     f.comboTaken = 0; f.hurtGraceTimer = 0; f.pendingKnockdown = false;
+    if (opp) opp.subReactTimer = 24;
     f.invuln = V12_TUNING.SUB_INVULN_FRAMES;
     f.hitChecked = false; f.hitConnected = false;
     f.visSx = 0.8; f.visSy = 1.2;
@@ -1540,6 +1542,11 @@ def build_html(assets_json_str: str):
     }
 
     const inp = battle.phase === 'fight' ? getFighterInput(f) : { left:false, right:false, up:false, down:false, atk:false, jump:false, dash:false, spec:false, sup:false, assist:false, awakenHold:false, awakenTap:false, swL:false, swR:false };
+    // V13 Instant Left/Right Turn + Last-Key-Wins SOCD
+    if (inp.left && !f.prevLeft) f.lastDir = -1;
+    if (inp.right && !f.prevRight) f.lastDir = 1;
+    f.prevLeft = !!inp.left; f.prevRight = !!inp.right;
+    const dirInput = (inp.left && inp.right) ? (f.lastDir || f.facing) : (inp.left ? -1 : (inp.right ? 1 : 0));
     // 8-frame silky input buffer!
     ['atk','spec','sup','jump','dash'].forEach(k => { if (inp[k]) f.buf[k] = 8; else if (f.buf[k] > 0) f.buf[k]--; });
     const useBuf = (k) => { if (f.buf[k] > 0) { f.buf[k] = 0; return true; } return false; };
@@ -1560,12 +1567,17 @@ def build_html(assets_json_str: str):
     const isSpecState = ['spec','upSpec','subSpec','airSpec'].includes(f.state);
     const canHitCancel = (isMeleeState && f.hitConnected);
     const canSuperCancel = (isSpecState && f.hitConnected);
-    const canAct = ['idle', 'walk', 'jump', 'fall', 'guard', 'charge'].includes(f.state);
+    const isBaseCanAct = ['idle', 'walk', 'jump', 'fall', 'guard', 'charge'].includes(f.state);
+    const canSubReact = !isBaseCanAct && ((f.subReactTimer || 0) > 0) && (isMeleeState || isSpecState);
+    const canAct = isBaseCanAct || canSubReact;
+    // V13 Frame-1 instant turning whenever actionable (including A+J, A+U, A+I, A+K, A+S guard & anti-sub reaction!)
+    if (canAct && dirInput !== 0) f.facing = dirInput;
     const moveSpd = f.def.speed * ((ROLE_META[f.def.role]||ROLE_META.ninjutsu).spdM) * (f.awakened ? 1.24 : 1.0) * (f.freezeTimer > 0 ? 0.35 : 1.0);
     // V12: holdingFwd is strictly relative to player's current facing (no auto-aim/auto-facing!)
-    const holdingFwd = (f.facing === 1 && inp.right) || (f.facing === -1 && inp.left);
+    const holdingFwd = (dirInput !== 0 && dirInput === f.facing);
 
     const launchMove = (moveState, fallbackDur, fallbackRc, defaultVx, defaultVy) => {
+      if (dirInput !== 0) f.facing = dirInput;
       const spec = (COMBO_MOD && COMBO_MOD.getComboMoveSpec) ? COMBO_MOD.getComboMoveSpec(f, moveState) : null;
       const dur = spec ? spec.dur : fallbackDur;
       startAttack(f, moveState, dur, 0);
@@ -1597,36 +1609,37 @@ def build_html(assets_json_str: str):
       }
       if (canAct && inp.awakenTap && !f.awakened && f.awakenGauge >= 100 && onGround) triggerAwakening(f, opp, false);
       else if (f.buf.sup > 0 && f.energy >= reqSupCost) {
-        const isNeji = V12_NEJI_IDS.has(f.def.id);
+        if (dirInput !== 0) f.facing = dirInput;
         if (f.awakened) {
           if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
-          startAttack(f, 'super', 26, 0); f.invuln = isNeji ? 4 : 20; f.vx = 0; sfx.play('awaken');
+          startAttack(f, 'super', 26, 0); f.invuln = 0; f.vx = 0; sfx.play('awaken');
           setMoveHint(f, '覺醒專屬爆發技！');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.awkI || f.def.moves.i, f.def.awakenedName || f.def.name, f.def.awakenColor);
         } else if (inp.down) {
           if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
           useBuf('sup'); f.energy -= sCost; f.supersUsed++;
-          startAttack(f, 'downSuper', 32, 0); f.invuln = isNeji ? 4 : 26; f.vx = 0; sfx.play('awaken');
+          startAttack(f, 'downSuper', 32, 0); f.invuln = 0; f.vx = 0; sfx.play('awaken');
           setMoveHint(f, 'S+I 同視窗真奧義！');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'downSuper');
           triggerCutIn(f, f.def.moves.si, f.def.name, f.def.themeColor);
         } else if (inp.up) {
           useBuf('sup'); f.energy -= wCost; f.supersUsed++;
-          startAttack(f, 'upSuper', 30, 0); f.invuln = isNeji ? 4 : 18; f.vx = 0; sfx.play('super');
+          startAttack(f, 'upSuper', 30, 0); f.invuln = 0; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'W+I 對空奧義');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'upSuper');
           triggerCutIn(f, f.def.moves.wi, f.def.name, f.def.themeColor);
         } else {
           useBuf('sup'); f.energy -= nCost; f.supersUsed++;
-          startAttack(f, 'super', 28, 0); f.invuln = isNeji ? 4 : 16; f.vx = 0; sfx.play('super');
+          startAttack(f, 'super', 28, 0); f.invuln = 0; f.vx = 0; sfx.play('super');
           setMoveHint(f, 'I 招牌奧義');
           if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
           triggerCutIn(f, f.def.moves.i, f.def.name, f.def.themeColor);
         }
       }
       else if (!canSuperCancel && f.buf.spec > 0 && (onGround || !f.airComboUsed)) {
+        if (dirInput !== 0) f.facing = dirInput;
         useBuf('spec');
         if (canHitCancel && f.slot === 1) completeTut('cancel');
         const col = f.awakened ? f.def.awakenColor : f.def.themeColor;
@@ -1644,10 +1657,14 @@ def build_html(assets_json_str: str):
           v12PushMoveFeed(f, v12GetMoveNameJP(f, 'spec'), 'U', col);
         }
       }
+      else if (canHitCancel && inp.down && onGround && !f.buf.atk && !f.buf.dash) {
+        if (dirInput !== 0) f.facing = dirInput;
+        f.state = 'guard'; f.stateTimer = 0; f.vx *= 0.65; f.subReactTimer = 0;
+      }
       else if (canHitCancel && f.buf.dash > 0 && f.dashCd <= 0 && (onGround || f.airDashesUsed < V12_TUNING.AIR_DASHES)) {
         useBuf('dash');
         if (f.slot === 1) completeTut('cancel');
-        const dDir = inp.left ? -1 : inp.right ? 1 : f.facing;
+        const dDir = dirInput || f.facing;
         if (performDash(f, dDir, !onGround)) {
           if (SILKY_MOD && SILKY_MOD.triggerDashCancelBurst) SILKY_MOD.triggerDashCancelBurst(battle, f, dDir, sfx);
         }
@@ -1688,11 +1705,11 @@ def build_html(assets_json_str: str):
           if (f.animTick % 8 === 0) { sfx.play('charge'); spawnParticles(f.x, f.y - 32, 3, f.def.awakenColor, 3, 4, -0.08, 16); }
           if (f.awakenGauge >= 100) triggerAwakening(f, opp, false);
         } else if (f.buf.dash > 0 && f.dashCd <= 0 && (onGround || f.airDashesUsed < V12_TUNING.AIR_DASHES)) {
-          useBuf('dash');
-          performDash(f, inp.left ? -1 : inp.right ? 1 : f.facing, !onGround);
+          useBuf('dash'); f.subReactTimer = 0;
+          performDash(f, dirInput || f.facing, !onGround);
         }
         else if (inp.down && f.onPlatform && useBuf('jump')) {
-          f.dropThroughTimer = 14; f.onPlatform = false; f.y += 4; f.vy = 4.5; f.state = 'fall'; f.fastFall = false;
+          f.dropThroughTimer = 14; f.onPlatform = false; f.y += 4; f.vy = 4.5; f.state = 'fall'; f.fastFall = false; f.subReactTimer = 0;
           setMoveHint(f, 'S+K 穿過平台下跳');
         }
         else if (f.buf.atk > 0 && (onGround || (!f.airComboUsed && (f.airAtkCd || 0) <= 0))) {
@@ -1711,15 +1728,19 @@ def build_html(assets_json_str: str):
           }
         } else if (useBuf('jump') && (f.jumpsLeft > 0 || f.coyoteTimer > 0)) {
           f.vy = -f.def.jumpPower; if (f.coyoteTimer > 0 && !onGround) { f.coyoteTimer = 0; f.jumpsLeft = Math.max(1, f.jumpsLeft - 1); } else f.jumpsLeft--;
-          f.onPlatform = false; f.state = 'jump'; f.fastFall = false; f.visSx = 0.8; f.visSy = 1.26;
+          f.onPlatform = false; f.state = 'jump'; f.fastFall = false; f.subReactTimer = 0; f.visSx = 0.8; f.visSy = 1.26;
           if (f.jumpsLeft === 0) f.visRot = f.facing * 0.55;
           sfx.play('jump'); spawnParticles(f.x, f.y, 7, '#cbd5e1', 3.5, 3.5, 0.1, 14);
         } else if (inp.down && onGround) {
-          f.state = 'guard'; f.vx *= 0.65; if (f.slot === 1) { setMoveHint(f, 'S 防禦盾（前7幀完美格擋彈反！）'); completeTut('guard'); }
-        } else {
+          f.state = 'guard'; f.stateTimer = 0; f.vx *= 0.65; f.subReactTimer = 0; if (f.slot === 1) { setMoveHint(f, 'S 防禦盾（前7幀完美格擋彈反！）'); completeTut('guard'); }
+        } else if (isBaseCanAct) {
           const fric = (battle.stage.friction && onGround) ? battle.stage.friction : (onGround ? 0.72 : 0.93);
-          if (inp.left) { f.vx += (-moveSpd - f.vx) * (onGround ? 0.42 : 0.25); f.facing = -1; if (onGround) { f.state = 'walk'; if (f.animTick % 9 === 0) spawnParticles(f.x + 12, f.y, 2, '#cbd5e1', 1.8, 3, 0.05, 12); } }
-          else if (inp.right) { f.vx += (moveSpd - f.vx) * (onGround ? 0.42 : 0.25); f.facing = 1; if (onGround) { f.state = 'walk'; if (f.animTick % 9 === 0) spawnParticles(f.x - 12, f.y, 2, '#cbd5e1', 1.8, 3, 0.05, 12); } }
+          if (dirInput !== 0) {
+            const accel = onGround ? ((f.vx * dirInput < 0) ? 0.60 : 0.42) : 0.25;
+            f.vx += (dirInput * moveSpd - f.vx) * accel;
+            f.facing = dirInput;
+            if (onGround) { f.state = 'walk'; if (f.animTick % 9 === 0) spawnParticles(f.x - dirInput * 12, f.y, 2, '#cbd5e1', 1.8, 3, 0.05, 12); }
+          }
           else { f.vx *= fric; if (Math.abs(f.vx) < 0.18) f.vx = 0; if (onGround) f.state = 'idle'; }
           // V12 Fast-fall: in air, pressing S (2P Down) alone after short buffer or past apex
           if (!onGround) {
@@ -1737,7 +1758,7 @@ def build_html(assets_json_str: str):
         }
       }
     }
-    if (!canAct) {
+    if (!isBaseCanAct && !['idle', 'walk', 'jump', 'fall', 'guard', 'charge'].includes(f.state)) {
       f.stateTimer--;
       // V12.2 Whiff Recovery Rule: combo step transitions require f.hitConnected (hit OR blocked)!
       if (f.hitConnected) {
@@ -2620,7 +2641,7 @@ def build_html(assets_json_str: str):
         f.state = 'idle'; f.stateTimer = 0; f.stateDur = 0; f.hitChecked = false; f.hitConnected = false;
         f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.airComboUsed = false; f.airHoverUsed = false; f.airAtkCd = 0; f.fastFall = false;
         f.guardMeter = 100; f.shieldFlash = 0; f.comboTaken = 0; f.hurtGraceTimer = 0; f.pendingKnockdown = false; f.updraftCd = 0; f.whiffPenaltyApplied = false; f.subGauge = 400;
-        f.moveFeed = null; f.lastExchangeTag = '';
+        f.moveFeed = null; f.lastExchangeTag = ''; f.prevLeft = false; f.prevRight = false; f.lastDir = 0; f.subReactTimer = 0;
         f.buf = {{ atk:0, spec:0, sup:0, jump:0, dash:0 }};
       }});
       if (typeof p1Energy === 'number') {{ battle.p1.energy = p1Energy; if (appState.mode === 'online') battle.p2.energy = p1Energy; }}

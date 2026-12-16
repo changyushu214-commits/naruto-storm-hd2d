@@ -1,29 +1,28 @@
-# 火影忍者：終極風暴 HD-2D（v12.7 連擊僵直手感・自然終結倒地與必殺必倒地版）— 下一輪交接手冊
+# 火影忍者：終極風暴 HD-2D（v13 Full — 48幀原生手繪 HD-2D 革命・22組高清特效・瞬轉與反替身版）— 下一輪交接手冊
 
-本倉庫 `main` 分支已完整保存 **v12.7 全部模組原始碼、高清銳利資產（81 可選角色＋114 形態無損索引 WebP 圖集、7 組原生 96×96 晉升基礎角＋63 組 50×44 二段 EPX 賽璐珞清晰化、22 位不重複援護、18 座 HD-2D 場地、466+ 組動態特效、101 形態 6 招日語招式名與暖實打擊音效）、雙模式打包器 (`build_v12.py`)、自訂精靈轉檔工具 (`convert_custom_96x96.py`) 與 10 套自動化 QA 驗收腳本**，新聊天視窗開工可直接接續修改與重打包！
+本倉庫 `main` 分支已完整保存 **v13 Full 全部模組原始碼、全 85 張高清手繪資產（78 形態原生 48 幀 `8×6` HD-2D 動作圖集＋7 位去背高清團藏與援護＋22 組高清去背動態特效零件＋18 座 1080p HD-2D 場地＋101 形態 6 招日語招式名與暖實打擊音效）、雙模式打包器 (`build_v12.py`)、48 幀自動化匯入器 (`import_hd48.py`)、自訂精靈轉檔工具 (`convert_custom_96x96.py`) 與 10 套自動化 QA 驗收腳本**，新聊天視窗開工可直接接續修改與重打包！
 
 ## 1. 線上發布與同步目標
 - **免費遊玩網址（GitHub Pages，`gh-pages` 分支，外部資產按需載入＋Service Worker 快取）**：
   `https://changyushu214-commits.github.io/naruto-storm-hd2d/`
-  - `dist/pages/index.html`（3.64 MB）＋ `sw.js` ＋ `assets/v12/`（151 個外部 HD WebP/JSON 資產，共 8.63 MB / 9,049,917 B，載入中自動漸進回退舊圖）
+  - `dist/pages/index.html`（3.68 MB / 3,861,680 B）＋ `sw.js` ＋ `assets/v12/`（252 個外部 HD WebP/JSON 資產，共 23.63 MB / 24,775,925 B，含 78 形態 `1280×864` 48 幀 HD 圖集＋22 組 `vfx_hd` 高清特效零件，載入中自動漸進回退舊圖）
 - **Google Drive 單檔同步目標（保留原 ID 與分享權限）**：
-  `NARUTO_STORM_HD2D_85人連線版.html`（ID：`1dFGlskTHMBd59MOwVzuHuVBWVNW51lOh`，10.82 MB / 11,348,334 B，無損索引 WebP＋`<template id="v12-embed">` 延遲解碼）
+  `NARUTO_STORM_HD2D_85人連線版.html`（ID：`1dFGlskTHMBd59MOwVzuHuVBWVNW51lOh`，24.73 MB / 25,929,271 B，內嵌 78 形態 `768×516` 48 幀精簡圖集＋22 組高清特效＋`<template id="v12-embed">` 延遲解碼）
 - **原始基底檔**（Project 掛載）：`/home/antigravity/upload/naruto_storm_30_hd2d.html` 與 `/home/antigravity/upload/assets_85_v10_hd2d.json`
 
-## 2. v12 – v12.7 已實裝並驗證通過的規格
-1. **v12.7 連擊僵直手感・自然終結倒地與必殺必倒地（`combat_upgrades_core.js`、`build_game.py`、`test_v12_combat.py`）**：
-   - **不再一碰就倒地無敵**：移除 `checkMeleeHit`、`updateProjectiles` 與非奧義 `explodeProjectile` 的單擊強制倒地旗標；普攻、`fwdAtk`、`U` 忍術與終結段 (`atk4`/`upAtk3`/`downAtk3`/`airAtk3`/`airDownAtk`) 命中皆維持受擊方處於可追擊的 **`hurt` 僵直狀態**（終結段標記 `defender.pendingKnockdown = true`），讓玩家順暢銜接 `J1→J2→J3→J4→U→I`、`fwdAtk→J`、`U→dash→J` 等連段。
-   - **動作停止才自然倒地**：當 `hurt` 僵直結束且無新攻擊延續（或空中砸擊落地 `vy > 3.5`）時，若 `pendingKnockdown === true` 立即自然轉入近中距離倒地 (`30f`＋`24f` 起身無敵)。
-   - **必殺技 (`I`/`W+I`/`S+I`) 必倒地**：單段奧義 (`options.isUlt && !options.multiHitUlt`) 立即強制倒地 (`38f`)；多段奧義 (`options.isUlt && options.multiHitUlt`) 每段皆設定 `pendingKnockdown = true`，確保吃滿完整多段奧義後於結束瞬間必定倒地。
-   - **防無限連安全上限**：`ANTI_INFINITE_KNOCKDOWN_HIT = 8`（連續受擊達第 8 段強制立即倒地＋`24f` 起身無敵，兼顧長連段爽度與零無限連）。
-2. **v12.6 奧義 2.55 秒可讀性與近中距離壓制**：
-   - `SUPER_FLASH_FRAMES = 78`（~1.30s，0.12–0.88 清晰停頓高原）＋特寫結束後接續不阻塞戰鬥的 **75 幀 (~1.25s) 奧義標題緞帶 (`battle.superBanner`)**＋**150 幀 (~2.5s)** HUD 招式回饋；近戰連段推離上限 `<= 5.8`，倒地摩擦 `0.76/0.94`，穩定落在近中壓制距離。
-3. **v12.5 全 96 形態高清晰重製・動態方向近戰與上升氣流重製**：
-   - 7 組基礎角色晉升原生 96×96（`itachi`/`kakashi`/`madara`/`hashirama`/`minato`/`rocklee`/`boruto`）＋63 組 50×44 基礎形態暗部提亮/22 色賽璐珞量化/二段 EPX (4x)/1px 內部線條；8 大方向近戰動態演出 (`anim_v12.js`，110 獨立姿勢)；終結之谷與雨忍高塔上升氣流重製為清晰風柱與單次俐落起飛 (`vy=-15.2`, `updraftCd=78`)。
-4. **v12.4 角色擴充、身高年齡比例、自訂轉檔工具與倒地修復**：
-   - **可選角色 #81 — 志村團藏 (`danzo` / `danzo_izanagi`)**＋**22 位援護**（原 6 位＋16 位零重複新援護，位於 `work/team13_v124_roster/`）；`FORM_SCALE` 身高年齡比例表；自訂精靈轉檔 CLI `work/team8_anim/tools/convert_custom_96x96.py`；KO 倒地零循環平躺修復。
-5. **核心戰鬥節奏、特效場地音效與雙人連線（v12–v12.3）**：
-   - 空中連段節制、HUD 招式回饋＋`COUNTER`/`PUNISH` (+12%)、零拼刀同幀互打、揮空 `+5f` 懲罰、五向自由替身、防禦耐久條 (`guardMeter`)、81×7=567 招 U/I 零卡死、466+ 動態特效、18 座 HD-2D 場地、101 形態 6 招日語招式名表＋預設關閉 TTS (`voiceEnabled=false`)＋暖實 42 組打擊音效、5 碼房號 WSS MQTT＋WebRTC P2P＋URL `#room=XXXXX` 一鍵入房＋1v1/3v3 領隊切換。
+## 2. v13 Full 核心革新與歷代已驗證規格
+1. **v13 原生 48 幀 HD-2D 動作革命（`work/team8_anim/anim_v12.js`、`inject.py`、`tools/import_hd48.py`、`atlas48/`、`atlas48_single/`）**：
+   - **78/78 形態原生 48 幀 (`8×6`) HD-2D 圖集**：由 `import_hd48.py`（外緣連通去白底＋雙重去白邊抗暈＋逐行智慧接縫裁切＋基準線對齊）自動產出 Pages 版 `1280×864` (14.60 MB) 與單檔精簡版 `768×516` (10.00 MB)，零白邊、零吃白袍/白髮/眼睛。
+   - **60fps 絲滑原生 48 幀狀態播放 (`ANIM_V12 __v: 13`)**：3 幀呼吸待機 (`0..2`)、5 幀忍者奔跑 (`3..7`)、起跳/騰空/空翻/落地/防禦/受擊/倒地 (`8..15`，KO `hp<=0` 永久平躺 `15`)、8 幀普攻與方向近戰 (`16..23`)、Row 3/4/5 完整手繪忍術/奧義/覺醒/勝利動作 (`24..45`)，78/78 全數完成人工視覺校驗（`vicCell` 53 組歸位 `0`、25 組保留 `45` 英雄姿；`hasVfx31` 13 組排除純特效格），完整保留 `FORM_SCALE` 身高年齡比例與漸進回退機制；單幀繪製 ~1.05ms。
+   - **7 位綠幕/洋紅/青幕去背高清團藏與援護（`work/team13_v124_roster/assets/`）**：`danzo`、`danzo_izanagi`、`iruka`、`kurenai`、`anko`、`karin`、`jugo` 全面升級高清 `768×96` 精靈與 `64×64` 頭像（自動偵測去背＋去溢色零色邊）。
+2. **v13 22 組高清去背動態特效零件（`work/team9_vfx/hd_parts/*.webp`，總計僅 157.1 KB）**：
+   - 替身煙霧 (`smoke_hd.webp`) 與物理旋轉替身木樁 (`log_hd.webp`)、螺旋丸/螺旋手裏劍/火球/雷球/尾獸玉、三色劍氣斬擊弧 (`slash_blue/cyan/violet_hd.webp`)、火/雷光束、查克拉/紅蓮爆裂、神威漩渦、風遁/水遁/砂浪、水龍/鮫鯊/蛤蟆/千手觀音通靈剪影，全部接線 `VFX_V12` 與 `ctx.add_asset('vfx_hd/...')`。
+3. **v13 戰鬥操作靈敏度與博弈三大升級（`build_game.py`、`combat_upgrades_core.js`、`test_v12_combat.py`）**：
+   - **第 1 幀即時左右轉身＋後按優先 SOCD**：追蹤 `prevLeft`/`prevRight`/`lastDir`，快速 `A↔D` 切換絕不卡鍵；可行動時按 `A+J`/`A+U`/`A+I`/`A+K`/`A+S`（含防禦中轉身與命中取消）皆於第 1 幀立即轉身；地面折返加速度提升至 `0.60`。
+   - **反替身第 1 幀瞬轉防禦/反擊 (`subReactTimer = 24`)**：對手替身繞背後，攻擊方立即獲得 `24f` 反應視窗，可於第 1 幀瞬轉並取消成防禦、衝刺、跳躍或反擊（同時開放命中取消進防禦）。
+   - **先手打斷對手大招 (`f.invuln = 0` on Super Startup)**：移除奧義起手無敵，若敵人於我方攻擊揮出後才按 `I`/`W+I`/`S+I`，我方攻擊將於其起手期直接打斷並觸發 `カウンター!!`。
+4. **延續 v12 – v12.7 完整戰鬥與連線規格**：
+   - 連擊僵直手感＋自然終結倒地 (`pendingKnockdown`)＋單/多段必殺必倒地＋第 8 段防無限連強制倒地 (`ANTI_INFINITE_KNOCKDOWN_HIT=8`)；78 幀奧義特寫＋75 幀不阻塞奧義標題緞帶＋150 幀 HUD 招式回饋；近中距離倒地壓制；終結之谷/雨忍高塔上升氣流乾脆起飛；可選角色 81 位（含團藏）＋22 位零重複援護；81×7=567 招 U/I 零卡死；18 座 1080p HD-2D 場地；101 形態 6 招日語招式名表＋預設關閉 TTS (`voiceEnabled=false`)＋暖實 42 組打擊音效；5 碼房號 WSS MQTT＋WebRTC P2P＋URL `#room=XXXXX` 一鍵入房＋1v1/3v3 領隊切換。
 
 ## 3. 新視窗快速修改、重打包與驗收流程
 ```bash
@@ -37,7 +36,7 @@ ln -sfn /home/antigravity/changyushu214-commits/naruto-storm-hd2d/work /home/ant
    #   /home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html
    #   /home/antigravity/work/team4_integration/_build/v12_single.html
    ```
-   （自訂角色精靈轉檔：`python3 /home/antigravity/work/team8_anim/tools/convert_custom_96x96.py <char_id> <input> --apply`）
+   （匯入新 48 幀手繪圖集：`python3 /home/antigravity/work/team8_anim/tools/import_hd48.py --forms <ids> --merge`；自訂 8 格精靈轉檔：`python3 /home/antigravity/work/team8_anim/tools/convert_custom_96x96.py <char_id> <input> --apply`）
 2. **自動化驗收指令（10 套全綠）**：
    ```bash
    S=/home/antigravity/work/team4_integration/_build/v12_single.html
