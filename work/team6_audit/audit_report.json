@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-16T20:34:02.873654+00:00",
+  "timestamp": "2026-12-16T20:45:54.615023+00:00",
   "mode": "final",
   "target_html": "/home/antigravity/work/team4_integration/_build/v12_single.html",
-  "file_size_mb": 10.821,
+  "file_size_mb": 10.823,
   "js_syntax_ok": true,
   "js_syntax_err": "",
   "vm_error": null,
@@ -167,10 +167,10 @@
         "leader_switch_3v3": true,
         "team_bond": true
       },
-      "file_size_mb": 10.821,
+      "file_size_mb": 10.823,
       "failures": [],
       "warnings": [
-        "HTML file size 10.821 MB exceeds ideal 2.2 MB budget"
+        "HTML file size 10.823 MB exceeds ideal 2.2 MB budget"
       ]
     }
   },

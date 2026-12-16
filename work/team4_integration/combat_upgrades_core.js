@@ -34,7 +34,7 @@
     VICTORY_DELAY: 36,
     VICTORY_CAM_ZOOM: 1.28,
     WHIFF_RECOVERY_EXTRA: 5,
-    ANTI_INFINITE_KNOCKDOWN_HIT: 6,
+    ANTI_INFINITE_KNOCKDOWN_HIT: 8,
     ANTI_INFINITE_GRACE_FRAMES: 10,
     KNOCKDOWN_FRAMES: 38,
     WAKEUP_INVULN_FRAMES: 24,
@@ -77,6 +77,7 @@
     f.noChakraFlash = 0;
     f.comboTaken = 0;
     f.hurtGraceTimer = 0;
+    f.pendingKnockdown = false;
     f.whiffPenaltyApplied = false;
     f.moveFeed = null;
     f.lastExchangeTag = '';
@@ -105,9 +106,10 @@
     } else if (f.state === 'guard' || f.state === 'knockdown') {
       f.comboTaken = 0;
       f.hurtGraceTimer = 0;
+      f.pendingKnockdown = false;
     } else {
       if ((f.hurtGraceTimer || 0) > 0) f.hurtGraceTimer--;
-      else f.comboTaken = 0;
+      else { f.comboTaken = 0; f.pendingKnockdown = false; }
     }
     if (f.state !== 'guard' && f.state !== 'guardBreak') {
       if (f.guardRegenDelay > 0) f.guardRegenDelay--;

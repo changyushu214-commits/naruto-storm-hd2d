@@ -422,10 +422,13 @@ def main():
           const seenStates = new Set();
           let p2BrokeOut = false;
           let knockdownSeen = false;
-          for (let f = 0; f < 110; f++) {
-            // P1 initiates on f=0 and chains J1 -> J2 -> J3 -> J4; P2 frantically mashes Digit1 from f=2 onward!
-            if (f % 4 === 0) sendKey('keydown', 'KeyJ');
-            if (f % 4 === 1) sendKey('keyup', 'KeyJ');
+          let atk4Seen = false;
+          for (let f = 0; f < 130; f++) {
+            // P1 initiates on f=0 and chains J1 -> J2 -> J3 -> J4, then stops so natural end-of-combo knockdown triggers!
+            if (!atk4Seen) {
+              if (f % 4 === 0) sendKey('keydown', 'KeyJ');
+              if (f % 4 === 1) sendKey('keyup', 'KeyJ');
+            }
             if (f >= 2) {
               if (f % 2 === 0) sendKey('keydown', 'Digit1');
               else sendKey('keyup', 'Digit1');
@@ -433,6 +436,7 @@ def main():
             api.stepFrames(1);
             const st = ins();
             seenStates.add(st.p1State);
+            if (st.p1State === 'atk4') atk4Seen = true;
             if (!firstHitstun && st.p2State === 'hurt') firstHitstun = st.p2Hitstun;
             if (st.p2State === 'atk1' && st.p2Hp < 1000) p2BrokeOut = true;
             if (st.p2State === 'knockdown') { knockdownSeen = true; break; }
@@ -453,7 +457,7 @@ def main():
                   f"True hitstun (>=24f) locks defender through J1->J2->J3->J4 into knockdown ({res_combo})", failures)
 
         # ------------------------------------------------------------------
-        # 11. V12.2: ANTI-INFINITE COMBO PROTECTION (HIT 5+ KNOCKDOWN + WAKEUP INVULN)
+        # 11. V12.7: ANTI-INFINITE COMBO PROTECTION (HIT 8+ KNOCKDOWN + WAKEUP INVULN)
         # ------------------------------------------------------------------
         res_anti_inf = page.evaluate("""() => {
           const api = window.__STORM_TEST_API__;
@@ -461,12 +465,12 @@ def main():
           const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
           api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
           api.forceFightState(0, 1000, 2000, 68);
-          // Repeated non-ender atk1 hits (waiting for P1 idle between each hit, still inside P2's 24f hitstun)
+          // Repeated non-ender atk1 hits (waiting for P1 idle between each hit, still inside P2's hitstun)
           const hitDmgs = [];
           let prevHp = ins().p2Hp;
           let kdTriggered = false;
           let maxComboTaken = 0;
-          for (let rep = 0; rep < 7 && !kdTriggered; rep++) {
+          for (let rep = 0; rep < 10 && !kdTriggered; rep++) {
             // Wait until P1 is back in idle before pressing J so it's always non-ender atk1
             for (let w = 0; w < 18; w++) {
               if (ins().p1State === 'idle') break;
@@ -497,9 +501,9 @@ def main():
           }
           return { hitDmgs, maxComboTaken, kdTriggered, wakeupInvuln };
         }""")
-        dmg_scaled = len(res_anti_inf['hitDmgs']) >= 5 and res_anti_inf['hitDmgs'][-1] < res_anti_inf['hitDmgs'][0]
+        dmg_scaled = len(res_anti_inf['hitDmgs']) >= 8 and res_anti_inf['hitDmgs'][-1] < res_anti_inf['hitDmgs'][0]
         assert_ok(res_anti_inf['kdTriggered'] and dmg_scaled and 20 <= res_anti_inf['wakeupInvuln'] <= 24,
-                  f"Anti-infinite triggers hard knockdown at hit 5+ with dmg scaling & 24f wakeup invuln ({res_anti_inf})", failures)
+                  f"Anti-infinite triggers hard knockdown at hit 8+ with dmg scaling & 24f wakeup invuln ({res_anti_inf})", failures)
 
         # ------------------------------------------------------------------
         # 12. V12.2: WHIFF RECOVERY / PUNISH WINDOWS (NO EARLY CANCEL ON WHIFF)
@@ -717,20 +721,23 @@ def main():
           const api = window.__STORM_TEST_API__;
           const ins = window.__STORM_INSPECT__;
           const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
-          // (A) Live knockdown on Sasuke: full J1->J4 knockdown, then keep pressing J while P2 is down
+          // (A) Live knockdown on Sasuke: full J1->J4 natural knockdown, then keep pressing J while P2 is down
           api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
           api.forceFightState(300, 1000, 1000, 68);
-          let kdEntered = false, kdDur = 0, hpOnKd = 1000;
-          for (let step = 0; step < 8 && !kdEntered; step++) {
-            sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
-            for (let f = 0; f < 16; f++) {
-              api.stepFrames(1);
-              const s = ins();
-              if (s.p2State === 'knockdown') {
-                kdEntered = true; kdDur = s.p2StateDur; hpOnKd = s.p2Hp; break;
-              }
+          let kdEntered = false, kdDur = 0, hpOnKd = 1000, atk4Done = false;
+          for (let f = 0; f < 130 && !kdEntered; f++) {
+            if (!atk4Done) {
+              if (f % 4 === 0) sendKey('keydown', 'KeyJ');
+              if (f % 4 === 1) sendKey('keyup', 'KeyJ');
+            }
+            api.stepFrames(1);
+            const s = ins();
+            if (s.p1State === 'atk4') atk4Done = true;
+            if (s.p2State === 'knockdown') {
+              kdEntered = true; kdDur = s.p2StateDur; hpOnKd = s.p2Hp; break;
             }
           }
+          sendKey('keyup', 'KeyJ');
           let prevTimer = ins().p2StateTimer;
           let timerIncreased = false, dmgWhileDown = false, roseOnce = false, wakeupInvuln = 0;
           for (let f = 0; f < 65; f++) {
@@ -774,10 +781,10 @@ def main():
           return { kdEntered, kdDur, timerIncreased, dmgWhileDown, roseOnce, wakeupInvuln, koResults };
         }""")
         assert_ok(
-            res_kd['kdEntered'] and res_kd['kdDur'] == 38
+            res_kd['kdEntered'] and res_kd['kdDur'] in (30, 38)
             and not res_kd['timerIncreased'] and not res_kd['dmgWhileDown']
             and res_kd['roseOnce'] and res_kd['wakeupInvuln'] >= 20,
-            f"Live knockdown monotonic 38->0 with 0 re-hit loop & wakeup invuln ({res_kd})",
+            f"Live knockdown monotonic ->0 with 0 re-hit loop & wakeup invuln ({res_kd})",
             failures,
         )
         assert_ok(
@@ -863,15 +870,18 @@ def main():
           // (B) Compact knockdown horizontal travel distance (<= 190px)
           api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
           api.forceFightState(300, 1000, 1000, 68);
-          let kdStartX = 0, kdEndX = 0, kdSeen = false;
-          for (let step = 0; step < 8 && !kdSeen; step++) {
-            sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
-            for (let f = 0; f < 16; f++) {
-              api.stepFrames(1);
-              const s = ins();
-              if (s.p2State === 'knockdown') { kdSeen = true; kdStartX = s.p2X; break; }
+          let kdStartX = 0, kdEndX = 0, kdSeen = false, atk4Done2 = false;
+          for (let f = 0; f < 130 && !kdSeen; f++) {
+            if (!atk4Done2) {
+              if (f % 4 === 0) sendKey('keydown', 'KeyJ');
+              if (f % 4 === 1) sendKey('keyup', 'KeyJ');
             }
+            api.stepFrames(1);
+            const s = ins();
+            if (s.p1State === 'atk4') atk4Done2 = true;
+            if (s.p2State === 'knockdown') { kdSeen = true; kdStartX = s.p2X; break; }
           }
+          sendKey('keyup', 'KeyJ');
           for (let f = 0; f < 45; f++) {
             api.stepFrames(1);
             const s = ins();
@@ -888,13 +898,106 @@ def main():
           };
         }""")
         assert_ok(
-            res_v126['antiInfHit'] == 6
+            res_v126['antiInfHit'] == 8
             and res_v126['flashFrames'] >= 74
             and res_v126['bannerAfterFlash'] is not None
             and res_v126['bannerAfterFlash']['badge'] == 'I'
             and res_v126['bannerAfterFlash']['timer'] >= 65
             and res_v126['kdSeen'] and res_v126['kdDist'] <= 190,
-            f"V12.6 post-flash superBanner ribbon, ANTI_INFINITE_KNOCKDOWN_HIT=6 & compact knockdown distance <=190px OK ({res_v126})",
+            f"V12.6/12.7 post-flash superBanner ribbon, ANTI_INFINITE_KNOCKDOWN_HIT=8 & compact knockdown distance <=190px OK ({res_v126})",
+            failures,
+        )
+
+        # ------------------------------------------------------------------
+        # 21. V12.7 COMBO CONTINUITY, NATURAL END-OF-COMBO KNOCKDOWN &
+        #     GUARANTEED ULTIMATE (I / W+I / S+I) KNOCKDOWN
+        # ------------------------------------------------------------------
+        res_v127 = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          // (A) fwdAtk (D+J) on hit #1 keeps defender in 'hurt' stagger (NOT instant knockdown!) and allows follow-up J
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 74);
+          sendKey('keydown', 'KeyD'); sendKey('keydown', 'KeyJ'); api.stepFrames(2);
+          sendKey('keyup', 'KeyJ'); sendKey('keyup', 'KeyD');
+          let fwdHitState = '', fwdHp1 = 1000;
+          for (let f = 0; f < 22; f++) {
+            api.stepFrames(1);
+            const s = ins();
+            if (s.p2Hp < 1000) { fwdHitState = s.p2State; fwdHp1 = s.p2Hp; break; }
+          }
+          // Follow up immediately with KeyJ while defender is staggered
+          api.stepFrames(8);
+          sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+          let fwdHp2 = fwdHp1;
+          for (let f = 0; f < 18; f++) {
+            api.stepFrames(1);
+            if (ins().p2Hp < fwdHp1) { fwdHp2 = ins().p2Hp; break; }
+          }
+          // (B) U special on hit #1 keeps defender in 'hurt' stagger (NOT instant knockdown!)
+          api.setupMatch('2p', 'sasuke', 'naruto', 'chunin');
+          api.forceFightState(300, 1000, 1000, 110);
+          sendKey('keydown', 'KeyU'); api.stepFrames(2); sendKey('keyup', 'KeyU');
+          let specHitState = '', specHp1 = 1000;
+          for (let f = 0; f < 30; f++) {
+            api.stepFrames(1);
+            const s = ins();
+            if (s.p2Hp < 1000) { specHitState = s.p2State; specHp1 = s.p2Hp; break; }
+          }
+          // (C) J1->J2->J3->J4 leaves defender in 'hurt' with pendingKnockdown=true -> attacker CAN follow up with U!
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 68);
+          let atk4HitState = '', atk4Pending = false, atk4Hp = 1000;
+          for (let f = 0; f < 80; f++) {
+            if (f % 4 === 0) sendKey('keydown', 'KeyJ');
+            if (f % 4 === 1) sendKey('keyup', 'KeyJ');
+            api.stepFrames(1);
+            const s = ins();
+            if (s.p1State === 'atk4' && s.p2PendingKnockdown) {
+              atk4HitState = s.p2State; atk4Pending = s.p2PendingKnockdown; atk4Hp = s.p2Hp; break;
+            }
+          }
+          sendKey('keyup', 'KeyJ');
+          // Cancel/follow up into U before stagger ends
+          sendKey('keydown', 'KeyU'); api.stepFrames(2); sendKey('keyup', 'KeyU');
+          let postAtk4SpecHp = atk4Hp;
+          for (let f = 0; f < 32; f++) {
+            api.stepFrames(1);
+            if (ins().p2Hp < atk4Hp) { postAtk4SpecHp = ins().p2Hp; break; }
+          }
+          // (D) Single-hit Ultimate (Naruto I Rasengan) & Multi-hit Ultimate (Naruto W+I Rasenshuriken) BOTH end in knockdown!
+          const checkUltKd = (keys) => {
+            api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+            api.forceFightState(300, 1000, 1500, 130);
+            for (const k of keys) sendKey('keydown', k);
+            api.stepFrames(2);
+            for (const k of keys) sendKey('keyup', k);
+            let ultHit = false, ultKd = false;
+            for (let f = 0; f < 190; f++) {
+              api.stepFrames(1);
+              const s = ins();
+              if (s.p2Hp < 1500) ultHit = true;
+              if (ultHit && s.p2State === 'knockdown') { ultKd = true; break; }
+            }
+            return { ultHit, ultKd };
+          };
+          const ultSingle = checkUltKd(['KeyI']);
+          const ultMulti = checkUltKd(['KeyW', 'KeyI']);
+          return {
+            fwdHitState, fwdFollowConnected: fwdHp2 < fwdHp1,
+            specHitState,
+            atk4HitState, atk4Pending, atk4CancelConnected: postAtk4SpecHp < atk4Hp,
+            ultSingle, ultMulti
+          };
+        }""")
+        assert_ok(
+            res_v127['fwdHitState'] == 'hurt' and res_v127['fwdFollowConnected']
+            and res_v127['specHitState'] == 'hurt'
+            and res_v127['atk4HitState'] == 'hurt' and res_v127['atk4Pending'] and res_v127['atk4CancelConnected']
+            and res_v127['ultSingle']['ultHit'] and res_v127['ultSingle']['ultKd']
+            and res_v127['ultMulti']['ultHit'] and res_v127['ultMulti']['ultKd'],
+            f"V12.7 combo continuity (fwdAtk/U/atk4 stay hurt + follow-up connects) & guaranteed single/multi Ult knockdown OK ({res_v127})",
             failures,
         )
 

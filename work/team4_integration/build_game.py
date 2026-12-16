@@ -1093,10 +1093,12 @@ def build_html(assets_json_str: str):
       if (nextComboTaken >= 4) {
         effHitstun = Math.max(12, Math.round(hitstun * Math.max(0.55, 1 - (nextComboTaken - 3) * 0.15)));
       }
-      const isComboEnder = !!(options.knockdown || options.isComboEnder || options.downwardKnockdown || attacker.state === 'atk4');
-      const forceKnockdown = isComboEnder || (!options.multiHitUlt && nextComboTaken >= V12_TUNING.ANTI_INFINITE_KNOCKDOWN_HIT);
+      const isComboEnder = !!(options.heavyEnder || options.isComboEnder || options.downwardKnockdown || options.isUlt || ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(attacker.state));
+      const forceImmediateKD = (!options.multiHitUlt && nextComboTaken >= V12_TUNING.ANTI_INFINITE_KNOCKDOWN_HIT)
+        || !!(options.isUlt && !options.multiHitUlt)
+        || !!options.hardKnockdown;
       // Force-interrupt defender immediately so they CANNOT trade hits on the same tick!
-      defender.state = forceKnockdown ? 'knockdown' : 'hurt';
+      defender.state = forceImmediateKD ? 'knockdown' : 'hurt';
       defender.hitChecked = true;
       defender.hitConnected = false;
       defender.comboStep = 0;
@@ -1104,21 +1106,23 @@ def build_html(assets_json_str: str):
       if (defender.buf && typeof defender.buf === 'object') {
         for (const k in defender.buf) defender.buf[k] = 0;
       }
-      if (forceKnockdown) {
+      if (forceImmediateKD) {
         defender.vx = pushDir * Math.min(Math.max(Math.abs(kbX) * 0.58, 4.8), 7.2);
         defender.vy = options.downwardKnockdown ? Math.max(kbY, 8.5) : Math.min(Math.max(kbY, -6.5), -5.2);
         defender.hitstun = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateDur = V12_TUNING.KNOCKDOWN_FRAMES;
+        defender.pendingKnockdown = false;
         defender.comboTaken = 0;
         defender.hurtGraceTimer = 0;
       } else {
-        const cappedKbX = !options.chip ? Math.min(Math.abs(kbX), 5.8) : Math.abs(kbX);
+        const cappedKbX = !options.chip ? Math.min(Math.abs(kbX), 5.8) : Math.min(Math.abs(kbX), 7.0);
         defender.vx = pushDir * cappedKbX;
-        defender.vy = kbY;
+        defender.vy = options.downwardKnockdown ? Math.max(kbY, 8.0) : kbY;
         defender.hitstun = effHitstun;
         defender.stateTimer = effHitstun;
         defender.stateDur = effHitstun;
+        if (isComboEnder) defender.pendingKnockdown = true;
       }
       defender.visSx = 0.76; defender.visSy = 1.26;
       if (options.freeze) defender.freezeTimer = Math.max(defender.freezeTimer, options.freeze);
@@ -1219,7 +1223,7 @@ def build_html(assets_json_str: str):
     f.x = newX; f.y = newY; f.prevY = newY; f.vx = 0; f.vy = newVy;
     f.facing = (opp.x >= f.x) ? 1 : -1;
     f.state = newState; f.stateTimer = 0; f.hitstun = 0;
-    f.comboTaken = 0; f.hurtGraceTimer = 0;
+    f.comboTaken = 0; f.hurtGraceTimer = 0; f.pendingKnockdown = false;
     f.invuln = V12_TUNING.SUB_INVULN_FRAMES;
     f.hitChecked = false; f.hitConnected = false;
     f.visSx = 0.8; f.visSy = 1.2;
@@ -1829,12 +1833,29 @@ def build_html(assets_json_str: str):
       else if (f.state === 'knockdown') f.vx *= onGround ? 0.76 : 0.94;
       else if (f.state !== 'super' && f.state !== 'downSuper') f.vx *= 0.82;
       else f.vx *= 0.92;
-      if (f.stateTimer <= 0) {
+      if (f.state === 'hurt' && f.pendingKnockdown && onGround && f.vy > 3.5) {
+        f.state = 'knockdown';
+        f.stateTimer = 30;
+        f.stateDur = 30;
+        f.pendingKnockdown = false;
+        f.vx *= 0.65;
+        f.vy = 0;
+        f.comboTaken = 0;
+        f.hurtGraceTimer = 0;
+      } else if (f.stateTimer <= 0) {
         if ((isMeleeHitState || isSpecState) && !f.hitConnected && !f.whiffPenaltyApplied) {
           // V12.2 Whiff Recovery Penalty: +5 extra recovery frames on whiffed melee/specials!
           f.whiffPenaltyApplied = true;
           f.stateTimer = V12_TUNING.WHIFF_RECOVERY_EXTRA;
           f.stateDur += V12_TUNING.WHIFF_RECOVERY_EXTRA;
+        } else if (f.state === 'hurt' && f.pendingKnockdown) {
+          f.state = 'knockdown';
+          f.stateTimer = 30;
+          f.stateDur = 30;
+          f.pendingKnockdown = false;
+          f.vx *= 0.65;
+          f.comboTaken = 0;
+          f.hurtGraceTimer = 0;
         } else if (f.state === 'knockdown' && f.hp <= 0) {
           f.stateTimer = 0;
         } else {
@@ -1846,6 +1867,7 @@ def build_html(assets_json_str: str):
             f.invuln = V12_TUNING.WAKEUP_INVULN_FRAMES;
             f.comboTaken = 0;
             f.hurtGraceTimer = 0;
+            f.pendingKnockdown = false;
           }
           if (f.state === 'dash') f.airDash = false;
           f.state = onGround ? 'idle' : 'fall';
@@ -1899,7 +1921,7 @@ def build_html(assets_json_str: str):
       if (hit && (!p.hasHit || (p.multiHitCd && !p.hitTick))) {
         p.hasHit = true; if (p.multiHitCd) p.hitTick = p.multiHitCd;
         const hd = p.multiHitCd ? Math.round(p.dmg * 0.34) : p.dmg, dir = p.vx !== 0 ? Math.sign(p.vx) : (def.x >= atk.x ? 1 : -1);
-        applyHit(atk, def, hd, p.kbX, p.kbY, p.hitstun, { heavy: !!p.heavy, knockdown: !!p.heavy && !p.multiHitCd, dir, color: p.color, chip: true, unblockable: !!p.unblockable, freeze: p.freeze || 0, burn: p.burn || 0, drainChakra: p.drainChakra || 0, isUlt: !!p.isUlt, multiHitUlt: !!(p.isUlt && p.multiHitCd) });
+        applyHit(atk, def, hd, p.kbX, p.kbY, p.hitstun, { heavy: !!p.heavy, heavyEnder: !!(p.heavy && !p.multiHitCd), dir, color: p.color, chip: true, unblockable: !!p.unblockable, freeze: p.freeze || 0, burn: p.burn || 0, drainChakra: p.drainChakra || 0, isUlt: !!p.isUlt, multiHitUlt: !!(p.isUlt && p.multiHitCd) });
         if (p.explodeRadius) { explodeProjectile(p, atk, def, false); p.life = 0; } else if (!p.pierce) p.life = 0;
       }
       if (p.y >= GROUND_Y && p.explodeRadius && p.life > 0) { explodeProjectile(p, atk, def, true); p.life = 0; }
@@ -1918,10 +1940,16 @@ def build_html(assets_json_str: str):
     }
     spawnVfxBurst('impact_storm', 0, p.x, Math.min(GROUND_Y - 12, p.y), Math.max(135, p.explodeRadius), 16);
     spawnParticles(p.x, Math.min(GROUND_Y, p.y), 34, p.color, 10, 6, 0.06, 30);
-    if (splash && Math.hypot(def.x - p.x, (def.y - 46) - Math.min(GROUND_Y, p.y)) <= p.explodeRadius) applyHit(atk, def, p.dmg, p.kbX, p.kbY, p.hitstun, { heavy: true, knockdown: true, color: p.color, unblockable: !!p.unblockable, isUlt: !!p.isUlt });
+    if (splash && Math.hypot(def.x - p.x, (def.y - 46) - Math.min(GROUND_Y, p.y)) <= p.explodeRadius) applyHit(atk, def, p.dmg, p.kbX, p.kbY, p.hitstun, { heavy: true, heavyEnder: true, hardKnockdown: !!p.isUlt, color: p.color, unblockable: !!p.unblockable, isUlt: !!p.isUlt });
   }
 """
     html = replace_block(html, '  function updateProjectiles() {', '  function updateParticles() {', new_update_projectiles, 'updateProjectiles + explodeProjectile isUlt fix')
+    html = must_replace(
+        html,
+        "applyHit(atk, def, dmg, kbX, kbY, hs, { heavy, knockdown: heavy && kbX > 10, ...extra });",
+        "applyHit(atk, def, dmg, kbX, kbY, hs, { heavy, heavyEnder: ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(atk.state), ...extra });",
+        'v12.7 checkMeleeHit no instant knockdown on single heavy'
+    )
 
     # -------------------------------------------------------------------------
     # 16. DELETE LEGACY renderAnimeCinematic COMPLETELY! + V12 CAMERA & POSE HOOKS
@@ -2542,6 +2570,8 @@ def build_html(assets_json_str: str):
       p2StateDur: battle && battle.p2 ? (battle.p2.stateDur || 0) : 0,
       p1UpdraftCd: battle && battle.p1 ? (battle.p1.updraftCd || 0) : 0,
       p2UpdraftCd: battle && battle.p2 ? (battle.p2.updraftCd || 0) : 0,
+      p1PendingKnockdown: !!(battle && battle.p1 && battle.p1.pendingKnockdown),
+      p2PendingKnockdown: !!(battle && battle.p2 && battle.p2.pendingKnockdown),
       p1SubGauge: battle && battle.p1 ? Math.round(battle.p1.subGauge || 0) : 0,
       p2SubGauge: battle && battle.p2 ? Math.round(battle.p2.subGauge || 0) : 0,
       p1MoveFeed: battle && battle.p1 && battle.p1.moveFeed ? {{ text: battle.p1.moveFeed.text, tag: battle.p1.moveFeed.tag }} : null,
@@ -2589,7 +2619,7 @@ def build_html(assets_json_str: str):
       [battle.p1, battle.p2].forEach(f => {{
         f.state = 'idle'; f.stateTimer = 0; f.stateDur = 0; f.hitChecked = false; f.hitConnected = false;
         f.invuln = 0; f.dashCd = 0; f.airDashesUsed = 0; f.airDash = false; f.airComboUsed = false; f.airHoverUsed = false; f.airAtkCd = 0; f.fastFall = false;
-        f.guardMeter = 100; f.shieldFlash = 0; f.comboTaken = 0; f.hurtGraceTimer = 0; f.whiffPenaltyApplied = false; f.subGauge = 400;
+        f.guardMeter = 100; f.shieldFlash = 0; f.comboTaken = 0; f.hurtGraceTimer = 0; f.pendingKnockdown = false; f.updraftCd = 0; f.whiffPenaltyApplied = false; f.subGauge = 400;
         f.moveFeed = null; f.lastExchangeTag = '';
         f.buf = {{ atk:0, spec:0, sup:0, jump:0, dash:0 }};
       }});
