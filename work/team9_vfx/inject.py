@@ -44,6 +44,7 @@ TAIL_GLUE = r"""
         _sh.apply(this, arguments);
         if (!f) return;
         try {
+          V.spawn('smoke_puff_anime', { x: f.x, y: f.y - 36, facing: f.facing || 1, scale: 1.05 });
           V.spawn('dust_dash', { x: f.x, y: f.y, facing: f.facing || 1 });
           V.spawn('speed_wind', { x: f.x, y: f.y - 44, facing: f.facing || 1 });
         } catch (e) {}

@@ -203,9 +203,11 @@
       ANIM_V12.drawFighter(ctx, p1, 310, 410, 1.35);
       ANIM_V12.drawFighter(ctx, p2, 650, 410, 1.35);
       if (showAnchors) { drawAnchors(p1); drawAnchors(p2); }
+      const ph1 = ANIM_V12.getPhase ? ANIM_V12.getPhase(p1) : null;
+      const ph2 = ANIM_V12.getPhase ? ANIM_V12.getPhase(p2) : null;
       ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 14px ui-monospace, monospace';
-      ctx.fillText(`P1: ${p1.def.id} [${ALL_STATES[curStateIdx]}]`, 24, 28);
-      ctx.fillText(`P2: ${p2.def.id} [${p2.state}]`, 640, 28);
+      ctx.fillText(`P1: ${p1.def.id} [${ALL_STATES[curStateIdx]}${ph1 && ph1.phase !== 'idle' ? ':' + ph1.phase : ''}]`, 24, 28);
+      ctx.fillText(`P2: ${p2.def.id} [${p2.state}${ph2 && ph2.phase !== 'idle' ? ':' + ph2.phase : ''}]`, 640, 28);
     }
     const dt = performance.now() - t0;
     frameTimes.push(dt);

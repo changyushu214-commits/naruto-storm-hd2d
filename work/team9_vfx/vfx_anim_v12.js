@@ -100,16 +100,54 @@
 
   // ---------- shapes ----------
   var S = {};
-  S.orb = function (c, d, o) { // charged sphere / projectile body
-    var r = d.r * o.scale * (0.85 + .15 * Math.sin(o.age * .5)) * (.55 + .45 * o.E), P = PAL[d.el];
-    glow(c, 0, 0, r * 2.4, P[2], .55 * o.E); glow(c, 0, 0, r * 1.5, P[1], .8 * o.E);
+  S.orb = function (c, d, o) { // charged sphere / projectile body (v12.1 anime ink-edged contrast)
+    var baseR = Math.max(11, d.r * o.scale);
+    var r = baseR * (0.88 + .12 * Math.sin(o.age * .5)) * (.58 + .42 * o.E), P = PAL[d.el] || PAL.chakra;
+    var isDark = (d.el === 'ink' || d.el === 'dark');
+    glow(c, 0, 0, r * 2.3, isDark ? P[3] : P[2], (isDark ? .48 : .55) * o.E);
+    glow(c, 0, 0, r * 1.45, P[1], (isDark ? .65 : .82) * o.E);
     // trail
-    if (d.trail) { c.globalAlpha = .5 * o.E; var g = c.createLinearGradient(-r * 4, 0, 0, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, P[1]); c.fillStyle = g; c.beginPath(); c.moveTo(0, -r * .8); c.lineTo(-r * 4.2, 0); c.lineTo(0, r * .8); c.fill(); }
+    if (d.trail) {
+      c.globalAlpha = (isDark ? .68 : .55) * o.E;
+      var g = c.createLinearGradient(-r * 4.2, 0, 0, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, isDark ? P[3] : P[1]);
+      c.fillStyle = g;
+      c.beginPath(); c.moveTo(0, -r * .82); c.lineTo(-r * 4.2, 0); c.lineTo(0, r * .82); c.fill();
+    }
     decor(c, d.el, r * 1.25, o.age, mul(o.seed), o.E, 8);
-    c.globalAlpha = o.E; c.fillStyle = P[1]; c.beginPath(); c.arc(0, 0, r * .92, 0, TAU); c.fill();
-    if (d.el === 'ink' || d.el === 'dark') { c.strokeStyle = P[3]; c.lineWidth = 2.5; c.stroke(); }
-    glow(c, 0, 0, r * .8, P[0], 1); c.fillStyle = P[0]; c.globalAlpha = o.E * .9; c.beginPath(); c.arc(0, 0, r * .38, 0, TAU); c.fill();
-    if (o.looping && o.age % 3 === 0) emit(o.wx - o.dir * r, o.wy + (Math.random() - .5) * r, -o.dir * 1.5, (Math.random() - .5) * 1.5, 16, 2 + Math.random() * 3, P[1], 2);
+    // dark anime outer contour (source-over so it always pops over bright HD-2D stages)
+    var prevOp = c.globalCompositeOperation;
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = o.E * .92;
+    c.strokeStyle = '#121521';
+    c.lineWidth = Math.max(2.2, r * .13);
+    c.beginPath(); c.arc(0, 0, r * .98, 0, TAU); c.stroke();
+    // body fill
+    c.fillStyle = isDark ? '#0b0d17' : P[1];
+    c.beginPath(); c.arc(0, 0, r * .92, 0, TAU); c.fill();
+    // crisp luminous rim ring (especially vivid for ink/dark & small-scale orbs)
+    c.globalCompositeOperation = isDark ? 'source-over' : prevOp;
+    c.globalAlpha = o.E;
+    c.strokeStyle = isDark ? P[3] : P[0];
+    c.lineWidth = Math.max(2, r * (isDark ? .15 : .1));
+    c.beginPath(); c.arc(0, 0, r * .9, 0, TAU); c.stroke();
+    if (isDark) {
+      // inner bright specular rim arc + pale violet/silver core gleam
+      c.strokeStyle = P[0]; c.lineWidth = Math.max(1.4, r * .07);
+      c.beginPath(); c.arc(0, 0, r * .72, -2.3 + o.age * .08, -0.7 + o.age * .08); c.stroke();
+      glow(c, 0, 0, r * .55, P[3], .7 * o.E);
+    } else {
+      // concentric spinning chakra/Rasengan inner ring + bright core
+      c.globalAlpha = o.E * .85;
+      c.strokeStyle = P[0]; c.lineWidth = Math.max(1.5, r * .08);
+      c.beginPath(); c.arc(0, 0, r * .64, o.age * .18, o.age * .18 + TAU * .72); c.stroke();
+      glow(c, 0, 0, r * .82, P[0], .95 * o.E);
+      c.fillStyle = P[0]; c.globalAlpha = o.E * .95;
+      c.beginPath(); c.arc(0, 0, r * .4, 0, TAU); c.fill();
+    }
+    c.globalCompositeOperation = prevOp;
+    if (o.looping && o.age % 3 === 0) emit(o.wx - o.dir * r, o.wy + (Math.random() - .5) * r, -o.dir * 1.5, (Math.random() - .5) * 1.5, 16, 2 + Math.random() * 3, isDark ? P[3] : P[1], 2);
   };
   S.burst = function (c, d, o) { // explosion
     var P = PAL[d.el], R = d.r * o.scale, t = o.t, rnd = mul(o.seed);
@@ -121,15 +159,118 @@
     decor(c, d.el, rr, o.age, rnd, o.E, 12);
     if (o.age === 1) for (var j = 0; j < 14; j++) { var aa = rnd() * TAU, v = 2 + rnd() * 5; emit(o.wx, o.wy, Math.cos(aa) * v, Math.sin(aa) * v - 1, 22 + rnd() * 20, 2 + rnd() * 3, P[j % 3], j % 3 ? 2 : 3, .12); }
   };
-  S.slash = function (c, d, o) { // crescent sweep
-    var P = PAL[d.el], R = d.r * o.scale, t = o.t, sw = clamp(t * 3.2, 0, 1), a0 = -1.2, a1 = a0 + 2.4 * sw, a2 = Math.max(a0, a1 - 1.8);
+  S.slash = function (c, d, o) { // crescent sweep (v12.1 crisp dark-ink outer contour + bright core)
+    var P = PAL[d.el] || PAL.steel, R = d.r * o.scale, t = o.t, sw = clamp(t * 3.2, 0, 1), a0 = -1.25, a1 = a0 + 2.5 * sw, a2 = Math.max(a0, a1 - 1.85);
     c.rotate(d.tilt || 0);
+    var prevOp = c.globalCompositeOperation;
+    // crisp dark-ink outer edge under the luminous sweep
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = o.E * .88;
+    c.strokeStyle = '#121520';
+    c.lineWidth = Math.max(4, 15 * o.scale * (1 - t * .38));
+    c.lineCap = 'round';
+    c.beginPath(); c.arc(-R * .5, 0, R * 1.02, a2, a1); c.stroke();
+    c.globalCompositeOperation = (d.el === 'ink' || d.el === 'dark') ? 'source-over' : prevOp;
     for (var k = 0; k < 3; k++) {
-      c.globalAlpha = o.E * (k === 0 ? .35 : k === 1 ? .7 : 1); c.strokeStyle = P[2 - k]; c.lineWidth = (k === 0 ? 20 : k === 1 ? 11 : 4) * o.scale * (1 - t * .4); c.lineCap = 'round';
+      c.globalAlpha = o.E * (k === 0 ? .42 : k === 1 ? .82 : 1);
+      c.strokeStyle = (d.el === 'ink' && k === 2) ? P[3] : P[2 - k];
+      c.lineWidth = (k === 0 ? 19 : k === 1 ? 10.5 : 3.8) * o.scale * (1 - t * .38);
+      c.lineCap = 'round';
       c.beginPath(); c.arc(-R * .5, 0, R, a2, a1); c.stroke();
     }
-    var tx = -R * .5 + Math.cos(a1) * R, ty = Math.sin(a1) * R; glow(c, tx, ty, R * .35, P[0], o.E);
+    // razor-sharp bright leading edge highlight
+    c.globalAlpha = o.E * .95;
+    c.strokeStyle = '#ffffff';
+    c.lineWidth = Math.max(1.6, 2.4 * o.scale * (1 - t * .3));
+    c.beginPath(); c.arc(-R * .5, 0, R * 1.01, Math.max(a2, a1 - 1.15), a1); c.stroke();
+    c.globalCompositeOperation = prevOp;
+    var tx = -R * .5 + Math.cos(a1) * R, ty = Math.sin(a1) * R; glow(c, tx, ty, R * .38, P[0], o.E);
     if (o.age % 2 === 0 && sw < 1) emit(o.wx + o.dir * tx, o.wy + ty, o.dir * 1.5, 1, 14, 2.5, P[0], 2, .05);
+  };
+  // 6-frame anime billowy ninja smoke puff (substitution / clone / dash poof)
+  S.smoke = function (c, d, o) {
+    var R = d.r * o.scale, t = clamp(o.t, 0, 1), rnd = mul(o.seed);
+    var outW = Math.max(1.8, R * .065);
+    c.globalCompositeOperation = 'source-over';
+    // Frame 0 (0..0.14): compact ground/center poof burst
+    if (t < .14) {
+      var u0 = t / .14, br = R * (.22 + .35 * u0);
+      c.globalAlpha = .95;
+      // radial poof ticks
+      c.strokeStyle = '#1e2230'; c.lineWidth = Math.max(1.5, outW * .85);
+      for (var q = 0; q < 5; q++) {
+        var qa = -Math.PI + (q + .5) / 5 * Math.PI;
+        c.beginPath(); c.moveTo(Math.cos(qa) * br * .9, Math.sin(qa) * br * .75);
+        c.lineTo(Math.cos(qa) * br * 1.45, Math.sin(qa) * br * 1.25); c.stroke();
+      }
+      var bLobes = [[-br * .42, br * .06, br * .46], [br * .42, br * .06, br * .46], [0, -br * .18, br * .56]];
+      c.fillStyle = '#1e2230';
+      for (q = 0; q < bLobes.length; q++) { c.beginPath(); c.arc(bLobes[q][0], bLobes[q][1], bLobes[q][2] + outW, 0, TAU); c.fill(); }
+      c.fillStyle = '#d4dce8';
+      for (q = 0; q < bLobes.length; q++) { c.beginPath(); c.arc(bLobes[q][0], bLobes[q][1], bLobes[q][2], 0, TAU); c.fill(); }
+      c.fillStyle = '#f8faff';
+      for (q = 0; q < bLobes.length; q++) { c.beginPath(); c.arc(bLobes[q][0] - br * .06, bLobes[q][1] - br * .08, bLobes[q][2] * .78, 0, TAU); c.fill(); }
+      return;
+    }
+    // Frames 1..5: multi-lobe volumetric cauliflower cloud -> billows outward -> breaks into drifting curls & fades
+    var stage = t < .30 ? 1 : (t < .52 ? 2 : (t < .72 ? 3 : (t < .88 ? 4 : 5)));
+    var grow = t < .30 ? (.55 + .45 * ((t - .14) / .16)) : (t < .72 ? (1 + .22 * ((t - .30) / .42)) : (1.22 + .18 * ((t - .72) / .28)));
+    var alpha = t < .68 ? .97 : clamp(1 - (t - .68) / .32, 0, 1);
+    if (alpha <= .02) return;
+    var spread = stage <= 2 ? 1.0 : (stage === 3 ? 1.18 : (stage === 4 ? 1.42 : 1.65));
+    var shrink = stage <= 3 ? 1.0 : (stage === 4 ? .72 : .46);
+    var driftY = stage <= 2 ? 0 : -(t - .50) * R * .55;
+    // deterministic 9-lobe cauliflower cloud layout (center + 8 perimeter billows)
+    var lobes = [];
+    if (stage <= 3) {
+      lobes.push([0, -R * .04 * grow, R * .46 * grow, 0]);
+    } else {
+      // keep 2 smaller drifting inner wisps so stages 4-5 break up organically instead of forming a hollow ring
+      lobes.push([(rnd() - .5) * R * .45, -R * .12 + driftY * 1.15, R * (stage === 4 ? .28 : .16) * grow, 1.2]);
+      lobes.push([(rnd() - .5) * R * .55, R * .18 + driftY * .8, R * (stage === 4 ? .22 : .13) * grow, 3.8]);
+    }
+    var nL = 8;
+    for (var i = 0; i < nL; i++) {
+      var ang = (i / nL) * TAU - Math.PI * .5 + (rnd() - .5) * (stage >= 4 ? .65 : .32);
+      var distVar = (stage >= 4) ? (.26 + rnd() * .42) : (.38 + rnd() * .16);
+      var dist = R * distVar * grow * spread;
+      var sizeVar = (stage >= 4) ? (.18 + rnd() * .24) : (.28 + rnd() * .13);
+      var lr = R * sizeVar * grow * shrink;
+      var lx = Math.cos(ang) * dist;
+      var ly = Math.sin(ang) * dist * .9 + driftY * (.75 + rnd() * .5);
+      // in stage 1 (rising dome), flatten bottom slightly
+      if (stage === 1 && ly > R * .16) ly = R * .16;
+      lobes.push([lx, ly, lr, ang]);
+    }
+    c.globalAlpha = alpha;
+    // Pass 1: crisp dark-ink anime outer contour (expanded silhouette under-fill)
+    c.fillStyle = '#1d2130';
+    for (i = 0; i < lobes.length; i++) {
+      c.beginPath(); c.arc(lobes[i][0], lobes[i][1], lobes[i][2] + outW, 0, TAU); c.fill();
+    }
+    // Pass 2: silver-grey volumetric base shading
+    c.fillStyle = '#bcc6d6';
+    for (i = 0; i < lobes.length; i++) {
+      c.beginPath(); c.arc(lobes[i][0], lobes[i][1], lobes[i][2], 0, TAU); c.fill();
+    }
+    // Pass 3: crisp anime white upper-lit cloud puffs
+    c.fillStyle = '#f8faff';
+    for (i = 0; i < lobes.length; i++) {
+      var off = lobes[i][2] * .16;
+      c.beginPath(); c.arc(lobes[i][0] - off * .6, lobes[i][1] - off, lobes[i][2] * .84, 0, TAU); c.fill();
+    }
+    // Pass 4: inner anime billow curl arcs (gives the classic hand-drawn manga/GBA cloud swirl detail)
+    c.strokeStyle = '#6e7a90';
+    c.lineWidth = Math.max(1.2, outW * .72);
+    c.lineCap = 'round';
+    var curlStart = (stage <= 3) ? 1 : 0;
+    for (i = curlStart; i < lobes.length; i += (stage >= 4 ? 1 : 2)) {
+      var lb = lobes[i], cr = lb[2] * .55, ca = (lb[3] || 0) + .5 + t * .6;
+      if (cr < 3) continue;
+      c.beginPath();
+      c.arc(lb[0], lb[1], cr, ca, ca + 2.1);
+      c.stroke();
+    }
   };
   S.beam = function (c, d, o) {
     var P = PAL[d.el], L = d.r * o.scale * 3.2 * clamp(o.t * 6 + .15, 0, 1), W = d.r * .55 * o.scale * o.E, rnd = mul(o.seed + Math.floor(o.age / 2));
@@ -269,6 +410,7 @@
   def('dust_big', 'dust', 'earth', 24, 50, { n: 16, spread: 2.2 });
   def('speed_lines', 'speed', 'steel', 90, 24, {}); def('speed_wind', 'speed', 'wind', 90, 26, {});
   def('vortex_kamui', 'eyes', 'dark', 54, 50, { rim: 1 });
+  def('smoke_puff_anime', 'smoke', 'steel', 46, 26, { opaque: 1 });
 
   // existing projectile kinds -> animation (shape defs with overrides)
   var REG = {
@@ -280,7 +422,8 @@
     sandClawGrab: 'wave_sand', sandShieldRing: 'dome_sand', sandWave: 'wave_sand', shadowStitch: 'wave_ink', shadowStrangle: 'orb_ink', shuriken: 'slash_steel',
     sixTailsBijuudamaUlt: 'sphere_purple', sixTailsClaw: 'slash_chakra', sixTailsOrb: 'sphere_purple', summonBlastUlt: 'burst_chakra', twinDragonScrolls: 'summon_dragon_water',
     twinLions: 'slash_chakra', airPalm: 'wave_chakra', waterDragonV2: 'summon_dragon_water', wolfWhirlwind: 'summon_wolf',
-    // extra aliases for upcoming moves (summons, elements)
+    // extra aliases for upcoming moves (summons, elements, smoke)
+    smoke_puff: 'smoke_puff_anime',
     slug: 'summon_slug', toad: 'summon_toad', snake: 'summon_snake', shark: 'summon_shark', lava: 'wave_lava', sand: 'wave_sand', ink: 'orb_ink',
     rasenshuriken: 'orb_wind', susanoo: 'dome_chakra', explosion: 'burst_fire', kamui: 'vortex_kamui', lightning: 'beam_lightning', water: 'wave_water', fire: 'orb_fire'
   };
@@ -298,6 +441,431 @@
   // __V12_KINDS_END__
 
   function resolve(kind) { return D[kind] ? kind : REG[kind]; }
+
+  // ---------- v12.1 96-form canonical Charge & Lunge-Wrap VFX profiles ----------
+  // formId -> [archetype, primaryEl, secondaryEl, anchor]
+  // archetypes: 'rasengan' | 'chidori' | 'fist' | 'palm' | 'flame' | 'water' | 'sand' | 'ink'
+  var CHAR_STYLE = {
+    // Naruto eras & Rasengan/Sage/KCM/Baryon users
+    naruto_kid: ['rasengan', 'chakra', 'wind'],
+    naruto: ['rasengan', 'chakra', 'wind'],
+    sage_naruto: ['rasengan', 'chakra', 'holy'],
+    kcm_naruto: ['rasengan', 'holy', 'chakra'],
+    hokage_naruto: ['rasengan', 'holy', 'fire'],
+    sixpaths_naruto: ['rasengan', 'holy', 'chakra'],
+    kurama_naruto: ['fist', 'chakraR', 'fire'],
+    sixtails_naruto: ['fist', 'chakraR', 'dark'],
+    baryon: ['fist', 'chakraR', 'holy'],
+    minato: ['rasengan', 'holy', 'chakra'],
+    edo_minato: ['rasengan', 'holy', 'fire'],
+    jiraiya: ['rasengan', 'chakra', 'fire'],
+    boruto: ['rasengan', 'chakra', 'lightning'],
+    karma_boruto: ['rasengan', 'chakra', 'chakraP'],
+    ashura: ['rasengan', 'holy', 'wind'],
+    toneri: ['rasengan', 'chakraG', 'wind'],
+    // Sasuke eras & Lightning/Chidori/Susanoo users
+    sasuke_kid: ['chidori', 'lightning', 'chakra'],
+    sasuke: ['chidori', 'lightning', 'chakra'],
+    cm2_sasuke: ['chidori', 'dark', 'chakraP'],
+    taka_sasuke: ['chidori', 'lightning', 'chakraP'],
+    rinne_sasuke: ['chidori', 'chakraP', 'lightning'],
+    adult_sasuke: ['chidori', 'chakraP', 'lightning'],
+    kakashi_kid: ['chidori', 'lightning', 'steel'],
+    kakashi: ['chidori', 'lightning', 'chakra'],
+    anbu_kakashi: ['chidori', 'lightning', 'steel'],
+    dms_kakashi: ['chidori', 'chakra', 'dark'],
+    raikage: ['chidori', 'lightning', 'holy'],
+    killerbee: ['chidori', 'lightning', 'chakraR'],
+    sarada: ['chidori', 'lightning', 'fire'],
+    indra: ['chidori', 'chakraP', 'lightning'],
+    mitsuki: ['chidori', 'chakraG', 'wind'],
+    // Taijutsu / Chakra-Fist / Strength / Karma users
+    tsunade: ['fist', 'chakraG', 'chakraR'],
+    sakura: ['fist', 'chakraR', 'chakra'],
+    sakura_kid: ['fist', 'chakraR', 'steel'],
+    rocklee: ['fist', 'chakraG', 'wind'],
+    rocklee_kid: ['fist', 'chakraG', 'wind'],
+    gate6_lee: ['fist', 'chakraG', 'fire'],
+    guy: ['fist', 'chakraG', 'wind'],
+    guy_gate8: ['fist', 'chakraR', 'fire'],
+    choji: ['fist', 'chakraR', 'earth'],
+    choji_kid: ['fist', 'earth', 'chakraR'],
+    kiba: ['fist', 'sand', 'wind'],
+    kiba_kid: ['fist', 'sand', 'wind'],
+    kawaki: ['fist', 'chakraR', 'ink'],
+    momoshiki: ['fist', 'chakraR', 'holy'],
+    // Byakugan / Rinnegan / Dust / Mind Palm users
+    neji: ['palm', 'chakra', 'steel'],
+    neji_kid: ['palm', 'chakra', 'steel'],
+    hinata: ['palm', 'chakraP', 'chakra'],
+    hinata_kid: ['palm', 'chakra', 'chakraP'],
+    pain: ['palm', 'chakraP', 'dark'],
+    edo_nagato: ['palm', 'chakraP', 'chakraR'],
+    kaguya: ['palm', 'steel', 'chakraP'],
+    onoki: ['palm', 'steel', 'earth'],
+    ino: ['palm', 'chakraP', 'chakraR'],
+    ino_kid: ['palm', 'chakraP', 'chakraR'],
+    // Fire / Amaterasu / Lava / Clay / Blood users
+    itachi: ['flame', 'fire', 'ink'],
+    edo_itachi: ['flame', 'fire', 'ink'],
+    shisui: ['flame', 'fire', 'chakraG'],
+    madara: ['flame', 'fire', 'chakraP'],
+    valley_madara: ['flame', 'fire', 'chakraP'],
+    obito: ['flame', 'fire', 'dark'],
+    obito_kid: ['flame', 'fire', 'chakraR'],
+    war_obito: ['flame', 'dark', 'chakraP'],
+    hiruzen: ['flame', 'fire', 'holy'],
+    asuma: ['flame', 'wind', 'fire'],
+    mei: ['flame', 'lava', 'water'],
+    deidara: ['flame', 'holy', 'fire'],
+    kakuzu: ['flame', 'fire', 'lightning'],
+    hidan: ['flame', 'chakraR', 'dark'],
+    // Water / Ice / FTG-Water blade users
+    tobirama: ['water', 'water', 'holy'],
+    kisame: ['water', 'water', 'chakra'],
+    zabuza: ['water', 'water', 'steel', 'weapon_tip'],
+    suigetsu: ['water', 'water', 'steel', 'weapon_tip'],
+    haku: ['water', 'water', 'steel'],
+    // Sand / Wood / Wind / Paper / Bone / Bug / Puppet / Weapon users
+    gaara: ['sand', 'sand', 'earth'],
+    gaara_kid: ['sand', 'sand', 'earth'],
+    hashirama: ['sand', 'wood', 'holy'],
+    sage_hashirama: ['sand', 'wood', 'holy'],
+    yamato: ['sand', 'wood', 'earth'],
+    temari: ['sand', 'wind', 'steel', 'weapon_tip'],
+    konan: ['sand', 'steel', 'chakra'],
+    kimimaro: ['sand', 'steel', 'earth'],
+    shino: ['sand', 'bug', 'dark'],
+    shino_kid: ['sand', 'bug', 'dark'],
+    sasori: ['sand', 'chakraR', 'ink'],
+    kankuro: ['sand', 'chakraP', 'dark'],
+    tenten: ['sand', 'steel', 'holy'],
+    tenten_kid: ['sand', 'steel', 'holy'],
+    // Ink / Shadow / Truth-Seeker / Snake users
+    sai: ['ink', 'ink', 'steel'],
+    shikamaru: ['ink', 'ink', 'dark'],
+    shikamaru_kid: ['ink', 'ink', 'dark'],
+    juubito: ['ink', 'ink', 'chakraR'],
+    juubidara: ['ink', 'ink', 'chakraP'],
+    isshiki: ['ink', 'ink', 'chakraR'],
+    orochimaru: ['ink', 'dark', 'chakraP'],
+    kabuto: ['ink', 'steel', 'chakraG']
+  };
+
+  function fighterFormId(f) {
+    if (!f) return '';
+    var d = f.def || {};
+    if (f.awakened && d.awakenSpriteId) return d.awakenSpriteId;
+    if (f.formId) return f.formId;
+    return d.id || '';
+  }
+  function getCharStyle(f) {
+    var fid = fighterFormId(f);
+    var entry = CHAR_STYLE[fid] || (f && f.def && CHAR_STYLE[f.def.id]);
+    if (entry) {
+      return {
+        arch: entry[0],
+        el: entry[1],
+        el2: entry[2] || entry[1],
+        anchor: entry[3] || 'hand_R',
+        pal: PAL[entry[1]] || PAL.chakra,
+        pal2: PAL[entry[2] || entry[1]] || PAL.chakra
+      };
+    }
+    return { arch: 'rasengan', el: 'chakra', el2: 'wind', anchor: 'hand_R', pal: PAL.chakra, pal2: PAL.wind };
+  }
+
+  // Hand-anchored Charge VFX (synced to ANIM_V12.getPhase === 'charge')
+  function drawChargeFX(c, x, y, dir, st, cp, isSuper, isAwaken, seed) {
+    var P = st.pal, P2 = st.pal2, arch = st.arch;
+    var r = (isAwaken ? 30 : (isSuper ? 22 : 16)) * (.55 + .55 * cp) * (.92 + .1 * Math.sin(tick * .55));
+    var rnd = mul((seed ^ (tick >> 1) * 131) >>> 0);
+    var isDark = (st.el === 'ink' || st.el === 'dark');
+    c.save();
+    c.translate(x, y);
+    c.scale(dir, 1);
+
+    // Outer ambient gather glow
+    c.globalCompositeOperation = 'lighter';
+    glow(c, 0, 0, r * 2.1, isDark ? P[3] : P[2], .45 * (.4 + .6 * cp));
+    glow(c, 0, 0, r * 1.25, P[1], .7 * (.4 + .6 * cp));
+
+    if (arch === 'rasengan') {
+      // Concentric glowing Rasengan sphere (like Naruto reference sheet)
+      c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = .9; c.strokeStyle = '#121828'; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(0, 0, r * 1.02, 0, TAU); c.stroke();
+      c.fillStyle = P[1]; c.beginPath(); c.arc(0, 0, r * .94, 0, TAU); c.fill();
+      c.globalCompositeOperation = 'lighter';
+      // spinning inner wind/chakra swirls
+      c.strokeStyle = P[0]; c.lineWidth = 2; c.globalAlpha = .9;
+      for (var k = 0; k < 3; k++) {
+        var a0 = tick * .22 + k * TAU / 3;
+        c.beginPath(); c.arc(0, 0, r * (.55 + k * .12), a0, a0 + 2.1); c.stroke();
+      }
+      // outer pulsing energy ring + radial aura ticks
+      var pr = r * (1.28 + .18 * Math.sin(tick * .4));
+      c.strokeStyle = P2[1]; c.lineWidth = 1.8; c.globalAlpha = .78;
+      c.beginPath(); c.arc(0, 0, pr, 0, TAU); c.stroke();
+      c.strokeStyle = P[0]; c.lineWidth = 1.4;
+      for (var q = 0; q < 8; q++) {
+        var qa = q / 8 * TAU + tick * .08;
+        c.beginPath(); c.moveTo(Math.cos(qa) * r * 1.02, Math.sin(qa) * r * 1.02);
+        c.lineTo(Math.cos(qa) * pr * 1.15, Math.sin(qa) * pr * 1.15); c.stroke();
+      }
+      // pure white inner core
+      c.fillStyle = P[0]; c.globalAlpha = .98;
+      c.beginPath(); c.arc(0, 0, r * .46, 0, TAU); c.fill();
+    } else if (arch === 'chidori') {
+      // Crackling jagged Chidori lightning wrapping hand & forearm (like Sasuke reference sheet)
+      c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = .85; c.fillStyle = '#101b36';
+      c.beginPath(); c.arc(0, 0, r * .72, 0, TAU); c.fill();
+      c.globalCompositeOperation = 'lighter';
+      c.fillStyle = P[1]; c.globalAlpha = .92;
+      c.beginPath(); c.arc(0, 0, r * .55, 0, TAU); c.fill();
+      c.fillStyle = P[0]; c.globalAlpha = 1;
+      c.beginPath(); c.arc(0, 0, r * .32, 0, TAU); c.fill();
+      // 7 jagged crackling lightning arcs (some wrapping back along forearm)
+      var nArcs = isSuper ? 8 : 6;
+      for (var i = 0; i < nArcs; i++) {
+        var baseA = (i < 2) ? (Math.PI + (rnd() - .5) * .9) : (i / nArcs * TAU + rnd() * .6);
+        var len = r * (1.25 + rnd() * 1.15);
+        // dark blue outer bolt + crisp white-cyan inner bolt
+        var pts = [[0, 0]], bx = 0, by = 0, ba = baseA;
+        for (var s = 0; s < 4; s++) {
+          bx += Math.cos(ba) * (len * .28); by += Math.sin(ba) * (len * .28);
+          ba += (rnd() - .5) * 1.5; pts.push([bx, by]);
+        }
+        c.strokeStyle = P[2]; c.lineWidth = 3.2; c.globalAlpha = .75;
+        c.beginPath(); c.moveTo(0, 0); for (s = 1; s < pts.length; s++) c.lineTo(pts[s][0], pts[s][1]); c.stroke();
+        c.strokeStyle = P[0]; c.lineWidth = 1.5; c.globalAlpha = .98;
+        c.beginPath(); c.moveTo(0, 0); for (s = 1; s < pts.length; s++) c.lineTo(pts[s][0], pts[s][1]); c.stroke();
+      }
+      // crisp electric micro-sparks
+      c.fillStyle = P[0]; c.globalAlpha = .9;
+      for (i = 0; i < 5; i++) {
+        var sa = rnd() * TAU, sd = r * (.9 + rnd() * 1.1);
+        c.fillRect(Math.cos(sa) * sd - 1.5, Math.sin(sa) * sd - 1.5, 3, 3);
+      }
+    } else if (arch === 'fist') {
+      // Condensed chakra-impact fist sheath + 4-point anime flare + rising sparks
+      c.globalCompositeOperation = 'source-over';
+      c.strokeStyle = '#161220'; c.lineWidth = 2.4; c.globalAlpha = .88;
+      c.beginPath(); c.arc(0, 0, r * .92, 0, TAU); c.stroke();
+      c.globalCompositeOperation = 'lighter';
+      c.strokeStyle = P[1]; c.lineWidth = 3; c.globalAlpha = .9;
+      c.beginPath(); c.arc(0, 0, r * .86, 0, TAU); c.stroke();
+      // anime 4-point impact star
+      c.fillStyle = P[0]; c.globalAlpha = .95;
+      c.beginPath();
+      for (var p = 0; p < 8; p++) {
+        var pa = p * Math.PI / 4 + tick * .08, pr2 = (p % 2 === 0) ? r * 1.45 : r * .34;
+        if (p === 0) c.moveTo(Math.cos(pa) * pr2, Math.sin(pa) * pr2); else c.lineTo(Math.cos(pa) * pr2, Math.sin(pa) * pr2);
+      }
+      c.closePath(); c.fill();
+      // secondary pulsing ring
+      c.strokeStyle = P2[1]; c.lineWidth = 2; c.globalAlpha = .72;
+      c.beginPath(); c.arc(0, 0, r * (1.1 + .25 * ((tick % 12) / 12)), 0, TAU); c.stroke();
+    } else if (arch === 'palm') {
+      // Twin rotating gentle-fist / Rinnegan trigrams rings
+      c.globalCompositeOperation = 'source-over';
+      c.strokeStyle = '#141828'; c.lineWidth = 2.4; c.globalAlpha = .82;
+      c.beginPath(); c.arc(0, 0, r * 1.05, 0, TAU); c.stroke();
+      c.globalCompositeOperation = 'lighter';
+      for (var g2 = 0; g2 < 2; g2++) {
+        var rr2 = r * (g2 === 0 ? 1.0 : .68), dir2 = g2 === 0 ? 1 : -1;
+        c.strokeStyle = g2 === 0 ? P[1] : P2[0]; c.lineWidth = 2.2; c.globalAlpha = .9;
+        c.beginPath(); c.arc(0, 0, rr2, tick * .15 * dir2, tick * .15 * dir2 + TAU * .75); c.stroke();
+      }
+      c.fillStyle = P[0]; c.globalAlpha = .92;
+      c.beginPath(); c.arc(0, 0, r * .34, 0, TAU); c.fill();
+    } else if (arch === 'flame') {
+      // Swirling flame / Amaterasu tongues circling hand
+      var darkCore = (st.el2 === 'ink' || st.el === 'dark');
+      for (var f = 0; f < 6; f++) {
+        var fa = f / 6 * TAU + tick * .14, fd = r * (.62 + .22 * Math.sin(tick * .3 + f));
+        var fx2 = Math.cos(fa) * fd, fy2 = Math.sin(fa) * fd, fs = r * .48;
+        c.globalCompositeOperation = darkCore ? 'source-over' : 'lighter';
+        c.fillStyle = darkCore ? '#100c18' : P[f % 2 ? 1 : 2];
+        c.strokeStyle = darkCore ? P[1] : P[0]; c.lineWidth = 1.6; c.globalAlpha = .9;
+        c.beginPath(); c.moveTo(fx2, fy2 - fs * 1.4); c.quadraticCurveTo(fx2 + fs * .75, fy2, fx2, fy2 + fs * .5); c.quadraticCurveTo(fx2 - fs * .75, fy2, fx2, fy2 - fs * 1.4); c.fill(); c.stroke();
+      }
+      c.globalCompositeOperation = 'lighter';
+      c.fillStyle = P[0]; c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, r * .38, 0, TAU); c.fill();
+    } else if (arch === 'water') {
+      // Orbiting hydro ribbons + foam highlights + golden FTG glint if secondary is holy
+      for (var w = 0; w < 3; w++) {
+        var wa = tick * .18 + w * TAU / 3;
+        c.globalCompositeOperation = 'source-over';
+        c.strokeStyle = '#0e2038'; c.lineWidth = 4.2; c.globalAlpha = .7;
+        c.beginPath(); c.arc(0, 0, r * (.75 + w * .18), wa, wa + 1.8); c.stroke();
+        c.globalCompositeOperation = 'lighter';
+        c.strokeStyle = (w === 2 && st.el2 === 'holy') ? P2[1] : P[w % 2]; c.lineWidth = 2.4; c.globalAlpha = .92;
+        c.beginPath(); c.arc(0, 0, r * (.75 + w * .18), wa, wa + 1.8); c.stroke();
+      }
+      c.fillStyle = P[0]; c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, r * .36, 0, TAU); c.fill();
+    } else if (arch === 'sand') {
+      // Orbiting sand / wood / petal / bone shards with crisp ink edges
+      c.globalCompositeOperation = 'source-over';
+      for (var sd2 = 0; sd2 < 7; sd2++) {
+        var sa2 = sd2 / 7 * TAU + tick * .16, sdist = r * (.7 + .35 * Math.sin(tick * .2 + sd2));
+        var sx2 = Math.cos(sa2) * sdist, sy2 = Math.sin(sa2) * sdist * .85, ss2 = r * .28;
+        c.save(); c.translate(sx2, sy2); c.rotate(sa2 * 1.6);
+        c.fillStyle = P[sd2 % 2 ? 1 : 2]; c.strokeStyle = '#1c1814'; c.lineWidth = 1.4; c.globalAlpha = .92;
+        c.beginPath(); c.moveTo(ss2, 0); c.lineTo(0, ss2 * .7); c.lineTo(-ss2, 0); c.lineTo(0, -ss2 * .7); c.closePath(); c.fill(); c.stroke();
+        c.restore();
+      }
+      c.globalCompositeOperation = 'lighter';
+      c.strokeStyle = P[0]; c.lineWidth = 1.8; c.globalAlpha = .8;
+      c.beginPath(); c.arc(0, 0, r * .62, tick * .2, tick * .2 + TAU * .7); c.stroke();
+    } else {
+      // 'ink': high-contrast black-ink sphere with bright luminous rim + swirling brush tendrils
+      c.globalCompositeOperation = 'source-over';
+      c.fillStyle = '#090b14'; c.strokeStyle = P2[3] || P[3]; c.lineWidth = 2.6; c.globalAlpha = .96;
+      c.beginPath(); c.arc(0, 0, r * .88, 0, TAU); c.fill(); c.stroke();
+      c.strokeStyle = P[0]; c.lineWidth = 1.5;
+      for (var ik = 0; ik < 3; ik++) {
+        var ia = tick * .2 + ik * TAU / 3;
+        c.beginPath(); c.arc(0, 0, r * (1.1 + ik * .12), ia, ia + 1.5); c.stroke();
+      }
+    }
+    c.restore();
+  }
+
+  // Directional anime speed/element Lunge-Wrap VFX (synced to ANIM_V12.getPhase === 'release')
+  function drawLungeWrapFX(c, cx, cy, hx, hy, dir, st, rp, isSuper, isDash, seed) {
+    var P = st.pal, P2 = st.pal2, arch = st.arch;
+    var envR = Math.sin(clamp(rp, 0, 1) * Math.PI);
+    if (envR <= .04) return;
+    var rnd = mul((seed ^ (tick >> 1) * 257) >>> 0);
+    var len = (isDash ? 58 : (isSuper ? 128 : 94)) * (.75 + .35 * envR);
+    var spreadY = isDash ? 26 : (isSuper ? 44 : 34);
+    var isDark = (st.el === 'ink' || st.el === 'dark');
+
+    c.save();
+    c.translate(cx, cy);
+    c.scale(dir, 1);
+
+    // 1) Razor-sharp tapered anime speed/element wedges trailing behind the body
+    var nLines = isDash ? 4 : (isSuper ? 8 : 6);
+    for (var i = 0; i < nLines; i++) {
+      var ly = ((i / (nLines - 1 || 1)) - .5) * 2 * spreadY + (rnd() - .5) * 6;
+      var xLead = 20 - Math.abs(ly) * .32;
+      var xTail = xLead - len * (.5 + rnd() * .55);
+      var hw = (i % 3 === 0 ? 2.4 : 1.5) * (isSuper ? 1.2 : 1);
+      // dark-ink backing wedge for anime crispness
+      c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = envR * (isDash ? .42 : .68);
+      c.fillStyle = '#121624';
+      c.beginPath();
+      c.moveTo(xLead + 7, ly);
+      c.lineTo(xLead - 4, ly - hw - 1.3);
+      c.lineTo(xTail, ly);
+      c.lineTo(xLead - 4, ly + hw + 1.3);
+      c.closePath(); c.fill();
+      // vivid tapered element wedge
+      c.globalCompositeOperation = isDark ? 'source-over' : 'lighter';
+      c.globalAlpha = envR * (isDash ? .78 : .94);
+      c.fillStyle = (i % 3 === 0) ? P[0] : (i % 2 ? P[1] : P2[1]);
+      c.beginPath();
+      c.moveTo(xLead + 5, ly);
+      c.lineTo(xLead - 4, ly - hw);
+      c.lineTo(xTail, ly);
+      c.lineTo(xLead - 4, ly + hw);
+      c.closePath(); c.fill();
+    }
+
+    // 2) Archetype-specific body-wrap sheath (e.g. Sasuke horizontal Chidori lightning wrap!)
+    if (!isDash) {
+      if (arch === 'chidori') {
+        c.globalCompositeOperation = 'lighter';
+        var bolts = isSuper ? 5 : 4;
+        for (var b = 0; b < bolts; b++) {
+          var by0 = (b - (bolts - 1) * .5) * 14;
+          var pts = [[24, by0 * .5]];
+          var bx = 24, by = by0 * .5;
+          for (var seg = 0; seg < 5; seg++) {
+            bx -= len * .18;
+            by = by0 + (rnd() - .5) * 18;
+            pts.push([bx, by]);
+          }
+          c.strokeStyle = P[2]; c.lineWidth = 3.8; c.globalAlpha = envR * .75;
+          c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (seg = 1; seg < pts.length; seg++) c.lineTo(pts[seg][0], pts[seg][1]); c.stroke();
+          c.strokeStyle = P[0]; c.lineWidth = 1.7; c.globalAlpha = envR * .98;
+          c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (seg = 1; seg < pts.length; seg++) c.lineTo(pts[seg][0], pts[seg][1]); c.stroke();
+        }
+      } else if (arch === 'rasengan' || arch === 'palm') {
+        // forward wind-chakra cone + concentric shockwave rings
+        c.globalCompositeOperation = 'lighter';
+        c.strokeStyle = P[0]; c.lineWidth = 2.4; c.globalAlpha = envR * .85;
+        c.beginPath(); c.moveTo(32, 0); c.lineTo(-len * .45, -spreadY * .78); c.moveTo(32, 0); c.lineTo(-len * .45, spreadY * .78); c.stroke();
+        for (var rg = 0; rg < 2; rg++) {
+          var rx = 10 - rg * 28 - rp * 18;
+          c.strokeStyle = rg === 0 ? P[0] : P[1]; c.lineWidth = 2.2; c.globalAlpha = envR * .78;
+          c.beginPath(); c.ellipse(rx, 0, 8, spreadY * (.45 + rg * .22), 0, 0, TAU); c.stroke();
+        }
+      } else if (arch === 'fist') {
+        // kinetic thrust shockwave cone + twin power rings
+        c.globalCompositeOperation = 'lighter';
+        for (var fr = 0; fr < 2; fr++) {
+          var frx = 16 - fr * 26;
+          c.strokeStyle = fr === 0 ? P[0] : P2[1]; c.lineWidth = 3.2 - fr; c.globalAlpha = envR * .88;
+          c.beginPath(); c.ellipse(frx, 0, 9, spreadY * (.52 + fr * .22), 0, 0, TAU); c.stroke();
+        }
+      } else if (arch === 'flame' || arch === 'water' || arch === 'sand' || arch === 'ink') {
+        // sweeping curved elemental wake ribbons hugging the body
+        c.globalCompositeOperation = isDark ? 'source-over' : 'lighter';
+        for (var rb = 0; rb < 3; rb++) {
+          var rby = (rb - 1) * 18;
+          c.strokeStyle = isDark ? (rb === 1 ? P2[3] || P[3] : '#0b0e18') : (rb === 1 ? P[0] : P[1]);
+          c.lineWidth = rb === 1 ? 3.2 : 2.2; c.globalAlpha = envR * .88;
+          c.beginPath();
+          c.moveTo(22, rby * .5);
+          c.quadraticCurveTo(-len * .35, rby + Math.sin(tick * .4 + rb) * 14, -len * .85, rby * 1.15);
+          c.stroke();
+        }
+      }
+    }
+    c.restore();
+
+    // 3) Carry a vivid hand-anchored impact glow on hand_R during early-to-mid release of skill/super
+    if (!isDash && rp < .72 && (arch === 'rasengan' || arch === 'chidori' || arch === 'fist' || arch === 'palm')) {
+      drawChargeFX(c, hx, hy, dir, st, 1.0 - rp * .35, isSuper, false, seed + 19);
+    }
+  }
+
+  function drawFighterSync(c, fs) {
+    if (!fs || !fs.length) return;
+    var A = root.ANIM_V12;
+    for (var j = 0; j < fs.length; j++) {
+      var f = fs[j];
+      if (!f) continue;
+      var ph = null;
+      try { if (A && A.getPhase) ph = A.getPhase(f); } catch (e) { }
+      if (!ph && f.__phase) ph = f.__phase;
+      if (!ph || !ph.phase || ph.phase === 'idle' || ph.phase === 'windup' || ph.phase === 'recover') continue;
+      var stName = ph.state || f.state || '';
+      var isSkill = /^(spec|upSpec|subSpec|airSpec|super|upSuper|downSuper)$/.test(stName);
+      var isSuper = /^(super|upSuper|downSuper)$/.test(stName);
+      var isAwaken = stName === 'awaken';
+      var isDash = stName === 'dash' || stName === 'airdash';
+      if (!isSkill && !isAwaken && !isDash) continue;
+      var style = getCharStyle(f);
+      var dir = f.facing < 0 ? -1 : 1;
+      var seed = (j + 1) * 4099;
+      if (ph.phase === 'charge' && (isSkill || isAwaken)) {
+        var anc = anchorPos(f, isAwaken ? 'chest' : style.anchor);
+        var cp = isAwaken ? clamp((ph.p - .25) / .30, 0, 1) : clamp((ph.p - .26) / .24, 0, 1);
+        if (anc) drawChargeFX(c, anc.x, anc.y, dir, style, cp, isSuper, isAwaken, seed);
+      } else if (ph.phase === 'release') {
+        var chest = anchorPos(f, 'chest');
+        var hand = anchorPos(f, style.anchor);
+        var rp = isDash ? clamp((ph.p - .15) / .70, 0, 1) : clamp((ph.p - .50) / .30, 0, 1);
+        if (chest && hand) drawLungeWrapFX(c, chest.x, chest.y, hand.x, hand.y, dir, style, rp, isSuper, isDash, seed);
+      }
+    }
+  }
 
   // ---------- instances ----------
   var fx = []; for (i = 0; i < MAX_FX; i++) fx.push({ on: 0 });
@@ -334,8 +902,8 @@
   }
   function renderOne(c, d, x, y, dir, scale, age, dur, seed, loop, rot) {
     var t = loop ? Math.min(.5, age / 30) : clamp(age / dur, 0, 1), E = loop ? Math.min(1, .25 + age / 10) : env(t);
-    c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.scale(dir, 1); c.globalCompositeOperation = (d.el === 'ink') ? 'source-over' : 'lighter';
-    // ink/dark use normal compositing for body so they read as dark
+    c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.scale(dir, 1); c.globalCompositeOperation = (d.el === 'ink' || d.opaque) ? 'source-over' : 'lighter';
+    // ink/dark/smoke use normal compositing for body so they read crisply
     var o = { t: t, E: E, age: age, scale: scale, seed: seed, dir: dir, wx: x, wy: y, looping: loop };
     S[d.shape](c, d, o);
     c.restore(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -353,6 +921,7 @@
   function draw(c) {
     var fs = _fighters(), k;
     c.save();
+    drawFighterSync(c, fs);
     for (k = 0; k < MAX_FX; k++) { var e = fx[k]; if (!e.on) continue; renderOne(c, e.d, e.x, e.y, e.dir, e.scale, e.age, e.dur, e.seed, e.loop, e.rot); }
     drawParts(c);
     for (k = 0; k < MAX_FX; k++) { e = fx[k]; if (!e.on || !e.d.rim) continue; for (var j = 0; j < fs.length; j++) if (fs[j]) rim(c, e, fs[j]); }
@@ -364,7 +933,7 @@
     var dir = p.vx < 0 ? -1 : (p.vx > 0 ? 1 : (p.followOwner ? p.followOwner.facing : 1));
     var sc = ((p.w || 50) / (d.r * 1.6)) * (SCALE[p.kind] ? 1 : 1); sc = clamp(sc, .6, 2.6);
     var age = (p.age !== undefined ? p.age : tk) | 0;
-    c.save(); c.globalCompositeOperation = (d.el === 'ink') ? 'source-over' : 'lighter';
+    c.save(); c.globalCompositeOperation = (d.el === 'ink' || d.opaque) ? 'source-over' : 'lighter';
     var t = Math.min(.5, age / 30), o = { t: t, E: Math.min(1, .3 + age / 8), age: age, scale: sc, seed: (p.id || 7) * 977 | 0, dir: dir, wx: p.x, wy: p.y, looping: true };
     c.translate(p.x, p.y); c.scale(dir, 1); S[d.shape](c, d, o); c.restore(); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     if (d.rim) { var fs = _fighters(), pe = { x: p.x, y: p.y, scale: sc, age: Math.min(age, 12), dur: 40, d: d, owner: p.owner || p.followOwner, anchor: null }; for (var j = 0; j < fs.length; j++) if (fs[j]) rim(c, pe, fs[j]); }
@@ -376,7 +945,7 @@
     spawn: spawn, update: update, draw: draw, drawProjectile: drawProjectile, clear: clear,
     has: function (k) { return !!resolve(k); }, kinds: function () { return Object.keys(D); }, aliases: function () { return Object.keys(REG); },
     register: function (alias, id) { if (D[id]) REG[alias] = id; },
-    fighters: function (fn) { root.__fighters = fn; }, palette: PAL,
+    fighters: function (fn) { root.__fighters = fn; }, palette: PAL, charStyle: getCharStyle,
     activeCount: function () { var n = 0; for (var k = 0; k < MAX_FX; k++) n += fx[k].on; return n; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
