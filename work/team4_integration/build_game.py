@@ -1105,15 +1105,16 @@ def build_html(assets_json_str: str):
         for (const k in defender.buf) defender.buf[k] = 0;
       }
       if (forceKnockdown) {
-        defender.vx = pushDir * Math.max(Math.abs(kbX), 9.5);
-        defender.vy = options.downwardKnockdown ? Math.max(kbY, 9.5) : Math.min(kbY, -6.5);
+        defender.vx = pushDir * Math.min(Math.max(Math.abs(kbX) * 0.58, 4.8), 7.2);
+        defender.vy = options.downwardKnockdown ? Math.max(kbY, 8.5) : Math.min(Math.max(kbY, -6.5), -5.2);
         defender.hitstun = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateTimer = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.stateDur = V12_TUNING.KNOCKDOWN_FRAMES;
         defender.comboTaken = 0;
         defender.hurtGraceTimer = 0;
       } else {
-        defender.vx = pushDir * kbX;
+        const cappedKbX = !options.chip ? Math.min(Math.abs(kbX), 5.8) : Math.abs(kbX);
+        defender.vx = pushDir * cappedKbX;
         defender.vy = kbY;
         defender.hitstun = effHitstun;
         defender.stateTimer = effHitstun;
@@ -1824,7 +1825,8 @@ def build_html(assets_json_str: str):
       }
       if (f.state === 'dash') { f.vx *= V12_TUNING.DASH_DECAY; if (f.airDash) f.vy = 0; }
       else if (f.state === 'fwdAtk') f.vx *= 0.91;
-      else if (f.state === 'hurt' || f.state === 'knockdown') f.vx *= onGround ? 0.84 : 0.97;
+      else if (f.state === 'hurt') f.vx *= onGround ? 0.84 : 0.97;
+      else if (f.state === 'knockdown') f.vx *= onGround ? 0.76 : 0.94;
       else if (f.state !== 'super' && f.state !== 'downSuper') f.vx *= 0.82;
       else f.vx *= 0.92;
       if (f.stateTimer <= 0) {
@@ -2550,6 +2552,7 @@ def build_html(assets_json_str: str):
       superFlashMoveSlot: battle && battle.superFlash ? (battle.superFlash.moveSlot || '') : '',
       superFlashMoveName: battle && battle.superFlash ? (battle.superFlash.moveName || '') : '',
       superFlashDirBadge: battle && battle.superFlash ? (battle.superFlash.dirBadge || '') : '',
+      superBanner: battle && battle.superBanner ? {{ name: battle.superBanner.name, badge: battle.superBanner.badge, timer: battle.superBanner.timer }} : null,
       victoryActive: !!(battle && battle.v12Victory && battle.v12Victory.started),
       p1Awakened: !!(battle && battle.p1 && battle.p1.awakened),
       p2Awakened: !!(battle && battle.p2 && battle.p2.awakened),
@@ -2576,7 +2579,7 @@ def build_html(assets_json_str: str):
     forceFightState(p1Energy = 300, p1Hp = null, p2Hp = null, gapX = 110) {{
       if (!battle) return;
       battle.phase = 'fight'; battle.phaseTimer = 0; battle.bannerTimer = 0;
-      battle.hitstop = 0; battle.slowMo = 0; battle.superFlash = null; battle.projectiles = []; battle.v12Victory = null;
+      battle.hitstop = 0; battle.slowMo = 0; battle.superFlash = null; battle.superBanner = null; battle.projectiles = []; battle.v12Victory = null;
       if (typeof gapX === 'number') {{
         battle.p1.x = WORLD_W * 0.5 - gapX * 0.5; battle.p2.x = WORLD_W * 0.5 + gapX * 0.5;
         battle.p1.y = GROUND_Y; battle.p2.y = GROUND_Y;

@@ -27,13 +27,14 @@
     CHAKRA_HIT_DEF: 2.2, CHAKRA_HEAVY_DEF: 3.5,
     CHAKRA_GUARD_ATK: 1.3, CHAKRA_GUARD_DEF: 2.0,
     REGEN_MULT: 0.25,           // passive role regen multiplier (~4x slower)
-    SUPER_FLASH_FRAMES: 34,
+    SUPER_FLASH_FRAMES: 78,
+    SUPER_BANNER_FRAMES: 75,
     SHIELD_FLASH_FRAMES: 9,
     VICTORY_FRAMES: 120,
     VICTORY_DELAY: 36,
     VICTORY_CAM_ZOOM: 1.28,
     WHIFF_RECOVERY_EXTRA: 5,
-    ANTI_INFINITE_KNOCKDOWN_HIT: 5,
+    ANTI_INFINITE_KNOCKDOWN_HIT: 6,
     ANTI_INFINITE_GRACE_FRAMES: 10,
     KNOCKDOWN_FRAMES: 38,
     WAKEUP_INVULN_FRAMES: 24,
@@ -43,7 +44,7 @@
     AIR_ATK_CD: 12,
     AIR_HOVER_VY: -1.5,
     COUNTER_PUNISH_DMG_MULT: 1.12,
-    MOVE_FEED_FRAMES: 115
+    MOVE_FEED_FRAMES: 150
   };
   const V12_MELEE_HITSTUN_MIN = {
     atk1: 24, atk2: 26, atk3: 28, atk4: 35,
@@ -257,18 +258,92 @@
 
   // returns true while the battle simulation must stay frozen
   function v12SuperFlashTick() {
-    const sf = battle && battle.superFlash;
-    if (!sf) return false;
+    if (!battle) return false;
+    const sf = battle.superFlash;
+    if (!sf) {
+      if (battle.superBanner) {
+        battle.superBanner.timer--;
+        if (battle.superBanner.timer <= 0) battle.superBanner = null;
+      }
+      return false;
+    }
     sf.timer--;
-    if (sf.timer <= 0) { battle.superFlash = null; return false; }
+    if (sf.timer <= 0) {
+      battle.superBanner = {
+        name: sf.moveName,
+        badge: sf.dirBadge,
+        col: sf.col,
+        moveSlot: sf.moveSlot,
+        side: sf.side,
+        timer: V12_TUNING.SUPER_BANNER_FRAMES,
+        max: V12_TUNING.SUPER_BANNER_FRAMES
+      };
+      battle.superFlash = null;
+      return false;
+    }
     return true;
+  }
+
+  function v12RenderSuperBanner(c, W, H) {
+    const sb = battle && battle.superBanner;
+    if (!sb) return;
+    const prog = 1 - sb.timer / Math.max(1, sb.max);
+    const inP = Math.min(1, prog / 0.14);
+    const outP = prog > 0.78 ? (prog - 0.78) / 0.22 : 0;
+    const alpha = Math.max(0, Math.min(1, inP * (1 - outP)));
+    const isUp = sb.moveSlot === 'upSuper';
+    const isDown = sb.moveSlot === 'downSuper';
+    const side = sb.side || 1;
+    const slideX = (1 - inP) * side * -60;
+    const ribW = 360, ribH = 44;
+    const cx = (side > 0 ? W * 0.28 : W * 0.72) + slideX;
+    const cy = 136;
+    c.save();
+    c.globalAlpha = alpha;
+    c.translate(cx, cy);
+    // Slanted dark anime ribbon
+    c.beginPath();
+    c.moveTo(-ribW * 0.5 + 14, -ribH * 0.5);
+    c.lineTo(ribW * 0.5, -ribH * 0.5);
+    c.lineTo(ribW * 0.5 - 14, ribH * 0.5);
+    c.lineTo(-ribW * 0.5, ribH * 0.5);
+    c.closePath();
+    const bg = c.createLinearGradient(-ribW * 0.5, 0, ribW * 0.5, 0);
+    bg.addColorStop(0, 'rgba(9,13,24,0.92)');
+    bg.addColorStop(0.75, 'rgba(15,23,42,0.86)');
+    bg.addColorStop(1, 'rgba(9,13,24,0.35)');
+    c.fillStyle = bg; c.fill();
+    c.strokeStyle = isDown ? '#f59e0b' : (isUp ? '#38bdf8' : sb.col);
+    c.lineWidth = 2.2; c.stroke();
+    // Accent underline
+    c.fillStyle = isDown ? '#ef4444' : (isUp ? '#38bdf8' : sb.col);
+    c.fillRect(-ribW * 0.5 + 8, ribH * 0.5 - 4, ribW - 24, 3);
+    // Direction badge pill
+    const badgeW = sb.badge.length > 1 ? 46 : 28;
+    const bx = -ribW * 0.5 + 22;
+    c.fillStyle = isDown ? '#ef4444' : (isUp ? '#38bdf8' : '#facc15');
+    c.beginPath(); c.roundRect(bx, -11, badgeW, 22, 4); c.fill();
+    c.font = '900 12px "Noto Sans TC", sans-serif';
+    c.fillStyle = '#090d16'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(sb.badge, bx + badgeW * 0.5, 0.5);
+    // Bold Japanese jutsu name
+    c.font = 'italic 900 22px "Noto Sans TC", "Hiragino Kaku Gothic ProN", sans-serif';
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.strokeStyle = '#000'; c.lineWidth = 5; c.lineJoin = 'round';
+    c.strokeText(sb.name, bx + badgeW + 12, 1, ribW - badgeW - 44);
+    c.fillStyle = '#f8fafc';
+    c.fillText(sb.name, bx + badgeW + 12, 1, ribW - badgeW - 44);
+    c.restore();
   }
 
   function v12RenderSuperFlash(c, W, H) {
     const sf = battle && battle.superFlash;
-    if (!sf) return;
+    if (!sf) {
+      v12RenderSuperBanner(c, W, H);
+      return;
+    }
     const t = 1 - sf.timer / sf.max;            // 0 -> 1
-    const inP = Math.min(1, t / 0.20), outP = t > 0.82 ? (t - 0.82) / 0.18 : 0;
+    const inP = Math.min(1, t / 0.12), outP = t > 0.88 ? (t - 0.88) / 0.12 : 0;
     const side = sf.side;
     const isUp = sf.moveSlot === 'upSuper';
     const isDown = sf.moveSlot === 'downSuper';

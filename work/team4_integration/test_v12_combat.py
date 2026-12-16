@@ -96,7 +96,7 @@ def main():
               let entered = false;
               let fired = false;
               let superFlashSeen = false;
-              const maxFrames = v.name.includes('I') ? 100 : 45;
+              const maxFrames = v.name.includes('I') ? 155 : 45;
               for (let f = 0; f < maxFrames; f++) {
                 api.stepFrames(1);
                 const st = ins();
@@ -176,8 +176,8 @@ def main():
           sendKey('keydown', 'KeyJ'); api.stepFrames(4); sendKey('keyup', 'KeyJ'); api.stepFrames(15); log.push(['atk', ins().p1Facing]);
           // Spec U
           sendKey('keydown', 'KeyU'); api.stepFrames(4); sendKey('keyup', 'KeyU'); api.stepFrames(22); log.push(['spec', ins().p1Facing]);
-          // Super I (34f Super Flash + super recovery)
-          sendKey('keydown', 'KeyI'); api.stepFrames(4); sendKey('keyup', 'KeyI'); api.stepFrames(80); log.push(['sup', ins().p1Facing]);
+          // Super I (78f Super Flash + super recovery)
+          sendKey('keydown', 'KeyI'); api.stepFrames(4); sendKey('keyup', 'KeyI'); api.stepFrames(125); log.push(['sup', ins().p1Facing]);
           // Now press Left (KeyA) -> SHOULD turn to -1!
           sendKey('keydown', 'KeyA'); api.stepFrames(3); sendKey('keyup', 'KeyA'); log.push(['inputLeft', ins().p1Facing]);
           return log;
@@ -316,7 +316,7 @@ def main():
           let maxInvuln = 0;
           let projX = null;
           const p1x = ins().p1X, p2x = ins().p2X;
-          for (let f = 0; f < 45; f++) {
+          for (let f = 0; f < 115; f++) {
             api.stepFrames(1);
             const st = ins();
             if (st.p1Invuln > maxInvuln) maxInvuln = st.p1Invuln;
@@ -827,8 +827,8 @@ def main():
           };
         }""")
         assert_ok(
-            res_v125['superFlashFrames'] == 34 and res_v125['moveFeedFrames'] >= 110,
-            f"V12.5 Super Flash (34f) & Move Feed (>=110f) durations OK ({res_v125})",
+            res_v125['superFlashFrames'] == 78 and res_v125['moveFeedFrames'] >= 150,
+            f"V12.6 Super Flash (78f) & Move Feed (>=150f) durations OK ({res_v125})",
             failures,
         )
         assert_ok(
@@ -836,6 +836,65 @@ def main():
             and not res_v125['yankedMidAir'] and res_v125['maxAirHeight'] >= 80
             and res_v125['ffActive'] and res_v125['ffVy'] >= 14.0,
             f"V12.5 Updraft crisp takeoff launch, cooldown, zero mid-air bobbing & fast-fall escape OK ({res_v125})",
+            failures,
+        )
+
+        # ------------------------------------------------------------------
+        # 20. V12.6 FEEL TUNING: SUPER BANNER POST-FLASH RIBBON, COMPACT
+        #     KNOCKDOWN DISTANCE (<= 190px) & ANTI_INFINITE_KNOCKDOWN_HIT=6
+        # ------------------------------------------------------------------
+        res_v126 = page.evaluate("""() => {
+          const api = window.__STORM_TEST_API__;
+          const ins = window.__STORM_INSPECT__;
+          const sendKey = (type, code) => window.dispatchEvent(new KeyboardEvent(type, { code, bubbles: true }));
+          const tuning = window.V12_TUNING || {};
+          // (A) Post-flash superBanner persistence after 78f Super Flash
+          api.setupMatch('2p', 'naruto', 'sasuke', 'konoha');
+          api.forceFightState(300, 1000, 1000, 200);
+          sendKey('keydown', 'KeyI'); api.stepFrames(2); sendKey('keyup', 'KeyI');
+          let flashFrames = 0;
+          for (let f = 0; f < 95; f++) {
+            const st = ins();
+            if (st.superFlashActive) { flashFrames++; api.stepFrames(1); }
+            else break;
+          }
+          api.stepFrames(2);
+          const bannerAfterFlash = ins().superBanner;
+          // (B) Compact knockdown horizontal travel distance (<= 190px)
+          api.setupMatch('2p', 'naruto', 'sasuke', 'chunin');
+          api.forceFightState(300, 1000, 1000, 68);
+          let kdStartX = 0, kdEndX = 0, kdSeen = false;
+          for (let step = 0; step < 8 && !kdSeen; step++) {
+            sendKey('keydown', 'KeyJ'); api.stepFrames(2); sendKey('keyup', 'KeyJ');
+            for (let f = 0; f < 16; f++) {
+              api.stepFrames(1);
+              const s = ins();
+              if (s.p2State === 'knockdown') { kdSeen = true; kdStartX = s.p2X; break; }
+            }
+          }
+          for (let f = 0; f < 45; f++) {
+            api.stepFrames(1);
+            const s = ins();
+            kdEndX = s.p2X;
+            if (s.p2State !== 'knockdown') break;
+          }
+          const kdDist = Math.round(Math.abs(kdEndX - kdStartX));
+          return {
+            antiInfHit: tuning.ANTI_INFINITE_KNOCKDOWN_HIT,
+            flashFrames,
+            bannerAfterFlash,
+            kdSeen,
+            kdDist
+          };
+        }""")
+        assert_ok(
+            res_v126['antiInfHit'] == 6
+            and res_v126['flashFrames'] >= 74
+            and res_v126['bannerAfterFlash'] is not None
+            and res_v126['bannerAfterFlash']['badge'] == 'I'
+            and res_v126['bannerAfterFlash']['timer'] >= 65
+            and res_v126['kdSeen'] and res_v126['kdDist'] <= 190,
+            f"V12.6 post-flash superBanner ribbon, ANTI_INFINITE_KNOCKDOWN_HIT=6 & compact knockdown distance <=190px OK ({res_v126})",
             failures,
         )
 
