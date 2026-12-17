@@ -9,3 +9,5 @@
 |工具交接|短入口與按需 references，專案內自動發現|提交文件不等於發布遊戲|
 |B1 · ed2d385|使用工作區內的 naruto-storm-hd2d 副本。建置從 upload/ 或 STORM_UPLOAD_DIR 唯讀取件，完整 QA 使用獨立目錄|禁止以既有成品、實驗版或測試片段替代 V10 來源|
 |B1 · CI|Actions 僅讀取內容、檢查素材與封裝並跑獨立預覽。十組 QA 留在具備來源的本機執行|不傳原檔或遊戲產物，不部署。遠端同步與正式發布各待作者確認|
+|B1 收尾 · ad9bcbe|作者指定 GitHub 本機目錄為唯一後續開發目錄。兩份 Git 歷史均保留，整合前逐檔備份|只推送 codex/project-skills，不合併 main、不更新 gh-pages 或 Drive|
+|B1 來源驗證|沿用已取回的 Drive 歷史 HTML 與原樣內嵌 ASSETS 快照，以固定 SHA-256 及成品比對驗證|保留來源於本機。不能聲稱已找到獨立 JSON 原檔或已完成 R1|
