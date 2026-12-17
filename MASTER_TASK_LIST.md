@@ -10,7 +10,7 @@ AGENTS.md 第 3 節原文維持決策效力。下列 V 編號一一對應其 11 
   - [x] 本機建置與十組 QA 指令解除舊主機路徑依賴，支援隔離建置及失敗中止。
   - [x] 新增唯讀 GitHub Actions 定義，九項本機檢查及獨立 Playwright 預覽通過。
   - [x] 核實 Drive 歷史 HTML 與內嵌資料快照。雙模式 strict、十組 QA 及連拍通過。見 K1。
-- [ ] B1 遠端驗證　核對 codex/project-skills 推送與 Actions 執行結果。
+  - [x] codex/project-skills 遠端驗證通過。提交 `9516d06` 的 [GitHub Actions #1](https://github.com/changyushu214-commits/naruto-storm-hd2d/actions/runs/50079652415) 全綠。
 - [ ] V1 規則前置、1P 順序、2P 並選與同角辨識、K 返回、游標、少年鳴人亮藍。
 - [ ] V2 場地隨機回血及查克拉道具、開關、冷卻及上限。
 - [ ] V3 忍術零消耗、CD、收招與取消限制。

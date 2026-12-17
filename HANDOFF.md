@@ -4,7 +4,7 @@
 
 - 已完成　96 組來源核對、三隻 r3 試作、兩組命中爆炸離線預覽與 Skills 建置。原遊戲未合併這些實驗。
 - 待作者確認　A1 美術與規格驗收。腳步揚塵及斑火遁保留，分拍風刃、命中爆炸待看。尚未授權全量擴充。
-- B1 本機驗收通過。主目錄為 ~/Documents/GitHub/naruto-storm-hd2d。後續從此處的 codex/project-skills 開發，另一份保留為歷史副本。
+- B1 本機驗收與遠端 CI 已通過。主目錄為 ~/Documents/GitHub/naruto-storm-hd2d。後續從此處的 codex/project-skills 開發，另一份保留為歷史副本。
 - 限制　見 KNOWN_ISSUES.md。B1 與實驗室 r3 的測試紀錄分開。A1 後續仍依「原畫招式對照-命中爆炸.html」核對命中與落空。
 - 待作者確認　兩組爆炸與旋轉偏好、三隻整體、長期規格、擴批及任何正式發布。
 
@@ -47,7 +47,7 @@ python3 work/team8_anim/test_anim_perf.py
 
 - 本機七項檢查 7/7，返回 0。檢查 96 組原圖與錨點、兩份各 94 項的舊索引、JS 語法、命令、錯誤雜湊與 strict 失敗條件。封裝測試使用無遊戲核心的片段，在暫存副本跑五個模組，Pages 和單檔各 777 資產、8 段腳本。只驗證封裝介面。
 - 獨立預覽返回 0，96 形態、114 姿勢、36 動作、120 筆取樣、主控台與頁面錯誤 0。初次 Chrome 因 /favicon.ico 404 返回 1。測試伺服器對此路徑回覆 204 後，Chrome 與專案 Chromium 均通過。比對圖在 work/team8_anim/shots/，不列入正式連拍驗收。
-- CI 設定為推送 main 或 `codex/**`、向 main 提 PR 及手動觸發。權限僅 `contents: read`，停用 checkout 憑證保存，只留執行日誌。本機已解析 YAML 並執行測試。線上執行結果依 GitHub Actions 對應提交查核。若工作流程有問題，在開發分支撤回工作流程檔案的變更，無須回退線上遊戲。
+- CI 設定為推送 main 或 `codex/**`、向 main 提 PR 及手動觸發。權限僅 `contents: read`，停用 checkout 憑證保存，只留執行日誌。已從遠端讀回 `9516d06`。[Actions #1](https://github.com/changyushu214-commits/naruto-storm-hd2d/actions/runs/50079652415) 通過 9/9、獨立預覽及追蹤檔案不變檢查。雙模式完整建置和十組 QA 使用本機輸入，另見下節。若工作流程有問題，在開發分支撤回工作流程檔案的變更，無須回退線上遊戲。
 
 ### 已核實的輸入與完整驗收
 
@@ -82,4 +82,4 @@ python3 scripts/qa.py
 - 已驗證的 Skills 實作 commit 為 `3b2e3ff635218668d7db3dab23da9e312010dd9e`。其後的交接提交只補此快照。
 - Codex CLI 0.178.0-alpha.5 原生 skills/list 先核對四項核心，再核對 12/12 啟用，無本專案技能解析錯誤。skill-creator quick_validate.py 12/12。尚未逐一實測自然語言的隱式選用。
 - 角色來源 96/96、舊雙索引 94/94。r3 三隻各 17 段 48 格。越界、零時長與跨角所有權反例遭拒。里程碑缺件測試先失敗，文件補齊後可重跑。QA 預檢因 K1 正確返回 2。該階段未重跑正式 strict 與 10/10。
-- 新對話可輸入「使用 $project-management，先讀 HANDOFF.md，報告分支、B1 驗收及 A1 待確認項目，不要部署」。若切回 main 尚未合併此分支，技能不在該 checkout。
+- 下一階段先由作者核對 A1 三隻試作、命中與落空，未授權擴批前不接入正式遊戲。若切回 main 尚未合併此分支，技能不在該 checkout。
