@@ -13,7 +13,7 @@ import os
 import re
 from pathlib import Path
 
-WORK = Path('/home/antigravity/work')
+WORK = Path(__file__).resolve().parents[1]
 AUDIT_DIR = WORK / 'team6_audit'
 VFX_FILE = WORK / 'team3_vfx_sfx' / 'vfx_projectiles_and_combat_fx.js'
 

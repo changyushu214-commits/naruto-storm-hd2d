@@ -23,8 +23,8 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-HTML_PATH = Path('/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html')
-OUT_DIR = Path('/home/antigravity/changyushu214-commits/naruto-storm-hd2d/work/team12_verify/v121_shots')
+HTML_PATH = Path(__file__).resolve().parents[1] / 'NARUTO_STORM_HD2D_85人連線版.html'
+OUT_DIR = Path(__file__).resolve().parents[1] / 'team12_verify/v121_shots'
 
 FORMS_12 = [
     'naruto_kid', 'naruto', 'kcm_naruto', 'sasuke_kid', 'sasuke', 'tsunade',

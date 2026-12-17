@@ -24,7 +24,7 @@ def load_sprites():
         A = json.loads(h[i + 15:j].rstrip().rstrip(';'))
         return A['sprites']
     # fallback: base assets + hd batches
-    A = json.load(open('/home/antigravity/upload/assets_85_v10_hd2d.json'))['sprites']
+    A = json.load(open(os.path.join(os.path.dirname(WORK), 'upload', 'assets_85_v10_hd2d.json')))['sprites']
     for b in range(1, 5):
         A.update(json.load(open(os.path.join(WORK, 'hd2d_sprites', f'batch{b}.json'))))
     return A

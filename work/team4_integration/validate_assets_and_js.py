@@ -39,8 +39,8 @@ def decode_data_uri(uri: str):
 
 
 def main():
-    html_path = Path(sys.argv[1] if len(sys.argv) > 1 else '/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html')
-    assets_path = Path(sys.argv[2] if len(sys.argv) > 2 else '/home/antigravity/work/assets_95_v11_hd2d.json')
+    html_path = Path(sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[1] / 'NARUTO_STORM_HD2D_85人連線版.html'))
+    assets_path = Path(sys.argv[2] if len(sys.argv) > 2 else str(Path(__file__).resolve().parents[1] / 'assets_95_v11_hd2d.json'))
 
     errors = []
     if not html_path.exists():

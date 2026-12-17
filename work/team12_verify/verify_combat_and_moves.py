@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-HTML_PATH = Path('/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html')
+HTML_PATH = Path(__file__).resolve().parents[1] / 'NARUTO_STORM_HD2D_85人連線版.html'
 
 def check(cond, msg, fails):
     tag = 'PASS' if cond else 'FAIL'

@@ -4,7 +4,7 @@ Builds the golden 79-character roster metadata, 12 new kid characters (Konoha 12
 16 awakening sprite-swap mappings (awakenSpriteId), ERA_MAP across all 95 active sprites, and per-character
 comboProfile + rangeProfile metadata.
 
-Outputs in /home/antigravity/work/team1_chars/:
+Outputs in work/team1_chars/:
   - characters_new10.json
   - characters_roster_79.js
 """
@@ -13,8 +13,8 @@ import json
 import os
 import re
 
-OUT_DIR = "/home/antigravity/work/team1_chars"
-HTML_PATH = "/home/antigravity/upload/naruto_storm_30_hd2d.html"
+OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+HTML_PATH = os.path.abspath(os.path.join(OUT_DIR, "../../upload/naruto_storm_30_hd2d.html"))
 
 # 17 merged / pure-transformation duplicate IDs removed from selectable roster
 # (sage_naruto is RETAINED as selectable #80 per #11, awakening into sixtails_naruto!)

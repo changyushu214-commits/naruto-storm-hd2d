@@ -8,7 +8,7 @@ the 55 existing v13.1 HD parts intact.
 Outputs:
 - `work/team9_vfx/hd_parts/*.webp` (tightly cropped, max 160px, WebP q=82)
 - `work/team9_vfx/hd_parts/manifest_hd.json`
-- `/home/antigravity/work/_v132_audit/char_vfx_hd_map.json`
+- `work/_v132_audit/char_vfx_hd_map.json`
 - `/tmp/vfx_hd_v132_contact_1.png`, `_2.png`, ... (dark-background QA contact sheets)
 """
 
@@ -24,8 +24,8 @@ REPO = pathlib.Path(__file__).resolve().parents[3]
 ATLAS_DIR = REPO / "work" / "team8_anim" / "atlas48"
 HD_DIR = REPO / "work" / "team9_vfx" / "hd_parts"
 MANIFEST_PATH = HD_DIR / "manifest_hd.json"
-ALL94_PATH = pathlib.Path("/home/antigravity/work/_v132_audit/all94.json")
-MAP_OUT_PATH = pathlib.Path("/home/antigravity/work/_v132_audit/char_vfx_hd_map.json")
+ALL94_PATH = pathlib.Path(__file__).resolve().parents[2] / '_v132_audit/all94.json'
+MAP_OUT_PATH = pathlib.Path(__file__).resolve().parents[2] / '_v132_audit/char_vfx_hd_map.json'
 V12_DATA_PATH = REPO / "work" / "team6_audit" / "v12_data.js"
 VFX_JS_PATH = REPO / "work" / "team9_vfx" / "vfx_anim_v12.js"
 

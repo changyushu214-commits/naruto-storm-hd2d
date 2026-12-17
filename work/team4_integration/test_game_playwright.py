@@ -589,8 +589,8 @@ def run_suite(html_path: str, shots_dir: str, baseline_mode: bool = False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('html_path', nargs='?', default='/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html')
-    parser.add_argument('--shots-dir', default='/home/antigravity/work/team4_integration/shots')
+    parser.add_argument('html_path', nargs='?', default=str(Path(__file__).resolve().parents[1] / 'NARUTO_STORM_HD2D_85人連線版.html'))
+    parser.add_argument('--shots-dir', default=str(Path(__file__).resolve().parents[1] / 'team4_integration/shots'))
     parser.add_argument('--baseline', action='store_true')
     args = parser.parse_args()
     sys.exit(run_suite(args.html_path, args.shots_dir, baseline_mode=args.baseline))

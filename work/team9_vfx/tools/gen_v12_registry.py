@@ -2,9 +2,9 @@
 """Generate v13.2 V12_KINDS, HD_PART_KEYS, CHAR_VFX_HD, and clean SIGNATURE_HD blocks in vfx_anim_v12.js."""
 import json, pathlib, re
 
-REPO = pathlib.Path('/home/antigravity/changyushu214-commits/naruto-storm-hd2d')
+REPO = pathlib.Path(__file__).resolve().parents[3]
 WORK = REPO / 'work'
-AUDIT = pathlib.Path('/home/antigravity/work/_v132_audit')
+AUDIT = pathlib.Path(__file__).resolve().parents[2] / '_v132_audit'
 KINDS_JSON = WORK / 'team6_audit/vfx_kinds_v12.json'
 V12_DATA_JS = WORK / 'team6_audit/v12_data.js'
 AI_KINDS_JSON = AUDIT / 'ai_kinds_v132.json'

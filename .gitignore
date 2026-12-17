@@ -21,3 +21,9 @@ work/team12_verify/v124_shots/
 work/team12_verify/v125_shots/
 work/team12_verify/v126_shots/
 work/team12_verify/v13_shots/
+
+# Private B1 inputs and isolated local QA runs
+/upload/
+/.qa-runs/
+/.venv/
+work/team8_anim/shots/

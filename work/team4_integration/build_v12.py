@@ -9,7 +9,7 @@ Pipeline:
        package_v12.finalize_html(...) inserts V12 boot data + runtime + team <script>s before main script.
   3. Writes:
        (a) <repo>/dist/pages/{index.html, sw.js, assets/v12/**, .nojekyll}    (GitHub Pages, gh-pages)
-       (b) /home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html           (Drive single file)
+       (b) work/NARUTO_STORM_HD2D_85人連線版.html           (Drive single file)
   4. node --check on every inline <script> of both outputs.
 
 Usage:
@@ -37,7 +37,7 @@ import traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORK_DIR = Path('/home/antigravity/work')
+WORK_DIR = HERE.parent
 REPO_DIR = WORK_DIR.resolve().parent
 sys.path.insert(0, str(HERE))
 import package_v12 as pkg  # noqa: E402
@@ -58,7 +58,7 @@ def run_core() -> None:
     print(f"[V12] running core build {CORE_BUILD}")
     proc = subprocess.run([sys.executable, str(CORE_BUILD)], cwd=str(WORK_DIR))
     if proc.returncode != 0:
-        raise SystemExit(f"[V12][FAIL] build_game.py exited {proc.returncode}")
+        raise SystemExit(proc.returncode)
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(CORE_OUT, BASE_HTML)
 
@@ -100,6 +100,8 @@ def build_mode(mode: str, base_html: str, teams: list[str], strict: bool) -> tup
         try:
             mod = load_inject(team)
             if mod is None:
+                if strict:
+                    raise FileNotFoundError(ctx.team_dir / "inject.py")
                 status[team] = 'stub(no inject.py)'
                 print(f"[V12][{mode}] {team}: no inject.py yet -> stub")
                 continue
@@ -183,6 +185,11 @@ def main() -> int:
     ap.add_argument('--strict', action='store_true', help='fail the build if any team inject fails')
     ap.add_argument('--test', action='store_true')
     args = ap.parse_args()
+
+    if args.strict and (args.only or args.skip_core):
+        ap.error("--strict requires a fresh core and all teams")
+    if args.test and args.mode != "both":
+        ap.error("--test requires both output modes")
 
     if args.skip_core and BASE_HTML.exists():
         print(f"[V12] reusing {BASE_HTML}")

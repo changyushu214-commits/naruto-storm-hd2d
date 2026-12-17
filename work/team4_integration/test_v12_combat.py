@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-HTML_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html')
+HTML_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / 'NARUTO_STORM_HD2D_85人連線版.html'
 
 
 def assert_ok(cond, msg, failures):

@@ -9,7 +9,7 @@ from PIL import Image
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 SRC = os.path.join(REPO, 'work', 'team8_anim', 'src')
-UP = '/home/antigravity/upload/assets_85_v10_hd2d.json'
+UP = os.path.join(REPO, 'upload', 'assets_85_v10_hd2d.json')
 CELL = 256          # output cell size (px)
 BASELINE = 248      # lowest foot y in output cell (contract #12)
 STAND_H = 208       # idle-pose body height target (gives ~212px with 2px outline -> in 200-224px)

@@ -6,12 +6,12 @@ Module: audit_all_characters.py (Team 6: audit-feel-team)
 Modes:
   --mode final    (default) Audits the integrated single-file HTML (+ optional assets JSON).
   --mode staged   Pre-audits team1..team6 deliverables before/during integration.
-  --mode baseline Audits the original /home/antigravity/upload/naruto_storm_30_hd2d.html
+  --mode baseline Audits the original upload/naruto_storm_30_hd2d.html
                   (self-test proving the auditor detects all pre-upgrade issues).
 
 Outputs:
-  /home/antigravity/work/team6_audit/audit_report.json
-  /home/antigravity/work/team6_audit/audit_report.md
+  work/team6_audit/audit_report.json
+  work/team6_audit/audit_report.md
 """
 
 import argparse
@@ -103,10 +103,10 @@ PORTRAIT_W, PORTRAIT_H = 112, 112
 
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
-OUT_DIR = Path("/home/antigravity/work/team6_audit")
-DEFAULT_FINAL_HTML = Path("/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html")
-DEFAULT_BASELINE_HTML = Path("/home/antigravity/upload/naruto_storm_30_hd2d.html")
-DEFAULT_BASELINE_ASSETS = Path("/home/antigravity/upload/assets_85_v10_hd2d.json")
+OUT_DIR = Path(__file__).resolve().parents[1] / 'team6_audit'
+DEFAULT_FINAL_HTML = Path(__file__).resolve().parents[1] / 'NARUTO_STORM_HD2D_85人連線版.html'
+DEFAULT_BASELINE_HTML = Path(__file__).resolve().parents[2] / 'upload/naruto_storm_30_hd2d.html'
+DEFAULT_BASELINE_ASSETS = Path(__file__).resolve().parents[2] / 'upload/assets_85_v10_hd2d.json'
 
 
 # =============================================================================
@@ -1079,12 +1079,12 @@ def run_html_audit(html_path: Path, mode: str) -> dict:
 def run_staged_audit() -> dict:
     """Audits all currently delivered team artifacts before/during integration."""
     base_assets = json.loads(DEFAULT_BASELINE_ASSETS.read_text(encoding="utf-8"))
-    team1_dir = Path("/home/antigravity/work/team1_chars")
-    team2_dir = Path("/home/antigravity/work/team2_stages")
-    team3_dir = Path("/home/antigravity/work/team3_vfx_sfx")
-    team5_dir = Path("/home/antigravity/work/team5_netcode")
-    team6_dir = Path("/home/antigravity/work/team6_audit")
-    team7_dir = Path("/home/antigravity/work/team7_portraits")
+    team1_dir = Path(__file__).resolve().parents[1] / 'team1_chars'
+    team2_dir = Path(__file__).resolve().parents[1] / 'team2_stages'
+    team3_dir = Path(__file__).resolve().parents[1] / 'team3_vfx_sfx'
+    team5_dir = Path(__file__).resolve().parents[1] / 'team5_netcode'
+    team6_dir = Path(__file__).resolve().parents[1] / 'team6_audit'
+    team7_dir = Path(__file__).resolve().parents[1] / 'team7_portraits'
 
     merged_sprites = dict(base_assets.get("sprites", {}))
     for k in REMOVED_UNUSED_SPRITE_IDS:

@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 from PIL import Image, ImageChops
 
-REPO = Path("/home/antigravity/changyushu214-commits/naruto-storm-hd2d")
+REPO = Path(__file__).resolve().parents[3]
 SHEETS_DIR = REPO / "work/team8_anim/hd_sheets"
 MOVES_MD = REPO / "work/team6_audit/moves_audit_v12.md"
 OUT_DIR = REPO / "work/team8_anim/openai_handoff"

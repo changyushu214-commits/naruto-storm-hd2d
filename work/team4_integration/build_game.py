@@ -4,10 +4,10 @@ Master Integration Builder for NARUTO STORM HD-2D (80 Unique Fighters + 16 Awake
 + 96 HD Portraits + 18 Stages + 10 VFX Sheets + 38 SFX + Silky Motion + 3v3 Leader Switch
 + Team Bonds + Storm 3 Clash/Parry/Chase + Upgraded Netcode v2).
 
-Strictly read-only on /home/antigravity/upload/!
+Strictly read-only on upload/!
 Outputs:
-  - /home/antigravity/work/assets_95_v11_hd2d.json
-  - /home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html
+  - work/assets_95_v11_hd2d.json
+  - work/NARUTO_STORM_HD2D_85人連線版.html
 """
 
 import hashlib
@@ -18,11 +18,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-UPLOAD_DIR = Path('/home/antigravity/upload')
-WORK_DIR = Path('/home/antigravity/work')
-
-BASE_HTML = UPLOAD_DIR / 'naruto_storm_30_hd2d.html'
-BASE_ASSETS = UPLOAD_DIR / 'assets_85_v10_hd2d.json'
+from build_inputs import BASE_HTML, BASE_ASSETS, WORK_DIR, preflight
 
 TEAM1 = WORK_DIR / 'team1_chars'
 TEAM2 = WORK_DIR / 'team2_stages'
@@ -3575,5 +3571,7 @@ def build_html(assets_json_str: str):
 
 
 if __name__ == '__main__':
+    if preflight():
+        sys.exit(2)
     assets_str = build_assets()
     sys.exit(build_html(assets_str))
