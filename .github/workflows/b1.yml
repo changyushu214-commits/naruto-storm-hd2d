@@ -1,0 +1,37 @@
+name: B1 source and preview checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Verify sources and packaging without the V10 core
+        run: python3 scripts/test_b1.py
+      - name: Prepare Playwright
+        run: |
+          python3 -m pip install -r requirements-qa.txt
+          python3 -m playwright install --with-deps --only-shell chromium
+      - name: Exercise the standalone animation preview
+        run: python3 work/team8_anim/test_anim_perf.py
+      - name: Check for changes to tracked files
+        if: always()
+        run: git diff --exit-code HEAD --

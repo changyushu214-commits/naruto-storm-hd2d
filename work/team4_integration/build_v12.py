@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -41,6 +42,7 @@ WORK_DIR = HERE.parent
 REPO_DIR = WORK_DIR.resolve().parent
 sys.path.insert(0, str(HERE))
 import package_v12 as pkg  # noqa: E402
+from build_inputs import UPLOAD_DIR  # noqa: E402
 
 VERSION = 'v12'
 CORE_BUILD = HERE / 'build_game.py'
@@ -56,8 +58,10 @@ TEAM_ORDER = ['team8_anim', 'team11_audio', 'team10_stages', 'team9_vfx', 'team1
 
 def run_core() -> None:
     print(f"[V12] running core build {CORE_BUILD}")
-    proc = subprocess.run([sys.executable, str(CORE_BUILD)], cwd=str(WORK_DIR))
+    proc = subprocess.run([sys.executable, str(CORE_BUILD)], cwd=str(WORK_DIR),
+                          env={**os.environ, 'STORM_UPLOAD_DIR': str(UPLOAD_DIR)})
     if proc.returncode != 0:
+        print(f"[V12][FAIL] build_game.py exited {proc.returncode}", file=sys.stderr)
         raise SystemExit(proc.returncode)
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(CORE_OUT, BASE_HTML)
@@ -79,7 +83,7 @@ def load_inject(team: str):
                     i, o = Path(td) / 'in.html', Path(td) / 'out.html'
                     i.write_text(html, encoding='utf-8')
                     r = subprocess.run([sys.executable, str(p), str(i), str(o)], capture_output=True, text=True,
-                                       cwd=str(p.parent), env={**__import__('os').environ, 'V12_MODE': ctx.mode})
+                                       cwd=str(p.parent), env={**os.environ, 'V12_MODE': ctx.mode})
                     if r.returncode != 0:
                         raise RuntimeError(f"legacy CLI inject failed: {r.stderr[-1500:]}")
                     ctx.log('legacy CLI inject: ' + r.stdout.strip()[-200:])

@@ -16,7 +16,7 @@ TEAM PLUGIN CONTRACT (work/teamN_xxx/inject.py)
         ctx.mode              # 'pages' (GitHub Pages, external assets) | 'single' (Drive single file)
         ctx.team              # e.g. 'team9_vfx'
         ctx.team_dir          # Path to the team directory
-        ctx.work_dir          # Path to work
+        ctx.work_dir          # Path to the current build’s work directory
         ctx.add_asset(key, src, mime=None, single_src=None)
                               # src: Path | bytes. key e.g. 'stages/hokage_rock/far.webp'.
                               # pages: copied to dist/pages/assets/v12/<key>, loaded on demand + cached.

@@ -103,10 +103,12 @@ PORTRAIT_W, PORTRAIT_H = 112, 112
 
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
-OUT_DIR = Path(__file__).resolve().parents[1] / 'team6_audit'
-DEFAULT_FINAL_HTML = Path(__file__).resolve().parents[1] / 'NARUTO_STORM_HD2D_85人連線版.html'
-DEFAULT_BASELINE_HTML = Path(__file__).resolve().parents[2] / 'upload/naruto_storm_30_hd2d.html'
-DEFAULT_BASELINE_ASSETS = Path(__file__).resolve().parents[2] / 'upload/assets_85_v10_hd2d.json'
+WORK_DIR = Path(__file__).resolve().parents[1]
+UPLOAD_DIR = Path(os.environ.get("STORM_UPLOAD_DIR") or WORK_DIR.parent / "upload").expanduser().resolve()
+OUT_DIR = (WORK_DIR / "team6_audit")
+DEFAULT_FINAL_HTML = (WORK_DIR / "NARUTO_STORM_HD2D_85人連線版.html")
+DEFAULT_BASELINE_HTML = (UPLOAD_DIR / "naruto_storm_30_hd2d.html")
+DEFAULT_BASELINE_ASSETS = (UPLOAD_DIR / "assets_85_v10_hd2d.json")
 
 
 # =============================================================================
@@ -1079,12 +1081,12 @@ def run_html_audit(html_path: Path, mode: str) -> dict:
 def run_staged_audit() -> dict:
     """Audits all currently delivered team artifacts before/during integration."""
     base_assets = json.loads(DEFAULT_BASELINE_ASSETS.read_text(encoding="utf-8"))
-    team1_dir = Path(__file__).resolve().parents[1] / 'team1_chars'
-    team2_dir = Path(__file__).resolve().parents[1] / 'team2_stages'
-    team3_dir = Path(__file__).resolve().parents[1] / 'team3_vfx_sfx'
-    team5_dir = Path(__file__).resolve().parents[1] / 'team5_netcode'
-    team6_dir = Path(__file__).resolve().parents[1] / 'team6_audit'
-    team7_dir = Path(__file__).resolve().parents[1] / 'team7_portraits'
+    team1_dir = (WORK_DIR / "team1_chars")
+    team2_dir = (WORK_DIR / "team2_stages")
+    team3_dir = (WORK_DIR / "team3_vfx_sfx")
+    team5_dir = (WORK_DIR / "team5_netcode")
+    team6_dir = (WORK_DIR / "team6_audit")
+    team7_dir = (WORK_DIR / "team7_portraits")
 
     merged_sprites = dict(base_assets.get("sprites", {}))
     for k in REMOVED_UNUSED_SPRITE_IDS:
@@ -1147,7 +1149,7 @@ def run_staged_audit() -> dict:
     silky_entries = 0
     if t6_silky.exists():
         proc = subprocess.run(
-            ["node", "-e", f"const M=require('{t6_silky}'); console.log(Object.keys(M.CHAR_RANGE_TABLE).length);"],
+            ["node", "-e", "const M=require(process.argv[1]); console.log(Object.keys(M.CHAR_RANGE_TABLE).length);", str(t6_silky)],
             capture_output=True, text=True, timeout=10
         )
         if proc.returncode == 0:

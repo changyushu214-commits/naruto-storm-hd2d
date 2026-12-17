@@ -4,7 +4,7 @@ Master Integration Builder for NARUTO STORM HD-2D (80 Unique Fighters + 16 Awake
 + 96 HD Portraits + 18 Stages + 10 VFX Sheets + 38 SFX + Silky Motion + 3v3 Leader Switch
 + Team Bonds + Storm 3 Clash/Parry/Chase + Upgraded Netcode v2).
 
-Strictly read-only on upload/!
+Strictly read-only on the V10 input directory!
 Outputs:
   - work/assets_95_v11_hd2d.json
   - work/NARUTO_STORM_HD2D_85人連線版.html
@@ -18,7 +18,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from build_inputs import BASE_HTML, BASE_ASSETS, WORK_DIR, preflight
+from build_inputs import BASE_ASSETS, BASE_HTML, V10_HEADER, WORK_DIR, preflight
 
 TEAM1 = WORK_DIR / 'team1_chars'
 TEAM2 = WORK_DIR / 'team2_stages'
@@ -222,7 +222,7 @@ def build_html(assets_json_str: str):
     # -------------------------------------------------------------------------
     html = must_replace(
         html,
-        '<!-- NARUTO x BORUTO STORM HD-2D V10 85-FIGHTER DUAL-TRANSPORT CLOUD-RELAY+P2P VERIFIED -->',
+        V10_HEADER,
         '<!-- NARUTO x BORUTO STORM HD-2D V11 80-UNIQUE-FIGHTERS + 16-AWAKEN-SWAPS + 18-STAGES + 3V3-LEADER-SWITCH + NETCODE-V2 -->',
         'header comment'
     )
