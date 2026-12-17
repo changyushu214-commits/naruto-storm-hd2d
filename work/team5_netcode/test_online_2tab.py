@@ -28,7 +28,7 @@ Tests:
 
 Usage:
   # Test final integrated HTML (default):
-  python3 test_online_2tab.py /home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html
+  python3 test_online_2tab.py work/NARUTO_STORM_HD2D_85人連線版.html
 
   # Test baseline original upload HTML (read-only compatibility check):
   python3 test_online_2tab.py --baseline
@@ -53,6 +53,8 @@ import time
 from pathlib import Path
 from urllib.parse import quote
 
+WORK_DIR = Path(__file__).resolve().parents[1]
+UPLOAD_DIR = Path(os.environ.get("STORM_UPLOAD_DIR") or WORK_DIR.parent / "upload").expanduser().resolve()
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
@@ -184,19 +186,19 @@ def build_v2_harness_html(tmp_dir: Path) -> Path:
     `team5_netcode/netcode_v2.js` + `team2_stages/stages_new6_code.js` +
     `team1_chars/characters_roster_80.js` (if present) into a copy of the base HTML
     so we can E2E-verify `netcode_v2.js` immediately before final integration!
-    Never touches `/home/antigravity/upload/`.
+    Never touches `upload/`.
     """
-    base_html = Path("/home/antigravity/upload/naruto_storm_30_hd2d.html").read_text(encoding="utf-8")
+    base_html = (UPLOAD_DIR / "naruto_storm_30_hd2d.html").read_text(encoding="utf-8")
     netcode_js = (SCRIPT_DIR / "netcode_v2.js").read_text(encoding="utf-8")
-    stages_path = Path("/home/antigravity/work/team2_stages/stages_new6_code.js")
+    stages_path = (WORK_DIR / "team2_stages/stages_new6_code.js")
     stages_js = stages_path.read_text(encoding="utf-8") if stages_path.exists() else ""
-    roster_path = Path("/home/antigravity/work/team1_chars/characters_roster_80.js")
+    roster_path = (WORK_DIR / "team1_chars/characters_roster_80.js")
     roster_js = roster_path.read_text(encoding="utf-8") if roster_path.exists() else ""
-    sprites_path = Path("/home/antigravity/work/team1_chars/sprites_14_new.json")
+    sprites_path = (WORK_DIR / "team1_chars/sprites_14_new.json")
     sprites_json = sprites_path.read_text(encoding="utf-8") if sprites_path.exists() else "{}"
-    stages_art_path = Path("/home/antigravity/work/team2_stages/stages_new6_art.json")
+    stages_art_path = (WORK_DIR / "team2_stages/stages_new6_art.json")
     stages_art_json = stages_art_path.read_text(encoding="utf-8") if stages_art_path.exists() else "{}"
-    team3v3_path = Path("/home/antigravity/work/team4_integration/team_leader_switch.js")
+    team3v3_path = (WORK_DIR / "team4_integration/team_leader_switch.js")
     team3v3_js = team3v3_path.read_text(encoding="utf-8") if team3v3_path.exists() else ""
 
     # Inject external modules right before the main IIFE
@@ -1148,14 +1150,14 @@ def run_e2e(html_path: Path, shots_dir: Path, baseline_mode: bool = False):
 
 def main():
     ap = argparse.ArgumentParser(description="Dual-BrowserContext Online E2E Test for NARUTO STORM HD-2D")
-    ap.add_argument("html_path", nargs="?", default="/home/antigravity/work/NARUTO_STORM_HD2D_85人連線版.html")
+    ap.add_argument("html_path", nargs="?", default=str(WORK_DIR / "NARUTO_STORM_HD2D_85人連線版.html"))
     ap.add_argument("--baseline", action="store_true", help="Run read-only baseline check against original upload HTML")
     ap.add_argument("--harness", action="store_true", help="Build temporary harness with netcode_v2.js & run full E2E")
     ap.add_argument("--shots-dir", default=str(SCRIPT_DIR / "shots"))
     args = ap.parse_args()
 
     if args.baseline:
-        target = Path("/home/antigravity/upload/naruto_storm_30_hd2d.html")
+        target = (UPLOAD_DIR / "naruto_storm_30_hd2d.html")
         sys.exit(run_e2e(target, Path(args.shots_dir) / "baseline", baseline_mode=True))
 
     if args.harness:

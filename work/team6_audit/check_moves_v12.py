@@ -23,12 +23,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-WORK = Path('/home/antigravity/work')
+WORK = Path(__file__).resolve().parents[1]
 AUDIT_DIR = WORK / 'team6_audit'
 
 NODE_CHECK = r"""
 const fs = require('fs'), vm = require('vm');
-const W = '/home/antigravity/work';
+const W = process.argv[1];
 const html = fs.readFileSync(W + '/NARUTO_STORM_HD2D_85人連線版.html', 'utf8');
 let i = html.indexOf('const BASE_CHARACTERS = [');
 let j = html.indexOf('\n  ];', i);
@@ -102,7 +102,7 @@ FORBIDDEN_RULES = [
 ]
 
 def main():
-    proc = subprocess.run(['node', '-e', NODE_CHECK], capture_output=True, text=True, check=True)
+    proc = subprocess.run(['node', '-e', NODE_CHECK, str(WORK)], capture_output=True, text=True, check=True)
     data = json.loads(proc.stdout)
     errors = []
 

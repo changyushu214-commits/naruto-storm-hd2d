@@ -19,6 +19,17 @@ HERE = Path(__file__).resolve().parent
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        # Chrome probes for an optional tab icon on the local test server.
+        if self.path == "/favicon.ico":
+            self.send_response(204)
+            self.end_headers()
+            return
+        super().do_GET()
+
+    def log_error(self, fmt, *args):
+        print(f"[HTTP] {self.path}: {fmt % args}", file=sys.stderr)
+
     def log_message(self, *args):
         pass
 
@@ -33,15 +44,17 @@ def _serve(directory: Path):
 
 
 def test_preview():
+    shots = Path(os.environ.get("STORM_SHOTS_DIR") or HERE / "shots")
+    shots.mkdir(parents=True, exist_ok=True)
     srv, port = _serve(HERE)
     errors = []
     has_atlas48 = (HERE / 'atlas48' / 'manifest.json').exists()
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, channel=os.getenv("STORM_BROWSER_CHANNEL"))
             page = browser.new_page(viewport={'width': 1280, 'height': 720})
             page.on('pageerror', lambda e: errors.append(str(e)))
-            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
+            page.on('console', lambda m: errors.append(f"{m.location}: {m.text}") if m.type == 'error' else None)
             page.goto(f'http://127.0.0.1:{port}/preview.html', wait_until='networkidle')
             page.wait_for_function('() => window.__ANIM_PREVIEW__ && window.__ANIM_PREVIEW__.forms.length >= 96', timeout=15000)
             page.wait_for_function('() => window.ANIM_V12.ready("naruto") && window.ANIM_V12.ready("sasuke")', timeout=10000)
@@ -108,7 +121,7 @@ def test_preview():
               }
               return { forms: P.forms.length, poses: st.poses, moves: st.moves, avg, p95, samples: ft.length, anchors, hasVictory: !!window.V12_VICTORY_POSE, hd48 };
             }""")
-            page.screenshot(path='/tmp/anim_preview_match.png')
+            page.screenshot(path=shots / 'anim_preview_match.png')
             # Also check 96-form grid mode loads all atlases
             page.evaluate('() => window.__ANIM_PREVIEW__.setMode("grid")')
             page.wait_for_function("""() => {
@@ -116,10 +129,11 @@ def test_preview():
               return ids.length >= 96 && ids.every(id => window.ANIM_V12.ready(id));
             }""", timeout=20000)
             page.wait_for_timeout(400)
-            page.screenshot(path='/tmp/anim_preview_grid.png')
+            page.screenshot(path=shots / 'anim_preview_grid.png')
             browser.close()
     finally:
         srv.shutdown()
+        srv.server_close()
 
     print(f"[preview] forms={res['forms']} poses={res['poses']} moves={res['moves']} "
           f"avg={res['avg']:.2f}ms p95={res['p95']:.2f}ms samples={res['samples']} errors={len(errors)}")
@@ -150,7 +164,7 @@ def test_built_html(html_path: Path):
     errors = []
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, channel=os.getenv("STORM_BROWSER_CHANNEL"))
             page = browser.new_page(viewport={'width': 1280, 'height': 720})
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(f'http://127.0.0.1:{port}/{html_path.name}', wait_until='domcontentloaded')
@@ -197,6 +211,7 @@ def test_built_html(html_path: Path):
             browser.close()
     finally:
         srv.shutdown()
+        srv.server_close()
 
     print(f"[built] ok={res.get('ok')} forms={res.get('forms')} forms48={res.get('forms48')} "
           f"id1={res.get('id1')}(48f={res.get('ready48')}) id2={res.get('id2')} "
