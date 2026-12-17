@@ -1,0 +1,3927 @@
+{
+ "anim/adult_sasuke.webp": {
+  "u": "assets/v12/anim/adult_sasuke.webp?v=1d4422845831",
+  "m": "image/webp",
+  "b": 48432
+ },
+ "anim/anbu_kakashi.webp": {
+  "u": "assets/v12/anim/anbu_kakashi.webp?v=37ac2d299aec",
+  "m": "image/webp",
+  "b": 39128
+ },
+ "anim/anko.webp": {
+  "u": "assets/v12/anim/anko.webp?v=cd5a091d9857",
+  "m": "image/webp",
+  "b": 33618
+ },
+ "anim/ashura.webp": {
+  "u": "assets/v12/anim/ashura.webp?v=578ae35f413c",
+  "m": "image/webp",
+  "b": 40776
+ },
+ "anim/asuma.webp": {
+  "u": "assets/v12/anim/asuma.webp?v=bb810ade8ad1",
+  "m": "image/webp",
+  "b": 35930
+ },
+ "anim/baryon.webp": {
+  "u": "assets/v12/anim/baryon.webp?v=94516d3d7a2a",
+  "m": "image/webp",
+  "b": 43510
+ },
+ "anim/boruto.webp": {
+  "u": "assets/v12/anim/boruto.webp?v=ef07213de543",
+  "m": "image/webp",
+  "b": 43754
+ },
+ "anim/choji.webp": {
+  "u": "assets/v12/anim/choji.webp?v=03db89ab2dd9",
+  "m": "image/webp",
+  "b": 38592
+ },
+ "anim/choji_kid.webp": {
+  "u": "assets/v12/anim/choji_kid.webp?v=5980e0efa7f6",
+  "m": "image/webp",
+  "b": 54008
+ },
+ "anim/chojuro.webp": {
+  "u": "assets/v12/anim/chojuro.webp?v=86bd33ee413a",
+  "m": "image/webp",
+  "b": 1000
+ },
+ "anim/cm2_sasuke.webp": {
+  "u": "assets/v12/anim/cm2_sasuke.webp?v=02d93ad25e49",
+  "m": "image/webp",
+  "b": 47112
+ },
+ "anim/danzo.webp": {
+  "u": "assets/v12/anim/danzo.webp?v=521528d91952",
+  "m": "image/webp",
+  "b": 31738
+ },
+ "anim/danzo_izanagi.webp": {
+  "u": "assets/v12/anim/danzo_izanagi.webp?v=fca66c3877a4",
+  "m": "image/webp",
+  "b": 37344
+ },
+ "anim/darui.webp": {
+  "u": "assets/v12/anim/darui.webp?v=38cf9690ec54",
+  "m": "image/webp",
+  "b": 942
+ },
+ "anim/deidara.webp": {
+  "u": "assets/v12/anim/deidara.webp?v=6f7e5cb242d3",
+  "m": "image/webp",
+  "b": 36596
+ },
+ "anim/dms_kakashi.webp": {
+  "u": "assets/v12/anim/dms_kakashi.webp?v=0f9a80bfeda4",
+  "m": "image/webp",
+  "b": 54244
+ },
+ "anim/edo_itachi.webp": {
+  "u": "assets/v12/anim/edo_itachi.webp?v=d9e881cb8ac2",
+  "m": "image/webp",
+  "b": 53244
+ },
+ "anim/edo_minato.webp": {
+  "u": "assets/v12/anim/edo_minato.webp?v=20255d5418da",
+  "m": "image/webp",
+  "b": 64016
+ },
+ "anim/edo_nagato.webp": {
+  "u": "assets/v12/anim/edo_nagato.webp?v=30e03f963c8e",
+  "m": "image/webp",
+  "b": 61172
+ },
+ "anim/fu.webp": {
+  "u": "assets/v12/anim/fu.webp?v=27a1af98227a",
+  "m": "image/webp",
+  "b": 1234
+ },
+ "anim/gaara.webp": {
+  "u": "assets/v12/anim/gaara.webp?v=509c7bb02094",
+  "m": "image/webp",
+  "b": 43390
+ },
+ "anim/gaara_kid.webp": {
+  "u": "assets/v12/anim/gaara_kid.webp?v=92c76e7b585c",
+  "m": "image/webp",
+  "b": 56202
+ },
+ "anim/gamabunta.webp": {
+  "u": "assets/v12/anim/gamabunta.webp?v=a0fa20688fc6",
+  "m": "image/webp",
+  "b": 1028
+ },
+ "anim/gate6_lee.webp": {
+  "u": "assets/v12/anim/gate6_lee.webp?v=333c71c461d7",
+  "m": "image/webp",
+  "b": 54414
+ },
+ "anim/guy.webp": {
+  "u": "assets/v12/anim/guy.webp?v=7f3154f84072",
+  "m": "image/webp",
+  "b": 36138
+ },
+ "anim/guy_gate8.webp": {
+  "u": "assets/v12/anim/guy_gate8.webp?v=4710ebcd30ef",
+  "m": "image/webp",
+  "b": 35088
+ },
+ "anim/haku.webp": {
+  "u": "assets/v12/anim/haku.webp?v=13531cc875d8",
+  "m": "image/webp",
+  "b": 42616
+ },
+ "anim/hanzo.webp": {
+  "u": "assets/v12/anim/hanzo.webp?v=14631d9c8f00",
+  "m": "image/webp",
+  "b": 938
+ },
+ "anim/hashirama.webp": {
+  "u": "assets/v12/anim/hashirama.webp?v=adabb48c4627",
+  "m": "image/webp",
+  "b": 57712
+ },
+ "anim/hidan.webp": {
+  "u": "assets/v12/anim/hidan.webp?v=c89d5e3b068c",
+  "m": "image/webp",
+  "b": 44298
+ },
+ "anim/hinata.webp": {
+  "u": "assets/v12/anim/hinata.webp?v=32a0a37a19d5",
+  "m": "image/webp",
+  "b": 32870
+ },
+ "anim/hinata_kid.webp": {
+  "u": "assets/v12/anim/hinata_kid.webp?v=eef99ae95273",
+  "m": "image/webp",
+  "b": 44756
+ },
+ "anim/hiruzen.webp": {
+  "u": "assets/v12/anim/hiruzen.webp?v=6dc5e5987a50",
+  "m": "image/webp",
+  "b": 39862
+ },
+ "anim/hokage_naruto.webp": {
+  "u": "assets/v12/anim/hokage_naruto.webp?v=1a5f6fe0f20d",
+  "m": "image/webp",
+  "b": 40154
+ },
+ "anim/ibiki.webp": {
+  "u": "assets/v12/anim/ibiki.webp?v=cdf88c4f022e",
+  "m": "image/webp",
+  "b": 940
+ },
+ "anim/indra.webp": {
+  "u": "assets/v12/anim/indra.webp?v=808a35394b69",
+  "m": "image/webp",
+  "b": 39930
+ },
+ "anim/ino.webp": {
+  "u": "assets/v12/anim/ino.webp?v=6c73dcc418c5",
+  "m": "image/webp",
+  "b": 32182
+ },
+ "anim/ino_kid.webp": {
+  "u": "assets/v12/anim/ino_kid.webp?v=2426f6b01364",
+  "m": "image/webp",
+  "b": 51216
+ },
+ "anim/iruka.webp": {
+  "u": "assets/v12/anim/iruka.webp?v=6fc0a4aa8a38",
+  "m": "image/webp",
+  "b": 31218
+ },
+ "anim/isshiki.webp": {
+  "u": "assets/v12/anim/isshiki.webp?v=88b7f35410e8",
+  "m": "image/webp",
+  "b": 34314
+ },
+ "anim/itachi.webp": {
+  "u": "assets/v12/anim/itachi.webp?v=6e67447bec44",
+  "m": "image/webp",
+  "b": 50908
+ },
+ "anim/jiraiya.webp": {
+  "u": "assets/v12/anim/jiraiya.webp?v=93337d7556f3",
+  "m": "image/webp",
+  "b": 42106
+ },
+ "anim/jugo.webp": {
+  "u": "assets/v12/anim/jugo.webp?v=c1fe6adc164b",
+  "m": "image/webp",
+  "b": 36236
+ },
+ "anim/juubidara.webp": {
+  "u": "assets/v12/anim/juubidara.webp?v=b66bf7e56cb1",
+  "m": "image/webp",
+  "b": 52772
+ },
+ "anim/juubito.webp": {
+  "u": "assets/v12/anim/juubito.webp?v=f24dc954c2c6",
+  "m": "image/webp",
+  "b": 45372
+ },
+ "anim/kabuto.webp": {
+  "u": "assets/v12/anim/kabuto.webp?v=7a09ff92e379",
+  "m": "image/webp",
+  "b": 35116
+ },
+ "anim/kaguya.webp": {
+  "u": "assets/v12/anim/kaguya.webp?v=d54e7830e375",
+  "m": "image/webp",
+  "b": 43660
+ },
+ "anim/kakashi.webp": {
+  "u": "assets/v12/anim/kakashi.webp?v=6e356b2c941b",
+  "m": "image/webp",
+  "b": 47878
+ },
+ "anim/kakashi_kid.webp": {
+  "u": "assets/v12/anim/kakashi_kid.webp?v=813a2e63fb3a",
+  "m": "image/webp",
+  "b": 47762
+ },
+ "anim/kakuzu.webp": {
+  "u": "assets/v12/anim/kakuzu.webp?v=c610f2cfea4a",
+  "m": "image/webp",
+  "b": 35688
+ },
+ "anim/kankuro.webp": {
+  "u": "assets/v12/anim/kankuro.webp?v=eeb206a6443e",
+  "m": "image/webp",
+  "b": 38598
+ },
+ "anim/karin.webp": {
+  "u": "assets/v12/anim/karin.webp?v=80042a8119cb",
+  "m": "image/webp",
+  "b": 36494
+ },
+ "anim/karma_boruto.webp": {
+  "u": "assets/v12/anim/karma_boruto.webp?v=c73a4371b7bd",
+  "m": "image/webp",
+  "b": 44422
+ },
+ "anim/kawaki.webp": {
+  "u": "assets/v12/anim/kawaki.webp?v=e4c78ceeaf08",
+  "m": "image/webp",
+  "b": 38056
+ },
+ "anim/kcm_naruto.webp": {
+  "u": "assets/v12/anim/kcm_naruto.webp?v=c14c93df45c1",
+  "m": "image/webp",
+  "b": 48294
+ },
+ "anim/kiba.webp": {
+  "u": "assets/v12/anim/kiba.webp?v=5ba1156e8ace",
+  "m": "image/webp",
+  "b": 40928
+ },
+ "anim/kiba_kid.webp": {
+  "u": "assets/v12/anim/kiba_kid.webp?v=e4c4eae8a2c5",
+  "m": "image/webp",
+  "b": 51536
+ },
+ "anim/killerbee.webp": {
+  "u": "assets/v12/anim/killerbee.webp?v=b791515c36a7",
+  "m": "image/webp",
+  "b": 43602
+ },
+ "anim/kimimaro.webp": {
+  "u": "assets/v12/anim/kimimaro.webp?v=e6a70927c7f5",
+  "m": "image/webp",
+  "b": 38270
+ },
+ "anim/kisame.webp": {
+  "u": "assets/v12/anim/kisame.webp?v=6d2ecfda18b1",
+  "m": "image/webp",
+  "b": 36478
+ },
+ "anim/konan.webp": {
+  "u": "assets/v12/anim/konan.webp?v=87973eb11d62",
+  "m": "image/webp",
+  "b": 37418
+ },
+ "anim/kurama_naruto.webp": {
+  "u": "assets/v12/anim/kurama_naruto.webp?v=d6b582fcd71c",
+  "m": "image/webp",
+  "b": 31996
+ },
+ "anim/kurenai.webp": {
+  "u": "assets/v12/anim/kurenai.webp?v=69267d50930a",
+  "m": "image/webp",
+  "b": 38216
+ },
+ "anim/kurotsuchi.webp": {
+  "u": "assets/v12/anim/kurotsuchi.webp?v=61bd58b05f46",
+  "m": "image/webp",
+  "b": 966
+ },
+ "anim/madara.webp": {
+  "u": "assets/v12/anim/madara.webp?v=0ec30ec1ad41",
+  "m": "image/webp",
+  "b": 60770
+ },
+ "anim/mei.webp": {
+  "u": "assets/v12/anim/mei.webp?v=a6c9c88b41f7",
+  "m": "image/webp",
+  "b": 39282
+ },
+ "anim/minato.webp": {
+  "u": "assets/v12/anim/minato.webp?v=07f36a3b3eff",
+  "m": "image/webp",
+  "b": 59000
+ },
+ "anim/mitsuki.webp": {
+  "u": "assets/v12/anim/mitsuki.webp?v=b6aff81895c9",
+  "m": "image/webp",
+  "b": 34280
+ },
+ "anim/momoshiki.webp": {
+  "u": "assets/v12/anim/momoshiki.webp?v=e7092b40782d",
+  "m": "image/webp",
+  "b": 40788
+ },
+ "anim/naruto.webp": {
+  "u": "assets/v12/anim/naruto.webp?v=0fabb5ce0478",
+  "m": "image/webp",
+  "b": 46830
+ },
+ "anim/naruto_kid.webp": {
+  "u": "assets/v12/anim/naruto_kid.webp?v=fc82f32d3130",
+  "m": "image/webp",
+  "b": 32760
+ },
+ "anim/neji.webp": {
+  "u": "assets/v12/anim/neji.webp?v=6fac0a359024",
+  "m": "image/webp",
+  "b": 42146
+ },
+ "anim/neji_kid.webp": {
+  "u": "assets/v12/anim/neji_kid.webp?v=14489d9e6bf0",
+  "m": "image/webp",
+  "b": 47148
+ },
+ "anim/obito.webp": {
+  "u": "assets/v12/anim/obito.webp?v=67cc47267101",
+  "m": "image/webp",
+  "b": 31958
+ },
+ "anim/obito_kid.webp": {
+  "u": "assets/v12/anim/obito_kid.webp?v=c89b5a4beee5",
+  "m": "image/webp",
+  "b": 47018
+ },
+ "anim/onoki.webp": {
+  "u": "assets/v12/anim/onoki.webp?v=e57d47daa88b",
+  "m": "image/webp",
+  "b": 42454
+ },
+ "anim/orochimaru.webp": {
+  "u": "assets/v12/anim/orochimaru.webp?v=6fdb1d929688",
+  "m": "image/webp",
+  "b": 35448
+ },
+ "anim/pain.webp": {
+  "u": "assets/v12/anim/pain.webp?v=f6c5f4dca4f5",
+  "m": "image/webp",
+  "b": 30514
+ },
+ "anim/raikage.webp": {
+  "u": "assets/v12/anim/raikage.webp?v=255b712cb9c1",
+  "m": "image/webp",
+  "b": 45172
+ },
+ "anim/rig.json": {
+  "u": "assets/v12/anim/rig.json?v=80cba183f82b",
+  "m": "application/json",
+  "b": 528017
+ },
+ "anim/rinne_sasuke.webp": {
+  "u": "assets/v12/anim/rinne_sasuke.webp?v=e049fb737ead",
+  "m": "image/webp",
+  "b": 38622
+ },
+ "anim/rocklee.webp": {
+  "u": "assets/v12/anim/rocklee.webp?v=23c481eed4ba",
+  "m": "image/webp",
+  "b": 48310
+ },
+ "anim/rocklee_kid.webp": {
+  "u": "assets/v12/anim/rocklee_kid.webp?v=22419848430b",
+  "m": "image/webp",
+  "b": 48308
+ },
+ "anim/sage_hashirama.webp": {
+  "u": "assets/v12/anim/sage_hashirama.webp?v=af52d08f8fba",
+  "m": "image/webp",
+  "b": 61578
+ },
+ "anim/sage_naruto.webp": {
+  "u": "assets/v12/anim/sage_naruto.webp?v=0ad974e22e76",
+  "m": "image/webp",
+  "b": 42232
+ },
+ "anim/sai.webp": {
+  "u": "assets/v12/anim/sai.webp?v=6cdab09d9939",
+  "m": "image/webp",
+  "b": 35018
+ },
+ "anim/sakura.webp": {
+  "u": "assets/v12/anim/sakura.webp?v=2bf69e2191fa",
+  "m": "image/webp",
+  "b": 31458
+ },
+ "anim/sakura_kid.webp": {
+  "u": "assets/v12/anim/sakura_kid.webp?v=b40cc477b2a9",
+  "m": "image/webp",
+  "b": 32344
+ },
+ "anim/sarada.webp": {
+  "u": "assets/v12/anim/sarada.webp?v=9e0fe9961586",
+  "m": "image/webp",
+  "b": 28220
+ },
+ "anim/sasori.webp": {
+  "u": "assets/v12/anim/sasori.webp?v=7dc4a7f9d645",
+  "m": "image/webp",
+  "b": 31396
+ },
+ "anim/sasuke.webp": {
+  "u": "assets/v12/anim/sasuke.webp?v=8c998eede867",
+  "m": "image/webp",
+  "b": 47126
+ },
+ "anim/sasuke_kid.webp": {
+  "u": "assets/v12/anim/sasuke_kid.webp?v=9ad581859358",
+  "m": "image/webp",
+  "b": 31330
+ },
+ "anim/shikamaru.webp": {
+  "u": "assets/v12/anim/shikamaru.webp?v=e31d7c7dfc9d",
+  "m": "image/webp",
+  "b": 30358
+ },
+ "anim/shikamaru_kid.webp": {
+  "u": "assets/v12/anim/shikamaru_kid.webp?v=88e3f517ff19",
+  "m": "image/webp",
+  "b": 39044
+ },
+ "anim/shino.webp": {
+  "u": "assets/v12/anim/shino.webp?v=18be211cca3d",
+  "m": "image/webp",
+  "b": 37476
+ },
+ "anim/shino_kid.webp": {
+  "u": "assets/v12/anim/shino_kid.webp?v=57d3a11cecf6",
+  "m": "image/webp",
+  "b": 42968
+ },
+ "anim/shisui.webp": {
+  "u": "assets/v12/anim/shisui.webp?v=577daad7be56",
+  "m": "image/webp",
+  "b": 37952
+ },
+ "anim/sixpaths_naruto.webp": {
+  "u": "assets/v12/anim/sixpaths_naruto.webp?v=f032b0eabb70",
+  "m": "image/webp",
+  "b": 41706
+ },
+ "anim/sixtails_naruto.webp": {
+  "u": "assets/v12/anim/sixtails_naruto.webp?v=4b2352d64eb3",
+  "m": "image/webp",
+  "b": 51128
+ },
+ "anim/suigetsu.webp": {
+  "u": "assets/v12/anim/suigetsu.webp?v=c550b520b161",
+  "m": "image/webp",
+  "b": 37442
+ },
+ "anim/taka_sasuke.webp": {
+  "u": "assets/v12/anim/taka_sasuke.webp?v=35672c8f9fd2",
+  "m": "image/webp",
+  "b": 35500
+ },
+ "anim/tayuya.webp": {
+  "u": "assets/v12/anim/tayuya.webp?v=909d4562659a",
+  "m": "image/webp",
+  "b": 972
+ },
+ "anim/temari.webp": {
+  "u": "assets/v12/anim/temari.webp?v=d3dac810dc5a",
+  "m": "image/webp",
+  "b": 41682
+ },
+ "anim/tenten.webp": {
+  "u": "assets/v12/anim/tenten.webp?v=d222bc4606b8",
+  "m": "image/webp",
+  "b": 33416
+ },
+ "anim/tenten_kid.webp": {
+  "u": "assets/v12/anim/tenten_kid.webp?v=07c820438f94",
+  "m": "image/webp",
+  "b": 50726
+ },
+ "anim/tobirama.webp": {
+  "u": "assets/v12/anim/tobirama.webp?v=ceca17b24aaf",
+  "m": "image/webp",
+  "b": 35258
+ },
+ "anim/toneri.webp": {
+  "u": "assets/v12/anim/toneri.webp?v=813f63c377e5",
+  "m": "image/webp",
+  "b": 36040
+ },
+ "anim/tsunade.webp": {
+  "u": "assets/v12/anim/tsunade.webp?v=8c3e80c8d8d2",
+  "m": "image/webp",
+  "b": 37778
+ },
+ "anim/utakata.webp": {
+  "u": "assets/v12/anim/utakata.webp?v=93d4af7b4091",
+  "m": "image/webp",
+  "b": 790
+ },
+ "anim/valley_madara.webp": {
+  "u": "assets/v12/anim/valley_madara.webp?v=6717fe5b340e",
+  "m": "image/webp",
+  "b": 71344
+ },
+ "anim/war_obito.webp": {
+  "u": "assets/v12/anim/war_obito.webp?v=bdf57812e91f",
+  "m": "image/webp",
+  "b": 59886
+ },
+ "anim/yamato.webp": {
+  "u": "assets/v12/anim/yamato.webp?v=ec3321b719e3",
+  "m": "image/webp",
+  "b": 35770
+ },
+ "anim/yugito.webp": {
+  "u": "assets/v12/anim/yugito.webp?v=c3c820820c3f",
+  "m": "image/webp",
+  "b": 974
+ },
+ "anim/zabuza.webp": {
+  "u": "assets/v12/anim/zabuza.webp?v=0eb72a1d70bb",
+  "m": "image/webp",
+  "b": 34534
+ },
+ "anim/zetsu.webp": {
+  "u": "assets/v12/anim/zetsu.webp?v=263feb3e60cd",
+  "m": "image/webp",
+  "b": 834
+ },
+ "anim48/adult_sasuke.webp": {
+  "u": "assets/v12/anim48/adult_sasuke.webp?v=9a28232d3b69",
+  "m": "image/webp",
+  "b": 172796
+ },
+ "anim48/anbu_kakashi.webp": {
+  "u": "assets/v12/anim48/anbu_kakashi.webp?v=dcbce9568847",
+  "m": "image/webp",
+  "b": 188192
+ },
+ "anim48/ashura.webp": {
+  "u": "assets/v12/anim48/ashura.webp?v=cfba8707624a",
+  "m": "image/webp",
+  "b": 213942
+ },
+ "anim48/asuma.webp": {
+  "u": "assets/v12/anim48/asuma.webp?v=58c5ecfb1625",
+  "m": "image/webp",
+  "b": 187094
+ },
+ "anim48/baryon.webp": {
+  "u": "assets/v12/anim48/baryon.webp?v=0c0897c17ab7",
+  "m": "image/webp",
+  "b": 228500
+ },
+ "anim48/boruto.webp": {
+  "u": "assets/v12/anim48/boruto.webp?v=d3e8bc8e2676",
+  "m": "image/webp",
+  "b": 177314
+ },
+ "anim48/choji.webp": {
+  "u": "assets/v12/anim48/choji.webp?v=18b0a9cc07ec",
+  "m": "image/webp",
+  "b": 180258
+ },
+ "anim48/choji_kid.webp": {
+  "u": "assets/v12/anim48/choji_kid.webp?v=ce297fabc2ce",
+  "m": "image/webp",
+  "b": 193946
+ },
+ "anim48/cm2_sasuke.webp": {
+  "u": "assets/v12/anim48/cm2_sasuke.webp?v=3cb9d3e61277",
+  "m": "image/webp",
+  "b": 251318
+ },
+ "anim48/deidara.webp": {
+  "u": "assets/v12/anim48/deidara.webp?v=efc8a47e96fc",
+  "m": "image/webp",
+  "b": 170266
+ },
+ "anim48/dms_kakashi.webp": {
+  "u": "assets/v12/anim48/dms_kakashi.webp?v=b5cbec64ae4e",
+  "m": "image/webp",
+  "b": 197480
+ },
+ "anim48/edo_itachi.webp": {
+  "u": "assets/v12/anim48/edo_itachi.webp?v=a5718c330702",
+  "m": "image/webp",
+  "b": 176974
+ },
+ "anim48/edo_minato.webp": {
+  "u": "assets/v12/anim48/edo_minato.webp?v=d90058e212d0",
+  "m": "image/webp",
+  "b": 229030
+ },
+ "anim48/edo_nagato.webp": {
+  "u": "assets/v12/anim48/edo_nagato.webp?v=46b6f82379ae",
+  "m": "image/webp",
+  "b": 208904
+ },
+ "anim48/gaara.webp": {
+  "u": "assets/v12/anim48/gaara.webp?v=c02725031185",
+  "m": "image/webp",
+  "b": 220142
+ },
+ "anim48/gaara_kid.webp": {
+  "u": "assets/v12/anim48/gaara_kid.webp?v=c54543a8e25a",
+  "m": "image/webp",
+  "b": 203914
+ },
+ "anim48/gate6_lee.webp": {
+  "u": "assets/v12/anim48/gate6_lee.webp?v=dc528fa2d258",
+  "m": "image/webp",
+  "b": 197434
+ },
+ "anim48/guy.webp": {
+  "u": "assets/v12/anim48/guy.webp?v=1e7a296ee8b4",
+  "m": "image/webp",
+  "b": 194716
+ },
+ "anim48/guy_gate8.webp": {
+  "u": "assets/v12/anim48/guy_gate8.webp?v=ecfee5e6fc87",
+  "m": "image/webp",
+  "b": 248568
+ },
+ "anim48/haku.webp": {
+  "u": "assets/v12/anim48/haku.webp?v=3856107fbdee",
+  "m": "image/webp",
+  "b": 203004
+ },
+ "anim48/hashirama.webp": {
+  "u": "assets/v12/anim48/hashirama.webp?v=0d39b3313449",
+  "m": "image/webp",
+  "b": 203918
+ },
+ "anim48/hidan.webp": {
+  "u": "assets/v12/anim48/hidan.webp?v=56a1471f0c49",
+  "m": "image/webp",
+  "b": 179766
+ },
+ "anim48/hinata.webp": {
+  "u": "assets/v12/anim48/hinata.webp?v=9eb8150b11ea",
+  "m": "image/webp",
+  "b": 166608
+ },
+ "anim48/hinata_kid.webp": {
+  "u": "assets/v12/anim48/hinata_kid.webp?v=5e7e658d9933",
+  "m": "image/webp",
+  "b": 167598
+ },
+ "anim48/hiruzen.webp": {
+  "u": "assets/v12/anim48/hiruzen.webp?v=cc2dac12a1f5",
+  "m": "image/webp",
+  "b": 194446
+ },
+ "anim48/hokage_naruto.webp": {
+  "u": "assets/v12/anim48/hokage_naruto.webp?v=81818972dfe7",
+  "m": "image/webp",
+  "b": 212530
+ },
+ "anim48/indra.webp": {
+  "u": "assets/v12/anim48/indra.webp?v=acdf7dae9849",
+  "m": "image/webp",
+  "b": 229968
+ },
+ "anim48/ino.webp": {
+  "u": "assets/v12/anim48/ino.webp?v=d3a09ee11b29",
+  "m": "image/webp",
+  "b": 189016
+ },
+ "anim48/ino_kid.webp": {
+  "u": "assets/v12/anim48/ino_kid.webp?v=cac7a6066310",
+  "m": "image/webp",
+  "b": 182586
+ },
+ "anim48/isshiki.webp": {
+  "u": "assets/v12/anim48/isshiki.webp?v=25b1219586bc",
+  "m": "image/webp",
+  "b": 158002
+ },
+ "anim48/itachi.webp": {
+  "u": "assets/v12/anim48/itachi.webp?v=557bee0e78cc",
+  "m": "image/webp",
+  "b": 170694
+ },
+ "anim48/jiraiya.webp": {
+  "u": "assets/v12/anim48/jiraiya.webp?v=d274911e491a",
+  "m": "image/webp",
+  "b": 218348
+ },
+ "anim48/juubidara.webp": {
+  "u": "assets/v12/anim48/juubidara.webp?v=fb95c10b8c5e",
+  "m": "image/webp",
+  "b": 196256
+ },
+ "anim48/juubito.webp": {
+  "u": "assets/v12/anim48/juubito.webp?v=ec250d468840",
+  "m": "image/webp",
+  "b": 203126
+ },
+ "anim48/kabuto.webp": {
+  "u": "assets/v12/anim48/kabuto.webp?v=66aeb56e57c3",
+  "m": "image/webp",
+  "b": 186968
+ },
+ "anim48/kaguya.webp": {
+  "u": "assets/v12/anim48/kaguya.webp?v=a158a7af1971",
+  "m": "image/webp",
+  "b": 197778
+ },
+ "anim48/kakashi.webp": {
+  "u": "assets/v12/anim48/kakashi.webp?v=408b7acc6772",
+  "m": "image/webp",
+  "b": 170418
+ },
+ "anim48/kakashi_kid.webp": {
+  "u": "assets/v12/anim48/kakashi_kid.webp?v=e399ffea7e54",
+  "m": "image/webp",
+  "b": 185946
+ },
+ "anim48/kakuzu.webp": {
+  "u": "assets/v12/anim48/kakuzu.webp?v=ff9f0dcca7e1",
+  "m": "image/webp",
+  "b": 215162
+ },
+ "anim48/kankuro.webp": {
+  "u": "assets/v12/anim48/kankuro.webp?v=b9cb385fbe3e",
+  "m": "image/webp",
+  "b": 204674
+ },
+ "anim48/karma_boruto.webp": {
+  "u": "assets/v12/anim48/karma_boruto.webp?v=d9aaf3a423ef",
+  "m": "image/webp",
+  "b": 161902
+ },
+ "anim48/kawaki.webp": {
+  "u": "assets/v12/anim48/kawaki.webp?v=ed719017ddc4",
+  "m": "image/webp",
+  "b": 189804
+ },
+ "anim48/kcm_naruto.webp": {
+  "u": "assets/v12/anim48/kcm_naruto.webp?v=3827df2e3e09",
+  "m": "image/webp",
+  "b": 217296
+ },
+ "anim48/kiba.webp": {
+  "u": "assets/v12/anim48/kiba.webp?v=93892d3056ac",
+  "m": "image/webp",
+  "b": 253888
+ },
+ "anim48/kiba_kid.webp": {
+  "u": "assets/v12/anim48/kiba_kid.webp?v=8b6b7f274e14",
+  "m": "image/webp",
+  "b": 191302
+ },
+ "anim48/killerbee.webp": {
+  "u": "assets/v12/anim48/killerbee.webp?v=ee084c1beb50",
+  "m": "image/webp",
+  "b": 241116
+ },
+ "anim48/kimimaro.webp": {
+  "u": "assets/v12/anim48/kimimaro.webp?v=0727c622d0fd",
+  "m": "image/webp",
+  "b": 178242
+ },
+ "anim48/kisame.webp": {
+  "u": "assets/v12/anim48/kisame.webp?v=670b2fdb878a",
+  "m": "image/webp",
+  "b": 216418
+ },
+ "anim48/konan.webp": {
+  "u": "assets/v12/anim48/konan.webp?v=687e1316ec94",
+  "m": "image/webp",
+  "b": 242952
+ },
+ "anim48/kurama_naruto.webp": {
+  "u": "assets/v12/anim48/kurama_naruto.webp?v=cbbcea4fb0c4",
+  "m": "image/webp",
+  "b": 226706
+ },
+ "anim48/madara.webp": {
+  "u": "assets/v12/anim48/madara.webp?v=f284acba7354",
+  "m": "image/webp",
+  "b": 232776
+ },
+ "anim48/manifest.json": {
+  "u": "assets/v12/anim48/manifest.json?v=9ec7aec2e18f",
+  "m": "application/json",
+  "b": 56426
+ },
+ "anim48/mei.webp": {
+  "u": "assets/v12/anim48/mei.webp?v=8e38434f7166",
+  "m": "image/webp",
+  "b": 208018
+ },
+ "anim48/minato.webp": {
+  "u": "assets/v12/anim48/minato.webp?v=72dee47a02cf",
+  "m": "image/webp",
+  "b": 201268
+ },
+ "anim48/mitsuki.webp": {
+  "u": "assets/v12/anim48/mitsuki.webp?v=de207c4642e7",
+  "m": "image/webp",
+  "b": 170804
+ },
+ "anim48/momoshiki.webp": {
+  "u": "assets/v12/anim48/momoshiki.webp?v=1b6106674a3b",
+  "m": "image/webp",
+  "b": 243990
+ },
+ "anim48/naruto.webp": {
+  "u": "assets/v12/anim48/naruto.webp?v=e7da243592aa",
+  "m": "image/webp",
+  "b": 182280
+ },
+ "anim48/naruto_kid.webp": {
+  "u": "assets/v12/anim48/naruto_kid.webp?v=9205366e9d66",
+  "m": "image/webp",
+  "b": 229358
+ },
+ "anim48/neji.webp": {
+  "u": "assets/v12/anim48/neji.webp?v=cd3cb3652ad0",
+  "m": "image/webp",
+  "b": 190222
+ },
+ "anim48/neji_kid.webp": {
+  "u": "assets/v12/anim48/neji_kid.webp?v=34498ad5c7a2",
+  "m": "image/webp",
+  "b": 174100
+ },
+ "anim48/obito.webp": {
+  "u": "assets/v12/anim48/obito.webp?v=ee77e684faa6",
+  "m": "image/webp",
+  "b": 187028
+ },
+ "anim48/obito_kid.webp": {
+  "u": "assets/v12/anim48/obito_kid.webp?v=f02c85cca652",
+  "m": "image/webp",
+  "b": 177004
+ },
+ "anim48/onoki.webp": {
+  "u": "assets/v12/anim48/onoki.webp?v=7186123769e8",
+  "m": "image/webp",
+  "b": 191550
+ },
+ "anim48/orochimaru.webp": {
+  "u": "assets/v12/anim48/orochimaru.webp?v=ef6cf90f8415",
+  "m": "image/webp",
+  "b": 170334
+ },
+ "anim48/pain.webp": {
+  "u": "assets/v12/anim48/pain.webp?v=c4e12b25de2a",
+  "m": "image/webp",
+  "b": 166024
+ },
+ "anim48/raikage.webp": {
+  "u": "assets/v12/anim48/raikage.webp?v=3241470f9555",
+  "m": "image/webp",
+  "b": 242932
+ },
+ "anim48/rinne_sasuke.webp": {
+  "u": "assets/v12/anim48/rinne_sasuke.webp?v=8b8e28d34540",
+  "m": "image/webp",
+  "b": 196366
+ },
+ "anim48/rocklee.webp": {
+  "u": "assets/v12/anim48/rocklee.webp?v=a975341e8775",
+  "m": "image/webp",
+  "b": 181204
+ },
+ "anim48/rocklee_kid.webp": {
+  "u": "assets/v12/anim48/rocklee_kid.webp?v=c0cf4a105063",
+  "m": "image/webp",
+  "b": 169782
+ },
+ "anim48/sage_hashirama.webp": {
+  "u": "assets/v12/anim48/sage_hashirama.webp?v=df9015aaca2a",
+  "m": "image/webp",
+  "b": 220492
+ },
+ "anim48/sage_naruto.webp": {
+  "u": "assets/v12/anim48/sage_naruto.webp?v=adf70833c056",
+  "m": "image/webp",
+  "b": 226574
+ },
+ "anim48/sai.webp": {
+  "u": "assets/v12/anim48/sai.webp?v=2ea472c4d3d5",
+  "m": "image/webp",
+  "b": 174214
+ },
+ "anim48/sakura.webp": {
+  "u": "assets/v12/anim48/sakura.webp?v=61b588b12483",
+  "m": "image/webp",
+  "b": 174496
+ },
+ "anim48/sakura_kid.webp": {
+  "u": "assets/v12/anim48/sakura_kid.webp?v=76cd82d5a1ac",
+  "m": "image/webp",
+  "b": 177426
+ },
+ "anim48/sarada.webp": {
+  "u": "assets/v12/anim48/sarada.webp?v=ca5d43218586",
+  "m": "image/webp",
+  "b": 183326
+ },
+ "anim48/sasori.webp": {
+  "u": "assets/v12/anim48/sasori.webp?v=e74f724217c3",
+  "m": "image/webp",
+  "b": 189204
+ },
+ "anim48/sasuke.webp": {
+  "u": "assets/v12/anim48/sasuke.webp?v=a0b2e8bb8157",
+  "m": "image/webp",
+  "b": 169720
+ },
+ "anim48/sasuke_kid.webp": {
+  "u": "assets/v12/anim48/sasuke_kid.webp?v=18ca84fb2369",
+  "m": "image/webp",
+  "b": 174992
+ },
+ "anim48/shikamaru.webp": {
+  "u": "assets/v12/anim48/shikamaru.webp?v=3dff2a9003b3",
+  "m": "image/webp",
+  "b": 156656
+ },
+ "anim48/shikamaru_kid.webp": {
+  "u": "assets/v12/anim48/shikamaru_kid.webp?v=b027df5a739b",
+  "m": "image/webp",
+  "b": 152152
+ },
+ "anim48/shino.webp": {
+  "u": "assets/v12/anim48/shino.webp?v=437c90c1cd81",
+  "m": "image/webp",
+  "b": 172134
+ },
+ "anim48/shino_kid.webp": {
+  "u": "assets/v12/anim48/shino_kid.webp?v=5e2138802233",
+  "m": "image/webp",
+  "b": 174580
+ },
+ "anim48/shisui.webp": {
+  "u": "assets/v12/anim48/shisui.webp?v=816f489202c0",
+  "m": "image/webp",
+  "b": 189022
+ },
+ "anim48/sixpaths_naruto.webp": {
+  "u": "assets/v12/anim48/sixpaths_naruto.webp?v=edc1c2c2254e",
+  "m": "image/webp",
+  "b": 210272
+ },
+ "anim48/sixtails_naruto.webp": {
+  "u": "assets/v12/anim48/sixtails_naruto.webp?v=2f315d6bafa3",
+  "m": "image/webp",
+  "b": 229592
+ },
+ "anim48/suigetsu.webp": {
+  "u": "assets/v12/anim48/suigetsu.webp?v=8251516858ef",
+  "m": "image/webp",
+  "b": 195128
+ },
+ "anim48/taka_sasuke.webp": {
+  "u": "assets/v12/anim48/taka_sasuke.webp?v=89a3fc9f2fd7",
+  "m": "image/webp",
+  "b": 193446
+ },
+ "anim48/temari.webp": {
+  "u": "assets/v12/anim48/temari.webp?v=6fa400e42d18",
+  "m": "image/webp",
+  "b": 193836
+ },
+ "anim48/tenten.webp": {
+  "u": "assets/v12/anim48/tenten.webp?v=4ab3e482ac38",
+  "m": "image/webp",
+  "b": 211134
+ },
+ "anim48/tenten_kid.webp": {
+  "u": "assets/v12/anim48/tenten_kid.webp?v=b9b537db5028",
+  "m": "image/webp",
+  "b": 201540
+ },
+ "anim48/tobirama.webp": {
+  "u": "assets/v12/anim48/tobirama.webp?v=7c6954ee1aa6",
+  "m": "image/webp",
+  "b": 196764
+ },
+ "anim48/toneri.webp": {
+  "u": "assets/v12/anim48/toneri.webp?v=7e38809daaa1",
+  "m": "image/webp",
+  "b": 204020
+ },
+ "anim48/tsunade.webp": {
+  "u": "assets/v12/anim48/tsunade.webp?v=42b0fdab7b51",
+  "m": "image/webp",
+  "b": 200594
+ },
+ "anim48/valley_madara.webp": {
+  "u": "assets/v12/anim48/valley_madara.webp?v=269c4a11e429",
+  "m": "image/webp",
+  "b": 215756
+ },
+ "anim48/war_obito.webp": {
+  "u": "assets/v12/anim48/war_obito.webp?v=34fadb8325db",
+  "m": "image/webp",
+  "b": 191978
+ },
+ "anim48/yamato.webp": {
+  "u": "assets/v12/anim48/yamato.webp?v=1468bf08f3ff",
+  "m": "image/webp",
+  "b": 180396
+ },
+ "anim48/zabuza.webp": {
+  "u": "assets/v12/anim48/zabuza.webp?v=a26356071ebf",
+  "m": "image/webp",
+  "b": 187748
+ },
+ "ext/naruto/B.png": {
+  "u": "assets/v12/ext/naruto/B.png?v=5740e23d000a",
+  "m": "image/png",
+  "b": 656436
+ },
+ "ext/sixtails_naruto/B.png": {
+  "u": "assets/v12/ext/sixtails_naruto/B.png?v=302ee97946de",
+  "m": "image/png",
+  "b": 1115941
+ },
+ "ext/valley_madara/B.png": {
+  "u": "assets/v12/ext/valley_madara/B.png?v=0350a30c0f2c",
+  "m": "image/png",
+  "b": 847103
+ },
+ "ext/valley_madara/fan.png": {
+  "u": "assets/v12/ext/valley_madara/fan.png?v=fbead67e2658",
+  "m": "image/png",
+  "b": 860918
+ },
+ "portraits48/adult_sasuke.webp": {
+  "u": "assets/v12/portraits48/adult_sasuke.webp?v=0a0d22895030",
+  "m": "image/webp",
+  "b": 3184
+ },
+ "portraits48/anbu_kakashi.webp": {
+  "u": "assets/v12/portraits48/anbu_kakashi.webp?v=327eac1bb9ad",
+  "m": "image/webp",
+  "b": 4964
+ },
+ "portraits48/ashura.webp": {
+  "u": "assets/v12/portraits48/ashura.webp?v=a40cfdf6f119",
+  "m": "image/webp",
+  "b": 5716
+ },
+ "portraits48/asuma.webp": {
+  "u": "assets/v12/portraits48/asuma.webp?v=e27e61c1b938",
+  "m": "image/webp",
+  "b": 4576
+ },
+ "portraits48/baryon.webp": {
+  "u": "assets/v12/portraits48/baryon.webp?v=638d593eb83a",
+  "m": "image/webp",
+  "b": 5418
+ },
+ "portraits48/boruto.webp": {
+  "u": "assets/v12/portraits48/boruto.webp?v=629311c8180b",
+  "m": "image/webp",
+  "b": 4342
+ },
+ "portraits48/choji.webp": {
+  "u": "assets/v12/portraits48/choji.webp?v=893590610b3a",
+  "m": "image/webp",
+  "b": 4336
+ },
+ "portraits48/choji_kid.webp": {
+  "u": "assets/v12/portraits48/choji_kid.webp?v=28ec7f0208db",
+  "m": "image/webp",
+  "b": 4748
+ },
+ "portraits48/cm2_sasuke.webp": {
+  "u": "assets/v12/portraits48/cm2_sasuke.webp?v=08a0701a8b90",
+  "m": "image/webp",
+  "b": 5048
+ },
+ "portraits48/deidara.webp": {
+  "u": "assets/v12/portraits48/deidara.webp?v=1ef021c3b9a9",
+  "m": "image/webp",
+  "b": 3862
+ },
+ "portraits48/dms_kakashi.webp": {
+  "u": "assets/v12/portraits48/dms_kakashi.webp?v=4c297a230383",
+  "m": "image/webp",
+  "b": 5266
+ },
+ "portraits48/edo_itachi.webp": {
+  "u": "assets/v12/portraits48/edo_itachi.webp?v=ce3e1f0477fb",
+  "m": "image/webp",
+  "b": 3048
+ },
+ "portraits48/edo_minato.webp": {
+  "u": "assets/v12/portraits48/edo_minato.webp?v=63f01a1a2a44",
+  "m": "image/webp",
+  "b": 5786
+ },
+ "portraits48/edo_nagato.webp": {
+  "u": "assets/v12/portraits48/edo_nagato.webp?v=62b1fa4bb1eb",
+  "m": "image/webp",
+  "b": 4970
+ },
+ "portraits48/gaara.webp": {
+  "u": "assets/v12/portraits48/gaara.webp?v=885ce4e9a770",
+  "m": "image/webp",
+  "b": 5638
+ },
+ "portraits48/gaara_kid.webp": {
+  "u": "assets/v12/portraits48/gaara_kid.webp?v=2bd5a79e5031",
+  "m": "image/webp",
+  "b": 3956
+ },
+ "portraits48/gate6_lee.webp": {
+  "u": "assets/v12/portraits48/gate6_lee.webp?v=5aad3c988238",
+  "m": "image/webp",
+  "b": 4762
+ },
+ "portraits48/guy.webp": {
+  "u": "assets/v12/portraits48/guy.webp?v=085521a27a78",
+  "m": "image/webp",
+  "b": 4310
+ },
+ "portraits48/guy_gate8.webp": {
+  "u": "assets/v12/portraits48/guy_gate8.webp?v=66a538e14bd1",
+  "m": "image/webp",
+  "b": 4252
+ },
+ "portraits48/haku.webp": {
+  "u": "assets/v12/portraits48/haku.webp?v=fe2f6abd6bd5",
+  "m": "image/webp",
+  "b": 3344
+ },
+ "portraits48/hashirama.webp": {
+  "u": "assets/v12/portraits48/hashirama.webp?v=e4b408853df1",
+  "m": "image/webp",
+  "b": 3184
+ },
+ "portraits48/hidan.webp": {
+  "u": "assets/v12/portraits48/hidan.webp?v=74b0de53dfdf",
+  "m": "image/webp",
+  "b": 4970
+ },
+ "portraits48/hinata.webp": {
+  "u": "assets/v12/portraits48/hinata.webp?v=57ffec295384",
+  "m": "image/webp",
+  "b": 4206
+ },
+ "portraits48/hinata_kid.webp": {
+  "u": "assets/v12/portraits48/hinata_kid.webp?v=b692f13a5669",
+  "m": "image/webp",
+  "b": 4144
+ },
+ "portraits48/hiruzen.webp": {
+  "u": "assets/v12/portraits48/hiruzen.webp?v=b8ba0e9390c1",
+  "m": "image/webp",
+  "b": 4840
+ },
+ "portraits48/hokage_naruto.webp": {
+  "u": "assets/v12/portraits48/hokage_naruto.webp?v=e8e9afa93fc2",
+  "m": "image/webp",
+  "b": 3828
+ },
+ "portraits48/indra.webp": {
+  "u": "assets/v12/portraits48/indra.webp?v=9da252c26f13",
+  "m": "image/webp",
+  "b": 3792
+ },
+ "portraits48/ino.webp": {
+  "u": "assets/v12/portraits48/ino.webp?v=5d52e42f385a",
+  "m": "image/webp",
+  "b": 4668
+ },
+ "portraits48/ino_kid.webp": {
+  "u": "assets/v12/portraits48/ino_kid.webp?v=4f1d93e1ed21",
+  "m": "image/webp",
+  "b": 4736
+ },
+ "portraits48/isshiki.webp": {
+  "u": "assets/v12/portraits48/isshiki.webp?v=40b213dbaeab",
+  "m": "image/webp",
+  "b": 3686
+ },
+ "portraits48/itachi.webp": {
+  "u": "assets/v12/portraits48/itachi.webp?v=501df06b897b",
+  "m": "image/webp",
+  "b": 2954
+ },
+ "portraits48/jiraiya.webp": {
+  "u": "assets/v12/portraits48/jiraiya.webp?v=315e62610fcd",
+  "m": "image/webp",
+  "b": 3958
+ },
+ "portraits48/juubidara.webp": {
+  "u": "assets/v12/portraits48/juubidara.webp?v=4c41edde0c6b",
+  "m": "image/webp",
+  "b": 5152
+ },
+ "portraits48/juubito.webp": {
+  "u": "assets/v12/portraits48/juubito.webp?v=011b0a99c7ed",
+  "m": "image/webp",
+  "b": 5066
+ },
+ "portraits48/kabuto.webp": {
+  "u": "assets/v12/portraits48/kabuto.webp?v=69f370546951",
+  "m": "image/webp",
+  "b": 4106
+ },
+ "portraits48/kaguya.webp": {
+  "u": "assets/v12/portraits48/kaguya.webp?v=dc2f6219309e",
+  "m": "image/webp",
+  "b": 3336
+ },
+ "portraits48/kakashi.webp": {
+  "u": "assets/v12/portraits48/kakashi.webp?v=d772e976b073",
+  "m": "image/webp",
+  "b": 3400
+ },
+ "portraits48/kakashi_kid.webp": {
+  "u": "assets/v12/portraits48/kakashi_kid.webp?v=7906b104bf0e",
+  "m": "image/webp",
+  "b": 4606
+ },
+ "portraits48/kakuzu.webp": {
+  "u": "assets/v12/portraits48/kakuzu.webp?v=4c239e9bf892",
+  "m": "image/webp",
+  "b": 4152
+ },
+ "portraits48/kankuro.webp": {
+  "u": "assets/v12/portraits48/kankuro.webp?v=431e4822be3e",
+  "m": "image/webp",
+  "b": 4124
+ },
+ "portraits48/karma_boruto.webp": {
+  "u": "assets/v12/portraits48/karma_boruto.webp?v=0cbf99efa168",
+  "m": "image/webp",
+  "b": 4272
+ },
+ "portraits48/kawaki.webp": {
+  "u": "assets/v12/portraits48/kawaki.webp?v=4131db7183c9",
+  "m": "image/webp",
+  "b": 3686
+ },
+ "portraits48/kcm_naruto.webp": {
+  "u": "assets/v12/portraits48/kcm_naruto.webp?v=6c9f5efbb8ff",
+  "m": "image/webp",
+  "b": 5720
+ },
+ "portraits48/kiba.webp": {
+  "u": "assets/v12/portraits48/kiba.webp?v=8ea3f3cca939",
+  "m": "image/webp",
+  "b": 3622
+ },
+ "portraits48/kiba_kid.webp": {
+  "u": "assets/v12/portraits48/kiba_kid.webp?v=dd78803f7dc1",
+  "m": "image/webp",
+  "b": 3970
+ },
+ "portraits48/killerbee.webp": {
+  "u": "assets/v12/portraits48/killerbee.webp?v=a9a02558c4b7",
+  "m": "image/webp",
+  "b": 4582
+ },
+ "portraits48/kimimaro.webp": {
+  "u": "assets/v12/portraits48/kimimaro.webp?v=a20d40dc2d22",
+  "m": "image/webp",
+  "b": 4288
+ },
+ "portraits48/kisame.webp": {
+  "u": "assets/v12/portraits48/kisame.webp?v=0f2cd6ec34ba",
+  "m": "image/webp",
+  "b": 3928
+ },
+ "portraits48/konan.webp": {
+  "u": "assets/v12/portraits48/konan.webp?v=94636b7277cd",
+  "m": "image/webp",
+  "b": 5280
+ },
+ "portraits48/kurama_naruto.webp": {
+  "u": "assets/v12/portraits48/kurama_naruto.webp?v=27be60da3e35",
+  "m": "image/webp",
+  "b": 5122
+ },
+ "portraits48/madara.webp": {
+  "u": "assets/v12/portraits48/madara.webp?v=705d92f96293",
+  "m": "image/webp",
+  "b": 3398
+ },
+ "portraits48/mei.webp": {
+  "u": "assets/v12/portraits48/mei.webp?v=a23e0c7534d1",
+  "m": "image/webp",
+  "b": 3250
+ },
+ "portraits48/minato.webp": {
+  "u": "assets/v12/portraits48/minato.webp?v=bc8a3e630f17",
+  "m": "image/webp",
+  "b": 4426
+ },
+ "portraits48/mitsuki.webp": {
+  "u": "assets/v12/portraits48/mitsuki.webp?v=739f2606e439",
+  "m": "image/webp",
+  "b": 3572
+ },
+ "portraits48/momoshiki.webp": {
+  "u": "assets/v12/portraits48/momoshiki.webp?v=f8965b8b2023",
+  "m": "image/webp",
+  "b": 4534
+ },
+ "portraits48/naruto.webp": {
+  "u": "assets/v12/portraits48/naruto.webp?v=7364727e71b0",
+  "m": "image/webp",
+  "b": 4844
+ },
+ "portraits48/naruto_kid.webp": {
+  "u": "assets/v12/portraits48/naruto_kid.webp?v=c14612bd1756",
+  "m": "image/webp",
+  "b": 5022
+ },
+ "portraits48/neji.webp": {
+  "u": "assets/v12/portraits48/neji.webp?v=4235c0ff5316",
+  "m": "image/webp",
+  "b": 4030
+ },
+ "portraits48/neji_kid.webp": {
+  "u": "assets/v12/portraits48/neji_kid.webp?v=7cff1d6b5753",
+  "m": "image/webp",
+  "b": 4078
+ },
+ "portraits48/obito.webp": {
+  "u": "assets/v12/portraits48/obito.webp?v=99b1a8c2e90b",
+  "m": "image/webp",
+  "b": 2974
+ },
+ "portraits48/obito_kid.webp": {
+  "u": "assets/v12/portraits48/obito_kid.webp?v=a8c913b0c806",
+  "m": "image/webp",
+  "b": 4350
+ },
+ "portraits48/onoki.webp": {
+  "u": "assets/v12/portraits48/onoki.webp?v=5e6ef2979b4b",
+  "m": "image/webp",
+  "b": 3608
+ },
+ "portraits48/orochimaru.webp": {
+  "u": "assets/v12/portraits48/orochimaru.webp?v=fbf030efe7b4",
+  "m": "image/webp",
+  "b": 3686
+ },
+ "portraits48/pain.webp": {
+  "u": "assets/v12/portraits48/pain.webp?v=dc96f065bca6",
+  "m": "image/webp",
+  "b": 3448
+ },
+ "portraits48/raikage.webp": {
+  "u": "assets/v12/portraits48/raikage.webp?v=91868c155153",
+  "m": "image/webp",
+  "b": 5336
+ },
+ "portraits48/rinne_sasuke.webp": {
+  "u": "assets/v12/portraits48/rinne_sasuke.webp?v=8c0249040b5d",
+  "m": "image/webp",
+  "b": 3642
+ },
+ "portraits48/rocklee.webp": {
+  "u": "assets/v12/portraits48/rocklee.webp?v=63d102d19051",
+  "m": "image/webp",
+  "b": 4466
+ },
+ "portraits48/rocklee_kid.webp": {
+  "u": "assets/v12/portraits48/rocklee_kid.webp?v=1e4ad37dca44",
+  "m": "image/webp",
+  "b": 4280
+ },
+ "portraits48/sage_hashirama.webp": {
+  "u": "assets/v12/portraits48/sage_hashirama.webp?v=fb859e142065",
+  "m": "image/webp",
+  "b": 5130
+ },
+ "portraits48/sage_naruto.webp": {
+  "u": "assets/v12/portraits48/sage_naruto.webp?v=611dec48753b",
+  "m": "image/webp",
+  "b": 4752
+ },
+ "portraits48/sai.webp": {
+  "u": "assets/v12/portraits48/sai.webp?v=eabee8c3bcf7",
+  "m": "image/webp",
+  "b": 4190
+ },
+ "portraits48/sakura.webp": {
+  "u": "assets/v12/portraits48/sakura.webp?v=b4acc06cd0b3",
+  "m": "image/webp",
+  "b": 4590
+ },
+ "portraits48/sakura_kid.webp": {
+  "u": "assets/v12/portraits48/sakura_kid.webp?v=dbb0963c8ed7",
+  "m": "image/webp",
+  "b": 4756
+ },
+ "portraits48/sarada.webp": {
+  "u": "assets/v12/portraits48/sarada.webp?v=2faec4b64802",
+  "m": "image/webp",
+  "b": 4398
+ },
+ "portraits48/sasori.webp": {
+  "u": "assets/v12/portraits48/sasori.webp?v=30ce4e13e317",
+  "m": "image/webp",
+  "b": 4778
+ },
+ "portraits48/sasuke.webp": {
+  "u": "assets/v12/portraits48/sasuke.webp?v=660a08a07586",
+  "m": "image/webp",
+  "b": 3492
+ },
+ "portraits48/sasuke_kid.webp": {
+  "u": "assets/v12/portraits48/sasuke_kid.webp?v=b4d6344c1e85",
+  "m": "image/webp",
+  "b": 4680
+ },
+ "portraits48/shikamaru.webp": {
+  "u": "assets/v12/portraits48/shikamaru.webp?v=6d7ba211b45e",
+  "m": "image/webp",
+  "b": 2988
+ },
+ "portraits48/shikamaru_kid.webp": {
+  "u": "assets/v12/portraits48/shikamaru_kid.webp?v=aa04cbce9eed",
+  "m": "image/webp",
+  "b": 3874
+ },
+ "portraits48/shino.webp": {
+  "u": "assets/v12/portraits48/shino.webp?v=ede0cafed5cc",
+  "m": "image/webp",
+  "b": 3544
+ },
+ "portraits48/shino_kid.webp": {
+  "u": "assets/v12/portraits48/shino_kid.webp?v=fd9827d5703c",
+  "m": "image/webp",
+  "b": 4176
+ },
+ "portraits48/shisui.webp": {
+  "u": "assets/v12/portraits48/shisui.webp?v=5300dd8d19e4",
+  "m": "image/webp",
+  "b": 3680
+ },
+ "portraits48/sixpaths_naruto.webp": {
+  "u": "assets/v12/portraits48/sixpaths_naruto.webp?v=8c9e18c3e36c",
+  "m": "image/webp",
+  "b": 5540
+ },
+ "portraits48/sixtails_naruto.webp": {
+  "u": "assets/v12/portraits48/sixtails_naruto.webp?v=c2fa771c986d",
+  "m": "image/webp",
+  "b": 4712
+ },
+ "portraits48/suigetsu.webp": {
+  "u": "assets/v12/portraits48/suigetsu.webp?v=5cbe27bd52d6",
+  "m": "image/webp",
+  "b": 3888
+ },
+ "portraits48/taka_sasuke.webp": {
+  "u": "assets/v12/portraits48/taka_sasuke.webp?v=8adbd25249be",
+  "m": "image/webp",
+  "b": 3098
+ },
+ "portraits48/temari.webp": {
+  "u": "assets/v12/portraits48/temari.webp?v=fdbd5a0134a6",
+  "m": "image/webp",
+  "b": 3858
+ },
+ "portraits48/tenten.webp": {
+  "u": "assets/v12/portraits48/tenten.webp?v=b5e2bb9ad297",
+  "m": "image/webp",
+  "b": 5152
+ },
+ "portraits48/tenten_kid.webp": {
+  "u": "assets/v12/portraits48/tenten_kid.webp?v=b6cbd69d0a6f",
+  "m": "image/webp",
+  "b": 4758
+ },
+ "portraits48/tobirama.webp": {
+  "u": "assets/v12/portraits48/tobirama.webp?v=d877bb9c85c6",
+  "m": "image/webp",
+  "b": 4700
+ },
+ "portraits48/toneri.webp": {
+  "u": "assets/v12/portraits48/toneri.webp?v=0fd3ed413a84",
+  "m": "image/webp",
+  "b": 4712
+ },
+ "portraits48/tsunade.webp": {
+  "u": "assets/v12/portraits48/tsunade.webp?v=abec67f80d6c",
+  "m": "image/webp",
+  "b": 4426
+ },
+ "portraits48/valley_madara.webp": {
+  "u": "assets/v12/portraits48/valley_madara.webp?v=2a437cb836ad",
+  "m": "image/webp",
+  "b": 5242
+ },
+ "portraits48/war_obito.webp": {
+  "u": "assets/v12/portraits48/war_obito.webp?v=8bd87b3552cf",
+  "m": "image/webp",
+  "b": 4334
+ },
+ "portraits48/yamato.webp": {
+  "u": "assets/v12/portraits48/yamato.webp?v=768c597c5ac6",
+  "m": "image/webp",
+  "b": 9492
+ },
+ "portraits48/zabuza.webp": {
+  "u": "assets/v12/portraits48/zabuza.webp?v=2b9d0e678405",
+  "m": "image/webp",
+  "b": 10140
+ },
+ "stages/bridge.webp": {
+  "u": "assets/v12/stages/bridge.webp?v=a0993cda5760",
+  "m": "image/webp",
+  "b": 304680
+ },
+ "stages/chunin.webp": {
+  "u": "assets/v12/stages/chunin.webp?v=15c0a4b1e0b7",
+  "m": "image/webp",
+  "b": 348168
+ },
+ "stages/cloud.webp": {
+  "u": "assets/v12/stages/cloud.webp?v=febc45d0f78a",
+  "m": "image/webp",
+  "b": 244226
+ },
+ "stages/forest_death.webp": {
+  "u": "assets/v12/stages/forest_death.webp?v=47fab91671f6",
+  "m": "image/webp",
+  "b": 220478
+ },
+ "stages/godtree.webp": {
+  "u": "assets/v12/stages/godtree.webp?v=cf78c92698f8",
+  "m": "image/webp",
+  "b": 174316
+ },
+ "stages/hideout.webp": {
+  "u": "assets/v12/stages/hideout.webp?v=6918aeed4ffb",
+  "m": "image/webp",
+  "b": 178144
+ },
+ "stages/hokage_rock.webp": {
+  "u": "assets/v12/stages/hokage_rock.webp?v=29ace1b39745",
+  "m": "image/webp",
+  "b": 248992
+ },
+ "stages/ice.webp": {
+  "u": "assets/v12/stages/ice.webp?v=7f43f0cff92e",
+  "m": "image/webp",
+  "b": 203942
+ },
+ "stages/konoha.webp": {
+  "u": "assets/v12/stages/konoha.webp?v=f292018d46f7",
+  "m": "image/webp",
+  "b": 237654
+ },
+ "stages/moon.webp": {
+  "u": "assets/v12/stages/moon.webp?v=71eecf1ea3ff",
+  "m": "image/webp",
+  "b": 262996
+ },
+ "stages/myoboku.webp": {
+  "u": "assets/v12/stages/myoboku.webp?v=a3a0ec82f2b5",
+  "m": "image/webp",
+  "b": 357428
+ },
+ "stages/naruto_bridge.webp": {
+  "u": "assets/v12/stages/naruto_bridge.webp?v=262a9b9ec1bf",
+  "m": "image/webp",
+  "b": 288284
+ },
+ "stages/otsutsuki.webp": {
+  "u": "assets/v12/stages/otsutsuki.webp?v=3aaeb8cb1f70",
+  "m": "image/webp",
+  "b": 178068
+ },
+ "stages/rain.webp": {
+  "u": "assets/v12/stages/rain.webp?v=07c6117fcec2",
+  "m": "image/webp",
+  "b": 188832
+ },
+ "stages/suna_arena.webp": {
+  "u": "assets/v12/stages/suna_arena.webp?v=c690198e82f8",
+  "m": "image/webp",
+  "b": 244456
+ },
+ "stages/uchiha_shrine.webp": {
+  "u": "assets/v12/stages/uchiha_shrine.webp?v=73db57fa4794",
+  "m": "image/webp",
+  "b": 274368
+ },
+ "stages/valley.webp": {
+  "u": "assets/v12/stages/valley.webp?v=f2c4310dcb24",
+  "m": "image/webp",
+  "b": 243994
+ },
+ "stages/war.webp": {
+  "u": "assets/v12/stages/war.webp?v=9b61f5ae6237",
+  "m": "image/webp",
+  "b": 199718
+ },
+ "v124/portraits/anko.webp": {
+  "u": "assets/v12/v124/portraits/anko.webp?v=8956ca003f29",
+  "m": "image/webp",
+  "b": 1740
+ },
+ "v124/portraits/chojuro.webp": {
+  "u": "assets/v12/v124/portraits/chojuro.webp?v=b5b2b91ed544",
+  "m": "image/webp",
+  "b": 418
+ },
+ "v124/portraits/danzo.webp": {
+  "u": "assets/v12/v124/portraits/danzo.webp?v=1b62908abd6a",
+  "m": "image/webp",
+  "b": 1630
+ },
+ "v124/portraits/danzo_izanagi.webp": {
+  "u": "assets/v12/v124/portraits/danzo_izanagi.webp?v=a2c56055293f",
+  "m": "image/webp",
+  "b": 1962
+ },
+ "v124/portraits/darui.webp": {
+  "u": "assets/v12/v124/portraits/darui.webp?v=b9b6593cad43",
+  "m": "image/webp",
+  "b": 396
+ },
+ "v124/portraits/fu.webp": {
+  "u": "assets/v12/v124/portraits/fu.webp?v=5ca8f41066a3",
+  "m": "image/webp",
+  "b": 406
+ },
+ "v124/portraits/gamabunta.webp": {
+  "u": "assets/v12/v124/portraits/gamabunta.webp?v=56754084dac3",
+  "m": "image/webp",
+  "b": 402
+ },
+ "v124/portraits/hanzo.webp": {
+  "u": "assets/v12/v124/portraits/hanzo.webp?v=3b7f8f5ee2cd",
+  "m": "image/webp",
+  "b": 414
+ },
+ "v124/portraits/ibiki.webp": {
+  "u": "assets/v12/v124/portraits/ibiki.webp?v=87e99d18daaf",
+  "m": "image/webp",
+  "b": 410
+ },
+ "v124/portraits/iruka.webp": {
+  "u": "assets/v12/v124/portraits/iruka.webp?v=a1ec3a5d0df9",
+  "m": "image/webp",
+  "b": 1630
+ },
+ "v124/portraits/jugo.webp": {
+  "u": "assets/v12/v124/portraits/jugo.webp?v=4db386848cd4",
+  "m": "image/webp",
+  "b": 1840
+ },
+ "v124/portraits/karin.webp": {
+  "u": "assets/v12/v124/portraits/karin.webp?v=32a94a0b37da",
+  "m": "image/webp",
+  "b": 1998
+ },
+ "v124/portraits/kurenai.webp": {
+  "u": "assets/v12/v124/portraits/kurenai.webp?v=f88f6e9d4522",
+  "m": "image/webp",
+  "b": 1730
+ },
+ "v124/portraits/kurotsuchi.webp": {
+  "u": "assets/v12/v124/portraits/kurotsuchi.webp?v=3bcbac35ba9f",
+  "m": "image/webp",
+  "b": 414
+ },
+ "v124/portraits/tayuya.webp": {
+  "u": "assets/v12/v124/portraits/tayuya.webp?v=3072324597d8",
+  "m": "image/webp",
+  "b": 400
+ },
+ "v124/portraits/utakata.webp": {
+  "u": "assets/v12/v124/portraits/utakata.webp?v=1ff2736cad8d",
+  "m": "image/webp",
+  "b": 408
+ },
+ "v124/portraits/yugito.webp": {
+  "u": "assets/v12/v124/portraits/yugito.webp?v=e7dffbd3067f",
+  "m": "image/webp",
+  "b": 414
+ },
+ "v124/portraits/zetsu.webp": {
+  "u": "assets/v12/v124/portraits/zetsu.webp?v=7b0a9c94ba09",
+  "m": "image/webp",
+  "b": 406
+ },
+ "vfx_hd/adult_sasuke_chidori_burst.webp": {
+  "u": "assets/v12/vfx_hd/adult_sasuke_chidori_burst.webp?v=17dbef08c3a1",
+  "m": "image/webp",
+  "b": 2674
+ },
+ "vfx_hd/adult_sasuke_indra_arrow.webp": {
+  "u": "assets/v12/vfx_hd/adult_sasuke_indra_arrow.webp?v=b6387cbe5670",
+  "m": "image/webp",
+  "b": 1832
+ },
+ "vfx_hd/adult_sasuke_kagutsuchi_flame.webp": {
+  "u": "assets/v12/vfx_hd/adult_sasuke_kagutsuchi_flame.webp?v=97d641f91bf4",
+  "m": "image/webp",
+  "b": 2610
+ },
+ "vfx_hd/adult_sasuke_sword_wave.webp": {
+  "u": "assets/v12/vfx_hd/adult_sasuke_sword_wave.webp?v=8fbcb7a7e51b",
+  "m": "image/webp",
+  "b": 1590
+ },
+ "vfx_hd/amaterasu_hd.webp": {
+  "u": "assets/v12/vfx_hd/amaterasu_hd.webp?v=329232874ad5",
+  "m": "image/webp",
+  "b": 4812
+ },
+ "vfx_hd/anbu_kakashi_mud_wall.webp": {
+  "u": "assets/v12/vfx_hd/anbu_kakashi_mud_wall.webp?v=d0b3690edb44",
+  "m": "image/webp",
+  "b": 3844
+ },
+ "vfx_hd/anbu_kakashi_raikiri_burst.webp": {
+  "u": "assets/v12/vfx_hd/anbu_kakashi_raikiri_burst.webp?v=cd12f63740f1",
+  "m": "image/webp",
+  "b": 9390
+ },
+ "vfx_hd/anbu_kakashi_water_dragon.webp": {
+  "u": "assets/v12/vfx_hd/anbu_kakashi_water_dragon.webp?v=52259239ebc9",
+  "m": "image/webp",
+  "b": 4760
+ },
+ "vfx_hd/ashura_amenomihashira.webp": {
+  "u": "assets/v12/vfx_hd/ashura_amenomihashira.webp?v=f3e03dd1f087",
+  "m": "image/webp",
+  "b": 5282
+ },
+ "vfx_hd/ashura_avatar_arms.webp": {
+  "u": "assets/v12/vfx_hd/ashura_avatar_arms.webp?v=720540e3acf8",
+  "m": "image/webp",
+  "b": 6006
+ },
+ "vfx_hd/ashura_avatar_beam.webp": {
+  "u": "assets/v12/vfx_hd/ashura_avatar_beam.webp?v=a2cb3e4f9c60",
+  "m": "image/webp",
+  "b": 3580
+ },
+ "vfx_hd/ashura_wind_vortex.webp": {
+  "u": "assets/v12/vfx_hd/ashura_wind_vortex.webp?v=56d21cd326c6",
+  "m": "image/webp",
+  "b": 7118
+ },
+ "vfx_hd/ashura_wood_roots.webp": {
+  "u": "assets/v12/vfx_hd/ashura_wood_roots.webp?v=8c120b2340f8",
+  "m": "image/webp",
+  "b": 2262
+ },
+ "vfx_hd/asuma_ash_explosion.webp": {
+  "u": "assets/v12/vfx_hd/asuma_ash_explosion.webp?v=55e106b4a053",
+  "m": "image/webp",
+  "b": 2660
+ },
+ "vfx_hd/asuma_hien_crescent.webp": {
+  "u": "assets/v12/vfx_hd/asuma_hien_crescent.webp?v=905a534526cb",
+  "m": "image/webp",
+  "b": 1038
+ },
+ "vfx_hd/asuma_hien_cross.webp": {
+  "u": "assets/v12/vfx_hd/asuma_hien_cross.webp?v=df448a9d864b",
+  "m": "image/webp",
+  "b": 2580
+ },
+ "vfx_hd/asuma_senju_fists.webp": {
+  "u": "assets/v12/vfx_hd/asuma_senju_fists.webp?v=679c80715eab",
+  "m": "image/webp",
+  "b": 3374
+ },
+ "vfx_hd/baryon_jab_ring.webp": {
+  "u": "assets/v12/vfx_hd/baryon_jab_ring.webp?v=a5a6c26c6fdf",
+  "m": "image/webp",
+  "b": 2106
+ },
+ "vfx_hd/baryon_rasen_swirl.webp": {
+  "u": "assets/v12/vfx_hd/baryon_rasen_swirl.webp?v=70aa088efcf7",
+  "m": "image/webp",
+  "b": 2484
+ },
+ "vfx_hd/baryon_solar_flare.webp": {
+  "u": "assets/v12/vfx_hd/baryon_solar_flare.webp?v=2490c1757a56",
+  "m": "image/webp",
+  "b": 6012
+ },
+ "vfx_hd/baryon_tail_whip.webp": {
+  "u": "assets/v12/vfx_hd/baryon_tail_whip.webp?v=0da2cdd772c5",
+  "m": "image/webp",
+  "b": 3452
+ },
+ "vfx_hd/beam_cyan_hd.webp": {
+  "u": "assets/v12/vfx_hd/beam_cyan_hd.webp?v=aadd9144e685",
+  "m": "image/webp",
+  "b": 1584
+ },
+ "vfx_hd/beam_fire_hd.webp": {
+  "u": "assets/v12/vfx_hd/beam_fire_hd.webp?v=b11e397c60bb",
+  "m": "image/webp",
+  "b": 7232
+ },
+ "vfx_hd/beam_gold_hd.webp": {
+  "u": "assets/v12/vfx_hd/beam_gold_hd.webp?v=751d33cec7b5",
+  "m": "image/webp",
+  "b": 6636
+ },
+ "vfx_hd/beam_lightning_hd.webp": {
+  "u": "assets/v12/vfx_hd/beam_lightning_hd.webp?v=21bd6aa70095",
+  "m": "image/webp",
+  "b": 7124
+ },
+ "vfx_hd/bijuudama_hd.webp": {
+  "u": "assets/v12/vfx_hd/bijuudama_hd.webp?v=8a83d2e4bfce",
+  "m": "image/webp",
+  "b": 6874
+ },
+ "vfx_hd/boruto_lightning_burst.webp": {
+  "u": "assets/v12/vfx_hd/boruto_lightning_burst.webp?v=21480b0e1c8e",
+  "m": "image/webp",
+  "b": 2348
+ },
+ "vfx_hd/boruto_rasen_dome.webp": {
+  "u": "assets/v12/vfx_hd/boruto_rasen_dome.webp?v=eafc386761dd",
+  "m": "image/webp",
+  "b": 7272
+ },
+ "vfx_hd/boruto_vanishing_orb.webp": {
+  "u": "assets/v12/vfx_hd/boruto_vanishing_orb.webp?v=460e1a056238",
+  "m": "image/webp",
+  "b": 1268
+ },
+ "vfx_hd/buddha_hd.webp": {
+  "u": "assets/v12/vfx_hd/buddha_hd.webp?v=b9802963a9da",
+  "m": "image/webp",
+  "b": 7082
+ },
+ "vfx_hd/burst_chakra_hd.webp": {
+  "u": "assets/v12/vfx_hd/burst_chakra_hd.webp?v=a476e85dc5bd",
+  "m": "image/webp",
+  "b": 5118
+ },
+ "vfx_hd/burst_crimson_hd.webp": {
+  "u": "assets/v12/vfx_hd/burst_crimson_hd.webp?v=f9fc180c2112",
+  "m": "image/webp",
+  "b": 8800
+ },
+ "vfx_hd/burst_gold_hd.webp": {
+  "u": "assets/v12/vfx_hd/burst_gold_hd.webp?v=8faf2cc8c792",
+  "m": "image/webp",
+  "b": 4070
+ },
+ "vfx_hd/burst_green_hd.webp": {
+  "u": "assets/v12/vfx_hd/burst_green_hd.webp?v=4bc2e95eaaa2",
+  "m": "image/webp",
+  "b": 5014
+ },
+ "vfx_hd/choji_boulder_spin1.webp": {
+  "u": "assets/v12/vfx_hd/choji_boulder_spin1.webp?v=df3967265251",
+  "m": "image/webp",
+  "b": 5032
+ },
+ "vfx_hd/choji_boulder_spin2.webp": {
+  "u": "assets/v12/vfx_hd/choji_boulder_spin2.webp?v=f5323c7cdd45",
+  "m": "image/webp",
+  "b": 5534
+ },
+ "vfx_hd/choji_butterfly_fist.webp": {
+  "u": "assets/v12/vfx_hd/choji_butterfly_fist.webp?v=10a75c9233dd",
+  "m": "image/webp",
+  "b": 2830
+ },
+ "vfx_hd/choji_giant_slam.webp": {
+  "u": "assets/v12/vfx_hd/choji_giant_slam.webp?v=ecd896333441",
+  "m": "image/webp",
+  "b": 3526
+ },
+ "vfx_hd/choji_kid_boulder.webp": {
+  "u": "assets/v12/vfx_hd/choji_kid_boulder.webp?v=34c7ae05f125",
+  "m": "image/webp",
+  "b": 3734
+ },
+ "vfx_hd/choji_kid_butterfly_burst.webp": {
+  "u": "assets/v12/vfx_hd/choji_kid_butterfly_burst.webp?v=710944a9daf2",
+  "m": "image/webp",
+  "b": 6232
+ },
+ "vfx_hd/choji_kid_spiky_boulder.webp": {
+  "u": "assets/v12/vfx_hd/choji_kid_spiky_boulder.webp?v=5c83cb5886eb",
+  "m": "image/webp",
+  "b": 4752
+ },
+ "vfx_hd/clay_birds_hd.webp": {
+  "u": "assets/v12/vfx_hd/clay_birds_hd.webp?v=de3d042eb08f",
+  "m": "image/webp",
+  "b": 3422
+ },
+ "vfx_hd/cm2_sasuke_onyx_bolt.webp": {
+  "u": "assets/v12/vfx_hd/cm2_sasuke_onyx_bolt.webp?v=aae4b366f94b",
+  "m": "image/webp",
+  "b": 6528
+ },
+ "vfx_hd/cm2_sasuke_onyx_pillar.webp": {
+  "u": "assets/v12/vfx_hd/cm2_sasuke_onyx_pillar.webp?v=f0662b12c056",
+  "m": "image/webp",
+  "b": 6482
+ },
+ "vfx_hd/cm2_sasuke_onyx_star.webp": {
+  "u": "assets/v12/vfx_hd/cm2_sasuke_onyx_star.webp?v=6778b8e36df6",
+  "m": "image/webp",
+  "b": 6002
+ },
+ "vfx_hd/crater_rocks_hd.webp": {
+  "u": "assets/v12/vfx_hd/crater_rocks_hd.webp?v=5e566cda75c2",
+  "m": "image/webp",
+  "b": 6812
+ },
+ "vfx_hd/crows_hd.webp": {
+  "u": "assets/v12/vfx_hd/crows_hd.webp?v=f99ea1126259",
+  "m": "image/webp",
+  "b": 3660
+ },
+ "vfx_hd/deidara_c2_dragon.webp": {
+  "u": "assets/v12/vfx_hd/deidara_c2_dragon.webp?v=f4b8f23ef01f",
+  "m": "image/webp",
+  "b": 5106
+ },
+ "vfx_hd/deidara_c2_dragon_fire.webp": {
+  "u": "assets/v12/vfx_hd/deidara_c2_dragon_fire.webp?v=83e4de12f953",
+  "m": "image/webp",
+  "b": 7192
+ },
+ "vfx_hd/deidara_c2_missile.webp": {
+  "u": "assets/v12/vfx_hd/deidara_c2_missile.webp?v=cac38b9dabbc",
+  "m": "image/webp",
+  "b": 1958
+ },
+ "vfx_hd/deidara_c3_golem.webp": {
+  "u": "assets/v12/vfx_hd/deidara_c3_golem.webp?v=0d9d3712b182",
+  "m": "image/webp",
+  "b": 5570
+ },
+ "vfx_hd/deidara_clay_birds.webp": {
+  "u": "assets/v12/vfx_hd/deidara_clay_birds.webp?v=a03aacb49fad",
+  "m": "image/webp",
+  "b": 3198
+ },
+ "vfx_hd/deidara_clay_spiders.webp": {
+  "u": "assets/v12/vfx_hd/deidara_clay_spiders.webp?v=0fa29334d390",
+  "m": "image/webp",
+  "b": 1350
+ },
+ "vfx_hd/deidara_katsu_boom.webp": {
+  "u": "assets/v12/vfx_hd/deidara_katsu_boom.webp?v=49bf29596f98",
+  "m": "image/webp",
+  "b": 4504
+ },
+ "vfx_hd/deidara_mushroom_cloud.webp": {
+  "u": "assets/v12/vfx_hd/deidara_mushroom_cloud.webp?v=61f640a229bc",
+  "m": "image/webp",
+  "b": 4984
+ },
+ "vfx_hd/dms_kakashi_kamui_raikiri.webp": {
+  "u": "assets/v12/vfx_hd/dms_kakashi_kamui_raikiri.webp?v=4901367307c7",
+  "m": "image/webp",
+  "b": 4024
+ },
+ "vfx_hd/dms_kakashi_kamui_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/dms_kakashi_kamui_shuriken.webp?v=03d06d794f99",
+  "m": "image/webp",
+  "b": 3796
+ },
+ "vfx_hd/dms_kakashi_kamui_vortex.webp": {
+  "u": "assets/v12/vfx_hd/dms_kakashi_kamui_vortex.webp?v=6a06b42ae91e",
+  "m": "image/webp",
+  "b": 4026
+ },
+ "vfx_hd/dms_kakashi_susanoo_slash.webp": {
+  "u": "assets/v12/vfx_hd/dms_kakashi_susanoo_slash.webp?v=532df361de6b",
+  "m": "image/webp",
+  "b": 2166
+ },
+ "vfx_hd/dragon_crimson_hd.webp": {
+  "u": "assets/v12/vfx_hd/dragon_crimson_hd.webp?v=141749ec2c08",
+  "m": "image/webp",
+  "b": 10284
+ },
+ "vfx_hd/dragon_fire_hd.webp": {
+  "u": "assets/v12/vfx_hd/dragon_fire_hd.webp?v=d9ee0e4e4a47",
+  "m": "image/webp",
+  "b": 8088
+ },
+ "vfx_hd/dragon_water_hd.webp": {
+  "u": "assets/v12/vfx_hd/dragon_water_hd.webp?v=e7e1c2b1a588",
+  "m": "image/webp",
+  "b": 6836
+ },
+ "vfx_hd/dust_puff_hd.webp": {
+  "u": "assets/v12/vfx_hd/dust_puff_hd.webp?v=45536e3c22b0",
+  "m": "image/webp",
+  "b": 4112
+ },
+ "vfx_hd/edo_itachi_crow_swarm.webp": {
+  "u": "assets/v12/vfx_hd/edo_itachi_crow_swarm.webp?v=8e49873abe5b",
+  "m": "image/webp",
+  "b": 2160
+ },
+ "vfx_hd/edo_itachi_totsuka_arc.webp": {
+  "u": "assets/v12/vfx_hd/edo_itachi_totsuka_arc.webp?v=5acdc4696ad0",
+  "m": "image/webp",
+  "b": 2212
+ },
+ "vfx_hd/edo_itachi_tsukuyomi_flash.webp": {
+  "u": "assets/v12/vfx_hd/edo_itachi_tsukuyomi_flash.webp?v=90d0cba05548",
+  "m": "image/webp",
+  "b": 3930
+ },
+ "vfx_hd/edo_itachi_yasaka_blast.webp": {
+  "u": "assets/v12/vfx_hd/edo_itachi_yasaka_blast.webp?v=3f6cb0c831e6",
+  "m": "image/webp",
+  "b": 1944
+ },
+ "vfx_hd/edo_minato_bijuudama.webp": {
+  "u": "assets/v12/vfx_hd/edo_minato_bijuudama.webp?v=b8c6c7822c16",
+  "m": "image/webp",
+  "b": 2572
+ },
+ "vfx_hd/edo_minato_ftg_flash.webp": {
+  "u": "assets/v12/vfx_hd/edo_minato_ftg_flash.webp?v=8246cb025618",
+  "m": "image/webp",
+  "b": 3206
+ },
+ "vfx_hd/edo_minato_ftg_portal.webp": {
+  "u": "assets/v12/vfx_hd/edo_minato_ftg_portal.webp?v=0e97aea7f742",
+  "m": "image/webp",
+  "b": 1592
+ },
+ "vfx_hd/edo_minato_gold_nova.webp": {
+  "u": "assets/v12/vfx_hd/edo_minato_gold_nova.webp?v=f5326ee9f715",
+  "m": "image/webp",
+  "b": 5608
+ },
+ "vfx_hd/edo_minato_guiding_kunai.webp": {
+  "u": "assets/v12/vfx_hd/edo_minato_guiding_kunai.webp?v=3faf0ea63663",
+  "m": "image/webp",
+  "b": 2166
+ },
+ "vfx_hd/edo_nagato_chibaku.webp": {
+  "u": "assets/v12/vfx_hd/edo_nagato_chibaku.webp?v=84cd7186384c",
+  "m": "image/webp",
+  "b": 3458
+ },
+ "vfx_hd/edo_nagato_laser.webp": {
+  "u": "assets/v12/vfx_hd/edo_nagato_laser.webp?v=e243650cbb0c",
+  "m": "image/webp",
+  "b": 1930
+ },
+ "vfx_hd/edo_nagato_missiles.webp": {
+  "u": "assets/v12/vfx_hd/edo_nagato_missiles.webp?v=af9ab1230a2a",
+  "m": "image/webp",
+  "b": 2062
+ },
+ "vfx_hd/edo_nagato_shinra.webp": {
+  "u": "assets/v12/vfx_hd/edo_nagato_shinra.webp?v=c0518eebbe36",
+  "m": "image/webp",
+  "b": 1410
+ },
+ "vfx_hd/edo_nagato_soul_dragon.webp": {
+  "u": "assets/v12/vfx_hd/edo_nagato_soul_dragon.webp?v=3e448d8c513b",
+  "m": "image/webp",
+  "b": 2674
+ },
+ "vfx_hd/explosion_hd.webp": {
+  "u": "assets/v12/vfx_hd/explosion_hd.webp?v=d587757842b2",
+  "m": "image/webp",
+  "b": 6108
+ },
+ "vfx_hd/fireball_hd.webp": {
+  "u": "assets/v12/vfx_hd/fireball_hd.webp?v=d4b9467806d8",
+  "m": "image/webp",
+  "b": 10016
+ },
+ "vfx_hd/gaara_kid_sand_blast.webp": {
+  "u": "assets/v12/vfx_hd/gaara_kid_sand_blast.webp?v=9f020f8b6109",
+  "m": "image/webp",
+  "b": 8666
+ },
+ "vfx_hd/gaara_kid_sand_tsunami.webp": {
+  "u": "assets/v12/vfx_hd/gaara_kid_sand_tsunami.webp?v=5fbf503c695d",
+  "m": "image/webp",
+  "b": 6382
+ },
+ "vfx_hd/gaara_kid_shukaku_spear.webp": {
+  "u": "assets/v12/vfx_hd/gaara_kid_shukaku_spear.webp?v=0b2ffb6db8ff",
+  "m": "image/webp",
+  "b": 1878
+ },
+ "vfx_hd/gaara_mausoleum.webp": {
+  "u": "assets/v12/vfx_hd/gaara_mausoleum.webp?v=6d8b9e7b262d",
+  "m": "image/webp",
+  "b": 5756
+ },
+ "vfx_hd/gaara_sand_tsunami.webp": {
+  "u": "assets/v12/vfx_hd/gaara_sand_tsunami.webp?v=0b30920040ca",
+  "m": "image/webp",
+  "b": 7618
+ },
+ "vfx_hd/gaara_sand_wave.webp": {
+  "u": "assets/v12/vfx_hd/gaara_sand_wave.webp?v=bbddd8442581",
+  "m": "image/webp",
+  "b": 5454
+ },
+ "vfx_hd/gate6_lee_hidden_rush.webp": {
+  "u": "assets/v12/vfx_hd/gate6_lee_hidden_rush.webp?v=c4f167e8cb4e",
+  "m": "image/webp",
+  "b": 1632
+ },
+ "vfx_hd/gate6_lee_lotus_slam.webp": {
+  "u": "assets/v12/vfx_hd/gate6_lee_lotus_slam.webp?v=311cf78ac28d",
+  "m": "image/webp",
+  "b": 2872
+ },
+ "vfx_hd/gate6_lee_peacock_fan.webp": {
+  "u": "assets/v12/vfx_hd/gate6_lee_peacock_fan.webp?v=fd07623eb51e",
+  "m": "image/webp",
+  "b": 2964
+ },
+ "vfx_hd/guy_gate8_night_burst.webp": {
+  "u": "assets/v12/vfx_hd/guy_gate8_night_burst.webp?v=e0da48eee209",
+  "m": "image/webp",
+  "b": 11680
+ },
+ "vfx_hd/guy_gate8_night_dragon.webp": {
+  "u": "assets/v12/vfx_hd/guy_gate8_night_dragon.webp?v=9c9bf78b9a1b",
+  "m": "image/webp",
+  "b": 9904
+ },
+ "vfx_hd/guy_gate8_sekizo_rings.webp": {
+  "u": "assets/v12/vfx_hd/guy_gate8_sekizo_rings.webp?v=69d2da02027c",
+  "m": "image/webp",
+  "b": 4136
+ },
+ "vfx_hd/guy_hirudora_blast.webp": {
+  "u": "assets/v12/vfx_hd/guy_hirudora_blast.webp?v=19dfeb7310e4",
+  "m": "image/webp",
+  "b": 5108
+ },
+ "vfx_hd/guy_hirudora_tiger.webp": {
+  "u": "assets/v12/vfx_hd/guy_hirudora_tiger.webp?v=fdaa2de1442c",
+  "m": "image/webp",
+  "b": 5968
+ },
+ "vfx_hd/guy_leaf_hurricane.webp": {
+  "u": "assets/v12/vfx_hd/guy_leaf_hurricane.webp?v=84f62cfa99c5",
+  "m": "image/webp",
+  "b": 2512
+ },
+ "vfx_hd/guy_morning_peacock.webp": {
+  "u": "assets/v12/vfx_hd/guy_morning_peacock.webp?v=f6b5502681b2",
+  "m": "image/webp",
+  "b": 2364
+ },
+ "vfx_hd/haku_ice_mirror.webp": {
+  "u": "assets/v12/vfx_hd/haku_ice_mirror.webp?v=0f245619c5a4",
+  "m": "image/webp",
+  "b": 2830
+ },
+ "vfx_hd/haku_ice_shatter.webp": {
+  "u": "assets/v12/vfx_hd/haku_ice_shatter.webp?v=b6046211c237",
+  "m": "image/webp",
+  "b": 5642
+ },
+ "vfx_hd/haku_senbon_volley.webp": {
+  "u": "assets/v12/vfx_hd/haku_senbon_volley.webp?v=a7c98e36b8d2",
+  "m": "image/webp",
+  "b": 1810
+ },
+ "vfx_hd/hashirama_forest_bloom.webp": {
+  "u": "assets/v12/vfx_hd/hashirama_forest_bloom.webp?v=ac1caff2489c",
+  "m": "image/webp",
+  "b": 10338
+ },
+ "vfx_hd/hashirama_forest_roots.webp": {
+  "u": "assets/v12/vfx_hd/hashirama_forest_roots.webp?v=55244bc97327",
+  "m": "image/webp",
+  "b": 10456
+ },
+ "vfx_hd/hashirama_wood_dragon.webp": {
+  "u": "assets/v12/vfx_hd/hashirama_wood_dragon.webp?v=34913a314a50",
+  "m": "image/webp",
+  "b": 2774
+ },
+ "vfx_hd/hashirama_wood_golem.webp": {
+  "u": "assets/v12/vfx_hd/hashirama_wood_golem.webp?v=8a5c0cf33426",
+  "m": "image/webp",
+  "b": 4972
+ },
+ "vfx_hd/hidan_blood_circle.webp": {
+  "u": "assets/v12/vfx_hd/hidan_blood_circle.webp?v=2d4281c6c4a2",
+  "m": "image/webp",
+  "b": 1700
+ },
+ "vfx_hd/hidan_curse_burst.webp": {
+  "u": "assets/v12/vfx_hd/hidan_curse_burst.webp?v=d74c3b7db245",
+  "m": "image/webp",
+  "b": 5152
+ },
+ "vfx_hd/hidan_scythe_spin.webp": {
+  "u": "assets/v12/vfx_hd/hidan_scythe_spin.webp?v=139ab1f39e50",
+  "m": "image/webp",
+  "b": 2094
+ },
+ "vfx_hd/hidan_scythe_wave.webp": {
+  "u": "assets/v12/vfx_hd/hidan_scythe_wave.webp?v=6e32f0163bb2",
+  "m": "image/webp",
+  "b": 2864
+ },
+ "vfx_hd/hinata_air_palm.webp": {
+  "u": "assets/v12/vfx_hd/hinata_air_palm.webp?v=b29e8a656bb3",
+  "m": "image/webp",
+  "b": 2026
+ },
+ "vfx_hd/hinata_chakra_burst.webp": {
+  "u": "assets/v12/vfx_hd/hinata_chakra_burst.webp?v=ca5fc7c397ef",
+  "m": "image/webp",
+  "b": 1792
+ },
+ "vfx_hd/hinata_giant_lion.webp": {
+  "u": "assets/v12/vfx_hd/hinata_giant_lion.webp?v=279873415c39",
+  "m": "image/webp",
+  "b": 9100
+ },
+ "vfx_hd/hinata_kid_air_palm.webp": {
+  "u": "assets/v12/vfx_hd/hinata_kid_air_palm.webp?v=e4918cc383c6",
+  "m": "image/webp",
+  "b": 2672
+ },
+ "vfx_hd/hinata_kid_palm_flurry.webp": {
+  "u": "assets/v12/vfx_hd/hinata_kid_palm_flurry.webp?v=f0062ff9d065",
+  "m": "image/webp",
+  "b": 1342
+ },
+ "vfx_hd/hinata_kid_protective_dome.webp": {
+  "u": "assets/v12/vfx_hd/hinata_kid_protective_dome.webp?v=25e4e365c370",
+  "m": "image/webp",
+  "b": 678
+ },
+ "vfx_hd/hiruzen_fire_dragon.webp": {
+  "u": "assets/v12/vfx_hd/hiruzen_fire_dragon.webp?v=88b7c6b1d2cd",
+  "m": "image/webp",
+  "b": 8488
+ },
+ "vfx_hd/hiruzen_five_elements.webp": {
+  "u": "assets/v12/vfx_hd/hiruzen_five_elements.webp?v=6e2ab498ba49",
+  "m": "image/webp",
+  "b": 9696
+ },
+ "vfx_hd/hiruzen_mud_dragon.webp": {
+  "u": "assets/v12/vfx_hd/hiruzen_mud_dragon.webp?v=beaa98a79010",
+  "m": "image/webp",
+  "b": 7886
+ },
+ "vfx_hd/hiruzen_reaper_shinigami.webp": {
+  "u": "assets/v12/vfx_hd/hiruzen_reaper_shinigami.webp?v=3bdef85f6f73",
+  "m": "image/webp",
+  "b": 4766
+ },
+ "vfx_hd/hiruzen_shuriken_swarm.webp": {
+  "u": "assets/v12/vfx_hd/hiruzen_shuriken_swarm.webp?v=e4c4bc9d28bc",
+  "m": "image/webp",
+  "b": 14210
+ },
+ "vfx_hd/hit_spark_hd.webp": {
+  "u": "assets/v12/vfx_hd/hit_spark_hd.webp?v=48295eb480b4",
+  "m": "image/webp",
+  "b": 3476
+ },
+ "vfx_hd/hokage_naruto_kurama_barrier.webp": {
+  "u": "assets/v12/vfx_hd/hokage_naruto_kurama_barrier.webp?v=ee8f4ef4548d",
+  "m": "image/webp",
+  "b": 1660
+ },
+ "vfx_hd/hokage_naruto_kurama_slam.webp": {
+  "u": "assets/v12/vfx_hd/hokage_naruto_kurama_slam.webp?v=abf123a2ac0e",
+  "m": "image/webp",
+  "b": 1158
+ },
+ "vfx_hd/hokage_naruto_rasen_beam.webp": {
+  "u": "assets/v12/vfx_hd/hokage_naruto_rasen_beam.webp?v=1e983918d87e",
+  "m": "image/webp",
+  "b": 2634
+ },
+ "vfx_hd/hokage_naruto_rasen_burst.webp": {
+  "u": "assets/v12/vfx_hd/hokage_naruto_rasen_burst.webp?v=88e8f81c932c",
+  "m": "image/webp",
+  "b": 5748
+ },
+ "vfx_hd/hokage_naruto_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/hokage_naruto_shuriken.webp?v=f239ccbbf88a",
+  "m": "image/webp",
+  "b": 2256
+ },
+ "vfx_hd/ice_crystal_hd.webp": {
+  "u": "assets/v12/vfx_hd/ice_crystal_hd.webp?v=4a3aef714e1e",
+  "m": "image/webp",
+  "b": 3098
+ },
+ "vfx_hd/ice_shatter_hd.webp": {
+  "u": "assets/v12/vfx_hd/ice_shatter_hd.webp?v=2d120c6a2f60",
+  "m": "image/webp",
+  "b": 6092
+ },
+ "vfx_hd/indra_amaterasu_ground.webp": {
+  "u": "assets/v12/vfx_hd/indra_amaterasu_ground.webp?v=4c2350e5d6f4",
+  "m": "image/webp",
+  "b": 5182
+ },
+ "vfx_hd/indra_fire_orb.webp": {
+  "u": "assets/v12/vfx_hd/indra_fire_orb.webp?v=864241fb8dbf",
+  "m": "image/webp",
+  "b": 2568
+ },
+ "vfx_hd/indra_purple_lightning.webp": {
+  "u": "assets/v12/vfx_hd/indra_purple_lightning.webp?v=443073e727ff",
+  "m": "image/webp",
+  "b": 3122
+ },
+ "vfx_hd/indra_susanoo_slash.webp": {
+  "u": "assets/v12/vfx_hd/indra_susanoo_slash.webp?v=a364dde6992c",
+  "m": "image/webp",
+  "b": 4790
+ },
+ "vfx_hd/ino_flower_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/ino_flower_shuriken.webp?v=968d28b1f061",
+  "m": "image/webp",
+  "b": 2022
+ },
+ "vfx_hd/ino_kid_flower_arc.webp": {
+  "u": "assets/v12/vfx_hd/ino_kid_flower_arc.webp?v=e58c8479b295",
+  "m": "image/webp",
+  "b": 1696
+ },
+ "vfx_hd/ino_kid_mind_orb.webp": {
+  "u": "assets/v12/vfx_hd/ino_kid_mind_orb.webp?v=72f710040079",
+  "m": "image/webp",
+  "b": 1232
+ },
+ "vfx_hd/ino_kid_poison_mist.webp": {
+  "u": "assets/v12/vfx_hd/ino_kid_poison_mist.webp?v=c49f6367de9b",
+  "m": "image/webp",
+  "b": 1466
+ },
+ "vfx_hd/ino_kid_pulse_rings.webp": {
+  "u": "assets/v12/vfx_hd/ino_kid_pulse_rings.webp?v=2e4d0fcb2c66",
+  "m": "image/webp",
+  "b": 3638
+ },
+ "vfx_hd/ino_mind_beam.webp": {
+  "u": "assets/v12/vfx_hd/ino_mind_beam.webp?v=11965fac8117",
+  "m": "image/webp",
+  "b": 924
+ },
+ "vfx_hd/ino_petal_tornado.webp": {
+  "u": "assets/v12/vfx_hd/ino_petal_tornado.webp?v=9ba25eb8eefb",
+  "m": "image/webp",
+  "b": 15530
+ },
+ "vfx_hd/isshiki_black_cube.webp": {
+  "u": "assets/v12/vfx_hd/isshiki_black_cube.webp?v=d5f5fc7fb3ba",
+  "m": "image/webp",
+  "b": 3600
+ },
+ "vfx_hd/isshiki_black_rods.webp": {
+  "u": "assets/v12/vfx_hd/isshiki_black_rods.webp?v=e9eec90e3410",
+  "m": "image/webp",
+  "b": 2422
+ },
+ "vfx_hd/isshiki_cube_cluster.webp": {
+  "u": "assets/v12/vfx_hd/isshiki_cube_cluster.webp?v=1a3b8c27c3f8",
+  "m": "image/webp",
+  "b": 2880
+ },
+ "vfx_hd/isshiki_monolith_pillar.webp": {
+  "u": "assets/v12/vfx_hd/isshiki_monolith_pillar.webp?v=3e4d5613cd40",
+  "m": "image/webp",
+  "b": 5270
+ },
+ "vfx_hd/itachi_amaterasu.webp": {
+  "u": "assets/v12/vfx_hd/itachi_amaterasu.webp?v=6d7e733feb45",
+  "m": "image/webp",
+  "b": 4546
+ },
+ "vfx_hd/itachi_crow_dissolve.webp": {
+  "u": "assets/v12/vfx_hd/itachi_crow_dissolve.webp?v=424dff986d84",
+  "m": "image/webp",
+  "b": 3442
+ },
+ "vfx_hd/itachi_fireball.webp": {
+  "u": "assets/v12/vfx_hd/itachi_fireball.webp?v=9d3695247c74",
+  "m": "image/webp",
+  "b": 6682
+ },
+ "vfx_hd/itachi_totsuka_slash.webp": {
+  "u": "assets/v12/vfx_hd/itachi_totsuka_slash.webp?v=5a871a4cdd07",
+  "m": "image/webp",
+  "b": 2494
+ },
+ "vfx_hd/jiraiya_oil_flame.webp": {
+  "u": "assets/v12/vfx_hd/jiraiya_oil_flame.webp?v=77e0fea882d4",
+  "m": "image/webp",
+  "b": 4536
+ },
+ "vfx_hd/jiraiya_rasen_burst.webp": {
+  "u": "assets/v12/vfx_hd/jiraiya_rasen_burst.webp?v=923723365dcd",
+  "m": "image/webp",
+  "b": 4380
+ },
+ "vfx_hd/jiraiya_rasen_star.webp": {
+  "u": "assets/v12/vfx_hd/jiraiya_rasen_star.webp?v=4230571480fd",
+  "m": "image/webp",
+  "b": 4726
+ },
+ "vfx_hd/jiraiya_toad_summon.webp": {
+  "u": "assets/v12/vfx_hd/jiraiya_toad_summon.webp?v=be9b216ce256",
+  "m": "image/webp",
+  "b": 4498
+ },
+ "vfx_hd/juubidara_limbo_clone.webp": {
+  "u": "assets/v12/vfx_hd/juubidara_limbo_clone.webp?v=f7f44c943248",
+  "m": "image/webp",
+  "b": 1480
+ },
+ "vfx_hd/juubidara_storm_fang.webp": {
+  "u": "assets/v12/vfx_hd/juubidara_storm_fang.webp?v=ab464384fc0a",
+  "m": "image/webp",
+  "b": 1072
+ },
+ "vfx_hd/juubidara_tso_orb.webp": {
+  "u": "assets/v12/vfx_hd/juubidara_tso_orb.webp?v=75f2926006e9",
+  "m": "image/webp",
+  "b": 1738
+ },
+ "vfx_hd/juubidara_tsukuyomi_rays.webp": {
+  "u": "assets/v12/vfx_hd/juubidara_tsukuyomi_rays.webp?v=6e8aa658b56b",
+  "m": "image/webp",
+  "b": 2346
+ },
+ "vfx_hd/juubito_crimson_barrier.webp": {
+  "u": "assets/v12/vfx_hd/juubito_crimson_barrier.webp?v=12c3752feb80",
+  "m": "image/webp",
+  "b": 1982
+ },
+ "vfx_hd/juubito_god_tree.webp": {
+  "u": "assets/v12/vfx_hd/juubito_god_tree.webp?v=b61a051d01fb",
+  "m": "image/webp",
+  "b": 6294
+ },
+ "vfx_hd/juubito_nunoboko_slash.webp": {
+  "u": "assets/v12/vfx_hd/juubito_nunoboko_slash.webp?v=496ca1082485",
+  "m": "image/webp",
+  "b": 3252
+ },
+ "vfx_hd/juubito_tso_blast.webp": {
+  "u": "assets/v12/vfx_hd/juubito_tso_blast.webp?v=9c5257b75459",
+  "m": "image/webp",
+  "b": 2508
+ },
+ "vfx_hd/kabuto_flute_waves.webp": {
+  "u": "assets/v12/vfx_hd/kabuto_flute_waves.webp?v=eed94f79de6f",
+  "m": "image/webp",
+  "b": 2794
+ },
+ "vfx_hd/kabuto_hydra_snakes.webp": {
+  "u": "assets/v12/vfx_hd/kabuto_hydra_snakes.webp?v=1aac68b0346d",
+  "m": "image/webp",
+  "b": 4968
+ },
+ "vfx_hd/kabuto_inorganic_spikes.webp": {
+  "u": "assets/v12/vfx_hd/kabuto_inorganic_spikes.webp?v=f59deab6810b",
+  "m": "image/webp",
+  "b": 1874
+ },
+ "vfx_hd/kabuto_white_dragon.webp": {
+  "u": "assets/v12/vfx_hd/kabuto_white_dragon.webp?v=1e33101210fc",
+  "m": "image/webp",
+  "b": 13142
+ },
+ "vfx_hd/kaguya_ash_bones.webp": {
+  "u": "assets/v12/vfx_hd/kaguya_ash_bones.webp?v=6bdd10622fbf",
+  "m": "image/webp",
+  "b": 1644
+ },
+ "vfx_hd/kaguya_expansive_orb.webp": {
+  "u": "assets/v12/vfx_hd/kaguya_expansive_orb.webp?v=af97359e75cf",
+  "m": "image/webp",
+  "b": 8596
+ },
+ "vfx_hd/kaguya_ice_portal.webp": {
+  "u": "assets/v12/vfx_hd/kaguya_ice_portal.webp?v=15ecc85d7cae",
+  "m": "image/webp",
+  "b": 3996
+ },
+ "vfx_hd/kaguya_portal.webp": {
+  "u": "assets/v12/vfx_hd/kaguya_portal.webp?v=5d6c4b4e10ea",
+  "m": "image/webp",
+  "b": 2032
+ },
+ "vfx_hd/kaguya_vacuum_fist.webp": {
+  "u": "assets/v12/vfx_hd/kaguya_vacuum_fist.webp?v=f9190c1d6e6f",
+  "m": "image/webp",
+  "b": 2216
+ },
+ "vfx_hd/kakashi_kamui_vortex.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_kamui_vortex.webp?v=6adff136c62c",
+  "m": "image/webp",
+  "b": 4876
+ },
+ "vfx_hd/kakashi_kid_chidori_burst.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_kid_chidori_burst.webp?v=92a5e7865683",
+  "m": "image/webp",
+  "b": 4222
+ },
+ "vfx_hd/kakashi_kid_raikiri_surge.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_kid_raikiri_surge.webp?v=2301b9cf0a16",
+  "m": "image/webp",
+  "b": 5192
+ },
+ "vfx_hd/kakashi_kid_white_arc.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_kid_white_arc.webp?v=4de591c7053e",
+  "m": "image/webp",
+  "b": 1832
+ },
+ "vfx_hd/kakashi_lightning_hound.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_lightning_hound.webp?v=99d2e7ab2cda",
+  "m": "image/webp",
+  "b": 5176
+ },
+ "vfx_hd/kakashi_lightning_hound_beam.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_lightning_hound_beam.webp?v=635bff96bd93",
+  "m": "image/webp",
+  "b": 6838
+ },
+ "vfx_hd/kakashi_raikiri_cone.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_raikiri_cone.webp?v=10d06ba6079c",
+  "m": "image/webp",
+  "b": 3372
+ },
+ "vfx_hd/kakashi_water_arc.webp": {
+  "u": "assets/v12/vfx_hd/kakashi_water_arc.webp?v=f0fac2fab998",
+  "m": "image/webp",
+  "b": 934
+ },
+ "vfx_hd/kakuzu_false_darkness.webp": {
+  "u": "assets/v12/vfx_hd/kakuzu_false_darkness.webp?v=a1e691d72c6f",
+  "m": "image/webp",
+  "b": 2032
+ },
+ "vfx_hd/kakuzu_mask_beam.webp": {
+  "u": "assets/v12/vfx_hd/kakuzu_mask_beam.webp?v=088cf5e3a278",
+  "m": "image/webp",
+  "b": 4030
+ },
+ "vfx_hd/kakuzu_searing_flame.webp": {
+  "u": "assets/v12/vfx_hd/kakuzu_searing_flame.webp?v=df19d53bd421",
+  "m": "image/webp",
+  "b": 6868
+ },
+ "vfx_hd/kakuzu_thread_burst.webp": {
+  "u": "assets/v12/vfx_hd/kakuzu_thread_burst.webp?v=3eada3a1bcad",
+  "m": "image/webp",
+  "b": 3246
+ },
+ "vfx_hd/kamui_hd.webp": {
+  "u": "assets/v12/vfx_hd/kamui_hd.webp?v=623162be10d4",
+  "m": "image/webp",
+  "b": 8132
+ },
+ "vfx_hd/kankuro_black_secret.webp": {
+  "u": "assets/v12/vfx_hd/kankuro_black_secret.webp?v=8ff89895c904",
+  "m": "image/webp",
+  "b": 3404
+ },
+ "vfx_hd/kankuro_kuroari_trap.webp": {
+  "u": "assets/v12/vfx_hd/kankuro_kuroari_trap.webp?v=bd49344f8da4",
+  "m": "image/webp",
+  "b": 4092
+ },
+ "vfx_hd/kankuro_poison_cloud.webp": {
+  "u": "assets/v12/vfx_hd/kankuro_poison_cloud.webp?v=09ac9d240ef2",
+  "m": "image/webp",
+  "b": 2576
+ },
+ "vfx_hd/kankuro_sasori_flame.webp": {
+  "u": "assets/v12/vfx_hd/kankuro_sasori_flame.webp?v=b3cfa8f2d533",
+  "m": "image/webp",
+  "b": 3634
+ },
+ "vfx_hd/karma_boruto_burst.webp": {
+  "u": "assets/v12/vfx_hd/karma_boruto_burst.webp?v=ebbdf20c7f16",
+  "m": "image/webp",
+  "b": 1592
+ },
+ "vfx_hd/karma_boruto_giant_rasen.webp": {
+  "u": "assets/v12/vfx_hd/karma_boruto_giant_rasen.webp?v=3ff7ae409cd2",
+  "m": "image/webp",
+  "b": 1350
+ },
+ "vfx_hd/karma_boruto_rasendan.webp": {
+  "u": "assets/v12/vfx_hd/karma_boruto_rasendan.webp?v=680df2ef15f9",
+  "m": "image/webp",
+  "b": 1428
+ },
+ "vfx_hd/karma_boruto_stream.webp": {
+  "u": "assets/v12/vfx_hd/karma_boruto_stream.webp?v=9a295f18a344",
+  "m": "image/webp",
+  "b": 1432
+ },
+ "vfx_hd/katsuyu_hd.webp": {
+  "u": "assets/v12/vfx_hd/katsuyu_hd.webp?v=1dd8f31a407c",
+  "m": "image/webp",
+  "b": 3796
+ },
+ "vfx_hd/kawaki_arm_blade.webp": {
+  "u": "assets/v12/vfx_hd/kawaki_arm_blade.webp?v=592db8cfc63a",
+  "m": "image/webp",
+  "b": 1150
+ },
+ "vfx_hd/kawaki_cube_drop.webp": {
+  "u": "assets/v12/vfx_hd/kawaki_cube_drop.webp?v=abf63378f42c",
+  "m": "image/webp",
+  "b": 8766
+ },
+ "vfx_hd/kawaki_karma_beam.webp": {
+  "u": "assets/v12/vfx_hd/kawaki_karma_beam.webp?v=746152593c80",
+  "m": "image/webp",
+  "b": 2948
+ },
+ "vfx_hd/kawaki_karma_burst.webp": {
+  "u": "assets/v12/vfx_hd/kawaki_karma_burst.webp?v=7551d9c735b5",
+  "m": "image/webp",
+  "b": 5244
+ },
+ "vfx_hd/kcm_naruto_bijuudama.webp": {
+  "u": "assets/v12/vfx_hd/kcm_naruto_bijuudama.webp?v=56ff6702a117",
+  "m": "image/webp",
+  "b": 3704
+ },
+ "vfx_hd/kcm_naruto_flash.webp": {
+  "u": "assets/v12/vfx_hd/kcm_naruto_flash.webp?v=e86fef7c2c34",
+  "m": "image/webp",
+  "b": 1252
+ },
+ "vfx_hd/kcm_naruto_mini_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/kcm_naruto_mini_shuriken.webp?v=7843bbfe4a13",
+  "m": "image/webp",
+  "b": 4052
+ },
+ "vfx_hd/kcm_naruto_planetary.webp": {
+  "u": "assets/v12/vfx_hd/kcm_naruto_planetary.webp?v=9a7a305bbb1e",
+  "m": "image/webp",
+  "b": 2070
+ },
+ "vfx_hd/kiba_fang_drill.webp": {
+  "u": "assets/v12/vfx_hd/kiba_fang_drill.webp?v=d2192aecc95a",
+  "m": "image/webp",
+  "b": 2604
+ },
+ "vfx_hd/kiba_giant_wolf.webp": {
+  "u": "assets/v12/vfx_hd/kiba_giant_wolf.webp?v=0c8ff07d4737",
+  "m": "image/webp",
+  "b": 7082
+ },
+ "vfx_hd/kiba_kid_fang_drill.webp": {
+  "u": "assets/v12/vfx_hd/kiba_kid_fang_drill.webp?v=2626c37bacc3",
+  "m": "image/webp",
+  "b": 4280
+ },
+ "vfx_hd/kiba_kid_two_headed_wolf.webp": {
+  "u": "assets/v12/vfx_hd/kiba_kid_two_headed_wolf.webp?v=9c320a26ba9b",
+  "m": "image/webp",
+  "b": 7890
+ },
+ "vfx_hd/kiba_kid_wolf_tornado.webp": {
+  "u": "assets/v12/vfx_hd/kiba_kid_wolf_tornado.webp?v=6023e8ce76e9",
+  "m": "image/webp",
+  "b": 6368
+ },
+ "vfx_hd/kiba_wolf_tornado.webp": {
+  "u": "assets/v12/vfx_hd/kiba_wolf_tornado.webp?v=62017c0823e8",
+  "m": "image/webp",
+  "b": 7298
+ },
+ "vfx_hd/killerbee_eight_tails_twister.webp": {
+  "u": "assets/v12/vfx_hd/killerbee_eight_tails_twister.webp?v=b62e91a2f1da",
+  "m": "image/webp",
+  "b": 5520
+ },
+ "vfx_hd/killerbee_gyuki_bijuudama.webp": {
+  "u": "assets/v12/vfx_hd/killerbee_gyuki_bijuudama.webp?v=b153c498b9a7",
+  "m": "image/webp",
+  "b": 4298
+ },
+ "vfx_hd/killerbee_ink_blast.webp": {
+  "u": "assets/v12/vfx_hd/killerbee_ink_blast.webp?v=0724c7d2a567",
+  "m": "image/webp",
+  "b": 1836
+ },
+ "vfx_hd/killerbee_lariat_cloak.webp": {
+  "u": "assets/v12/vfx_hd/killerbee_lariat_cloak.webp?v=ecabb6b16372",
+  "m": "image/webp",
+  "b": 2642
+ },
+ "vfx_hd/kimimaro_bracken_forest.webp": {
+  "u": "assets/v12/vfx_hd/kimimaro_bracken_forest.webp?v=10a8afdca5a4",
+  "m": "image/webp",
+  "b": 10582
+ },
+ "vfx_hd/kimimaro_clematis_drill.webp": {
+  "u": "assets/v12/vfx_hd/kimimaro_clematis_drill.webp?v=b5a0a07cc383",
+  "m": "image/webp",
+  "b": 1102
+ },
+ "vfx_hd/kimimaro_finger_bullets.webp": {
+  "u": "assets/v12/vfx_hd/kimimaro_finger_bullets.webp?v=8be5fa1f4bff",
+  "m": "image/webp",
+  "b": 1004
+ },
+ "vfx_hd/kirin_hd.webp": {
+  "u": "assets/v12/vfx_hd/kirin_hd.webp?v=461c98e2c8da",
+  "m": "image/webp",
+  "b": 6994
+ },
+ "vfx_hd/kisame_five_sharks.webp": {
+  "u": "assets/v12/vfx_hd/kisame_five_sharks.webp?v=6934d6078e98",
+  "m": "image/webp",
+  "b": 5508
+ },
+ "vfx_hd/kisame_mega_shark.webp": {
+  "u": "assets/v12/vfx_hd/kisame_mega_shark.webp?v=0f7c711e2837",
+  "m": "image/webp",
+  "b": 8364
+ },
+ "vfx_hd/kisame_water_shark.webp": {
+  "u": "assets/v12/vfx_hd/kisame_water_shark.webp?v=69743d5b86cf",
+  "m": "image/webp",
+  "b": 2644
+ },
+ "vfx_hd/kisame_water_splash.webp": {
+  "u": "assets/v12/vfx_hd/kisame_water_splash.webp?v=3258ba854068",
+  "m": "image/webp",
+  "b": 9238
+ },
+ "vfx_hd/konan_paper_chakram.webp": {
+  "u": "assets/v12/vfx_hd/konan_paper_chakram.webp?v=aebcf2995301",
+  "m": "image/webp",
+  "b": 1740
+ },
+ "vfx_hd/konan_paper_lance.webp": {
+  "u": "assets/v12/vfx_hd/konan_paper_lance.webp?v=aa940aed33a9",
+  "m": "image/webp",
+  "b": 862
+ },
+ "vfx_hd/konan_paper_ocean.webp": {
+  "u": "assets/v12/vfx_hd/konan_paper_ocean.webp?v=8dcc83a6e4b9",
+  "m": "image/webp",
+  "b": 3196
+ },
+ "vfx_hd/konan_paper_scatter.webp": {
+  "u": "assets/v12/vfx_hd/konan_paper_scatter.webp?v=dc9b4642c080",
+  "m": "image/webp",
+  "b": 4232
+ },
+ "vfx_hd/kurama_naruto_beam.webp": {
+  "u": "assets/v12/vfx_hd/kurama_naruto_beam.webp?v=0aa7610b0607",
+  "m": "image/webp",
+  "b": 6766
+ },
+ "vfx_hd/kurama_naruto_bijuudama.webp": {
+  "u": "assets/v12/vfx_hd/kurama_naruto_bijuudama.webp?v=e2421e72e3bd",
+  "m": "image/webp",
+  "b": 7142
+ },
+ "vfx_hd/kurama_naruto_fox_roar.webp": {
+  "u": "assets/v12/vfx_hd/kurama_naruto_fox_roar.webp?v=9bc7735f0fbf",
+  "m": "image/webp",
+  "b": 6496
+ },
+ "vfx_hd/lava_hd.webp": {
+  "u": "assets/v12/vfx_hd/lava_hd.webp?v=63911e560569",
+  "m": "image/webp",
+  "b": 5302
+ },
+ "vfx_hd/lightning_hd.webp": {
+  "u": "assets/v12/vfx_hd/lightning_hd.webp?v=7e156575b5ef",
+  "m": "image/webp",
+  "b": 8422
+ },
+ "vfx_hd/log_hd.webp": {
+  "u": "assets/v12/vfx_hd/log_hd.webp?v=94beb0cd0d71",
+  "m": "image/webp",
+  "b": 3054
+ },
+ "vfx_hd/madara_destroyer_flame.webp": {
+  "u": "assets/v12/vfx_hd/madara_destroyer_flame.webp?v=8712b9d5707f",
+  "m": "image/webp",
+  "b": 9936
+ },
+ "vfx_hd/madara_magatama.webp": {
+  "u": "assets/v12/vfx_hd/madara_magatama.webp?v=cf77f63ad329",
+  "m": "image/webp",
+  "b": 1710
+ },
+ "vfx_hd/madara_meteor.webp": {
+  "u": "assets/v12/vfx_hd/madara_meteor.webp?v=3be52bf5303e",
+  "m": "image/webp",
+  "b": 10650
+ },
+ "vfx_hd/madara_susanoo_sword.webp": {
+  "u": "assets/v12/vfx_hd/madara_susanoo_sword.webp?v=6ce66bcecbe4",
+  "m": "image/webp",
+  "b": 1818
+ },
+ "vfx_hd/magatama_hd.webp": {
+  "u": "assets/v12/vfx_hd/magatama_hd.webp?v=cdbaf6865d52",
+  "m": "image/webp",
+  "b": 2214
+ },
+ "vfx_hd/mei_boil_mist.webp": {
+  "u": "assets/v12/vfx_hd/mei_boil_mist.webp?v=08d74b317590",
+  "m": "image/webp",
+  "b": 1898
+ },
+ "vfx_hd/mei_lava_water_ult.webp": {
+  "u": "assets/v12/vfx_hd/mei_lava_water_ult.webp?v=415cb9201dd6",
+  "m": "image/webp",
+  "b": 9822
+ },
+ "vfx_hd/mei_lava_wave.webp": {
+  "u": "assets/v12/vfx_hd/mei_lava_wave.webp?v=4481fdf4a6fe",
+  "m": "image/webp",
+  "b": 2344
+ },
+ "vfx_hd/mei_water_dragon.webp": {
+  "u": "assets/v12/vfx_hd/mei_water_dragon.webp?v=b63f80ac65bb",
+  "m": "image/webp",
+  "b": 5920
+ },
+ "vfx_hd/meteor_hd.webp": {
+  "u": "assets/v12/vfx_hd/meteor_hd.webp?v=6390df725552",
+  "m": "image/webp",
+  "b": 11122
+ },
+ "vfx_hd/minato_flash_spark.webp": {
+  "u": "assets/v12/vfx_hd/minato_flash_spark.webp?v=4dcbb1574128",
+  "m": "image/webp",
+  "b": 1200
+ },
+ "vfx_hd/minato_kunai_flash.webp": {
+  "u": "assets/v12/vfx_hd/minato_kunai_flash.webp?v=bd882c2da35f",
+  "m": "image/webp",
+  "b": 2134
+ },
+ "vfx_hd/minato_rasengan_orb.webp": {
+  "u": "assets/v12/vfx_hd/minato_rasengan_orb.webp?v=c9997d7fb0e9",
+  "m": "image/webp",
+  "b": 5940
+ },
+ "vfx_hd/minato_seal_ring.webp": {
+  "u": "assets/v12/vfx_hd/minato_seal_ring.webp?v=7938fdc998a3",
+  "m": "image/webp",
+  "b": 6404
+ },
+ "vfx_hd/mitsuki_sage_dragon.webp": {
+  "u": "assets/v12/vfx_hd/mitsuki_sage_dragon.webp?v=08a495a60f04",
+  "m": "image/webp",
+  "b": 8634
+ },
+ "vfx_hd/mitsuki_shadow_snakes.webp": {
+  "u": "assets/v12/vfx_hd/mitsuki_shadow_snakes.webp?v=8186d4beeaf8",
+  "m": "image/webp",
+  "b": 1996
+ },
+ "vfx_hd/mitsuki_snake_lightning.webp": {
+  "u": "assets/v12/vfx_hd/mitsuki_snake_lightning.webp?v=7b9a52272867",
+  "m": "image/webp",
+  "b": 1798
+ },
+ "vfx_hd/mitsuki_wind_gust.webp": {
+  "u": "assets/v12/vfx_hd/mitsuki_wind_gust.webp?v=5ad496299049",
+  "m": "image/webp",
+  "b": 2570
+ },
+ "vfx_hd/momoshiki_crimson_orb.webp": {
+  "u": "assets/v12/vfx_hd/momoshiki_crimson_orb.webp?v=e4ae39e44f75",
+  "m": "image/webp",
+  "b": 5058
+ },
+ "vfx_hd/momoshiki_inukai_hounds.webp": {
+  "u": "assets/v12/vfx_hd/momoshiki_inukai_hounds.webp?v=cca045878549",
+  "m": "image/webp",
+  "b": 8704
+ },
+ "vfx_hd/momoshiki_orb_burst.webp": {
+  "u": "assets/v12/vfx_hd/momoshiki_orb_burst.webp?v=761251e6fa3b",
+  "m": "image/webp",
+  "b": 9432
+ },
+ "vfx_hd/momoshiki_phoenix.webp": {
+  "u": "assets/v12/vfx_hd/momoshiki_phoenix.webp?v=25778ee2af69",
+  "m": "image/webp",
+  "b": 5640
+ },
+ "vfx_hd/mushroom_blast_hd.webp": {
+  "u": "assets/v12/vfx_hd/mushroom_blast_hd.webp?v=8fad38ee2e02",
+  "m": "image/webp",
+  "b": 5452
+ },
+ "vfx_hd/naruto_kid_rasengan_hit.webp": {
+  "u": "assets/v12/vfx_hd/naruto_kid_rasengan_hit.webp?v=f30dc3547087",
+  "m": "image/webp",
+  "b": 2048
+ },
+ "vfx_hd/naruto_kid_vermilion_rasengan.webp": {
+  "u": "assets/v12/vfx_hd/naruto_kid_vermilion_rasengan.webp?v=115c6dced8b6",
+  "m": "image/webp",
+  "b": 2780
+ },
+ "vfx_hd/naruto_rasen_burst.webp": {
+  "u": "assets/v12/vfx_hd/naruto_rasen_burst.webp?v=01e44cdc665a",
+  "m": "image/webp",
+  "b": 6386
+ },
+ "vfx_hd/naruto_rasengan_thrust.webp": {
+  "u": "assets/v12/vfx_hd/naruto_rasengan_thrust.webp?v=7d6be4099850",
+  "m": "image/webp",
+  "b": 1454
+ },
+ "vfx_hd/naruto_rasenshuriken.webp": {
+  "u": "assets/v12/vfx_hd/naruto_rasenshuriken.webp?v=4299adad10cc",
+  "m": "image/webp",
+  "b": 3562
+ },
+ "vfx_hd/naruto_shuriken_detonate.webp": {
+  "u": "assets/v12/vfx_hd/naruto_shuriken_detonate.webp?v=67869fe62c60",
+  "m": "image/webp",
+  "b": 4506
+ },
+ "vfx_hd/neji_air_palm.webp": {
+  "u": "assets/v12/vfx_hd/neji_air_palm.webp?v=10db1c75899c",
+  "m": "image/webp",
+  "b": 4586
+ },
+ "vfx_hd/neji_kaiten_dome.webp": {
+  "u": "assets/v12/vfx_hd/neji_kaiten_dome.webp?v=6239b3daf2fb",
+  "m": "image/webp",
+  "b": 2188
+ },
+ "vfx_hd/neji_kid_64palms_burst.webp": {
+  "u": "assets/v12/vfx_hd/neji_kid_64palms_burst.webp?v=2e31f6e7f10a",
+  "m": "image/webp",
+  "b": 2660
+ },
+ "vfx_hd/neji_kid_air_palm.webp": {
+  "u": "assets/v12/vfx_hd/neji_kid_air_palm.webp?v=8f42cdf8ed18",
+  "m": "image/webp",
+  "b": 2034
+ },
+ "vfx_hd/neji_kid_kaiten.webp": {
+  "u": "assets/v12/vfx_hd/neji_kid_kaiten.webp?v=4b79f96f8313",
+  "m": "image/webp",
+  "b": 1680
+ },
+ "vfx_hd/neji_trigram_burst.webp": {
+  "u": "assets/v12/vfx_hd/neji_trigram_burst.webp?v=7c7a28799b6d",
+  "m": "image/webp",
+  "b": 2260
+ },
+ "vfx_hd/obito_bomb_blast.webp": {
+  "u": "assets/v12/vfx_hd/obito_bomb_blast.webp?v=2891d40bbaf9",
+  "m": "image/webp",
+  "b": 4850
+ },
+ "vfx_hd/obito_kamui_swirl.webp": {
+  "u": "assets/v12/vfx_hd/obito_kamui_swirl.webp?v=79778444eed4",
+  "m": "image/webp",
+  "b": 3100
+ },
+ "vfx_hd/obito_kamui_ult.webp": {
+  "u": "assets/v12/vfx_hd/obito_kamui_ult.webp?v=57d49877d945",
+  "m": "image/webp",
+  "b": 3854
+ },
+ "vfx_hd/obito_kid_dragon_flame.webp": {
+  "u": "assets/v12/vfx_hd/obito_kid_dragon_flame.webp?v=735ace71b441",
+  "m": "image/webp",
+  "b": 3248
+ },
+ "vfx_hd/obito_kid_fireball.webp": {
+  "u": "assets/v12/vfx_hd/obito_kid_fireball.webp?v=f2c92710b130",
+  "m": "image/webp",
+  "b": 2658
+ },
+ "vfx_hd/obito_kid_phoenix_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/obito_kid_phoenix_shuriken.webp?v=2b872223eb8d",
+  "m": "image/webp",
+  "b": 2534
+ },
+ "vfx_hd/obito_wood_sprigs.webp": {
+  "u": "assets/v12/vfx_hd/obito_wood_sprigs.webp?v=fe45f49b7a67",
+  "m": "image/webp",
+  "b": 2532
+ },
+ "vfx_hd/onoki_dust_beam.webp": {
+  "u": "assets/v12/vfx_hd/onoki_dust_beam.webp?v=aa9e06331929",
+  "m": "image/webp",
+  "b": 2092
+ },
+ "vfx_hd/onoki_dust_cube.webp": {
+  "u": "assets/v12/vfx_hd/onoki_dust_cube.webp?v=b28d5d1988fc",
+  "m": "image/webp",
+  "b": 1752
+ },
+ "vfx_hd/onoki_dust_pillars.webp": {
+  "u": "assets/v12/vfx_hd/onoki_dust_pillars.webp?v=47fc6e6b5f9c",
+  "m": "image/webp",
+  "b": 6124
+ },
+ "vfx_hd/onoki_earth_pillar.webp": {
+  "u": "assets/v12/vfx_hd/onoki_earth_pillar.webp?v=4341183a230f",
+  "m": "image/webp",
+  "b": 2660
+ },
+ "vfx_hd/orochimaru_eight_hydra.webp": {
+  "u": "assets/v12/vfx_hd/orochimaru_eight_hydra.webp?v=e05c82466512",
+  "m": "image/webp",
+  "b": 5348
+ },
+ "vfx_hd/orochimaru_kusanagi_wave.webp": {
+  "u": "assets/v12/vfx_hd/orochimaru_kusanagi_wave.webp?v=320b2f6d8e05",
+  "m": "image/webp",
+  "b": 3852
+ },
+ "vfx_hd/orochimaru_manda.webp": {
+  "u": "assets/v12/vfx_hd/orochimaru_manda.webp?v=e66fb39a934c",
+  "m": "image/webp",
+  "b": 11338
+ },
+ "vfx_hd/orochimaru_shadow_snakes.webp": {
+  "u": "assets/v12/vfx_hd/orochimaru_shadow_snakes.webp?v=3a42d11650bb",
+  "m": "image/webp",
+  "b": 2426
+ },
+ "vfx_hd/pain_almighty_push.webp": {
+  "u": "assets/v12/vfx_hd/pain_almighty_push.webp?v=1110369ae1e6",
+  "m": "image/webp",
+  "b": 2454
+ },
+ "vfx_hd/pain_almighty_ring.webp": {
+  "u": "assets/v12/vfx_hd/pain_almighty_ring.webp?v=aae64a3035d0",
+  "m": "image/webp",
+  "b": 1232
+ },
+ "vfx_hd/pain_asura_missiles.webp": {
+  "u": "assets/v12/vfx_hd/pain_asura_missiles.webp?v=94a4a05d1301",
+  "m": "image/webp",
+  "b": 2552
+ },
+ "vfx_hd/pain_cerberus.webp": {
+  "u": "assets/v12/vfx_hd/pain_cerberus.webp?v=942160ba6c1f",
+  "m": "image/webp",
+  "b": 4924
+ },
+ "vfx_hd/pain_chibaku_core.webp": {
+  "u": "assets/v12/vfx_hd/pain_chibaku_core.webp?v=b13be419719e",
+  "m": "image/webp",
+  "b": 5626
+ },
+ "vfx_hd/pain_chibaku_meteor.webp": {
+  "u": "assets/v12/vfx_hd/pain_chibaku_meteor.webp?v=9a24744c33a6",
+  "m": "image/webp",
+  "b": 4426
+ },
+ "vfx_hd/pain_universal_pull.webp": {
+  "u": "assets/v12/vfx_hd/pain_universal_pull.webp?v=5828e7327d47",
+  "m": "image/webp",
+  "b": 1840
+ },
+ "vfx_hd/paper_storm_hd.webp": {
+  "u": "assets/v12/vfx_hd/paper_storm_hd.webp?v=faddedb11249",
+  "m": "image/webp",
+  "b": 4594
+ },
+ "vfx_hd/raikage_guillotine_pillars.webp": {
+  "u": "assets/v12/vfx_hd/raikage_guillotine_pillars.webp?v=d5a028b1e9d6",
+  "m": "image/webp",
+  "b": 2094
+ },
+ "vfx_hd/raikage_lariat_bolt.webp": {
+  "u": "assets/v12/vfx_hd/raikage_lariat_bolt.webp?v=9ffbe68ef1ac",
+  "m": "image/webp",
+  "b": 2618
+ },
+ "vfx_hd/raikage_liger_bomb.webp": {
+  "u": "assets/v12/vfx_hd/raikage_liger_bomb.webp?v=fa94f7e1a372",
+  "m": "image/webp",
+  "b": 2866
+ },
+ "vfx_hd/rasengan_hd.webp": {
+  "u": "assets/v12/vfx_hd/rasengan_hd.webp?v=cb15ef0edf7d",
+  "m": "image/webp",
+  "b": 8520
+ },
+ "vfx_hd/rasenshuriken_hd.webp": {
+  "u": "assets/v12/vfx_hd/rasenshuriken_hd.webp?v=6e8ed5d8b2be",
+  "m": "image/webp",
+  "b": 9408
+ },
+ "vfx_hd/rinne_sasuke_amaterasu.webp": {
+  "u": "assets/v12/vfx_hd/rinne_sasuke_amaterasu.webp?v=09e8929df0ea",
+  "m": "image/webp",
+  "b": 2428
+ },
+ "vfx_hd/rinne_sasuke_indras_arrow.webp": {
+  "u": "assets/v12/vfx_hd/rinne_sasuke_indras_arrow.webp?v=5d4d7f95d7e6",
+  "m": "image/webp",
+  "b": 2374
+ },
+ "vfx_hd/rinne_sasuke_kagutsuchi.webp": {
+  "u": "assets/v12/vfx_hd/rinne_sasuke_kagutsuchi.webp?v=d22500952ff9",
+  "m": "image/webp",
+  "b": 3062
+ },
+ "vfx_hd/rinne_sasuke_susanoo_wings.webp": {
+  "u": "assets/v12/vfx_hd/rinne_sasuke_susanoo_wings.webp?v=46d48829432b",
+  "m": "image/webp",
+  "b": 7070
+ },
+ "vfx_hd/rocklee_gate_aura.webp": {
+  "u": "assets/v12/vfx_hd/rocklee_gate_aura.webp?v=c6da386613d3",
+  "m": "image/webp",
+  "b": 1962
+ },
+ "vfx_hd/rocklee_hurricane_arc.webp": {
+  "u": "assets/v12/vfx_hd/rocklee_hurricane_arc.webp?v=624f95b638c8",
+  "m": "image/webp",
+  "b": 976
+ },
+ "vfx_hd/rocklee_kid_hidden_lotus.webp": {
+  "u": "assets/v12/vfx_hd/rocklee_kid_hidden_lotus.webp?v=104068f1e893",
+  "m": "image/webp",
+  "b": 3042
+ },
+ "vfx_hd/rocklee_kid_hurricane.webp": {
+  "u": "assets/v12/vfx_hd/rocklee_kid_hurricane.webp?v=ddac86bf3700",
+  "m": "image/webp",
+  "b": 1146
+ },
+ "vfx_hd/rocklee_kid_primary_lotus.webp": {
+  "u": "assets/v12/vfx_hd/rocklee_kid_primary_lotus.webp?v=999b28ae5630",
+  "m": "image/webp",
+  "b": 2036
+ },
+ "vfx_hd/rocklee_peacock_burst.webp": {
+  "u": "assets/v12/vfx_hd/rocklee_peacock_burst.webp?v=e725ffc77564",
+  "m": "image/webp",
+  "b": 2324
+ },
+ "vfx_hd/rocklee_peacock_flurry.webp": {
+  "u": "assets/v12/vfx_hd/rocklee_peacock_flurry.webp?v=f9fb9ad2e3e9",
+  "m": "image/webp",
+  "b": 2544
+ },
+ "vfx_hd/sage_hashirama_buddha.webp": {
+  "u": "assets/v12/vfx_hd/sage_hashirama_buddha.webp?v=6f3be58aa8b9",
+  "m": "image/webp",
+  "b": 7234
+ },
+ "vfx_hd/sage_hashirama_deep_forest.webp": {
+  "u": "assets/v12/vfx_hd/sage_hashirama_deep_forest.webp?v=36aac3a1f49f",
+  "m": "image/webp",
+  "b": 7304
+ },
+ "vfx_hd/sage_hashirama_deity_gate.webp": {
+  "u": "assets/v12/vfx_hd/sage_hashirama_deity_gate.webp?v=1939a23e2095",
+  "m": "image/webp",
+  "b": 4660
+ },
+ "vfx_hd/sage_hashirama_wood_dragon.webp": {
+  "u": "assets/v12/vfx_hd/sage_hashirama_wood_dragon.webp?v=50c10a4c2e14",
+  "m": "image/webp",
+  "b": 5302
+ },
+ "vfx_hd/sage_hashirama_wood_golem.webp": {
+  "u": "assets/v12/vfx_hd/sage_hashirama_wood_golem.webp?v=cc7007b216a2",
+  "m": "image/webp",
+  "b": 9144
+ },
+ "vfx_hd/sage_naruto_frog_kata.webp": {
+  "u": "assets/v12/vfx_hd/sage_naruto_frog_kata.webp?v=37d3b71eaab8",
+  "m": "image/webp",
+  "b": 1716
+ },
+ "vfx_hd/sage_naruto_gamabunta.webp": {
+  "u": "assets/v12/vfx_hd/sage_naruto_gamabunta.webp?v=9f5f0abb1747",
+  "m": "image/webp",
+  "b": 4714
+ },
+ "vfx_hd/sage_naruto_rasengan.webp": {
+  "u": "assets/v12/vfx_hd/sage_naruto_rasengan.webp?v=9a558b3cbc6a",
+  "m": "image/webp",
+  "b": 2702
+ },
+ "vfx_hd/sage_naruto_rasenshuriken.webp": {
+  "u": "assets/v12/vfx_hd/sage_naruto_rasenshuriken.webp?v=2a5d73030fba",
+  "m": "image/webp",
+  "b": 5668
+ },
+ "vfx_hd/sai_ink_bird.webp": {
+  "u": "assets/v12/vfx_hd/sai_ink_bird.webp?v=5f7cf8d2a0f9",
+  "m": "image/webp",
+  "b": 3606
+ },
+ "vfx_hd/sai_ink_bomb_birds.webp": {
+  "u": "assets/v12/vfx_hd/sai_ink_bomb_birds.webp?v=7aa95d25269a",
+  "m": "image/webp",
+  "b": 4052
+ },
+ "vfx_hd/sai_ink_lions.webp": {
+  "u": "assets/v12/vfx_hd/sai_ink_lions.webp?v=045ec3ff69ae",
+  "m": "image/webp",
+  "b": 8616
+ },
+ "vfx_hd/sai_ink_snakes.webp": {
+  "u": "assets/v12/vfx_hd/sai_ink_snakes.webp?v=9e90029b0e1f",
+  "m": "image/webp",
+  "b": 3042
+ },
+ "vfx_hd/sai_ink_tiger.webp": {
+  "u": "assets/v12/vfx_hd/sai_ink_tiger.webp?v=0fd9e51f76f2",
+  "m": "image/webp",
+  "b": 6320
+ },
+ "vfx_hd/sai_seal_scroll.webp": {
+  "u": "assets/v12/vfx_hd/sai_seal_scroll.webp?v=58b78b61dcf7",
+  "m": "image/webp",
+  "b": 5236
+ },
+ "vfx_hd/sakura_crater.webp": {
+  "u": "assets/v12/vfx_hd/sakura_crater.webp?v=538fb5285745",
+  "m": "image/webp",
+  "b": 6804
+ },
+ "vfx_hd/sakura_ground_shatter.webp": {
+  "u": "assets/v12/vfx_hd/sakura_ground_shatter.webp?v=240524e5556e",
+  "m": "image/webp",
+  "b": 6122
+ },
+ "vfx_hd/sakura_hundred_healings.webp": {
+  "u": "assets/v12/vfx_hd/sakura_hundred_healings.webp?v=95a99444acbf",
+  "m": "image/webp",
+  "b": 682
+ },
+ "vfx_hd/sakura_impact_pillar.webp": {
+  "u": "assets/v12/vfx_hd/sakura_impact_pillar.webp?v=94afa960003e",
+  "m": "image/webp",
+  "b": 12298
+ },
+ "vfx_hd/sakura_kid_blossom_crest.webp": {
+  "u": "assets/v12/vfx_hd/sakura_kid_blossom_crest.webp?v=af71472a239c",
+  "m": "image/webp",
+  "b": 6220
+ },
+ "vfx_hd/sakura_kid_bomb_exp.webp": {
+  "u": "assets/v12/vfx_hd/sakura_kid_bomb_exp.webp?v=ccd75c977692",
+  "m": "image/webp",
+  "b": 4632
+ },
+ "vfx_hd/sand_wave_hd.webp": {
+  "u": "assets/v12/vfx_hd/sand_wave_hd.webp?v=49c3ac642cf7",
+  "m": "image/webp",
+  "b": 6600
+ },
+ "vfx_hd/sarada_chidori_burst.webp": {
+  "u": "assets/v12/vfx_hd/sarada_chidori_burst.webp?v=7dfaa6567bc9",
+  "m": "image/webp",
+  "b": 6206
+ },
+ "vfx_hd/sarada_fireball.webp": {
+  "u": "assets/v12/vfx_hd/sarada_fireball.webp?v=224ef1780e61",
+  "m": "image/webp",
+  "b": 2132
+ },
+ "vfx_hd/sarada_lightning_ball.webp": {
+  "u": "assets/v12/vfx_hd/sarada_lightning_ball.webp?v=dbd028e8e61c",
+  "m": "image/webp",
+  "b": 2660
+ },
+ "vfx_hd/sarada_shannaro_slam.webp": {
+  "u": "assets/v12/vfx_hd/sarada_shannaro_slam.webp?v=f3d781127517",
+  "m": "image/webp",
+  "b": 2570
+ },
+ "vfx_hd/sasori_flamethrower.webp": {
+  "u": "assets/v12/vfx_hd/sasori_flamethrower.webp?v=da586384beb4",
+  "m": "image/webp",
+  "b": 1604
+ },
+ "vfx_hd/sasori_hundred_puppets.webp": {
+  "u": "assets/v12/vfx_hd/sasori_hundred_puppets.webp?v=6b47212c9007",
+  "m": "image/webp",
+  "b": 9830
+ },
+ "vfx_hd/sasori_iron_drizzle.webp": {
+  "u": "assets/v12/vfx_hd/sasori_iron_drizzle.webp?v=981c1cbdc169",
+  "m": "image/webp",
+  "b": 5640
+ },
+ "vfx_hd/sasori_iron_pyramid.webp": {
+  "u": "assets/v12/vfx_hd/sasori_iron_pyramid.webp?v=25562685e35e",
+  "m": "image/webp",
+  "b": 6476
+ },
+ "vfx_hd/sasori_water_jet.webp": {
+  "u": "assets/v12/vfx_hd/sasori_water_jet.webp?v=8ecab6ff291c",
+  "m": "image/webp",
+  "b": 1174
+ },
+ "vfx_hd/sasuke_chidori_spear.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_chidori_spear.webp?v=1c359475a351",
+  "m": "image/webp",
+  "b": 2488
+ },
+ "vfx_hd/sasuke_chidori_stream.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_chidori_stream.webp?v=fc30b7aece64",
+  "m": "image/webp",
+  "b": 2426
+ },
+ "vfx_hd/sasuke_chidori_thrust.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_chidori_thrust.webp?v=c84d94e8e786",
+  "m": "image/webp",
+  "b": 2332
+ },
+ "vfx_hd/sasuke_fireball.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_fireball.webp?v=3131cf2424b0",
+  "m": "image/webp",
+  "b": 1392
+ },
+ "vfx_hd/sasuke_kid_chidori_burst.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_kid_chidori_burst.webp?v=f3162428c382",
+  "m": "image/webp",
+  "b": 10128
+ },
+ "vfx_hd/sasuke_kid_chidori_thrust.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_kid_chidori_thrust.webp?v=cc965780f5b6",
+  "m": "image/webp",
+  "b": 1618
+ },
+ "vfx_hd/sasuke_kid_fireball.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_kid_fireball.webp?v=6d6287083e92",
+  "m": "image/webp",
+  "b": 2358
+ },
+ "vfx_hd/sasuke_kid_fuma_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_kid_fuma_shuriken.webp?v=65414096f0d2",
+  "m": "image/webp",
+  "b": 3680
+ },
+ "vfx_hd/sasuke_kid_phoenix_fire.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_kid_phoenix_fire.webp?v=97c64fa35c39",
+  "m": "image/webp",
+  "b": 3078
+ },
+ "vfx_hd/sasuke_kirin.webp": {
+  "u": "assets/v12/vfx_hd/sasuke_kirin.webp?v=37d0f9c738d4",
+  "m": "image/webp",
+  "b": 2242
+ },
+ "vfx_hd/shark_hd.webp": {
+  "u": "assets/v12/vfx_hd/shark_hd.webp?v=9741eead5da7",
+  "m": "image/webp",
+  "b": 7950
+ },
+ "vfx_hd/shikamaru_bomb_blast.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_bomb_blast.webp?v=ab97b7133550",
+  "m": "image/webp",
+  "b": 6076
+ },
+ "vfx_hd/shikamaru_kid_kunai_exp.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_kid_kunai_exp.webp?v=bce5722b7bed",
+  "m": "image/webp",
+  "b": 2162
+ },
+ "vfx_hd/shikamaru_kid_pitfall_exp.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_kid_pitfall_exp.webp?v=7a5267a5fafe",
+  "m": "image/webp",
+  "b": 3922
+ },
+ "vfx_hd/shikamaru_kid_shadow_crawl.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_kid_shadow_crawl.webp?v=5d61db7e8785",
+  "m": "image/webp",
+  "b": 2642
+ },
+ "vfx_hd/shikamaru_kid_shadow_strangle.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_kid_shadow_strangle.webp?v=4f3e6d4dba06",
+  "m": "image/webp",
+  "b": 1494
+ },
+ "vfx_hd/shikamaru_shadow_hand.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_shadow_hand.webp?v=ca06b4ae1699",
+  "m": "image/webp",
+  "b": 1092
+ },
+ "vfx_hd/shikamaru_shadow_needles.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_shadow_needles.webp?v=764f2a02fffc",
+  "m": "image/webp",
+  "b": 1224
+ },
+ "vfx_hd/shikamaru_shadow_spikes.webp": {
+  "u": "assets/v12/vfx_hd/shikamaru_shadow_spikes.webp?v=686fecb78672",
+  "m": "image/webp",
+  "b": 3282
+ },
+ "vfx_hd/shino_beetle_burst.webp": {
+  "u": "assets/v12/vfx_hd/shino_beetle_burst.webp?v=edcb6b6b5afb",
+  "m": "image/webp",
+  "b": 6214
+ },
+ "vfx_hd/shino_beetle_sphere.webp": {
+  "u": "assets/v12/vfx_hd/shino_beetle_sphere.webp?v=5815d56de5e9",
+  "m": "image/webp",
+  "b": 4680
+ },
+ "vfx_hd/shino_giant_tornado.webp": {
+  "u": "assets/v12/vfx_hd/shino_giant_tornado.webp?v=5633b9c1e57a",
+  "m": "image/webp",
+  "b": 5732
+ },
+ "vfx_hd/shino_insect_tornado.webp": {
+  "u": "assets/v12/vfx_hd/shino_insect_tornado.webp?v=c42d1dad73be",
+  "m": "image/webp",
+  "b": 5560
+ },
+ "vfx_hd/shino_kid_beetle_burst.webp": {
+  "u": "assets/v12/vfx_hd/shino_kid_beetle_burst.webp?v=747c7c9a6479",
+  "m": "image/webp",
+  "b": 5264
+ },
+ "vfx_hd/shino_kid_beetle_orb.webp": {
+  "u": "assets/v12/vfx_hd/shino_kid_beetle_orb.webp?v=7e88a88503b5",
+  "m": "image/webp",
+  "b": 4768
+ },
+ "vfx_hd/shino_kid_swarm.webp": {
+  "u": "assets/v12/vfx_hd/shino_kid_swarm.webp?v=8084e8d65018",
+  "m": "image/webp",
+  "b": 2108
+ },
+ "vfx_hd/shino_kid_tornado.webp": {
+  "u": "assets/v12/vfx_hd/shino_kid_tornado.webp?v=933df90003d3",
+  "m": "image/webp",
+  "b": 4874
+ },
+ "vfx_hd/shisui_halo_flame.webp": {
+  "u": "assets/v12/vfx_hd/shisui_halo_flame.webp?v=b01b441e4829",
+  "m": "image/webp",
+  "b": 2420
+ },
+ "vfx_hd/shisui_kotoamatsukami.webp": {
+  "u": "assets/v12/vfx_hd/shisui_kotoamatsukami.webp?v=8531b4aac171",
+  "m": "image/webp",
+  "b": 3076
+ },
+ "vfx_hd/shisui_susanoo_burst.webp": {
+  "u": "assets/v12/vfx_hd/shisui_susanoo_burst.webp?v=cef2f50db533",
+  "m": "image/webp",
+  "b": 3096
+ },
+ "vfx_hd/shisui_susanoo_needles.webp": {
+  "u": "assets/v12/vfx_hd/shisui_susanoo_needles.webp?v=903ea3ffe9ff",
+  "m": "image/webp",
+  "b": 3796
+ },
+ "vfx_hd/shuriken_storm_hd.webp": {
+  "u": "assets/v12/vfx_hd/shuriken_storm_hd.webp?v=e30e81809681",
+  "m": "image/webp",
+  "b": 14042
+ },
+ "vfx_hd/sixpaths_lava_pillar.webp": {
+  "u": "assets/v12/vfx_hd/sixpaths_lava_pillar.webp?v=a1400e655cbc",
+  "m": "image/webp",
+  "b": 4856
+ },
+ "vfx_hd/sixpaths_lava_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/sixpaths_lava_shuriken.webp?v=c69d3551ce1b",
+  "m": "image/webp",
+  "b": 2836
+ },
+ "vfx_hd/sixpaths_magnet_rasen.webp": {
+  "u": "assets/v12/vfx_hd/sixpaths_magnet_rasen.webp?v=e2f2d5d31648",
+  "m": "image/webp",
+  "b": 1778
+ },
+ "vfx_hd/sixpaths_nuke_blast.webp": {
+  "u": "assets/v12/vfx_hd/sixpaths_nuke_blast.webp?v=f560468d9619",
+  "m": "image/webp",
+  "b": 6228
+ },
+ "vfx_hd/sixpaths_truth_orbs.webp": {
+  "u": "assets/v12/vfx_hd/sixpaths_truth_orbs.webp?v=94720f23279b",
+  "m": "image/webp",
+  "b": 1620
+ },
+ "vfx_hd/sixpaths_ultra_shuriken.webp": {
+  "u": "assets/v12/vfx_hd/sixpaths_ultra_shuriken.webp?v=046188f74e8e",
+  "m": "image/webp",
+  "b": 5696
+ },
+ "vfx_hd/sixtails_bijuudama_beam.webp": {
+  "u": "assets/v12/vfx_hd/sixtails_bijuudama_beam.webp?v=f9ca5b721e4a",
+  "m": "image/webp",
+  "b": 4314
+ },
+ "vfx_hd/sixtails_bone_slam.webp": {
+  "u": "assets/v12/vfx_hd/sixtails_bone_slam.webp?v=83509aeeccee",
+  "m": "image/webp",
+  "b": 2212
+ },
+ "vfx_hd/sixtails_claw_slash.webp": {
+  "u": "assets/v12/vfx_hd/sixtails_claw_slash.webp?v=ae0586b081fa",
+  "m": "image/webp",
+  "b": 1558
+ },
+ "vfx_hd/sixtails_orb_shot.webp": {
+  "u": "assets/v12/vfx_hd/sixtails_orb_shot.webp?v=a05e0a6ec611",
+  "m": "image/webp",
+  "b": 1396
+ },
+ "vfx_hd/slash_blue_hd.webp": {
+  "u": "assets/v12/vfx_hd/slash_blue_hd.webp?v=ce4d0e214da6",
+  "m": "image/webp",
+  "b": 4224
+ },
+ "vfx_hd/slash_crimson_hd.webp": {
+  "u": "assets/v12/vfx_hd/slash_crimson_hd.webp?v=07dfa2c7cff6",
+  "m": "image/webp",
+  "b": 4250
+ },
+ "vfx_hd/slash_cyan_hd.webp": {
+  "u": "assets/v12/vfx_hd/slash_cyan_hd.webp?v=854c9aa30168",
+  "m": "image/webp",
+  "b": 4648
+ },
+ "vfx_hd/slash_fire_hd.webp": {
+  "u": "assets/v12/vfx_hd/slash_fire_hd.webp?v=f452fcbb4ac4",
+  "m": "image/webp",
+  "b": 4344
+ },
+ "vfx_hd/slash_gold_hd.webp": {
+  "u": "assets/v12/vfx_hd/slash_gold_hd.webp?v=f8f7dc3c04e8",
+  "m": "image/webp",
+  "b": 4206
+ },
+ "vfx_hd/slash_violet_hd.webp": {
+  "u": "assets/v12/vfx_hd/slash_violet_hd.webp?v=4dcd9b6cf4bd",
+  "m": "image/webp",
+  "b": 4288
+ },
+ "vfx_hd/slash_wind_hd.webp": {
+  "u": "assets/v12/vfx_hd/slash_wind_hd.webp?v=76642faf9e05",
+  "m": "image/webp",
+  "b": 4160
+ },
+ "vfx_hd/smoke_hd.webp": {
+  "u": "assets/v12/vfx_hd/smoke_hd.webp?v=c5fcdec942de",
+  "m": "image/webp",
+  "b": 4834
+ },
+ "vfx_hd/snake_hd.webp": {
+  "u": "assets/v12/vfx_hd/snake_hd.webp?v=257e4f719c78",
+  "m": "image/webp",
+  "b": 4152
+ },
+ "vfx_hd/suigetsu_demon_shark.webp": {
+  "u": "assets/v12/vfx_hd/suigetsu_demon_shark.webp?v=d9dd4bd970e1",
+  "m": "image/webp",
+  "b": 10330
+ },
+ "vfx_hd/suigetsu_splash.webp": {
+  "u": "assets/v12/vfx_hd/suigetsu_splash.webp?v=f3c1ce4f6c1b",
+  "m": "image/webp",
+  "b": 3624
+ },
+ "vfx_hd/suigetsu_sword_wave.webp": {
+  "u": "assets/v12/vfx_hd/suigetsu_sword_wave.webp?v=5711df22b158",
+  "m": "image/webp",
+  "b": 2070
+ },
+ "vfx_hd/suigetsu_water_gun.webp": {
+  "u": "assets/v12/vfx_hd/suigetsu_water_gun.webp?v=826a73d00c8e",
+  "m": "image/webp",
+  "b": 1180
+ },
+ "vfx_hd/suigetsu_water_wave.webp": {
+  "u": "assets/v12/vfx_hd/suigetsu_water_wave.webp?v=f10aefc9d7d6",
+  "m": "image/webp",
+  "b": 6890
+ },
+ "vfx_hd/taka_sasuke_amaterasu.webp": {
+  "u": "assets/v12/vfx_hd/taka_sasuke_amaterasu.webp?v=663a8510ede1",
+  "m": "image/webp",
+  "b": 3376
+ },
+ "vfx_hd/taka_sasuke_chidori_blade.webp": {
+  "u": "assets/v12/vfx_hd/taka_sasuke_chidori_blade.webp?v=8211b7c31827",
+  "m": "image/webp",
+  "b": 1172
+ },
+ "vfx_hd/taka_sasuke_flame_arrow.webp": {
+  "u": "assets/v12/vfx_hd/taka_sasuke_flame_arrow.webp?v=9e7b74b62dfe",
+  "m": "image/webp",
+  "b": 4082
+ },
+ "vfx_hd/taka_sasuke_kagutsuchi.webp": {
+  "u": "assets/v12/vfx_hd/taka_sasuke_kagutsuchi.webp?v=c190a656c8f5",
+  "m": "image/webp",
+  "b": 2522
+ },
+ "vfx_hd/taka_sasuke_susanoo_bow.webp": {
+  "u": "assets/v12/vfx_hd/taka_sasuke_susanoo_bow.webp?v=7c2b8934187e",
+  "m": "image/webp",
+  "b": 1748
+ },
+ "vfx_hd/temari_crescent_wind.webp": {
+  "u": "assets/v12/vfx_hd/temari_crescent_wind.webp?v=31b79a609b31",
+  "m": "image/webp",
+  "b": 1482
+ },
+ "vfx_hd/temari_kamatari.webp": {
+  "u": "assets/v12/vfx_hd/temari_kamatari.webp?v=db07a7e1e121",
+  "m": "image/webp",
+  "b": 5522
+ },
+ "vfx_hd/temari_triple_wind.webp": {
+  "u": "assets/v12/vfx_hd/temari_triple_wind.webp?v=b18ae7b60e92",
+  "m": "image/webp",
+  "b": 2318
+ },
+ "vfx_hd/temari_wind_net.webp": {
+  "u": "assets/v12/vfx_hd/temari_wind_net.webp?v=6d157dd76d47",
+  "m": "image/webp",
+  "b": 3174
+ },
+ "vfx_hd/temari_wind_tornado.webp": {
+  "u": "assets/v12/vfx_hd/temari_wind_tornado.webp?v=87bf673c2e40",
+  "m": "image/webp",
+  "b": 5196
+ },
+ "vfx_hd/tenten_bashosen_beam.webp": {
+  "u": "assets/v12/vfx_hd/tenten_bashosen_beam.webp?v=0b5d48a2e42a",
+  "m": "image/webp",
+  "b": 5032
+ },
+ "vfx_hd/tenten_bashosen_fire.webp": {
+  "u": "assets/v12/vfx_hd/tenten_bashosen_fire.webp?v=47cbc8e8f700",
+  "m": "image/webp",
+  "b": 3408
+ },
+ "vfx_hd/tenten_bomb_blast.webp": {
+  "u": "assets/v12/vfx_hd/tenten_bomb_blast.webp?v=6a3ce6dee94f",
+  "m": "image/webp",
+  "b": 5968
+ },
+ "vfx_hd/tenten_kid_chain_spin.webp": {
+  "u": "assets/v12/vfx_hd/tenten_kid_chain_spin.webp?v=855abb3c8f80",
+  "m": "image/webp",
+  "b": 1960
+ },
+ "vfx_hd/tenten_kid_paper_bombs.webp": {
+  "u": "assets/v12/vfx_hd/tenten_kid_paper_bombs.webp?v=546f3737766c",
+  "m": "image/webp",
+  "b": 2418
+ },
+ "vfx_hd/tenten_kid_twin_scrolls.webp": {
+  "u": "assets/v12/vfx_hd/tenten_kid_twin_scrolls.webp?v=4d05ee12b011",
+  "m": "image/webp",
+  "b": 2272
+ },
+ "vfx_hd/tenten_kid_weapon_storm.webp": {
+  "u": "assets/v12/vfx_hd/tenten_kid_weapon_storm.webp?v=9286cfcaae00",
+  "m": "image/webp",
+  "b": 5586
+ },
+ "vfx_hd/tenten_shuriken_fan.webp": {
+  "u": "assets/v12/vfx_hd/tenten_shuriken_fan.webp?v=c1a993b53b1d",
+  "m": "image/webp",
+  "b": 2076
+ },
+ "vfx_hd/tenten_weapon_barrage.webp": {
+  "u": "assets/v12/vfx_hd/tenten_weapon_barrage.webp?v=0edbf953694a",
+  "m": "image/webp",
+  "b": 2626
+ },
+ "vfx_hd/toad_hd.webp": {
+  "u": "assets/v12/vfx_hd/toad_hd.webp?v=e6434d25806b",
+  "m": "image/webp",
+  "b": 7622
+ },
+ "vfx_hd/tobirama_ftg_flash.webp": {
+  "u": "assets/v12/vfx_hd/tobirama_ftg_flash.webp?v=94fdc3cdd995",
+  "m": "image/webp",
+  "b": 2634
+ },
+ "vfx_hd/tobirama_tandem_blast.webp": {
+  "u": "assets/v12/vfx_hd/tobirama_tandem_blast.webp?v=6c19093cc3e5",
+  "m": "image/webp",
+  "b": 5618
+ },
+ "vfx_hd/tobirama_tandem_nuke.webp": {
+  "u": "assets/v12/vfx_hd/tobirama_tandem_nuke.webp?v=0bbdb6456451",
+  "m": "image/webp",
+  "b": 4994
+ },
+ "vfx_hd/tobirama_water_dragon.webp": {
+  "u": "assets/v12/vfx_hd/tobirama_water_dragon.webp?v=7a3b746599f0",
+  "m": "image/webp",
+  "b": 8178
+ },
+ "vfx_hd/tobirama_water_severing.webp": {
+  "u": "assets/v12/vfx_hd/tobirama_water_severing.webp?v=cb91043cfda1",
+  "m": "image/webp",
+  "b": 1880
+ },
+ "vfx_hd/tobirama_water_wall.webp": {
+  "u": "assets/v12/vfx_hd/tobirama_water_wall.webp?v=7d0e12d0b5f9",
+  "m": "image/webp",
+  "b": 4348
+ },
+ "vfx_hd/toneri_golden_wheel.webp": {
+  "u": "assets/v12/vfx_hd/toneri_golden_wheel.webp?v=bb1ac9e9ec9d",
+  "m": "image/webp",
+  "b": 2212
+ },
+ "vfx_hd/toneri_orb_burst.webp": {
+  "u": "assets/v12/vfx_hd/toneri_orb_burst.webp?v=3a8ad9bd22de",
+  "m": "image/webp",
+  "b": 2918
+ },
+ "vfx_hd/toneri_silver_wheel.webp": {
+  "u": "assets/v12/vfx_hd/toneri_silver_wheel.webp?v=0b27eb8ddf24",
+  "m": "image/webp",
+  "b": 6718
+ },
+ "vfx_hd/toneri_tenseigan_shield.webp": {
+  "u": "assets/v12/vfx_hd/toneri_tenseigan_shield.webp?v=1d14a6a81def",
+  "m": "image/webp",
+  "b": 1914
+ },
+ "vfx_hd/tso_orb_hd.webp": {
+  "u": "assets/v12/vfx_hd/tso_orb_hd.webp?v=f544642f336f",
+  "m": "image/webp",
+  "b": 8772
+ },
+ "vfx_hd/tsunade_ground_burst.webp": {
+  "u": "assets/v12/vfx_hd/tsunade_ground_burst.webp?v=bb0847864fb1",
+  "m": "image/webp",
+  "b": 1664
+ },
+ "vfx_hd/tsunade_heavenly_kick.webp": {
+  "u": "assets/v12/vfx_hd/tsunade_heavenly_kick.webp?v=ceb88e8691a7",
+  "m": "image/webp",
+  "b": 3292
+ },
+ "vfx_hd/tsunade_katsuyu.webp": {
+  "u": "assets/v12/vfx_hd/tsunade_katsuyu.webp?v=81f1323f6048",
+  "m": "image/webp",
+  "b": 3612
+ },
+ "vfx_hd/tsunade_mitotic_regen.webp": {
+  "u": "assets/v12/vfx_hd/tsunade_mitotic_regen.webp?v=51fe56908cc6",
+  "m": "image/webp",
+  "b": 3178
+ },
+ "vfx_hd/tsunade_nerve_scramble.webp": {
+  "u": "assets/v12/vfx_hd/tsunade_nerve_scramble.webp?v=c2f064ef6730",
+  "m": "image/webp",
+  "b": 1552
+ },
+ "vfx_hd/valley_madara_fire_sea.webp": {
+  "u": "assets/v12/vfx_hd/valley_madara_fire_sea.webp?v=e58d96af10dd",
+  "m": "image/webp",
+  "b": 9358
+ },
+ "vfx_hd/valley_madara_meteor_impact.webp": {
+  "u": "assets/v12/vfx_hd/valley_madara_meteor_impact.webp?v=40b2f3f75d23",
+  "m": "image/webp",
+  "b": 3194
+ },
+ "vfx_hd/valley_madara_perfect_susanoo.webp": {
+  "u": "assets/v12/vfx_hd/valley_madara_perfect_susanoo.webp?v=4a2e0740fa5f",
+  "m": "image/webp",
+  "b": 7288
+ },
+ "vfx_hd/valley_madara_susanoo_slash.webp": {
+  "u": "assets/v12/vfx_hd/valley_madara_susanoo_slash.webp?v=790c066aab3d",
+  "m": "image/webp",
+  "b": 9060
+ },
+ "vfx_hd/valley_madara_twin_meteors.webp": {
+  "u": "assets/v12/vfx_hd/valley_madara_twin_meteors.webp?v=df6fa95d5663",
+  "m": "image/webp",
+  "b": 1388
+ },
+ "vfx_hd/war_obito_bomb_burst.webp": {
+  "u": "assets/v12/vfx_hd/war_obito_bomb_burst.webp?v=db9c2366ef77",
+  "m": "image/webp",
+  "b": 5054
+ },
+ "vfx_hd/war_obito_bomb_spiral.webp": {
+  "u": "assets/v12/vfx_hd/war_obito_bomb_spiral.webp?v=1a3b1133e3f1",
+  "m": "image/webp",
+  "b": 7204
+ },
+ "vfx_hd/war_obito_gedo_chains.webp": {
+  "u": "assets/v12/vfx_hd/war_obito_gedo_chains.webp?v=1653493c6419",
+  "m": "image/webp",
+  "b": 2726
+ },
+ "vfx_hd/war_obito_gunbai_reflect.webp": {
+  "u": "assets/v12/vfx_hd/war_obito_gunbai_reflect.webp?v=72843e52718a",
+  "m": "image/webp",
+  "b": 3178
+ },
+ "vfx_hd/war_obito_kamui_vortex.webp": {
+  "u": "assets/v12/vfx_hd/war_obito_kamui_vortex.webp?v=6406e74d42f7",
+  "m": "image/webp",
+  "b": 2744
+ },
+ "vfx_hd/war_obito_tentails_cataclysm.webp": {
+  "u": "assets/v12/vfx_hd/war_obito_tentails_cataclysm.webp?v=d6b81eebd755",
+  "m": "image/webp",
+  "b": 5322
+ },
+ "vfx_hd/water_beam_hd.webp": {
+  "u": "assets/v12/vfx_hd/water_beam_hd.webp?v=443f09d47b28",
+  "m": "image/webp",
+  "b": 5086
+ },
+ "vfx_hd/water_hd.webp": {
+  "u": "assets/v12/vfx_hd/water_hd.webp?v=4919c345dbd0",
+  "m": "image/webp",
+  "b": 9394
+ },
+ "vfx_hd/water_splash_hd.webp": {
+  "u": "assets/v12/vfx_hd/water_splash_hd.webp?v=661afcc58e1a",
+  "m": "image/webp",
+  "b": 9212
+ },
+ "vfx_hd/wind_hd.webp": {
+  "u": "assets/v12/vfx_hd/wind_hd.webp?v=af8540f8a780",
+  "m": "image/webp",
+  "b": 7554
+ },
+ "vfx_hd/wolf_lightning_hd.webp": {
+  "u": "assets/v12/vfx_hd/wolf_lightning_hd.webp?v=3d29633b90e5",
+  "m": "image/webp",
+  "b": 8908
+ },
+ "vfx_hd/wood_spike_hd.webp": {
+  "u": "assets/v12/vfx_hd/wood_spike_hd.webp?v=10aa693a849c",
+  "m": "image/webp",
+  "b": 6742
+ }
+}
