@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 模式與連線"
+  short_description: "處理風暴 CPU 策略、訓練、雙人、隊伍切換與好友連線同步時使用。"
+  default_prompt: "使用 $game-modes-ai，依本次範圍處理模式與連線並列出驗收結果。"

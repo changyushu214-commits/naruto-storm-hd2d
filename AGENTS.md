@@ -41,3 +41,26 @@
     - 自動掃描全 96 角招式名與 48 幀原圖/特效對應，修正所有跨角或不符項目。
 11. **少年鳴人 (`naruto_kid`) 覺醒形態修正**:
     - 修正 `work/team1_chars/build_roster_data.py`（L36）與 `characters_new10.json`（L541）將 `naruto_kid` 覺醒指向成年 `kurama_naruto` 的錯誤；改為維持少年鳴人本體＋48 幀原圖內紅邊狂暴九尾外衣形態（紅/朱紅查克拉邊緣 `#dc2626` 覺醒演出，不變成成年鳴人）。
+
+## 4. 專案 Skills 與交接補充
+
+從本 Git 倉庫或子目錄啟動 Codex。新階段先看 HANDOFF.md 和相關任務。按需求載入 .agents/skills/<名稱>/SKILL.md，再按需查 references。其他工具可直接讀同一路徑。
+
+|任務|Skill|
+|---|---|
+|里程碑、分支、交接|$project-management|
+|名單、原畫、錨點與雙版索引|$character-integrity|
+|姿勢、片段、播放|$character-animation|
+|外觀、比例、去背|$art-direction|
+|忍術、奧義、覺醒特效|$jutsu-vfx|
+|判定、取消與平衡|$combat-system|
+|選角、操作與 HUD|$game-ui-ux|
+|場地、道具與陷阱|$stage-environment|
+|CPU、模式、連線|$game-modes-ai|
+|音樂、音效、語音|$game-audio|
+|幀時間、載入與延遲|$performance-optimization|
+|建置、驗收、發布|$qa-build-release|
+
+保留以上原規範和 HANDOFF_NEXT_CHAT.md。三隻試作及完整規格確認前不得擴批。原始 48 格及既有成果只讀，新增版本隔離。遊戲變更遵守第 2 節發布門檻，缺件、測試失敗或作者未確認時不得發布。文件與技能修改驗證發現、腳本及差異，不能據此宣稱遊戲通過驗收。
+
+每個重要階段同步 MASTER_TASK_LIST.md、DECISION_LOG.md、KNOWN_ISSUES.md、HANDOFF.md、CHANGELOG.md。保留已確認設計與未完成事項，記錄 commit、測試範圍、風險及作者待決項。

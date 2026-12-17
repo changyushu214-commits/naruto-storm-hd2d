@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 場地與道具"
+  short_description: "處理風暴場景分層、前景遮擋、地面、道具掉落和陷阱時使用。"
+  default_prompt: "使用 $stage-environment，依本次範圍處理場地與道具並列出驗收結果。"

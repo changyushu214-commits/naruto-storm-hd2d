@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 戰鬥機制"
+  short_description: "變更風暴判定、輸入緩衝、取消窗口、招式平衡與資源規則時使用。"
+  default_prompt: "使用 $combat-system，依本次範圍處理戰鬥機制並列出驗收結果。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 效能調校"
+  short_description: "量測風暴單檔與 Pages 幀時間、解碼、載入瓶頸和操作延遲時使用。"
+  default_prompt: "使用 $performance-optimization，依本次範圍處理效能調校並列出驗收結果。"

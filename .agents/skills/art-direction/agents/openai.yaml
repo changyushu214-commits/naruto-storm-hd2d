@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 美術規格"
+  short_description: "核對風暴原創角色外觀、去背、配色、尺寸及姿勢比例漂移時使用。"
+  default_prompt: "使用 $art-direction，依本次範圍處理美術規格並列出驗收結果。"

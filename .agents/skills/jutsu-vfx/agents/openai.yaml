@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 招式特效"
+  short_description: "校正風暴忍術、奧義、覺醒的施術格號、飛行與命中特效時使用。"
+  default_prompt: "使用 $jutsu-vfx，依本次範圍處理招式特效並列出驗收結果。"

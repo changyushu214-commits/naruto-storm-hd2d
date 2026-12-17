@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 測試與發布"
+  short_description: "驗證風暴建置來源、雙模式 strict、十組回歸及發布前證據時使用。"
+  default_prompt: "使用 $qa-build-release，依本次範圍處理測試與發布並列出驗收結果。"

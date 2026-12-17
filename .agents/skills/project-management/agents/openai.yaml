@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 專案交接"
+  short_description: "整理風暴專案里程碑、工作分支、待辦、決策與跨對話交接時使用。"
+  default_prompt: "使用 $project-management，依本次範圍處理專案交接並列出驗收結果。"

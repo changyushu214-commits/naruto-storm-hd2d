@@ -1,0 +1,4 @@
+interface:
+  display_name: "風暴 HD-2D · 介面與操作"
+  short_description: "設計風暴選角、援護、規則頁、場地選擇、HUD 與鍵盤導航時使用。"
+  default_prompt: "使用 $game-ui-ux，依本次範圍處理介面與操作並列出驗收結果。"
