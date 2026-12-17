@@ -479,8 +479,8 @@
     const sp = getSpriteRangeProfile(f);
     const st = f.state || '';
     const isUlt = !!proj.isUlt || tier === 'ult' ||
-      tier === 'super' || tier === 'upSuper' || tier === 'downSuper' ||
-      st === 'super' || st === 'upSuper' || st === 'downSuper';
+      tier === 'super' || tier === 'upSuper' || tier === 'downSuper' || tier === 'airSuper' ||
+      st === 'super' || st === 'upSuper' || st === 'downSuper' || st === 'airSuper';
 
     if (isUlt) {
       const ur = prof.ultRange;
@@ -488,12 +488,13 @@
       if (sp) {
         if (st === 'upSuper' || tier === 'upSuper') rawW = sp[9];       // W+I
         else if (st === 'downSuper' || tier === 'downSuper') rawW = sp[10]; // S+I
-        else rawW = sp[8];                                              // I
+        else rawW = sp[8];                                              // I / AIR I
       }
       const wMult = Math.max(0.85, Math.min(1.45, rawW));
       const hMult = Math.max(0.85, Math.min(1.45, 0.55 * wMult + 0.45 * ur.hMult));
       proj.w = Math.round((proj.w || 140) * wMult);
       proj.h = Math.round((proj.h || 140) * hMult);
+      if (proj.beamMaxW) proj.beamMaxW = Math.round(proj.beamMaxW * wMult);
       if (proj.explodeRadius) {
         const scaledRad = Math.round(proj.explodeRadius * wMult);
         const tierRad = Math.round(ur.radius * 0.92);
@@ -514,6 +515,7 @@
       const hMult = Math.max(0.85, Math.min(1.45, 0.55 * wMult + 0.45 * sr.hMult));
       proj.w = Math.round((proj.w || 64) * wMult);
       proj.h = Math.round((proj.h || 56) * hMult);
+      if (proj.beamMaxW) proj.beamMaxW = Math.round(proj.beamMaxW * wMult);
       if (proj.explodeRadius) {
         proj.explodeRadius = Math.min(260, Math.round(proj.explodeRadius * wMult));
       }
@@ -752,7 +754,7 @@
         ox = (isHeavy ? 8 : 4) * ease;
         oy = isDown ? 4 * ease : 0;
       }
-    } else if (SPEC_STATES.has(st) || st === 'super' || st === 'upSuper' || st === 'downSuper') {
+    } else if (SPEC_STATES.has(st) || st === 'super' || st === 'upSuper' || st === 'downSuper' || st === 'airSuper') {
       if (p < 0.26) {
         const w = p / 0.26;
         sx = 1 + 0.10 * w; sy = 1 - 0.10 * w; rot = -0.10 * w; ox = -5 * w;
@@ -795,7 +797,7 @@
       f.state === 'upAtk' || f.state === 'upAtk2' || f.state === 'upAtk3' ||
       f.state === 'downAtk2' || f.state === 'downAtk3' ||
       f.state === 'airAtk2' || f.state === 'airAtk3' || f.state === 'airDownAtk' ||
-      f.state === 'subSpec' || f.state === 'super' || f.state === 'downSuper'
+      f.state === 'subSpec' || f.state === 'super' || f.state === 'upSuper' || f.state === 'downSuper' || f.state === 'airSuper'
     );
     const spawnCadence = (f.state === 'dash' || f.state === 'fwdAtk') ? 2 : (f.awakened ? 2 : 3);
     if ((trailState || (f.awakened && highSpeed)) && ((f.animTick || 0) % spawnCadence === 0)) {

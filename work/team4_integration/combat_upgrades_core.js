@@ -83,6 +83,10 @@
     f.lastExchangeTag = '';
     f.updraftCd = 0;
     f.subReactTimer = 0;
+    f.dashMomentumTimer = 0;
+    f.moveDrag = 0;
+    f.airDownHold = false;
+    f.airDownLanded = false;
     f.overTired = 0; f.rampage = 0;
     return f;
   }
@@ -95,6 +99,10 @@
     if ((f.airAtkCd || 0) > 0) f.airAtkCd--;
     if ((f.updraftCd || 0) > 0) f.updraftCd--;
     if ((f.subReactTimer || 0) > 0) f.subReactTimer--;
+    if ((f.dashMomentumTimer || 0) > 0) {
+      f.dashMomentumTimer--;
+      if (f.dashMomentumTimer === 0) f.moveDrag = 0;
+    }
     if (f.moveFeed) {
       f.moveFeed.timer--;
       if (f.moveFeed.timer <= 0) f.moveFeed = null;
@@ -102,6 +110,7 @@
     if (onGround) {
       f.airTime = 0; f.airDashesUsed = 0; f.fastFall = false; f.ffReq = false;
       f.airComboUsed = false; f.airHoverUsed = false; f.airAtkCd = 0;
+      f.airDownHold = false;
     } else f.airTime++;
     if (f.state === 'hurt' || f.state === 'guardBreak') {
       f.hurtGraceTimer = V12_TUNING.ANTI_INFINITE_GRACE_FRAMES;
@@ -167,18 +176,24 @@
     if (!f || !f.def) return 'オウギ!!';
     const activeId = (f.awakened && f.def.awakenSpriteId) ? f.def.awakenSpriteId : f.def.id;
     const normSlot = slot === 'airSpec' ? 'spec' : (slot || 'super');
+    if (window.V12_JP_MOVES) {
+      const rec = window.V12_JP_MOVES[activeId] || window.V12_JP_MOVES[f.def.id];
+      if (rec && rec[normSlot]) return rec[normSlot];
+    }
     if (window.SFX_V12 && typeof SFX_V12.getMoveNameJP === 'function') {
       try {
-        const res = SFX_V12.getMoveNameJP(activeId, normSlot) || SFX_V12.getMoveNameJP(f.def.id, normSlot);
+        const querySlot = normSlot === 'airSuper' ? 'super' : normSlot;
+        const res = SFX_V12.getMoveNameJP(activeId, querySlot) || SFX_V12.getMoveNameJP(f.def.id, querySlot);
         if (res) return res;
       } catch (e) {}
     }
     if (window.V12_JP_MOVES) {
       const rec = window.V12_JP_MOVES[activeId] || window.V12_JP_MOVES[f.def.id];
-      if (rec && rec[normSlot]) return rec[normSlot];
+      if (normSlot === 'airSuper' && rec && rec.super) return rec.super;
     }
     if (normSlot === 'upSuper') return 'テンショウ・オウギ!!';
     if (normSlot === 'downSuper') return 'シン・オウギ!!';
+    if (normSlot === 'airSuper') return 'クウチュウ・オウギ!!';
     if (normSlot === 'super') return 'オウギ!!';
     if (normSlot === 'upSpec') return 'タイクウ・ニンジュツ!';
     if (normSlot === 'subSpec') return 'ゲダン・ニンジュツ!';
@@ -240,15 +255,15 @@
     c.restore();
   }
 
-  // ---------------- SUPER FLASH CUT-IN (non-blocking 3-way directional freeze) ----------------
+  // ---------------- SUPER FLASH CUT-IN (non-blocking 4-way directional freeze) ----------------
   function SUPER_FLASH(f, moveSlot) {
     if (!battle || !f) return;
-    const mSlot = moveSlot || (f.state === 'upSuper' || f.state === 'downSuper' ? f.state : 'super');
+    const mSlot = moveSlot || ((f.state === 'upSuper' || f.state === 'downSuper' || f.state === 'airSuper') ? f.state : 'super');
     const col = f.awakened ? (f.def.awakenColor || f.def.themeColor) : f.def.themeColor;
     const pid = (f.awakened && f.def.awakenSpriteId && IMG_PORTRAITS[f.def.awakenSpriteId]) ? f.def.awakenSpriteId : f.def.id;
     const activeId = (f.awakened && f.def.awakenSpriteId) ? f.def.awakenSpriteId : f.def.id;
     const moveName = v12GetMoveNameJP(f, mSlot);
-    const dirBadge = mSlot === 'upSuper' ? 'W+I' : (mSlot === 'downSuper' ? 'S+I' : 'I');
+    const dirBadge = mSlot === 'upSuper' ? 'W+I' : (mSlot === 'downSuper' ? 'S+I' : (mSlot === 'airSuper' ? 'AIR I' : 'I'));
     battle.superFlash = {
       slot: f.slot, moveSlot: mSlot, moveName, dirBadge, pid,
       col: col || '#fde047', side: f.slot === 1 ? 1 : -1,
@@ -297,6 +312,7 @@
     const alpha = Math.max(0, Math.min(1, inP * (1 - outP)));
     const isUp = sb.moveSlot === 'upSuper';
     const isDown = sb.moveSlot === 'downSuper';
+    const isAir = sb.moveSlot === 'airSuper';
     const side = sb.side || 1;
     const slideX = (1 - inP) * side * -60;
     const ribW = 360, ribH = 44;
@@ -317,15 +333,15 @@
     bg.addColorStop(0.75, 'rgba(15,23,42,0.86)');
     bg.addColorStop(1, 'rgba(9,13,24,0.35)');
     c.fillStyle = bg; c.fill();
-    c.strokeStyle = isDown ? '#f59e0b' : (isUp ? '#38bdf8' : sb.col);
+    c.strokeStyle = isDown ? '#f59e0b' : (isAir ? '#22d3ee' : (isUp ? '#38bdf8' : sb.col));
     c.lineWidth = 2.2; c.stroke();
     // Accent underline
-    c.fillStyle = isDown ? '#ef4444' : (isUp ? '#38bdf8' : sb.col);
+    c.fillStyle = isDown ? '#ef4444' : (isAir ? '#22d3ee' : (isUp ? '#38bdf8' : sb.col));
     c.fillRect(-ribW * 0.5 + 8, ribH * 0.5 - 4, ribW - 24, 3);
     // Direction badge pill
-    const badgeW = sb.badge.length > 1 ? 46 : 28;
+    const badgeW = sb.badge.length > 3 ? 58 : (sb.badge.length > 1 ? 46 : 28);
     const bx = -ribW * 0.5 + 22;
-    c.fillStyle = isDown ? '#ef4444' : (isUp ? '#38bdf8' : '#facc15');
+    c.fillStyle = isDown ? '#ef4444' : (isAir ? '#22d3ee' : (isUp ? '#38bdf8' : '#facc15'));
     c.beginPath(); c.roundRect(bx, -11, badgeW, 22, 4); c.fill();
     c.font = '900 12px "Noto Sans TC", sans-serif';
     c.fillStyle = '#090d16'; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -351,13 +367,14 @@
     const side = sf.side;
     const isUp = sf.moveSlot === 'upSuper';
     const isDown = sf.moveSlot === 'downSuper';
+    const isAir = sf.moveSlot === 'airSuper';
     c.save();
     // darken world
-    c.globalAlpha = 0.52 * (1 - outP); c.fillStyle = isDown ? '#120508' : (isUp ? '#040a18' : '#05060c');
+    c.globalAlpha = 0.52 * (1 - outP); c.fillStyle = isDown ? '#120508' : (isAir ? '#04141d' : (isUp ? '#040a18' : '#05060c'));
     c.fillRect(0, 0, W, H);
     c.globalAlpha = 1;
 
-    // Extra directional background motif: rising sky pillars (W+I) or floor shockwave (S+I)
+    // Extra directional background motif: rising sky pillars (W+I), aerial dive streaks (AIR I), or floor shockwave (S+I)
     if (isUp) {
       c.save(); c.globalAlpha = 0.34 * (1 - outP);
       for (let i = 0; i < 8; i++) {
@@ -366,6 +383,14 @@
         const gUp = c.createLinearGradient(0, H, 0, 0);
         gUp.addColorStop(0, sf.col); gUp.addColorStop(0.55, '#bae6fd'); gUp.addColorStop(1, 'rgba(255,255,255,0)');
         c.fillStyle = gUp; c.fillRect(bx, 0, bw2, H);
+      }
+      c.restore();
+    } else if (isAir) {
+      c.save(); c.globalAlpha = 0.36 * (1 - outP);
+      c.strokeStyle = '#67e8f9'; c.lineWidth = 3;
+      for (let i = 0; i < 10; i++) {
+        const sx = ((i * 123 + sf.timer * 18) % (W + 240)) - 120;
+        c.beginPath(); c.moveTo(sx, 0); c.lineTo(sx + side * 140, H); c.stroke();
       }
       c.restore();
     } else if (isDown) {
@@ -378,10 +403,10 @@
       c.restore();
     }
 
-    // 3-way directional slash band angle & vertical anchor
+    // 4-way directional slash band angle & vertical anchor
     const bandH = H * 0.34;
-    const cy = isUp ? H * 0.44 : (isDown ? H * 0.56 : H * 0.5);
-    const angle = isUp ? (-0.34 * side) : (isDown ? (0.26 * side) : (-0.05 * side));
+    const cy = isUp ? H * 0.44 : (isDown ? H * 0.56 : (isAir ? H * 0.42 : H * 0.5));
+    const angle = isUp ? (-0.34 * side) : (isDown ? (0.26 * side) : (isAir ? (0.16 * side) : (-0.05 * side)));
     const slide = (1 - inP) * W * 1.1 * side;
     c.translate(W * 0.5 - slide, cy); c.rotate(angle);
     const bw = W * 1.65;
@@ -389,6 +414,8 @@
     const g = c.createLinearGradient(0, -bandH * 0.5, 0, bandH * 0.5);
     if (isDown) {
       g.addColorStop(0, '#000'); g.addColorStop(0.12, '#dc2626'); g.addColorStop(0.5, '#1c1014'); g.addColorStop(0.88, '#f59e0b'); g.addColorStop(1, '#000');
+    } else if (isAir) {
+      g.addColorStop(0, '#000'); g.addColorStop(0.12, '#22d3ee'); g.addColorStop(0.5, '#0c1c28'); g.addColorStop(0.88, sf.col); g.addColorStop(1, '#000');
     } else if (isUp) {
       g.addColorStop(0, '#000'); g.addColorStop(0.12, '#38bdf8'); g.addColorStop(0.5, '#0f172a'); g.addColorStop(0.88, sf.col); g.addColorStop(1, '#000');
     } else {
@@ -396,7 +423,7 @@
     }
     c.fillStyle = g; c.fillRect(-bw * 0.5, -bandH * 0.5, bw, bandH);
     // speed lines
-    c.strokeStyle = isDown ? 'rgba(254,240,138,0.82)' : (isUp ? 'rgba(186,230,253,0.85)' : 'rgba(255,255,255,0.78)');
+    c.strokeStyle = isDown ? 'rgba(254,240,138,0.82)' : (isAir ? 'rgba(165,243,252,0.88)' : (isUp ? 'rgba(186,230,253,0.85)' : 'rgba(255,255,255,0.78)'));
     c.lineWidth = isDown ? 2.6 : 2;
     for (let i = 0; i < 28; i++) {
       const yy = ((i * 37) % bandH) - bandH * 0.5;
@@ -416,14 +443,14 @@
       else c.drawImage(port, px, -ps * 0.5, ps, ps);
       c.restore();
     }
-    // Big anime brush Japanese jutsu name + direction badge (I / W+I / S+I)
+    // Big anime brush Japanese jutsu name + direction badge (I / W+I / S+I / AIR I)
     const txCenter = side * W * 0.08;
     const popSc = inP < 1 ? (0.72 + inP * 0.36) : 1.04;
     c.save();
     c.translate(txCenter, 0); c.scale(popSc, popSc);
     // Direction badge pill
-    const badgeW = sf.dirBadge.length > 1 ? 58 : 34;
-    c.fillStyle = isDown ? '#ef4444' : (isUp ? '#38bdf8' : '#facc15');
+    const badgeW = sf.dirBadge.length > 3 ? 70 : (sf.dirBadge.length > 1 ? 58 : 34);
+    c.fillStyle = isDown ? '#ef4444' : (isAir ? '#22d3ee' : (isUp ? '#38bdf8' : '#facc15'));
     c.beginPath(); c.roundRect(-badgeW * 0.5, -bandH * 0.37, badgeW, 22, 5); c.fill();
     c.strokeStyle = '#090d16'; c.lineWidth = 2;
     c.beginPath(); c.roundRect(-badgeW * 0.5, -bandH * 0.37, badgeW, 22, 5); c.stroke();
@@ -437,7 +464,7 @@
     c.strokeText(sf.moveName, 0, 12, W * 0.54);
     const tg = c.createLinearGradient(0, -14, 0, 34);
     tg.addColorStop(0, '#ffffff');
-    tg.addColorStop(0.55, isDown ? '#fde047' : (isUp ? '#bae6fd' : '#fef08a'));
+    tg.addColorStop(0.55, isDown ? '#fde047' : (isAir ? '#a5f3fc' : (isUp ? '#bae6fd' : '#fef08a')));
     tg.addColorStop(1, isDown ? '#f97316' : sf.col);
     c.fillStyle = tg;
     c.fillText(sf.moveName, 0, 12, W * 0.54);
@@ -563,10 +590,13 @@
     }
   }
 
-  // Strip projectile homing on all specials/supers (no auto-aim anywhere)
+  // Strip unintended projectile homing while preserving canon tracking jutsu (Lightning Hound, Kikaichu Swarm, Clay Birds, etc.)
+  const V12_CANON_HOMING = new Set(['lightningHound', 'kikaichuSwarm', 'clayBird', 'c2ClayDragon', 'inkBirdStrike', 'momoInukaiTakeru', 'fiveFeedingSharks']);
   function v12StripHoming(preLen) {
     for (let i = preLen; i < battle.projectiles.length; i++) {
       const p = battle.projectiles[i];
-      if (p && p.homing) p.homing = 0;
+      if (!p || !p.homing) continue;
+      if (V12_CANON_HOMING.has(p.kind)) p.homing = Math.min(0.14, p.homing);
+      else p.homing = 0;
     }
   }

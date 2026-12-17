@@ -1,9 +1,67 @@
 {
-  "version": "13.1",
-  "count": 55,
-  "total_bytes": 344348,
-  "total_kb": 336.3,
+  "version": "13.2",
+  "count": 437,
+  "v131_preserved_count": 55,
+  "v132_new_count": 382,
+  "total_bytes": 1894622,
+  "total_kb": 1850.2,
+  "v131_kb": 336.3,
+  "v132_new_kb": 1513.9,
   "parts": {
+    "adult_sasuke_chidori_burst.webp": {
+      "filename": "adult_sasuke_chidori_burst.webp",
+      "key": "adult_sasuke_chidori_burst",
+      "char": "adult_sasuke",
+      "width": 68,
+      "height": 92,
+      "bytes": 2674,
+      "source": "adult_sasuke:30[x>=90]",
+      "for_kinds": [
+        "chidoriThrust"
+      ],
+      "desc": "紫白色千鳥放射雷擊爆散"
+    },
+    "adult_sasuke_indra_arrow.webp": {
+      "filename": "adult_sasuke_indra_arrow.webp",
+      "key": "adult_sasuke_indra_arrow",
+      "char": "adult_sasuke",
+      "width": 82,
+      "height": 58,
+      "bytes": 1832,
+      "source": "adult_sasuke:44[x>=84]",
+      "for_kinds": [
+        "indrasArrow"
+      ],
+      "desc": "須佐紫弓巨型能量箭束"
+    },
+    "adult_sasuke_kagutsuchi_flame.webp": {
+      "filename": "adult_sasuke_kagutsuchi_flame.webp",
+      "key": "adult_sasuke_kagutsuchi_flame",
+      "char": "adult_sasuke",
+      "width": 72,
+      "height": 88,
+      "bytes": 2610,
+      "source": "adult_sasuke:37[x>=88]",
+      "for_kinds": [
+        "adultFlameSword",
+        "adultAirKagutsuchi"
+      ],
+      "desc": "黑紅交織加具土命炎劍噴射波"
+    },
+    "adult_sasuke_sword_wave.webp": {
+      "filename": "adult_sasuke_sword_wave.webp",
+      "key": "adult_sasuke_sword_wave",
+      "char": "adult_sasuke",
+      "width": 54,
+      "height": 100,
+      "bytes": 1590,
+      "source": "adult_sasuke:29[x>=88]",
+      "for_kinds": [
+        "adultSwordWave",
+        "adultSusanooCleaver"
+      ],
+      "desc": "紫色大型半月劍氣斬波"
+    },
     "amaterasu_hd.webp": {
       "filename": "amaterasu_hd.webp",
       "key": "amaterasu_hd",
@@ -12,7 +70,222 @@
       "bytes": 4812,
       "category": "fire",
       "orientation": "up",
-      "source": "itachi:36"
+      "source": "itachi:36",
+      "v131_preserved": true
+    },
+    "anbu_kakashi_mud_wall.webp": {
+      "filename": "anbu_kakashi_mud_wall.webp",
+      "key": "anbu_kakashi_mud_wall",
+      "char": "anbu_kakashi",
+      "width": 142,
+      "height": 116,
+      "bytes": 3844,
+      "source": "anbu_kakashi:37",
+      "for_kinds": [
+        "mudWallGuard"
+      ],
+      "desc": "獨立狗頭土流壁純土牆特效"
+    },
+    "anbu_kakashi_raikiri_burst.webp": {
+      "filename": "anbu_kakashi_raikiri_burst.webp",
+      "key": "anbu_kakashi_raikiri_burst",
+      "char": "anbu_kakashi",
+      "width": 160,
+      "height": 106,
+      "bytes": 9390,
+      "source": "anbu_kakashi:44",
+      "for_kinds": [
+        "raikiriDash",
+        "lightningHound",
+        "anbuAirRaikiriDive"
+      ],
+      "desc": "獨立純藍白雷切衝擊爆散特效"
+    },
+    "anbu_kakashi_water_dragon.webp": {
+      "filename": "anbu_kakashi_water_dragon.webp",
+      "key": "anbu_kakashi_water_dragon",
+      "char": "anbu_kakashi",
+      "width": 138,
+      "height": 108,
+      "bytes": 4760,
+      "source": "anbu_kakashi:34",
+      "for_kinds": [
+        "anbuSilentFlash"
+      ],
+      "desc": "獨立純水龍捲浪特效（無角色）"
+    },
+    "ashura_amenomihashira.webp": {
+      "filename": "ashura_amenomihashira.webp",
+      "key": "ashura_amenomihashira",
+      "char": "ashura",
+      "width": 156,
+      "height": 120,
+      "bytes": 5282,
+      "source": "ashura:29",
+      "for_kinds": [
+        "ashuraWindOrbs",
+        "ashuraAirWindOrbs"
+      ],
+      "desc": "巨型青藍天御柱多核螺旋風球"
+    },
+    "ashura_avatar_arms.webp": {
+      "filename": "ashura_avatar_arms.webp",
+      "key": "ashura_avatar_arms",
+      "char": "ashura",
+      "width": 146,
+      "height": 126,
+      "bytes": 6006,
+      "source": "ashura:43",
+      "for_kinds": [
+        "ashuraAvatarArms"
+      ],
+      "desc": "阿修羅三面六臂金色戰神本體（純獨立格，非柱間千手觀音）"
+    },
+    "ashura_avatar_beam.webp": {
+      "filename": "ashura_avatar_beam.webp",
+      "key": "ashura_avatar_beam",
+      "char": "ashura",
+      "width": 84,
+      "height": 118,
+      "bytes": 3580,
+      "source": "ashura:45[x>=82]",
+      "for_kinds": [
+        "ashuraAvatarArms"
+      ],
+      "desc": "阿修羅金色戰神發射青金色能量光束（專屬原圖非柱間佛像）"
+    },
+    "ashura_wind_vortex.webp": {
+      "filename": "ashura_wind_vortex.webp",
+      "key": "ashura_wind_vortex",
+      "char": "ashura",
+      "width": 158,
+      "height": 126,
+      "bytes": 7118,
+      "source": "ashura:30",
+      "for_kinds": [
+        "ashuraWindOrbs"
+      ],
+      "desc": "高速旋轉風遁多球衝擊波"
+    },
+    "ashura_wood_roots.webp": {
+      "filename": "ashura_wood_roots.webp",
+      "key": "ashura_wood_roots",
+      "char": "ashura",
+      "width": 104,
+      "height": 74,
+      "bytes": 2262,
+      "source": "ashura:39",
+      "for_kinds": [
+        "woodDomedWall",
+        "woodDragon"
+      ],
+      "desc": "獨立木遁纏繞樹根特效"
+    },
+    "asuma_ash_explosion.webp": {
+      "filename": "asuma_ash_explosion.webp",
+      "key": "asuma_ash_explosion",
+      "char": "asuma",
+      "width": 76,
+      "height": 112,
+      "bytes": 2660,
+      "source": "asuma:39[x>=84]",
+      "for_kinds": [
+        "burningAshCloud"
+      ],
+      "desc": "火遁灰積燒烈焰濃煙爆破"
+    },
+    "asuma_hien_crescent.webp": {
+      "filename": "asuma_hien_crescent.webp",
+      "key": "asuma_hien_crescent",
+      "char": "asuma",
+      "width": 36,
+      "height": 90,
+      "bytes": 1038,
+      "source": "asuma:29[x>=112]",
+      "for_kinds": [
+        "chakraTrenchSlash"
+      ],
+      "desc": "青白色飛燕長刀半月風斬弧"
+    },
+    "asuma_hien_cross.webp": {
+      "filename": "asuma_hien_cross.webp",
+      "key": "asuma_hien_cross",
+      "char": "asuma",
+      "width": 110,
+      "height": 88,
+      "bytes": 2580,
+      "source": "asuma:31[cyan_only]",
+      "for_kinds": [
+        "chakraTrenchSlash",
+        "asumaAirHienCross"
+      ],
+      "desc": "青白交叉十字風遁斬擊波"
+    },
+    "asuma_senju_fists.webp": {
+      "filename": "asuma_senju_fists.webp",
+      "key": "asuma_senju_fists",
+      "char": "asuma",
+      "width": 90,
+      "height": 122,
+      "bytes": 3374,
+      "source": "asuma:45[x>=74]",
+      "for_kinds": [
+        "welcomingApproach"
+      ],
+      "desc": "金色千手殺多臂狂拳殘影"
+    },
+    "baryon_jab_ring.webp": {
+      "filename": "baryon_jab_ring.webp",
+      "key": "baryon_jab_ring",
+      "char": "baryon",
+      "width": 60,
+      "height": 86,
+      "bytes": 2106,
+      "source": "baryon:38[x>=98]",
+      "for_kinds": [
+        "baryonJab",
+        "baryonAirMeteorJab"
+      ],
+      "desc": "熾橘色重粒子直拳衝擊光環"
+    },
+    "baryon_rasen_swirl.webp": {
+      "filename": "baryon_rasen_swirl.webp",
+      "key": "baryon_rasen_swirl",
+      "char": "baryon",
+      "width": 68,
+      "height": 106,
+      "bytes": 2484,
+      "source": "baryon:37[x>=98]",
+      "for_kinds": [
+        "baryonRasenBurst"
+      ],
+      "desc": "熾紅旋渦重粒子螺旋丸"
+    },
+    "baryon_solar_flare.webp": {
+      "filename": "baryon_solar_flare.webp",
+      "key": "baryon_solar_flare",
+      "char": "baryon",
+      "width": 110,
+      "height": 120,
+      "bytes": 6012,
+      "source": "baryon:44[x>=56]",
+      "for_kinds": [
+        "baryonFinalFlare"
+      ],
+      "desc": "巨型赤金太陽耀斑重粒子終極光球"
+    },
+    "baryon_tail_whip.webp": {
+      "filename": "baryon_tail_whip.webp",
+      "key": "baryon_tail_whip",
+      "char": "baryon",
+      "width": 80,
+      "height": 82,
+      "bytes": 3452,
+      "source": "baryon:26[x>=86]",
+      "for_kinds": [
+        "baryonTailWhip"
+      ],
+      "desc": "赤紅披風雙尾長槍突刺軌跡"
     },
     "beam_cyan_hd.webp": {
       "filename": "beam_cyan_hd.webp",
@@ -22,7 +295,8 @@
       "bytes": 1584,
       "category": "beam",
       "orientation": "right",
-      "source": "karma_boruto:27"
+      "source": "karma_boruto:27",
+      "v131_preserved": true
     },
     "beam_fire_hd.webp": {
       "filename": "beam_fire_hd.webp",
@@ -32,7 +306,8 @@
       "bytes": 7232,
       "category": "beam",
       "orientation": "right",
-      "source": "war_obito:30"
+      "source": "war_obito:30",
+      "v131_preserved": true
     },
     "beam_gold_hd.webp": {
       "filename": "beam_gold_hd.webp",
@@ -42,7 +317,8 @@
       "bytes": 6636,
       "category": "beam",
       "orientation": "right",
-      "source": "kurama_naruto:45"
+      "source": "kurama_naruto:45",
+      "v131_preserved": true
     },
     "beam_lightning_hd.webp": {
       "filename": "beam_lightning_hd.webp",
@@ -52,7 +328,8 @@
       "bytes": 7124,
       "category": "beam",
       "orientation": "right",
-      "source": "kakuzu:31"
+      "source": "kakuzu:31",
+      "v131_preserved": true
     },
     "bijuudama_hd.webp": {
       "filename": "bijuudama_hd.webp",
@@ -62,7 +339,50 @@
       "bytes": 6874,
       "category": "orb",
       "orientation": "radial",
-      "source": "kurama_naruto:39"
+      "source": "kurama_naruto:39",
+      "v131_preserved": true
+    },
+    "boruto_lightning_burst.webp": {
+      "filename": "boruto_lightning_burst.webp",
+      "key": "boruto_lightning_burst",
+      "char": "boruto",
+      "width": 66,
+      "height": 96,
+      "bytes": 2348,
+      "source": "boruto:30[x>=90]",
+      "for_kinds": [
+        "vanishingRasengan",
+        "borutoStream"
+      ],
+      "desc": "尖刺狀青白雷遁螺旋丸爆閃"
+    },
+    "boruto_rasen_dome.webp": {
+      "filename": "boruto_rasen_dome.webp",
+      "key": "boruto_rasen_dome",
+      "char": "boruto",
+      "width": 160,
+      "height": 92,
+      "bytes": 7272,
+      "source": "boruto:44",
+      "for_kinds": [
+        "highCompressionRasen",
+        "karmaRasen"
+      ],
+      "desc": "獨立巨型藍白螺旋丸衝擊穹頂"
+    },
+    "boruto_vanishing_orb.webp": {
+      "filename": "boruto_vanishing_orb.webp",
+      "key": "boruto_vanishing_orb",
+      "char": "boruto",
+      "width": 84,
+      "height": 54,
+      "bytes": 1268,
+      "source": "boruto:28",
+      "for_kinds": [
+        "vanishingRasengan",
+        "borutoAirVanishingRasen"
+      ],
+      "desc": "獨立發光小型藍白消失螺旋丸"
     },
     "buddha_hd.webp": {
       "filename": "buddha_hd.webp",
@@ -72,7 +392,8 @@
       "bytes": 7082,
       "category": "summon",
       "orientation": "up",
-      "source": "sage_hashirama:42"
+      "source": "sage_hashirama:42",
+      "v131_preserved": true
     },
     "burst_chakra_hd.webp": {
       "filename": "burst_chakra_hd.webp",
@@ -82,7 +403,8 @@
       "bytes": 5118,
       "category": "burst",
       "orientation": "radial",
-      "source": "jiraiya:39"
+      "source": "jiraiya:39",
+      "v131_preserved": true
     },
     "burst_crimson_hd.webp": {
       "filename": "burst_crimson_hd.webp",
@@ -92,7 +414,8 @@
       "bytes": 8800,
       "category": "burst",
       "orientation": "radial",
-      "source": "momoshiki:44"
+      "source": "momoshiki:44",
+      "v131_preserved": true
     },
     "burst_gold_hd.webp": {
       "filename": "burst_gold_hd.webp",
@@ -102,7 +425,8 @@
       "bytes": 4070,
       "category": "burst",
       "orientation": "radial",
-      "source": "kcm_naruto:45"
+      "source": "kcm_naruto:45",
+      "v131_preserved": true
     },
     "burst_green_hd.webp": {
       "filename": "burst_green_hd.webp",
@@ -112,7 +436,104 @@
       "bytes": 5014,
       "category": "burst",
       "orientation": "radial",
-      "source": "jiraiya:39->emerald_green"
+      "source": "jiraiya:39->emerald_green",
+      "v131_preserved": true
+    },
+    "choji_boulder_spin1.webp": {
+      "filename": "choji_boulder_spin1.webp",
+      "key": "choji_boulder_spin1",
+      "char": "choji",
+      "width": 152,
+      "height": 110,
+      "bytes": 5032,
+      "source": "choji:38",
+      "for_kinds": [
+        "humanBoulder",
+        "spikyBoulder",
+        "chojiAirBoulderDrop"
+      ],
+      "desc": "高速旋轉棕色肉彈戰車巨球與塵尾"
+    },
+    "choji_boulder_spin2.webp": {
+      "filename": "choji_boulder_spin2.webp",
+      "key": "choji_boulder_spin2",
+      "char": "choji",
+      "width": 148,
+      "height": 116,
+      "bytes": 5534,
+      "source": "choji:39",
+      "for_kinds": [
+        "humanBoulder",
+        "spikyBoulder"
+      ],
+      "desc": "肉彈戰車高速衝滾第二幀"
+    },
+    "choji_butterfly_fist.webp": {
+      "filename": "choji_butterfly_fist.webp",
+      "key": "choji_butterfly_fist",
+      "char": "choji",
+      "width": 72,
+      "height": 114,
+      "bytes": 2830,
+      "source": "choji:45[x>=94]",
+      "for_kinds": [
+        "butterflyBombFist"
+      ],
+      "desc": "粉紅蝶彈爆擊巨型查克拉拳焰"
+    },
+    "choji_giant_slam.webp": {
+      "filename": "choji_giant_slam.webp",
+      "key": "choji_giant_slam",
+      "char": "choji",
+      "width": 104,
+      "height": 88,
+      "bytes": 3526,
+      "source": "choji:46",
+      "for_kinds": [
+        "partialExpansionPalm",
+        "superExpansionSlam"
+      ],
+      "desc": "雙巨拳砸地飛石塵爆"
+    },
+    "choji_kid_boulder.webp": {
+      "filename": "choji_kid_boulder.webp",
+      "key": "choji_kid_boulder",
+      "char": "choji_kid",
+      "width": 106,
+      "height": 102,
+      "bytes": 3734,
+      "source": "choji_kid:34",
+      "for_kinds": [
+        "humanBoulder"
+      ],
+      "desc": "少年肉彈戰車旋轉圓球"
+    },
+    "choji_kid_butterfly_burst.webp": {
+      "filename": "choji_kid_butterfly_burst.webp",
+      "key": "choji_kid_butterfly_burst",
+      "char": "choji_kid",
+      "width": 148,
+      "height": 122,
+      "bytes": 6232,
+      "source": "choji_kid:45",
+      "for_kinds": [
+        "butterflyBombFist"
+      ],
+      "desc": "獨立粉紅查克拉蝶彈爆裂衝擊波"
+    },
+    "choji_kid_spiky_boulder.webp": {
+      "filename": "choji_kid_spiky_boulder.webp",
+      "key": "choji_kid_spiky_boulder",
+      "char": "choji_kid",
+      "width": 158,
+      "height": 112,
+      "bytes": 4752,
+      "source": "choji_kid:36",
+      "for_kinds": [
+        "spikyBoulder",
+        "chojiKidAirSpikyDrop"
+      ],
+      "desc": "滿佈苦無尖刺的肉彈針戰車滾球"
     },
     "clay_birds_hd.webp": {
       "filename": "clay_birds_hd.webp",
@@ -122,7 +543,50 @@
       "bytes": 3422,
       "category": "projectile",
       "orientation": "right",
-      "source": "deidara:27"
+      "source": "deidara:27",
+      "v131_preserved": true
+    },
+    "cm2_sasuke_onyx_bolt.webp": {
+      "filename": "cm2_sasuke_onyx_bolt.webp",
+      "key": "cm2_sasuke_onyx_bolt",
+      "char": "cm2_sasuke",
+      "width": 160,
+      "height": 130,
+      "bytes": 6528,
+      "source": "cm2_sasuke:43",
+      "for_kinds": [
+        "cm2BlackChidori",
+        "cm2AirOnyxMeteor"
+      ],
+      "desc": "獨立斜向俯衝暗紫黑千鳥能量彈"
+    },
+    "cm2_sasuke_onyx_pillar.webp": {
+      "filename": "cm2_sasuke_onyx_pillar.webp",
+      "key": "cm2_sasuke_onyx_pillar",
+      "char": "cm2_sasuke",
+      "width": 146,
+      "height": 130,
+      "bytes": 6482,
+      "source": "cm2_sasuke:44",
+      "for_kinds": [
+        "cm2OnyxBlast",
+        "cm2BlackChidori"
+      ],
+      "desc": "獨立暗紫雷電衝擊地柱爆裂"
+    },
+    "cm2_sasuke_onyx_star.webp": {
+      "filename": "cm2_sasuke_onyx_star.webp",
+      "key": "cm2_sasuke_onyx_star",
+      "char": "cm2_sasuke",
+      "width": 148,
+      "height": 122,
+      "bytes": 6002,
+      "source": "cm2_sasuke:31",
+      "for_kinds": [
+        "cm2OnyxBlast",
+        "cm2BlackChidori"
+      ],
+      "desc": "獨立暗紫色黑千鳥星芒雷爆"
     },
     "crater_rocks_hd.webp": {
       "filename": "crater_rocks_hd.webp",
@@ -132,7 +596,8 @@
       "bytes": 6812,
       "category": "earth",
       "orientation": "up",
-      "source": "sakura:45"
+      "source": "sakura:45",
+      "v131_preserved": true
     },
     "crows_hd.webp": {
       "filename": "crows_hd.webp",
@@ -142,7 +607,169 @@
       "bytes": 3660,
       "category": "summon",
       "orientation": "radial",
-      "source": "itachi:31"
+      "source": "itachi:31",
+      "v131_preserved": true
+    },
+    "deidara_c2_dragon.webp": {
+      "filename": "deidara_c2_dragon.webp",
+      "key": "deidara_c2_dragon",
+      "char": "deidara",
+      "width": 154,
+      "height": 112,
+      "bytes": 5106,
+      "source": "deidara:39",
+      "for_kinds": [
+        "c2ClayDragon"
+      ],
+      "desc": "迪達拉展翼C2白色黏土巨龍純獨立格"
+    },
+    "deidara_c2_dragon_fire.webp": {
+      "filename": "deidara_c2_dragon_fire.webp",
+      "key": "deidara_c2_dragon_fire",
+      "char": "deidara",
+      "width": 160,
+      "height": 92,
+      "bytes": 7192,
+      "source": "deidara:35",
+      "for_kinds": [
+        "c2ClayDragon"
+      ],
+      "desc": "獨立C2黏土巨龍吐息爆彈"
+    },
+    "deidara_c2_missile.webp": {
+      "filename": "deidara_c2_missile.webp",
+      "key": "deidara_c2_missile",
+      "char": "deidara",
+      "width": 134,
+      "height": 44,
+      "bytes": 1958,
+      "source": "deidara:37",
+      "for_kinds": [
+        "c2ClayDragon"
+      ],
+      "desc": "獨立C2黏土追蹤飛彈與尾焰"
+    },
+    "deidara_c3_golem.webp": {
+      "filename": "deidara_c3_golem.webp",
+      "key": "deidara_c3_golem",
+      "char": "deidara",
+      "width": 140,
+      "height": 126,
+      "bytes": 5570,
+      "source": "deidara:41",
+      "for_kinds": [
+        "c3Dragon",
+        "c4Karura"
+      ],
+      "desc": "獨立雙翼C3/C4白色黏土巨像"
+    },
+    "deidara_clay_birds.webp": {
+      "filename": "deidara_clay_birds.webp",
+      "key": "deidara_clay_birds",
+      "char": "deidara",
+      "width": 104,
+      "height": 106,
+      "bytes": 3198,
+      "source": "deidara:27",
+      "for_kinds": [
+        "clayBird",
+        "deidaraAirClayBombing"
+      ],
+      "desc": "獨立白色起爆黏土飛鳥群"
+    },
+    "deidara_clay_spiders.webp": {
+      "filename": "deidara_clay_spiders.webp",
+      "key": "deidara_clay_spiders",
+      "char": "deidara",
+      "width": 56,
+      "height": 74,
+      "bytes": 1350,
+      "source": "deidara:25[x>=96]",
+      "for_kinds": [
+        "claySpider"
+      ],
+      "desc": "迪達拉起爆黏土小蜘蛛群"
+    },
+    "deidara_katsu_boom.webp": {
+      "filename": "deidara_katsu_boom.webp",
+      "key": "deidara_katsu_boom",
+      "char": "deidara",
+      "width": 120,
+      "height": 108,
+      "bytes": 4504,
+      "source": "deidara:31",
+      "for_kinds": [
+        "clayBird",
+        "claySpider"
+      ],
+      "desc": "獨立「喝！」烈焰大爆炸球"
+    },
+    "deidara_mushroom_cloud.webp": {
+      "filename": "deidara_mushroom_cloud.webp",
+      "key": "deidara_mushroom_cloud",
+      "char": "deidara",
+      "width": 154,
+      "height": 122,
+      "bytes": 4984,
+      "source": "deidara:44",
+      "for_kinds": [
+        "c3Dragon",
+        "c4Karura"
+      ],
+      "desc": "獨立藝術大爆炸蘑菇雲"
+    },
+    "dms_kakashi_kamui_raikiri.webp": {
+      "filename": "dms_kakashi_kamui_raikiri.webp",
+      "key": "dms_kakashi_kamui_raikiri",
+      "char": "dms_kakashi",
+      "width": 80,
+      "height": 104,
+      "bytes": 4024,
+      "source": "dms_kakashi:31[x>=86]",
+      "for_kinds": [
+        "kamuiRaikiri"
+      ],
+      "desc": "青白色巨量神威雷切電弧噴射"
+    },
+    "dms_kakashi_kamui_shuriken.webp": {
+      "filename": "dms_kakashi_kamui_shuriken.webp",
+      "key": "dms_kakashi_kamui_shuriken",
+      "char": "dms_kakashi",
+      "width": 98,
+      "height": 98,
+      "bytes": 3796,
+      "source": "dms_kakashi:39",
+      "for_kinds": [
+        "kamuiShuriken",
+        "dmsAirKamuiShuriken"
+      ],
+      "desc": "獨立高速旋轉青白神威手裏劍"
+    },
+    "dms_kakashi_kamui_vortex.webp": {
+      "filename": "dms_kakashi_kamui_vortex.webp",
+      "key": "dms_kakashi_kamui_vortex",
+      "char": "dms_kakashi",
+      "width": 104,
+      "height": 108,
+      "bytes": 4026,
+      "source": "dms_kakashi:38",
+      "for_kinds": [
+        "kamuiWarp"
+      ],
+      "desc": "獨立神威時空扭曲漩渦"
+    },
+    "dms_kakashi_susanoo_slash.webp": {
+      "filename": "dms_kakashi_susanoo_slash.webp",
+      "key": "dms_kakashi_susanoo_slash",
+      "char": "dms_kakashi",
+      "width": 70,
+      "height": 124,
+      "bytes": 2166,
+      "source": "dms_kakashi:44[x>=90]",
+      "for_kinds": [
+        "dmsSusanooSlash"
+      ],
+      "desc": "完全體須佐青色巨型半月劍氣"
     },
     "dragon_crimson_hd.webp": {
       "filename": "dragon_crimson_hd.webp",
@@ -152,7 +779,8 @@
       "bytes": 10284,
       "category": "summon",
       "orientation": "right",
-      "source": "guy_gate8:43"
+      "source": "guy_gate8:43",
+      "v131_preserved": true
     },
     "dragon_fire_hd.webp": {
       "filename": "dragon_fire_hd.webp",
@@ -162,7 +790,8 @@
       "bytes": 8088,
       "category": "summon",
       "orientation": "right",
-      "source": "hiruzen:27"
+      "source": "hiruzen:27",
+      "v131_preserved": true
     },
     "dragon_water_hd.webp": {
       "filename": "dragon_water_hd.webp",
@@ -172,7 +801,8 @@
       "bytes": 6836,
       "category": "summon",
       "orientation": "right",
-      "source": "tobirama:28"
+      "source": "tobirama:28",
+      "v131_preserved": true
     },
     "dust_puff_hd.webp": {
       "filename": "dust_puff_hd.webp",
@@ -182,7 +812,195 @@
       "bytes": 4112,
       "category": "smoke",
       "orientation": "radial",
-      "source": "sixpaths_naruto:45"
+      "source": "sixpaths_naruto:45",
+      "v131_preserved": true
+    },
+    "edo_itachi_crow_swarm.webp": {
+      "filename": "edo_itachi_crow_swarm.webp",
+      "key": "edo_itachi_crow_swarm",
+      "char": "edo_itachi",
+      "width": 114,
+      "height": 102,
+      "bytes": 2160,
+      "source": "edo_itachi:35",
+      "for_kinds": [
+        "crowCloneFeint"
+      ],
+      "desc": "獨立黑鴉群飛散幻術特效"
+    },
+    "edo_itachi_totsuka_arc.webp": {
+      "filename": "edo_itachi_totsuka_arc.webp",
+      "key": "edo_itachi_totsuka_arc",
+      "char": "edo_itachi",
+      "width": 64,
+      "height": 108,
+      "bytes": 2212,
+      "source": "edo_itachi:43[x>=86]",
+      "for_kinds": [
+        "totsukaBlade"
+      ],
+      "desc": "深紅十拳劍巨型弧形斬氣"
+    },
+    "edo_itachi_tsukuyomi_flash.webp": {
+      "filename": "edo_itachi_tsukuyomi_flash.webp",
+      "key": "edo_itachi_tsukuyomi_flash",
+      "char": "edo_itachi",
+      "width": 106,
+      "height": 110,
+      "bytes": 3930,
+      "source": "edo_itachi:45",
+      "for_kinds": [
+        "tsukuyomiMoon",
+        "izanamiLoop"
+      ],
+      "desc": "獨立紅白寫輪眼幻術星芒爆閃"
+    },
+    "edo_itachi_yasaka_blast.webp": {
+      "filename": "edo_itachi_yasaka_blast.webp",
+      "key": "edo_itachi_yasaka_blast",
+      "char": "edo_itachi",
+      "width": 68,
+      "height": 76,
+      "bytes": 1944,
+      "source": "edo_itachi:29[x>=88]",
+      "for_kinds": [
+        "yasakaMagatama",
+        "edoItachiAirYasaka"
+      ],
+      "desc": "橘紅烈焰八坂之勾玉射擊波"
+    },
+    "edo_minato_bijuudama.webp": {
+      "filename": "edo_minato_bijuudama.webp",
+      "key": "edo_minato_bijuudama",
+      "char": "edo_minato",
+      "width": 78,
+      "height": 78,
+      "bytes": 2572,
+      "source": "edo_minato:42[x>=88]",
+      "for_kinds": [
+        "kcmMinatoBijuudama"
+      ],
+      "desc": "金身九尾尾獸玉光柱噴發"
+    },
+    "edo_minato_ftg_flash.webp": {
+      "filename": "edo_minato_ftg_flash.webp",
+      "key": "edo_minato_ftg_flash",
+      "char": "edo_minato",
+      "width": 62,
+      "height": 124,
+      "bytes": 3206,
+      "source": "edo_minato:35[x>=92]",
+      "for_kinds": [
+        "raijinFlash",
+        "raijinRasengan"
+      ],
+      "desc": "獨立金色飛雷神瞬間移動大閃光"
+    },
+    "edo_minato_ftg_portal.webp": {
+      "filename": "edo_minato_ftg_portal.webp",
+      "key": "edo_minato_ftg_portal",
+      "char": "edo_minato",
+      "width": 58,
+      "height": 98,
+      "bytes": 1592,
+      "source": "edo_minato:37[x>=92]",
+      "for_kinds": [
+        "guidingThunder"
+      ],
+      "desc": "穢土水門導雷金色時空間屏障"
+    },
+    "edo_minato_gold_nova.webp": {
+      "filename": "edo_minato_gold_nova.webp",
+      "key": "edo_minato_gold_nova",
+      "char": "edo_minato",
+      "width": 138,
+      "height": 126,
+      "bytes": 5608,
+      "source": "edo_minato:43",
+      "for_kinds": [
+        "raijinFlash",
+        "kcmMinatoBijuudama"
+      ],
+      "desc": "獨立金色放射星芒超級閃爆"
+    },
+    "edo_minato_guiding_kunai.webp": {
+      "filename": "edo_minato_guiding_kunai.webp",
+      "key": "edo_minato_guiding_kunai",
+      "char": "edo_minato",
+      "width": 62,
+      "height": 94,
+      "bytes": 2166,
+      "source": "edo_minato:36[x>=92]",
+      "for_kinds": [
+        "guidingThunder"
+      ],
+      "desc": "金色導雷陣與苦無扇形噴射"
+    },
+    "edo_nagato_chibaku.webp": {
+      "filename": "edo_nagato_chibaku.webp",
+      "key": "edo_nagato_chibaku",
+      "char": "edo_nagato",
+      "width": 112,
+      "height": 96,
+      "bytes": 3458,
+      "source": "edo_nagato:45",
+      "for_kinds": [
+        "chibakuCore"
+      ],
+      "desc": "獨立地爆天星懸浮巨岩核心"
+    },
+    "edo_nagato_laser.webp": {
+      "filename": "edo_nagato_laser.webp",
+      "key": "edo_nagato_laser",
+      "char": "edo_nagato",
+      "width": 78,
+      "height": 102,
+      "bytes": 1930,
+      "source": "edo_nagato:31[x>=84]",
+      "for_kinds": [
+        "nagatoLaserCannon"
+      ],
+      "desc": "修羅道金色雙軌雷射巨砲光束"
+    },
+    "edo_nagato_missiles.webp": {
+      "filename": "edo_nagato_missiles.webp",
+      "key": "edo_nagato_missiles",
+      "char": "edo_nagato",
+      "width": 70,
+      "height": 90,
+      "bytes": 2062,
+      "source": "edo_nagato:26[x>=84]",
+      "for_kinds": [
+        "asuraMissileSalvo",
+        "edoNagatoAirMissile"
+      ],
+      "desc": "修羅道六管齊射飛彈火光"
+    },
+    "edo_nagato_shinra.webp": {
+      "filename": "edo_nagato_shinra.webp",
+      "key": "edo_nagato_shinra",
+      "char": "edo_nagato",
+      "width": 46,
+      "height": 104,
+      "bytes": 1410,
+      "source": "edo_nagato:39[x>=106]",
+      "for_kinds": [
+        "almightyPush"
+      ],
+      "desc": "神羅天征紫白高壓斥力球環"
+    },
+    "edo_nagato_soul_dragon.webp": {
+      "filename": "edo_nagato_soul_dragon.webp",
+      "key": "edo_nagato_soul_dragon",
+      "char": "edo_nagato",
+      "width": 82,
+      "height": 84,
+      "bytes": 2674,
+      "source": "edo_nagato:43[x>=82]",
+      "for_kinds": [
+        "nagatoSoulDragon"
+      ],
+      "desc": "紫色外道吸魂幻龍猛衝"
     },
     "explosion_hd.webp": {
       "filename": "explosion_hd.webp",
@@ -192,7 +1010,8 @@
       "bytes": 6108,
       "category": "fire",
       "orientation": "radial",
-      "source": "tobirama:44"
+      "source": "tobirama:44",
+      "v131_preserved": true
     },
     "fireball_hd.webp": {
       "filename": "fireball_hd.webp",
@@ -202,7 +1021,521 @@
       "bytes": 10016,
       "category": "fire",
       "orientation": "radial",
-      "source": "war_obito:31"
+      "source": "war_obito:31",
+      "v131_preserved": true
+    },
+    "gaara_kid_sand_blast.webp": {
+      "filename": "gaara_kid_sand_blast.webp",
+      "key": "gaara_kid_sand_blast",
+      "char": "gaara_kid",
+      "width": 160,
+      "height": 108,
+      "bytes": 8666,
+      "source": "gaara_kid:44",
+      "for_kinds": [
+        "sandCoffin",
+        "shukakuSandSpear"
+      ],
+      "desc": "獨立砂瀑送葬巨量砂塵爆裂"
+    },
+    "gaara_kid_sand_tsunami.webp": {
+      "filename": "gaara_kid_sand_tsunami.webp",
+      "key": "gaara_kid_sand_tsunami",
+      "char": "gaara_kid",
+      "width": 160,
+      "height": 108,
+      "bytes": 6382,
+      "source": "gaara_kid:38",
+      "for_kinds": [
+        "sandWave",
+        "sandTsunami"
+      ],
+      "desc": "獨立少年我愛羅巨型沙浪"
+    },
+    "gaara_kid_shukaku_spear.webp": {
+      "filename": "gaara_kid_shukaku_spear.webp",
+      "key": "gaara_kid_shukaku_spear",
+      "char": "gaara_kid",
+      "width": 88,
+      "height": 60,
+      "bytes": 1878,
+      "source": "gaara_kid:42[x>=74]",
+      "for_kinds": [
+        "shukakuSandSpear"
+      ],
+      "desc": "巨型螺旋紋守鶴之矛"
+    },
+    "gaara_mausoleum.webp": {
+      "filename": "gaara_mausoleum.webp",
+      "key": "gaara_mausoleum",
+      "char": "gaara",
+      "width": 160,
+      "height": 116,
+      "bytes": 5756,
+      "source": "gaara:42",
+      "for_kinds": [
+        "sandMausoleum"
+      ],
+      "desc": "獨立砂漠層大葬符咒封印金字塔"
+    },
+    "gaara_sand_tsunami.webp": {
+      "filename": "gaara_sand_tsunami.webp",
+      "key": "gaara_sand_tsunami",
+      "char": "gaara",
+      "width": 160,
+      "height": 116,
+      "bytes": 7618,
+      "source": "gaara:38",
+      "for_kinds": [
+        "sandTsunami"
+      ],
+      "desc": "獨立滔天巨型流沙大瀑流海嘯"
+    },
+    "gaara_sand_wave.webp": {
+      "filename": "gaara_sand_wave.webp",
+      "key": "gaara_sand_wave",
+      "char": "gaara",
+      "width": 160,
+      "height": 100,
+      "bytes": 5454,
+      "source": "gaara:35",
+      "for_kinds": [
+        "sandWave"
+      ],
+      "desc": "獨立捲起流沙瀑流沙浪"
+    },
+    "gate6_lee_hidden_rush.webp": {
+      "filename": "gate6_lee_hidden_rush.webp",
+      "key": "gate6_lee_hidden_rush",
+      "char": "gate6_lee",
+      "width": 56,
+      "height": 80,
+      "bytes": 1632,
+      "source": "gate6_lee:35[x>=86]",
+      "for_kinds": [
+        "hiddenLotus"
+      ],
+      "desc": "超高速翠綠裡蓮華衝擊錐"
+    },
+    "gate6_lee_lotus_slam.webp": {
+      "filename": "gate6_lee_lotus_slam.webp",
+      "key": "gate6_lee_lotus_slam",
+      "char": "gate6_lee",
+      "width": 66,
+      "height": 112,
+      "bytes": 2872,
+      "source": "gate6_lee:43[x>=86]",
+      "for_kinds": [
+        "primaryLotus",
+        "gate6LeeAirLotus"
+      ],
+      "desc": "翠綠查克拉砸地衝擊波"
+    },
+    "gate6_lee_peacock_fan.webp": {
+      "filename": "gate6_lee_peacock_fan.webp",
+      "key": "gate6_lee_peacock_fan",
+      "char": "gate6_lee",
+      "width": 62,
+      "height": 114,
+      "bytes": 2964,
+      "source": "gate6_lee:44[x>=86]",
+      "for_kinds": [
+        "morningPeacock",
+        "gate6PeacockRush"
+      ],
+      "desc": "六門朝孔雀扇形熾熱火焰拳潮"
+    },
+    "guy_gate8_night_burst.webp": {
+      "filename": "guy_gate8_night_burst.webp",
+      "key": "guy_gate8_night_burst",
+      "char": "guy_gate8",
+      "width": 160,
+      "height": 122,
+      "bytes": 11680,
+      "source": "guy_gate8:45",
+      "for_kinds": [
+        "nightGuyDragon",
+        "gateSteamAura"
+      ],
+      "desc": "獨立赤紅血蒸氣星芒超爆裂"
+    },
+    "guy_gate8_night_dragon.webp": {
+      "filename": "guy_gate8_night_dragon.webp",
+      "key": "guy_gate8_night_dragon",
+      "char": "guy_gate8",
+      "width": 160,
+      "height": 112,
+      "bytes": 9904,
+      "source": "guy_gate8:44",
+      "for_kinds": [
+        "nightGuyDragon"
+      ],
+      "desc": "獨立夜凱咆哮赤紅血龍頭像（夜凱專屬不可外借）"
+    },
+    "guy_gate8_sekizo_rings.webp": {
+      "filename": "guy_gate8_sekizo_rings.webp",
+      "key": "guy_gate8_sekizo_rings",
+      "char": "guy_gate8",
+      "width": 78,
+      "height": 120,
+      "bytes": 4136,
+      "source": "guy_gate8:31[x>=88]",
+      "for_kinds": [
+        "sekizoCannon"
+      ],
+      "desc": "夕象巨型赤紅多層空氣砲衝擊環"
+    },
+    "guy_hirudora_blast.webp": {
+      "filename": "guy_hirudora_blast.webp",
+      "key": "guy_hirudora_blast",
+      "char": "guy",
+      "width": 158,
+      "height": 114,
+      "bytes": 5108,
+      "source": "guy:45",
+      "for_kinds": [
+        "hirudoraTiger",
+        "gateSteamAura"
+      ],
+      "desc": "獨立青白晝虎高壓空氣砲衝擊錐"
+    },
+    "guy_hirudora_tiger.webp": {
+      "filename": "guy_hirudora_tiger.webp",
+      "key": "guy_hirudora_tiger",
+      "char": "guy",
+      "width": 156,
+      "height": 118,
+      "bytes": 5968,
+      "source": "guy:44",
+      "for_kinds": [
+        "hirudoraTiger"
+      ],
+      "desc": "獨立純青白色咆哮晝虎巨頭"
+    },
+    "guy_leaf_hurricane.webp": {
+      "filename": "guy_leaf_hurricane.webp",
+      "key": "guy_leaf_hurricane",
+      "char": "guy",
+      "width": 64,
+      "height": 104,
+      "bytes": 2512,
+      "source": "guy:30[x>=94]",
+      "for_kinds": [
+        "leafHurricane",
+        "dynamicEntry"
+      ],
+      "desc": "凱木葉大旋風衝擊波"
+    },
+    "guy_morning_peacock.webp": {
+      "filename": "guy_morning_peacock.webp",
+      "key": "guy_morning_peacock",
+      "char": "guy",
+      "width": 64,
+      "height": 96,
+      "bytes": 2364,
+      "source": "guy:28[x>=92]",
+      "for_kinds": [
+        "morningPeacock"
+      ],
+      "desc": "朝孔雀三連火焰拳彈"
+    },
+    "haku_ice_mirror.webp": {
+      "filename": "haku_ice_mirror.webp",
+      "key": "haku_ice_mirror",
+      "char": "haku",
+      "width": 96,
+      "height": 114,
+      "bytes": 2830,
+      "source": "haku:36",
+      "for_kinds": [
+        "iceMirrorDash",
+        "crystalIceMirrorsUlt"
+      ],
+      "desc": "獨立懸浮晶瑩冰鏡"
+    },
+    "haku_ice_shatter.webp": {
+      "filename": "haku_ice_shatter.webp",
+      "key": "haku_ice_shatter",
+      "char": "haku",
+      "width": 118,
+      "height": 114,
+      "bytes": 5642,
+      "source": "haku:45",
+      "for_kinds": [
+        "iceDomeShield",
+        "crystalIceMirrorsUlt"
+      ],
+      "desc": "獨立冰晶碎裂放射衝擊特效"
+    },
+    "haku_senbon_volley.webp": {
+      "filename": "haku_senbon_volley.webp",
+      "key": "haku_senbon_volley",
+      "char": "haku",
+      "width": 68,
+      "height": 88,
+      "bytes": 1810,
+      "source": "haku:29[x>=90]",
+      "for_kinds": [
+        "iceSenbonRain",
+        "hakuAirSenbonRain"
+      ],
+      "desc": "密集青白冰千本齊射針陣"
+    },
+    "hashirama_forest_bloom.webp": {
+      "filename": "hashirama_forest_bloom.webp",
+      "key": "hashirama_forest_bloom",
+      "char": "hashirama",
+      "width": 160,
+      "height": 124,
+      "bytes": 10338,
+      "source": "hashirama:31",
+      "for_kinds": [
+        "deepForestBloom",
+        "hashiramaAirDeityGate"
+      ],
+      "desc": "獨立巨型盤繞樹界木幹"
+    },
+    "hashirama_forest_roots.webp": {
+      "filename": "hashirama_forest_roots.webp",
+      "key": "hashirama_forest_roots",
+      "char": "hashirama",
+      "width": 160,
+      "height": 110,
+      "bytes": 10456,
+      "source": "hashirama:30",
+      "for_kinds": [
+        "deepForestBloom"
+      ],
+      "desc": "獨立木遁樹界降誕粗壯樹根"
+    },
+    "hashirama_wood_dragon.webp": {
+      "filename": "hashirama_wood_dragon.webp",
+      "key": "hashirama_wood_dragon",
+      "char": "hashirama",
+      "width": 72,
+      "height": 114,
+      "bytes": 2774,
+      "source": "hashirama:37[x>=92]",
+      "for_kinds": [
+        "woodDragon"
+      ],
+      "desc": "巨型木龍張口猛衝龍首"
+    },
+    "hashirama_wood_golem.webp": {
+      "filename": "hashirama_wood_golem.webp",
+      "key": "hashirama_wood_golem",
+      "char": "hashirama",
+      "width": 160,
+      "height": 124,
+      "bytes": 4972,
+      "source": "hashirama:42",
+      "for_kinds": [
+        "woodGolemPunch"
+      ],
+      "desc": "獨立巨型木人上半身像"
+    },
+    "hidan_blood_circle.webp": {
+      "filename": "hidan_blood_circle.webp",
+      "key": "hidan_blood_circle",
+      "char": "hidan",
+      "width": 66,
+      "height": 64,
+      "bytes": 1700,
+      "source": "hidan:33[84,80,160,144]",
+      "for_kinds": [
+        "jashinBloodCircle"
+      ],
+      "desc": "地面血紅邪神三角形儀式圓陣"
+    },
+    "hidan_curse_burst.webp": {
+      "filename": "hidan_curse_burst.webp",
+      "key": "hidan_curse_burst",
+      "char": "hidan",
+      "width": 150,
+      "height": 116,
+      "bytes": 5152,
+      "source": "hidan:44[red_only]",
+      "for_kinds": [
+        "bloodScythe",
+        "jashinBloodCircle"
+      ],
+      "desc": "血紅荊棘死司憑血咒術爆裂"
+    },
+    "hidan_scythe_spin.webp": {
+      "filename": "hidan_scythe_spin.webp",
+      "key": "hidan_scythe_spin",
+      "char": "hidan",
+      "width": 58,
+      "height": 108,
+      "bytes": 2094,
+      "source": "hidan:29[x>=94]",
+      "for_kinds": [
+        "tripleScytheThrow",
+        "hidanAirScytheCleave"
+      ],
+      "desc": "全圓血紅三月鐮高速旋風斬"
+    },
+    "hidan_scythe_wave.webp": {
+      "filename": "hidan_scythe_wave.webp",
+      "key": "hidan_scythe_wave",
+      "char": "hidan",
+      "width": 72,
+      "height": 96,
+      "bytes": 2864,
+      "source": "hidan:28[x>=92]",
+      "for_kinds": [
+        "tripleScytheThrow"
+      ],
+      "desc": "三月鐮多重血紅斬擊波弧"
+    },
+    "hinata_air_palm.webp": {
+      "filename": "hinata_air_palm.webp",
+      "key": "hinata_air_palm",
+      "char": "hinata",
+      "width": 60,
+      "height": 102,
+      "bytes": 2026,
+      "source": "hinata:28[x>=88]",
+      "for_kinds": [
+        "airPalmWave",
+        "hinataAirVacuumPalm"
+      ],
+      "desc": "青白色雙環八卦空掌衝擊波"
+    },
+    "hinata_chakra_burst.webp": {
+      "filename": "hinata_chakra_burst.webp",
+      "key": "hinata_chakra_burst",
+      "char": "hinata",
+      "width": 52,
+      "height": 76,
+      "bytes": 1792,
+      "source": "hinata:29[x>=92]",
+      "for_kinds": [
+        "protective64Palms",
+        "gentleFistStep"
+      ],
+      "desc": "柔拳青藍查克拉爆散光芒"
+    },
+    "hinata_giant_lion.webp": {
+      "filename": "hinata_giant_lion.webp",
+      "key": "hinata_giant_lion",
+      "char": "hinata",
+      "width": 160,
+      "height": 118,
+      "bytes": 9100,
+      "source": "hinata:44",
+      "for_kinds": [
+        "twinLionsFist",
+        "eightTrigrams64"
+      ],
+      "desc": "巨型咆哮青藍雙獅拳能量獅首"
+    },
+    "hinata_kid_air_palm.webp": {
+      "filename": "hinata_kid_air_palm.webp",
+      "key": "hinata_kid_air_palm",
+      "char": "hinata_kid",
+      "width": 70,
+      "height": 92,
+      "bytes": 2672,
+      "source": "hinata_kid:28[x>=86]",
+      "for_kinds": [
+        "airPalmWave"
+      ],
+      "desc": "少年雛田青白空掌雙重衝擊環"
+    },
+    "hinata_kid_palm_flurry.webp": {
+      "filename": "hinata_kid_palm_flurry.webp",
+      "key": "hinata_kid_palm_flurry",
+      "char": "hinata_kid",
+      "width": 42,
+      "height": 92,
+      "bytes": 1342,
+      "source": "hinata_kid:42[102,0,160,106]",
+      "for_kinds": [
+        "eightTrigrams64",
+        "gentleFistStep"
+      ],
+      "desc": "青藍柔拳多掌殘影氣浪"
+    },
+    "hinata_kid_protective_dome.webp": {
+      "filename": "hinata_kid_protective_dome.webp",
+      "key": "hinata_kid_protective_dome",
+      "char": "hinata_kid",
+      "width": 34,
+      "height": 70,
+      "bytes": 678,
+      "source": "hinata_kid:41[100,0,160,102]",
+      "for_kinds": [
+        "protective64Palms",
+        "hinataKidAirSpinPalms"
+      ],
+      "desc": "完整青白光帶旋轉守護八卦六十四掌球罩"
+    },
+    "hiruzen_fire_dragon.webp": {
+      "filename": "hiruzen_fire_dragon.webp",
+      "key": "hiruzen_fire_dragon",
+      "char": "hiruzen",
+      "width": 160,
+      "height": 92,
+      "bytes": 8488,
+      "source": "hiruzen:27",
+      "for_kinds": [
+        "mudDragonFlame"
+      ],
+      "desc": "獨立熾烈火遁火龍炎彈龍頭"
+    },
+    "hiruzen_five_elements.webp": {
+      "filename": "hiruzen_five_elements.webp",
+      "key": "hiruzen_five_elements",
+      "char": "hiruzen",
+      "width": 160,
+      "height": 112,
+      "bytes": 9696,
+      "source": "hiruzen:44",
+      "for_kinds": [
+        "fiveElementsCombo"
+      ],
+      "desc": "獨立火水土雷風五遁交織大連彈能量球"
+    },
+    "hiruzen_mud_dragon.webp": {
+      "filename": "hiruzen_mud_dragon.webp",
+      "key": "hiruzen_mud_dragon",
+      "char": "hiruzen",
+      "width": 160,
+      "height": 86,
+      "bytes": 7886,
+      "source": "hiruzen:28",
+      "for_kinds": [
+        "mudDragonFlame"
+      ],
+      "desc": "獨立土遁土龍彈泥龍吐息"
+    },
+    "hiruzen_reaper_shinigami.webp": {
+      "filename": "hiruzen_reaper_shinigami.webp",
+      "key": "hiruzen_reaper_shinigami",
+      "char": "hiruzen",
+      "width": 118,
+      "height": 116,
+      "bytes": 4766,
+      "source": "hiruzen:45",
+      "for_kinds": [
+        "reaperDeathSeal"
+      ],
+      "desc": "獨立屍鬼封盡白色死神靈體"
+    },
+    "hiruzen_shuriken_swarm.webp": {
+      "filename": "hiruzen_shuriken_swarm.webp",
+      "key": "hiruzen_shuriken_swarm",
+      "char": "hiruzen",
+      "width": 160,
+      "height": 114,
+      "bytes": 14210,
+      "source": "hiruzen:38",
+      "for_kinds": [
+        "shurikenShadowClone",
+        "hiruzenAirShurikenClone"
+      ],
+      "desc": "獨立漫天手裏劍影分身刃群"
     },
     "hit_spark_hd.webp": {
       "filename": "hit_spark_hd.webp",
@@ -212,7 +1545,76 @@
       "bytes": 3476,
       "category": "impact",
       "orientation": "radial",
-      "source": "deidara:45"
+      "source": "deidara:45",
+      "v131_preserved": true
+    },
+    "hokage_naruto_kurama_barrier.webp": {
+      "filename": "hokage_naruto_kurama_barrier.webp",
+      "key": "hokage_naruto_kurama_barrier",
+      "char": "hokage_naruto",
+      "width": 50,
+      "height": 86,
+      "bytes": 1660,
+      "source": "hokage_naruto:34[x>=100]",
+      "for_kinds": [
+        "kcmChakraArms"
+      ],
+      "desc": "火影鳴人九喇嘛金色查克拉巨掌護盾"
+    },
+    "hokage_naruto_kurama_slam.webp": {
+      "filename": "hokage_naruto_kurama_slam.webp",
+      "key": "hokage_naruto_kurama_slam",
+      "char": "hokage_naruto",
+      "width": 66,
+      "height": 108,
+      "bytes": 2156,
+      "source": "hokage_naruto:35[x>=88]",
+      "for_kinds": [
+        "hokageKuramaAvatar",
+        "kuramaTailSweep"
+      ],
+      "desc": "金身九喇嘛查克拉爆發震地衝擊波（專屬金焰非夜凱紅龍）"
+    },
+    "hokage_naruto_rasen_beam.webp": {
+      "filename": "hokage_naruto_rasen_beam.webp",
+      "key": "hokage_naruto_rasen_beam",
+      "char": "hokage_naruto",
+      "width": 78,
+      "height": 80,
+      "bytes": 2634,
+      "source": "hokage_naruto:43[x>=88]",
+      "for_kinds": [
+        "hokageRasenFlash"
+      ],
+      "desc": "火影鳴人金身擲出青金螺旋光束"
+    },
+    "hokage_naruto_rasen_burst.webp": {
+      "filename": "hokage_naruto_rasen_burst.webp",
+      "key": "hokage_naruto_rasen_burst",
+      "char": "hokage_naruto",
+      "width": 150,
+      "height": 120,
+      "bytes": 5748,
+      "source": "hokage_naruto:31",
+      "for_kinds": [
+        "odamaRasengan",
+        "hokageRasenFlash"
+      ],
+      "desc": "獨立巨型青藍大玉螺旋丸旋風爆裂"
+    },
+    "hokage_naruto_shuriken.webp": {
+      "filename": "hokage_naruto_shuriken.webp",
+      "key": "hokage_naruto_shuriken",
+      "char": "hokage_naruto",
+      "width": 128,
+      "height": 50,
+      "bytes": 2256,
+      "source": "hokage_naruto:41[0,0,160,54]",
+      "for_kinds": [
+        "rasenshuriken",
+        "hokageAirRasenshuriken"
+      ],
+      "desc": "金身擲出青白風遁螺旋手裏劍"
     },
     "ice_crystal_hd.webp": {
       "filename": "ice_crystal_hd.webp",
@@ -222,7 +1624,8 @@
       "bytes": 3098,
       "category": "ice",
       "orientation": "up",
-      "source": "haku:36"
+      "source": "haku:36",
+      "v131_preserved": true
     },
     "ice_shatter_hd.webp": {
       "filename": "ice_shatter_hd.webp",
@@ -232,7 +1635,699 @@
       "bytes": 6092,
       "category": "ice",
       "orientation": "radial",
-      "source": "haku:45"
+      "source": "haku:45",
+      "v131_preserved": true
+    },
+    "indra_amaterasu_ground.webp": {
+      "filename": "indra_amaterasu_ground.webp",
+      "key": "indra_amaterasu_ground",
+      "char": "indra",
+      "width": 70,
+      "height": 114,
+      "bytes": 5182,
+      "source": "indra:39[x>=96]",
+      "for_kinds": [
+        "amaterasuFlames"
+      ],
+      "desc": "黑紫色天照烈焰蔓延燃燒"
+    },
+    "indra_fire_orb.webp": {
+      "filename": "indra_fire_orb.webp",
+      "key": "indra_fire_orb",
+      "char": "indra",
+      "width": 72,
+      "height": 100,
+      "bytes": 2568,
+      "source": "indra:31[x>=90]",
+      "for_kinds": [
+        "amaterasuFlames"
+      ],
+      "desc": "紫橘交織炎雷能量火球"
+    },
+    "indra_purple_lightning.webp": {
+      "filename": "indra_purple_lightning.webp",
+      "key": "indra_purple_lightning",
+      "char": "indra",
+      "width": 70,
+      "height": 120,
+      "bytes": 3122,
+      "source": "indra:26[x>=88]",
+      "for_kinds": [
+        "indraLightningRain",
+        "indraAirLightningRain"
+      ],
+      "desc": "紫白色強烈放射雷遁電爆"
+    },
+    "indra_susanoo_slash.webp": {
+      "filename": "indra_susanoo_slash.webp",
+      "key": "indra_susanoo_slash",
+      "char": "indra",
+      "width": 74,
+      "height": 122,
+      "bytes": 4790,
+      "source": "indra:44[x>=92]",
+      "for_kinds": [
+        "susanooRibSlash",
+        "indraSusanooArrow"
+      ],
+      "desc": "紫色武裝須佐巨型半月斬氣波"
+    },
+    "ino_flower_shuriken.webp": {
+      "filename": "ino_flower_shuriken.webp",
+      "key": "ino_flower_shuriken",
+      "char": "ino",
+      "width": 58,
+      "height": 94,
+      "bytes": 2022,
+      "source": "ino:27[x>=96]",
+      "for_kinds": [
+        "flowerPetalShuriken",
+        "inoAirPetalStorm"
+      ],
+      "desc": "粉紅綻放花朵手裏劍與飛舞花瓣"
+    },
+    "ino_kid_flower_arc.webp": {
+      "filename": "ino_kid_flower_arc.webp",
+      "key": "ino_kid_flower_arc",
+      "char": "ino_kid",
+      "width": 60,
+      "height": 58,
+      "bytes": 1696,
+      "source": "ino_kid:27[x>=94]",
+      "for_kinds": [
+        "flowerPetalShuriken"
+      ],
+      "desc": "少年井野粉紅花瓣斬擊波"
+    },
+    "ino_kid_mind_orb.webp": {
+      "filename": "ino_kid_mind_orb.webp",
+      "key": "ino_kid_mind_orb",
+      "char": "ino_kid",
+      "width": 70,
+      "height": 48,
+      "bytes": 1232,
+      "source": "ino_kid:37[x>=88]",
+      "for_kinds": [
+        "mindTransferWave",
+        "inoKidAirMindPulse"
+      ],
+      "desc": "粉紫彗星狀心轉身精神光波"
+    },
+    "ino_kid_poison_mist.webp": {
+      "filename": "ino_kid_poison_mist.webp",
+      "key": "ino_kid_poison_mist",
+      "char": "ino_kid",
+      "width": 42,
+      "height": 76,
+      "bytes": 1466,
+      "source": "ino_kid:30[x>=102]",
+      "for_kinds": [
+        "poisonFlowerMist"
+      ],
+      "desc": "漩渦狀粉紅毒花霧氣團"
+    },
+    "ino_kid_pulse_rings.webp": {
+      "filename": "ino_kid_pulse_rings.webp",
+      "key": "ino_kid_pulse_rings",
+      "char": "ino_kid",
+      "width": 80,
+      "height": 120,
+      "bytes": 3638,
+      "source": "ino_kid:44[x>=82]",
+      "for_kinds": [
+        "mindDestructionPulse"
+      ],
+      "desc": "粉紫多重擴散同心圓心亂身衝擊環"
+    },
+    "ino_mind_beam.webp": {
+      "filename": "ino_mind_beam.webp",
+      "key": "ino_mind_beam",
+      "char": "ino",
+      "width": 78,
+      "height": 74,
+      "bytes": 924,
+      "source": "ino:39[x>=86]",
+      "for_kinds": [
+        "mindTransferWave"
+      ],
+      "desc": "粉紫色心轉身筆直精神衝擊光束"
+    },
+    "ino_petal_tornado.webp": {
+      "filename": "ino_petal_tornado.webp",
+      "key": "ino_petal_tornado",
+      "char": "ino",
+      "width": 160,
+      "height": 126,
+      "bytes": 15530,
+      "source": "ino:45[pink_petal_only]",
+      "for_kinds": [
+        "mindDestructionPulse",
+        "flowerPetalShuriken"
+      ],
+      "desc": "粉紅花瓣狂舞龍捲風暴"
+    },
+    "isshiki_black_cube.webp": {
+      "filename": "isshiki_black_cube.webp",
+      "key": "isshiki_black_cube",
+      "char": "isshiki",
+      "width": 136,
+      "height": 118,
+      "bytes": 3600,
+      "source": "isshiki:37",
+      "for_kinds": [
+        "daikokutenStorm",
+        "isshikiAirCubeDrop"
+      ],
+      "desc": "獨立大黑天巨型漆黑魔方重砸碎石"
+    },
+    "isshiki_black_rods.webp": {
+      "filename": "isshiki_black_rods.webp",
+      "key": "isshiki_black_rods",
+      "char": "isshiki",
+      "width": 80,
+      "height": 96,
+      "bytes": 2422,
+      "source": "isshiki:30[x>=84]",
+      "for_kinds": [
+        "isshikiBlackRods"
+      ],
+      "desc": "高速齊射放射狀漆黑查克拉黑棒群"
+    },
+    "isshiki_cube_cluster.webp": {
+      "filename": "isshiki_cube_cluster.webp",
+      "key": "isshiki_cube_cluster",
+      "char": "isshiki",
+      "width": 104,
+      "height": 108,
+      "bytes": 2880,
+      "source": "isshiki:39",
+      "for_kinds": [
+        "daikokutenStorm"
+      ],
+      "desc": "獨立多重懸浮大黑天黑立方陣"
+    },
+    "isshiki_monolith_pillar.webp": {
+      "filename": "isshiki_monolith_pillar.webp",
+      "key": "isshiki_monolith_pillar",
+      "char": "isshiki",
+      "width": 152,
+      "height": 126,
+      "bytes": 5270,
+      "source": "isshiki:44",
+      "for_kinds": [
+        "dharmaRing"
+      ],
+      "desc": "獨立漆黑巨柱砸地黑刺爆裂"
+    },
+    "itachi_amaterasu.webp": {
+      "filename": "itachi_amaterasu.webp",
+      "key": "itachi_amaterasu",
+      "char": "itachi",
+      "width": 116,
+      "height": 126,
+      "bytes": 4546,
+      "source": "itachi:36",
+      "for_kinds": [
+        "amaterasuFlames"
+      ],
+      "desc": "獨立黑紫色燃燒天照火柱"
+    },
+    "itachi_crow_dissolve.webp": {
+      "filename": "itachi_crow_dissolve.webp",
+      "key": "itachi_crow_dissolve",
+      "char": "itachi",
+      "width": 130,
+      "height": 112,
+      "bytes": 3442,
+      "source": "itachi:31",
+      "for_kinds": [
+        "crowCloneFeint"
+      ],
+      "desc": "獨立烏鴉分身黑鴉散飛"
+    },
+    "itachi_fireball.webp": {
+      "filename": "itachi_fireball.webp",
+      "key": "itachi_fireball",
+      "char": "itachi",
+      "width": 160,
+      "height": 104,
+      "bytes": 6682,
+      "source": "itachi:27",
+      "for_kinds": [
+        "phoenixFlowerShuriken",
+        "itachiAirPhoenixFlower"
+      ],
+      "desc": "獨立熾烈豪火球巨焰"
+    },
+    "itachi_totsuka_slash.webp": {
+      "filename": "itachi_totsuka_slash.webp",
+      "key": "itachi_totsuka_slash",
+      "char": "itachi",
+      "width": 72,
+      "height": 110,
+      "bytes": 2494,
+      "source": "itachi:45[x>=90]",
+      "for_kinds": [
+        "yasakaMagatama",
+        "tsukuyomiMoon"
+      ],
+      "desc": "橘紅火焰十拳劍巨弧斬"
+    },
+    "jiraiya_oil_flame.webp": {
+      "filename": "jiraiya_oil_flame.webp",
+      "key": "jiraiya_oil_flame",
+      "char": "jiraiya",
+      "width": 78,
+      "height": 92,
+      "bytes": 4536,
+      "source": "jiraiya:31[x>=88]",
+      "for_kinds": [
+        "toadFlameBullet",
+        "goemonOilFire"
+      ],
+      "desc": "猛烈蛤蟆油炎彈烈焰噴射流"
+    },
+    "jiraiya_rasen_burst.webp": {
+      "filename": "jiraiya_rasen_burst.webp",
+      "key": "jiraiya_rasen_burst",
+      "char": "jiraiya",
+      "width": 112,
+      "height": 106,
+      "bytes": 4380,
+      "source": "jiraiya:38",
+      "for_kinds": [
+        "upRasengan",
+        "massiveRasengan",
+        "jiraiyaAirMassiveRasen"
+      ],
+      "desc": "獨立青藍螺旋丸旋轉光球爆閃"
+    },
+    "jiraiya_rasen_star.webp": {
+      "filename": "jiraiya_rasen_star.webp",
+      "key": "jiraiya_rasen_star",
+      "char": "jiraiya",
+      "width": 124,
+      "height": 118,
+      "bytes": 4726,
+      "source": "jiraiya:39",
+      "for_kinds": [
+        "massiveRasengan"
+      ],
+      "desc": "獨立放射狀青白超大玉螺旋丸衝擊波"
+    },
+    "jiraiya_toad_summon.webp": {
+      "filename": "jiraiya_toad_summon.webp",
+      "key": "jiraiya_toad_summon",
+      "char": "jiraiya",
+      "width": 150,
+      "height": 104,
+      "bytes": 4498,
+      "source": "jiraiya:45",
+      "for_kinds": [
+        "swampUnderworld",
+        "goemonOilFire"
+      ],
+      "desc": "獨立通靈煙霧與蛤蟆顯現特效"
+    },
+    "juubidara_limbo_clone.webp": {
+      "filename": "juubidara_limbo_clone.webp",
+      "key": "juubidara_limbo_clone",
+      "char": "juubidara",
+      "width": 48,
+      "height": 84,
+      "bytes": 1480,
+      "source": "juubidara:35[x>=96]",
+      "for_kinds": [
+        "limboBorderJail"
+      ],
+      "desc": "格35半透明紫色輪墓邊獄影分身揮斬特效"
+    },
+    "juubidara_storm_fang.webp": {
+      "filename": "juubidara_storm_fang.webp",
+      "key": "juubidara_storm_fang",
+      "char": "juubidara",
+      "width": 80,
+      "height": 46,
+      "bytes": 1072,
+      "source": "juubidara:27[x>=82]",
+      "for_kinds": [
+        "stormReleaseFang"
+      ],
+      "desc": "格27右側雙道銳利紫色嵐遁光牙雷射光束"
+    },
+    "juubidara_tso_orb.webp": {
+      "filename": "juubidara_tso_orb.webp",
+      "key": "juubidara_tso_orb",
+      "char": "juubidara",
+      "width": 58,
+      "height": 72,
+      "bytes": 1738,
+      "source": "juubidara:37[x>=94]",
+      "for_kinds": [
+        "truthSeekerOrb"
+      ],
+      "desc": "格37右側黑白環紋求道玉球體"
+    },
+    "juubidara_tsukuyomi_rays.webp": {
+      "filename": "juubidara_tsukuyomi_rays.webp",
+      "key": "juubidara_tsukuyomi_rays",
+      "char": "juubidara",
+      "width": 120,
+      "height": 44,
+      "bytes": 2346,
+      "source": "juubidara:43[0,0,160,48]",
+      "for_kinds": [
+        "infiniteTsukuyomi"
+      ],
+      "desc": "格43頭頂赤紅輪迴眼與放射狀無限月讀紅光"
+    },
+    "juubito_crimson_barrier.webp": {
+      "filename": "juubito_crimson_barrier.webp",
+      "key": "juubito_crimson_barrier",
+      "char": "juubito",
+      "width": 72,
+      "height": 122,
+      "bytes": 1982,
+      "source": "juubito:41[x>=78]",
+      "for_kinds": [
+        "fourCrimsonBarrier",
+        "juubitoTruthShield"
+      ],
+      "desc": "格36赤紅半透明四赤陽陣光柱結界"
+    },
+    "juubito_god_tree.webp": {
+      "filename": "juubito_god_tree.webp",
+      "key": "juubito_god_tree",
+      "char": "juubito",
+      "width": 142,
+      "height": 126,
+      "bytes": 6294,
+      "source": "juubito:39",
+      "for_kinds": [
+        "fourCrimsonBarrier"
+      ],
+      "desc": "格39純特效神樹巨木盤根拔地而起"
+    },
+    "juubito_nunoboko_slash.webp": {
+      "filename": "juubito_nunoboko_slash.webp",
+      "key": "juubito_nunoboko_slash",
+      "char": "juubito",
+      "width": 84,
+      "height": 118,
+      "bytes": 3252,
+      "source": "juubito:44[x>=82]",
+      "for_kinds": [
+        "nunobokoSword"
+      ],
+      "desc": "格44右側赤紅雙螺旋天沼矛巨大斬擊波"
+    },
+    "juubito_tso_blast.webp": {
+      "filename": "juubito_tso_blast.webp",
+      "key": "juubito_tso_blast",
+      "char": "juubito",
+      "width": 76,
+      "height": 88,
+      "bytes": 2508,
+      "source": "juubito:29[x>=86]",
+      "for_kinds": [
+        "truthSeekerOrb"
+      ],
+      "desc": "格29右側紫黑邊緣求道玉能量球"
+    },
+    "kabuto_flute_waves.webp": {
+      "filename": "kabuto_flute_waves.webp",
+      "key": "kabuto_flute_waves",
+      "char": "kabuto",
+      "width": 66,
+      "height": 110,
+      "bytes": 2794,
+      "source": "kabuto:36[x>=86]",
+      "for_kinds": [
+        "sageTayuyaFlute"
+      ],
+      "desc": "格36右側魔笛吹出的白色音波擴散環"
+    },
+    "kabuto_hydra_snakes.webp": {
+      "filename": "kabuto_hydra_snakes.webp",
+      "key": "kabuto_hydra_snakes",
+      "char": "kabuto",
+      "width": 158,
+      "height": 110,
+      "bytes": 4968,
+      "source": "kabuto:30",
+      "for_kinds": [
+        "sageSnakeDragonUlt"
+      ],
+      "desc": "格30純特效多頭巨型白蛇撲咬"
+    },
+    "kabuto_inorganic_spikes.webp": {
+      "filename": "kabuto_inorganic_spikes.webp",
+      "key": "kabuto_inorganic_spikes",
+      "char": "kabuto",
+      "width": 72,
+      "height": 80,
+      "bytes": 1874,
+      "source": "kabuto:27[x>=92]",
+      "for_kinds": [
+        "inorganicReanimation"
+      ],
+      "desc": "格27右側地面迸發的銳利白色無機岩刺"
+    },
+    "kabuto_white_dragon.webp": {
+      "filename": "kabuto_white_dragon.webp",
+      "key": "kabuto_white_dragon",
+      "char": "kabuto",
+      "width": 160,
+      "height": 116,
+      "bytes": 13142,
+      "source": "kabuto:45",
+      "for_kinds": [
+        "sageWhiteRage",
+        "sageSnakeDragonUlt"
+      ],
+      "desc": "格45純特效盤旋白激仙龍光環"
+    },
+    "kaguya_ash_bones.webp": {
+      "filename": "kaguya_ash_bones.webp",
+      "key": "kaguya_ash_bones",
+      "char": "kaguya",
+      "width": 72,
+      "height": 74,
+      "bytes": 1644,
+      "source": "kaguya:29[x>=92]",
+      "for_kinds": [
+        "allKillingAshBones"
+      ],
+      "desc": "格29右側四根平行飛射的共殺灰骨尖刺"
+    },
+    "kaguya_expansive_orb.webp": {
+      "filename": "kaguya_expansive_orb.webp",
+      "key": "kaguya_expansive_orb",
+      "char": "kaguya",
+      "width": 160,
+      "height": 120,
+      "bytes": 8596,
+      "source": "kaguya:45",
+      "for_kinds": [
+        "expansiveTruthOrb"
+      ],
+      "desc": "格45純特效膨脹求道玉巨型黑紫白光球"
+    },
+    "kaguya_ice_portal.webp": {
+      "filename": "kaguya_ice_portal.webp",
+      "key": "kaguya_ice_portal",
+      "char": "kaguya",
+      "width": 110,
+      "height": 102,
+      "bytes": 3996,
+      "source": "kaguya:38",
+      "for_kinds": [
+        "kamuiWarp"
+      ],
+      "desc": "格38純特效天之御中冰界傳送門冰錐噴發"
+    },
+    "kaguya_portal.webp": {
+      "filename": "kaguya_portal.webp",
+      "key": "kaguya_portal",
+      "char": "kaguya",
+      "width": 46,
+      "height": 102,
+      "bytes": 2032,
+      "source": "kaguya:46",
+      "for_kinds": [
+        "kamuiWarp"
+      ],
+      "desc": "格46純特效黃泉比良坂直立紫黑空間裂縫門"
+    },
+    "kaguya_vacuum_fist.webp": {
+      "filename": "kaguya_vacuum_fist.webp",
+      "key": "kaguya_vacuum_fist",
+      "char": "kaguya",
+      "width": 78,
+      "height": 76,
+      "bytes": 2216,
+      "source": "kaguya:18[x>=88]",
+      "for_kinds": [
+        "eightyGodsVacuum"
+      ],
+      "desc": "格18右側發光青藍八十神空擊巨大查克拉拳"
+    },
+    "kakashi_kamui_vortex.webp": {
+      "filename": "kakashi_kamui_vortex.webp",
+      "key": "kakashi_kamui_vortex",
+      "char": "kakashi",
+      "width": 126,
+      "height": 120,
+      "bytes": 4876,
+      "source": "kakashi:45",
+      "for_kinds": [
+        "kamuiWarp"
+      ],
+      "desc": "格45純特效黑紫神威空間扭曲漩渦"
+    },
+    "kakashi_kid_chidori_burst.webp": {
+      "filename": "kakashi_kid_chidori_burst.webp",
+      "key": "kakashi_kid_chidori_burst",
+      "char": "kakashi_kid",
+      "width": 116,
+      "height": 100,
+      "bytes": 4222,
+      "source": "kakashi_kid:39",
+      "for_kinds": [
+        "chidoriThrust",
+        "raikiriDash"
+      ],
+      "desc": "格39純特效放射狀青白千鳥雷電球爆裂"
+    },
+    "kakashi_kid_raikiri_surge.webp": {
+      "filename": "kakashi_kid_raikiri_surge.webp",
+      "key": "kakashi_kid_raikiri_surge",
+      "char": "kakashi_kid",
+      "width": 68,
+      "height": 114,
+      "bytes": 5192,
+      "source": "kakashi_kid:44[x>=98]",
+      "for_kinds": [
+        "raikiriDash"
+      ],
+      "desc": "格44右側強烈鋸齒藍白雷電衝擊波"
+    },
+    "kakashi_kid_white_arc.webp": {
+      "filename": "kakashi_kid_white_arc.webp",
+      "key": "kakashi_kid_white_arc",
+      "char": "kakashi_kid",
+      "width": 62,
+      "height": 88,
+      "bytes": 1832,
+      "source": "kakashi_kid:29[x>=94]",
+      "for_kinds": [
+        "whiteLightBlade"
+      ],
+      "desc": "格29右側白牙短刀寬大純白月牙刀光"
+    },
+    "kakashi_lightning_hound.webp": {
+      "filename": "kakashi_lightning_hound.webp",
+      "key": "kakashi_lightning_hound",
+      "char": "kakashi",
+      "width": 140,
+      "height": 100,
+      "bytes": 5176,
+      "source": "kakashi:34",
+      "for_kinds": [
+        "lightningHound"
+      ],
+      "desc": "格34純特效藍色雷電狼（雷獸追牙）奔襲"
+    },
+    "kakashi_lightning_hound_beam.webp": {
+      "filename": "kakashi_lightning_hound_beam.webp",
+      "key": "kakashi_lightning_hound_beam",
+      "char": "kakashi",
+      "width": 160,
+      "height": 76,
+      "bytes": 6838,
+      "source": "kakashi:39",
+      "for_kinds": [
+        "lightningHound"
+      ],
+      "desc": "格39純特效細長伸展藍色雷獸電束"
+    },
+    "kakashi_raikiri_cone.webp": {
+      "filename": "kakashi_raikiri_cone.webp",
+      "key": "kakashi_raikiri_cone",
+      "char": "kakashi",
+      "width": 68,
+      "height": 96,
+      "bytes": 3372,
+      "source": "kakashi:29[x>=98]",
+      "for_kinds": [
+        "raikiriDash"
+      ],
+      "desc": "格29右側耀眼青白雷切貫穿電光錐"
+    },
+    "kakashi_water_arc.webp": {
+      "filename": "kakashi_water_arc.webp",
+      "key": "kakashi_water_arc",
+      "char": "kakashi",
+      "width": 38,
+      "height": 60,
+      "bytes": 934,
+      "source": "kakashi:38[x>=100]",
+      "for_kinds": [
+        "mudWallGuard"
+      ],
+      "desc": "卡卡西查克拉防禦弧波"
+    },
+    "kakuzu_false_darkness.webp": {
+      "filename": "kakuzu_false_darkness.webp",
+      "key": "kakuzu_false_darkness",
+      "char": "kakuzu",
+      "width": 160,
+      "height": 76,
+      "bytes": 2032,
+      "source": "kakuzu:31",
+      "for_kinds": [
+        "falseDarkness"
+      ],
+      "desc": "格31純特效雙道水平銳利黃色雷遁偽暗雷槍"
+    },
+    "kakuzu_mask_beam.webp": {
+      "filename": "kakuzu_mask_beam.webp",
+      "key": "kakuzu_mask_beam",
+      "char": "kakuzu",
+      "width": 98,
+      "height": 124,
+      "bytes": 4030,
+      "source": "kakuzu:45[x>=66]",
+      "for_kinds": [
+        "maskBeam"
+      ],
+      "desc": "格45右側紅藍白三色合體面具極光砲"
+    },
+    "kakuzu_searing_flame.webp": {
+      "filename": "kakuzu_searing_flame.webp",
+      "key": "kakuzu_searing_flame",
+      "char": "kakuzu",
+      "width": 148,
+      "height": 122,
+      "bytes": 6868,
+      "source": "kakuzu:39",
+      "for_kinds": [
+        "searingMigraine"
+      ],
+      "desc": "格39純特效巨型螺旋橘紅頭刻苦烈焰球"
+    },
+    "kakuzu_thread_burst.webp": {
+      "filename": "kakuzu_thread_burst.webp",
+      "key": "kakuzu_thread_burst",
+      "char": "kakuzu",
+      "width": 102,
+      "height": 96,
+      "bytes": 3246,
+      "source": "kakuzu:46",
+      "for_kinds": [
+        "earthSpearFist"
+      ],
+      "desc": "格46純特效地怨虞黑色觸手爆裂"
     },
     "kamui_hd.webp": {
       "filename": "kamui_hd.webp",
@@ -242,7 +2337,114 @@
       "bytes": 8132,
       "category": "vortex",
       "orientation": "radial",
-      "source": "obito:45"
+      "source": "obito:45",
+      "v131_preserved": true
+    },
+    "kankuro_black_secret.webp": {
+      "filename": "kankuro_black_secret.webp",
+      "key": "kankuro_black_secret",
+      "char": "kankuro",
+      "width": 76,
+      "height": 108,
+      "bytes": 3404,
+      "source": "kankuro:43[x>=86]",
+      "for_kinds": [
+        "blackSecretMachine"
+      ],
+      "desc": "格37黑秘技機々一發烏與黑蟻合擊貫穿"
+    },
+    "kankuro_kuroari_trap.webp": {
+      "filename": "kankuro_kuroari_trap.webp",
+      "key": "kankuro_kuroari_trap",
+      "char": "kankuro",
+      "width": 114,
+      "height": 114,
+      "bytes": 4092,
+      "source": "kankuro:34",
+      "for_kinds": [
+        "kuroariTrap"
+      ],
+      "desc": "格34黑蟻傀儡張腹捕獲目標演出"
+    },
+    "kankuro_poison_cloud.webp": {
+      "filename": "kankuro_poison_cloud.webp",
+      "key": "kankuro_poison_cloud",
+      "char": "kankuro",
+      "width": 82,
+      "height": 108,
+      "bytes": 2576,
+      "source": "kankuro:27[x>=80]",
+      "for_kinds": [
+        "puppetPoisonDarts"
+      ],
+      "desc": "格27右側翻騰紫色毒霧煙幕"
+    },
+    "kankuro_sasori_flame.webp": {
+      "filename": "kankuro_sasori_flame.webp",
+      "key": "kankuro_sasori_flame",
+      "char": "kankuro",
+      "width": 76,
+      "height": 84,
+      "bytes": 3634,
+      "source": "kankuro:42[x>=90]",
+      "for_kinds": [
+        "blackSecretMachine"
+      ],
+      "desc": "格42右側蠍傀儡高壓烈焰噴射"
+    },
+    "karma_boruto_burst.webp": {
+      "filename": "karma_boruto_burst.webp",
+      "key": "karma_boruto_burst",
+      "char": "karma_boruto",
+      "width": 62,
+      "height": 84,
+      "bytes": 1592,
+      "source": "karma_boruto:37[x>=94]",
+      "for_kinds": [
+        "karmaRasen",
+        "borutoStream"
+      ],
+      "desc": "格37青白查克拉星爆衝擊波"
+    },
+    "karma_boruto_giant_rasen.webp": {
+      "filename": "karma_boruto_giant_rasen.webp",
+      "key": "karma_boruto_giant_rasen",
+      "char": "karma_boruto",
+      "width": 82,
+      "height": 70,
+      "bytes": 1350,
+      "source": "karma_boruto:43[0,0,160,74]",
+      "for_kinds": [
+        "karmaRasen",
+        "vanishingRasengan"
+      ],
+      "desc": "格43頭頂超巨大青藍發光楔螺旋丸"
+    },
+    "karma_boruto_rasendan.webp": {
+      "filename": "karma_boruto_rasendan.webp",
+      "key": "karma_boruto_rasendan",
+      "char": "karma_boruto",
+      "width": 144,
+      "height": 46,
+      "bytes": 1428,
+      "source": "karma_boruto:27",
+      "for_kinds": [
+        "karmaRasenDan"
+      ],
+      "desc": "格27純特效高速曳尾青白螺旋彈"
+    },
+    "karma_boruto_stream.webp": {
+      "filename": "karma_boruto_stream.webp",
+      "key": "karma_boruto_stream",
+      "char": "karma_boruto",
+      "width": 52,
+      "height": 64,
+      "bytes": 1432,
+      "source": "karma_boruto:30[x>=92]",
+      "for_kinds": [
+        "borutoStream"
+      ],
+      "desc": "格35青藍風雷氣流高速衝刺殘影"
     },
     "katsuyu_hd.webp": {
       "filename": "katsuyu_hd.webp",
@@ -252,7 +2454,286 @@
       "bytes": 3796,
       "category": "summon",
       "orientation": "up",
-      "source": "tsunade:41[isolated_katsuyu+smoke]"
+      "source": "tsunade:41[isolated_katsuyu+smoke]",
+      "v131_preserved": true
+    },
+    "kawaki_arm_blade.webp": {
+      "filename": "kawaki_arm_blade.webp",
+      "key": "kawaki_arm_blade",
+      "char": "kawaki",
+      "width": 72,
+      "height": 36,
+      "bytes": 1150,
+      "source": "kawaki:22[x>=90]",
+      "for_kinds": [
+        "kawakiArmBlade"
+      ],
+      "desc": "格22右側巨型赤紅科學忍具尖槍突刺"
+    },
+    "kawaki_cube_drop.webp": {
+      "filename": "kawaki_cube_drop.webp",
+      "key": "kawaki_cube_drop",
+      "char": "kawaki",
+      "width": 160,
+      "height": 128,
+      "bytes": 8766,
+      "source": "kawaki:44",
+      "for_kinds": [
+        "kawakiCubeDrop"
+      ],
+      "desc": "格44純特效紅黑氣焰大黑天巨型黑方塊"
+    },
+    "kawaki_karma_beam.webp": {
+      "filename": "kawaki_karma_beam.webp",
+      "key": "kawaki_karma_beam",
+      "char": "kawaki",
+      "width": 82,
+      "height": 82,
+      "bytes": 2948,
+      "source": "kawaki:39[x>=84]",
+      "for_kinds": [
+        "kawakiKarmaBlast"
+      ],
+      "desc": "格39右側粗大赤紅白芯楔能量光束"
+    },
+    "kawaki_karma_burst.webp": {
+      "filename": "kawaki_karma_burst.webp",
+      "key": "kawaki_karma_burst",
+      "char": "kawaki",
+      "width": 132,
+      "height": 122,
+      "bytes": 5244,
+      "source": "kawaki:45",
+      "for_kinds": [
+        "kawakiKarmaBlast",
+        "kawakiCubeDrop"
+      ],
+      "desc": "格45純特效赤黑放射狀楔能量爆破"
+    },
+    "kcm_naruto_bijuudama.webp": {
+      "filename": "kcm_naruto_bijuudama.webp",
+      "key": "kcm_naruto_bijuudama",
+      "char": "kcm_naruto",
+      "width": 146,
+      "height": 124,
+      "bytes": 3704,
+      "source": "kcm_naruto:45",
+      "for_kinds": [
+        "kcmKuramaBeam",
+        "kcmMiniBijuudama"
+      ],
+      "desc": "格45純特效熾烈金色太陽狀尾獸玉光球"
+    },
+    "kcm_naruto_flash.webp": {
+      "filename": "kcm_naruto_flash.webp",
+      "key": "kcm_naruto_flash",
+      "char": "kcm_naruto",
+      "width": 56,
+      "height": 66,
+      "bytes": 1252,
+      "source": "kcm_naruto:31[x>=94]",
+      "for_kinds": [
+        "kcmChakraArms"
+      ],
+      "desc": "格22純金色瞬身閃影衝刺殘像"
+    },
+    "kcm_naruto_mini_shuriken.webp": {
+      "filename": "kcm_naruto_mini_shuriken.webp",
+      "key": "kcm_naruto_mini_shuriken",
+      "char": "kcm_naruto",
+      "width": 78,
+      "height": 102,
+      "bytes": 4052,
+      "source": "kcm_naruto:43[x>=88]",
+      "for_kinds": [
+        "kcmMiniBijuudama"
+      ],
+      "desc": "格43右側金色查克拉手凝聚的迷你螺旋手裏劍"
+    },
+    "kcm_naruto_planetary.webp": {
+      "filename": "kcm_naruto_planetary.webp",
+      "key": "kcm_naruto_planetary",
+      "char": "kcm_naruto",
+      "width": 66,
+      "height": 84,
+      "bytes": 2070,
+      "source": "kcm_naruto:38[x>=94]",
+      "for_kinds": [
+        "kcmPlanetaryRasen"
+      ],
+      "desc": "格38右側青藍行星螺旋丸能量球"
+    },
+    "kiba_fang_drill.webp": {
+      "filename": "kiba_fang_drill.webp",
+      "key": "kiba_fang_drill",
+      "char": "kiba",
+      "width": 82,
+      "height": 104,
+      "bytes": 2604,
+      "source": "kiba:28[x>=84]",
+      "for_kinds": [
+        "fangOverFang",
+        "passingFang"
+      ],
+      "desc": "格28水平高速旋轉白銀牙通牙鑽頭旋渦"
+    },
+    "kiba_giant_wolf.webp": {
+      "filename": "kiba_giant_wolf.webp",
+      "key": "kiba_giant_wolf",
+      "char": "kiba",
+      "width": 158,
+      "height": 118,
+      "bytes": 7082,
+      "source": "kiba:45",
+      "for_kinds": [
+        "threeHeadedWolf"
+      ],
+      "desc": "格45咆哮白紅巨狼狂襲特效"
+    },
+    "kiba_kid_fang_drill.webp": {
+      "filename": "kiba_kid_fang_drill.webp",
+      "key": "kiba_kid_fang_drill",
+      "char": "kiba_kid",
+      "width": 128,
+      "height": 94,
+      "bytes": 4280,
+      "source": "kiba_kid:30",
+      "for_kinds": [
+        "fangOverFang",
+        "passingFang"
+      ],
+      "desc": "格30純特效紅白雙色水平牙通牙旋轉鑽頭"
+    },
+    "kiba_kid_two_headed_wolf.webp": {
+      "filename": "kiba_kid_two_headed_wolf.webp",
+      "key": "kiba_kid_two_headed_wolf",
+      "char": "kiba_kid",
+      "width": 154,
+      "height": 122,
+      "bytes": 7890,
+      "source": "kiba_kid:43",
+      "for_kinds": [
+        "twoHeadedWolf"
+      ],
+      "desc": "格43巨型白紅雙頭狼撲襲"
+    },
+    "kiba_kid_wolf_tornado.webp": {
+      "filename": "kiba_kid_wolf_tornado.webp",
+      "key": "kiba_kid_wolf_tornado",
+      "char": "kiba_kid",
+      "width": 142,
+      "height": 124,
+      "bytes": 6368,
+      "source": "kiba_kid:45",
+      "for_kinds": [
+        "twoHeadedWolf"
+      ],
+      "desc": "格45純特效赤紅巨型旋轉龍捲風"
+    },
+    "kiba_wolf_tornado.webp": {
+      "filename": "kiba_wolf_tornado.webp",
+      "key": "kiba_wolf_tornado",
+      "char": "kiba",
+      "width": 154,
+      "height": 118,
+      "bytes": 7298,
+      "source": "kiba:43",
+      "for_kinds": [
+        "twoHeadedWolf",
+        "threeHeadedWolf"
+      ],
+      "desc": "格43純特效赤紅巨型牙狼牙垂直龍捲風"
+    },
+    "killerbee_eight_tails_twister.webp": {
+      "filename": "killerbee_eight_tails_twister.webp",
+      "key": "killerbee_eight_tails_twister",
+      "char": "killerbee",
+      "width": 136,
+      "height": 116,
+      "bytes": 5520,
+      "source": "killerbee:45",
+      "for_kinds": [
+        "eightTailsTwister"
+      ],
+      "desc": "格45純特效赤紅八尾龍捲風"
+    },
+    "killerbee_gyuki_bijuudama.webp": {
+      "filename": "killerbee_gyuki_bijuudama.webp",
+      "key": "killerbee_gyuki_bijuudama",
+      "char": "killerbee",
+      "width": 82,
+      "height": 96,
+      "bytes": 4298,
+      "source": "killerbee:44[x>=84]",
+      "for_kinds": [
+        "gyukiBijuudama"
+      ],
+      "desc": "格44右側深紫牛鬼尾獸玉能量砲與光球"
+    },
+    "killerbee_ink_blast.webp": {
+      "filename": "killerbee_ink_blast.webp",
+      "key": "killerbee_ink_blast",
+      "char": "killerbee",
+      "width": 76,
+      "height": 98,
+      "bytes": 1836,
+      "source": "killerbee:34[x>=88]",
+      "for_kinds": [
+        "inkOctopusClone"
+      ],
+      "desc": "格34右側噴射濃黑章魚墨汁團"
+    },
+    "killerbee_lariat_cloak.webp": {
+      "filename": "killerbee_lariat_cloak.webp",
+      "key": "killerbee_lariat_cloak",
+      "char": "killerbee",
+      "width": 70,
+      "height": 112,
+      "bytes": 2642,
+      "source": "killerbee:37[x>=94]",
+      "for_kinds": [
+        "lightningLariat"
+      ],
+      "desc": "格30赤紅八尾外衣雷犁熱刀衝擊波"
+    },
+    "kimimaro_bracken_forest.webp": {
+      "filename": "kimimaro_bracken_forest.webp",
+      "key": "kimimaro_bracken_forest",
+      "char": "kimimaro",
+      "width": 160,
+      "height": 118,
+      "bytes": 10582,
+      "source": "kimimaro:45",
+      "for_kinds": [
+        "brackenBoneForest"
+      ],
+      "desc": "格45純特效早蕨之舞地面齊射巨型白骨刺林"
+    },
+    "kimimaro_clematis_drill.webp": {
+      "filename": "kimimaro_clematis_drill.webp",
+      "key": "kimimaro_clematis_drill",
+      "char": "kimimaro",
+      "width": 80,
+      "height": 40,
+      "bytes": 1102,
+      "source": "kimimaro:39[x>=82]",
+      "for_kinds": [
+        "clematisBoneDrill"
+      ],
+      "desc": "格39右側巨型白色螺旋鐵線花骨鑽"
+    },
+    "kimimaro_finger_bullets.webp": {
+      "filename": "kimimaro_finger_bullets.webp",
+      "key": "kimimaro_finger_bullets",
+      "char": "kimimaro",
+      "width": 52,
+      "height": 48,
+      "bytes": 1004,
+      "source": "kimimaro:27[x>=96]",
+      "for_kinds": [
+        "fingerBoneBullets"
+      ],
+      "desc": "格27右側飛射的白色十指穿彈骨彈群"
     },
     "kirin_hd.webp": {
       "filename": "kirin_hd.webp",
@@ -262,7 +2743,152 @@
       "bytes": 6994,
       "category": "lightning",
       "orientation": "up",
-      "source": "cm2_sasuke:44"
+      "source": "cm2_sasuke:44",
+      "v131_preserved": true
+    },
+    "kisame_five_sharks.webp": {
+      "filename": "kisame_five_sharks.webp",
+      "key": "kisame_five_sharks",
+      "char": "kisame",
+      "width": 146,
+      "height": 102,
+      "bytes": 5508,
+      "source": "kisame:29",
+      "for_kinds": [
+        "fiveFeedingSharks"
+      ],
+      "desc": "格29純特效多條水鯊破浪撲咬（五食鮫）"
+    },
+    "kisame_mega_shark.webp": {
+      "filename": "kisame_mega_shark.webp",
+      "key": "kisame_mega_shark",
+      "char": "kisame",
+      "width": 160,
+      "height": 104,
+      "bytes": 8364,
+      "source": "kisame:44",
+      "for_kinds": [
+        "megaShark"
+      ],
+      "desc": "格44純特效巨型張口大鮫彈水鯊"
+    },
+    "kisame_water_shark.webp": {
+      "filename": "kisame_water_shark.webp",
+      "key": "kisame_water_shark",
+      "char": "kisame",
+      "width": 142,
+      "height": 72,
+      "bytes": 2644,
+      "source": "kisame:25",
+      "for_kinds": [
+        "waterSharkBullet"
+      ],
+      "desc": "格25純特效藍色水鮫彈游襲"
+    },
+    "kisame_water_splash.webp": {
+      "filename": "kisame_water_splash.webp",
+      "key": "kisame_water_splash",
+      "char": "kisame",
+      "width": 160,
+      "height": 114,
+      "bytes": 9238,
+      "source": "kisame:45",
+      "for_kinds": [
+        "waterPrisonSharkDome"
+      ],
+      "desc": "格45純特效巨型水牢爆破巨浪"
+    },
+    "konan_paper_chakram.webp": {
+      "filename": "konan_paper_chakram.webp",
+      "key": "konan_paper_chakram",
+      "char": "konan",
+      "width": 54,
+      "height": 82,
+      "bytes": 1740,
+      "source": "konan:29[x>=90]",
+      "for_kinds": [
+        "paperShuriken"
+      ],
+      "desc": "格29右側高速旋轉白色大紙輪"
+    },
+    "konan_paper_lance.webp": {
+      "filename": "konan_paper_lance.webp",
+      "key": "konan_paper_lance",
+      "char": "konan",
+      "width": 72,
+      "height": 34,
+      "bytes": 862,
+      "source": "konan:18[x>=90]",
+      "for_kinds": [
+        "paperLance"
+      ],
+      "desc": "格18右側銳利純白紙槍直刺"
+    },
+    "konan_paper_ocean.webp": {
+      "filename": "konan_paper_ocean.webp",
+      "key": "konan_paper_ocean",
+      "char": "konan",
+      "width": 160,
+      "height": 48,
+      "bytes": 3196,
+      "source": "konan:44[0,96,160,144]",
+      "for_kinds": [
+        "paperOceanUlt"
+      ],
+      "desc": "格44下方翻騰烈焰與起爆札海大爆發"
+    },
+    "konan_paper_scatter.webp": {
+      "filename": "konan_paper_scatter.webp",
+      "key": "konan_paper_scatter",
+      "char": "konan",
+      "width": 122,
+      "height": 108,
+      "bytes": 4232,
+      "source": "konan:46[paper_only]",
+      "for_kinds": [
+        "paperWingDive"
+      ],
+      "desc": "格46純特效四散飛舞的純白紙片暴風"
+    },
+    "kurama_naruto_beam.webp": {
+      "filename": "kurama_naruto_beam.webp",
+      "key": "kurama_naruto_beam",
+      "char": "kurama_naruto",
+      "width": 160,
+      "height": 94,
+      "bytes": 6766,
+      "source": "kurama_naruto:45",
+      "for_kinds": [
+        "vermilionRasengan"
+      ],
+      "desc": "格45純特效極粗耀眼金色九喇嘛尾獸玉水平光束"
+    },
+    "kurama_naruto_bijuudama.webp": {
+      "filename": "kurama_naruto_bijuudama.webp",
+      "key": "kurama_naruto_bijuudama",
+      "char": "kurama_naruto",
+      "width": 160,
+      "height": 84,
+      "bytes": 7142,
+      "source": "kurama_naruto:39",
+      "for_kinds": [
+        "vermilionRasengan",
+        "kyuubiRoarWave"
+      ],
+      "desc": "格39純特效黑金漩渦高密度尾獸玉"
+    },
+    "kurama_naruto_fox_roar.webp": {
+      "filename": "kurama_naruto_fox_roar.webp",
+      "key": "kurama_naruto_fox_roar",
+      "char": "kurama_naruto",
+      "width": 158,
+      "height": 118,
+      "bytes": 6496,
+      "source": "kurama_naruto:27",
+      "for_kinds": [
+        "kyuubiRoarWave"
+      ],
+      "desc": "格27純特效巨型金色九喇嘛狐頭張口咆哮"
     },
     "lava_hd.webp": {
       "filename": "lava_hd.webp",
@@ -272,7 +2898,8 @@
       "bytes": 5302,
       "category": "fire",
       "orientation": "up",
-      "source": "sixpaths_naruto:31"
+      "source": "sixpaths_naruto:31",
+      "v131_preserved": true
     },
     "lightning_hd.webp": {
       "filename": "lightning_hd.webp",
@@ -282,7 +2909,8 @@
       "bytes": 8422,
       "category": "lightning",
       "orientation": "radial",
-      "source": "cm2_sasuke:31"
+      "source": "cm2_sasuke:31",
+      "v131_preserved": true
     },
     "log_hd.webp": {
       "filename": "log_hd.webp",
@@ -292,7 +2920,60 @@
       "bytes": 3054,
       "category": "utility",
       "orientation": "up",
-      "source": "hokage_naruto:47"
+      "source": "hokage_naruto:47",
+      "v131_preserved": true
+    },
+    "madara_destroyer_flame.webp": {
+      "filename": "madara_destroyer_flame.webp",
+      "key": "madara_destroyer_flame",
+      "char": "madara",
+      "width": 160,
+      "height": 108,
+      "bytes": 9936,
+      "source": "madara:28",
+      "for_kinds": [
+        "majesticDestroyerFlame"
+      ],
+      "desc": "格28純特效翻騰橘紅豪火滅卻烈焰海"
+    },
+    "madara_magatama.webp": {
+      "filename": "madara_magatama.webp",
+      "key": "madara_magatama",
+      "char": "madara",
+      "width": 72,
+      "height": 66,
+      "bytes": 1710,
+      "source": "madara:38[x>=90]",
+      "for_kinds": [
+        "susanooTwinSlash"
+      ],
+      "desc": "格38右側飛射的青藍發光八坂之勾玉"
+    },
+    "madara_meteor.webp": {
+      "filename": "madara_meteor.webp",
+      "key": "madara_meteor",
+      "char": "madara",
+      "width": 160,
+      "height": 128,
+      "bytes": 10650,
+      "source": "madara:43",
+      "for_kinds": [
+        "twinMeteors"
+      ],
+      "desc": "格43純特效天礙震星燃燒巨岩隕石墜落"
+    },
+    "madara_susanoo_sword.webp": {
+      "filename": "madara_susanoo_sword.webp",
+      "key": "madara_susanoo_sword",
+      "char": "madara",
+      "width": 68,
+      "height": 92,
+      "bytes": 1818,
+      "source": "madara:44[x>=92]",
+      "for_kinds": [
+        "susanooTwinSlash"
+      ],
+      "desc": "格44右側藍色查克拉須佐巨劍斬擊"
     },
     "magatama_hd.webp": {
       "filename": "magatama_hd.webp",
@@ -302,7 +2983,62 @@
       "bytes": 2214,
       "category": "fire",
       "orientation": "right",
-      "source": "itachi:43[x>=94]"
+      "source": "itachi:43[x>=94]",
+      "v131_preserved": true
+    },
+    "mei_boil_mist.webp": {
+      "filename": "mei_boil_mist.webp",
+      "key": "mei_boil_mist",
+      "char": "mei",
+      "width": 78,
+      "height": 70,
+      "bytes": 1898,
+      "source": "mei:37[x>=88]",
+      "for_kinds": [
+        "boilMistCloud",
+        "boilAcidVapor"
+      ],
+      "desc": "格37右側淡綠濃密沸遁巧霧腐蝕酸氣"
+    },
+    "mei_lava_water_ult.webp": {
+      "filename": "mei_lava_water_ult.webp",
+      "key": "mei_lava_water_ult",
+      "char": "mei",
+      "width": 160,
+      "height": 118,
+      "bytes": 9822,
+      "source": "mei:45",
+      "for_kinds": [
+        "lavaBoilCataclysm"
+      ],
+      "desc": "格45純特效藍水龍捲與橘紅熔岩齊噴大災變"
+    },
+    "mei_lava_wave.webp": {
+      "filename": "mei_lava_wave.webp",
+      "key": "mei_lava_wave",
+      "char": "mei",
+      "width": 78,
+      "height": 76,
+      "bytes": 2344,
+      "source": "mei:29[x>=86]",
+      "for_kinds": [
+        "lavaMonsterGlob",
+        "lavaCorrosiveWave"
+      ],
+      "desc": "格29右側熾熱橘紅溶怪熔岩噴射流"
+    },
+    "mei_water_dragon.webp": {
+      "filename": "mei_water_dragon.webp",
+      "key": "mei_water_dragon",
+      "char": "mei",
+      "width": 150,
+      "height": 120,
+      "bytes": 5920,
+      "source": "mei:42",
+      "for_kinds": [
+        "waterPillarWall"
+      ],
+      "desc": "格42純特效盤旋藍色水龍彈"
     },
     "meteor_hd.webp": {
       "filename": "meteor_hd.webp",
@@ -312,7 +3048,166 @@
       "bytes": 11122,
       "category": "fire",
       "orientation": "right",
-      "source": "madara:42"
+      "source": "madara:42",
+      "v131_preserved": true
+    },
+    "minato_flash_spark.webp": {
+      "filename": "minato_flash_spark.webp",
+      "key": "minato_flash_spark",
+      "char": "minato",
+      "width": 76,
+      "height": 62,
+      "bytes": 1200,
+      "source": "minato:26",
+      "for_kinds": [
+        "raijinFlash",
+        "ftgKunaiThrow"
+      ],
+      "desc": "格26純特效黃色閃光星芒瞬移閃電"
+    },
+    "minato_kunai_flash.webp": {
+      "filename": "minato_kunai_flash.webp",
+      "key": "minato_kunai_flash",
+      "char": "minato",
+      "width": 72,
+      "height": 98,
+      "bytes": 2134,
+      "source": "minato:42[x>=94]",
+      "for_kinds": [
+        "ftgKunaiThrow",
+        "raijinFlash"
+      ],
+      "desc": "格42右側金色飛雷神苦無閃光連射軌跡"
+    },
+    "minato_rasengan_orb.webp": {
+      "filename": "minato_rasengan_orb.webp",
+      "key": "minato_rasengan_orb",
+      "char": "minato",
+      "width": 154,
+      "height": 126,
+      "bytes": 5940,
+      "source": "minato:44",
+      "for_kinds": [
+        "raijinRasengan"
+      ],
+      "desc": "格44純特效巨型藍白電弧螺旋丸"
+    },
+    "minato_seal_ring.webp": {
+      "filename": "minato_seal_ring.webp",
+      "key": "minato_seal_ring",
+      "char": "minato",
+      "width": 128,
+      "height": 116,
+      "bytes": 6404,
+      "source": "minato:36",
+      "for_kinds": [
+        "guidingThunder"
+      ],
+      "desc": "格36純特效金色『忍』字飛雷神導雷時空結界陣"
+    },
+    "mitsuki_sage_dragon.webp": {
+      "filename": "mitsuki_sage_dragon.webp",
+      "key": "mitsuki_sage_dragon",
+      "char": "mitsuki",
+      "width": 160,
+      "height": 110,
+      "bytes": 8634,
+      "source": "mitsuki:44",
+      "for_kinds": [
+        "sageSnakeLightningUlt"
+      ],
+      "desc": "格44純特效巨型發光薄荷綠仙人蛇龍頭"
+    },
+    "mitsuki_shadow_snakes.webp": {
+      "filename": "mitsuki_shadow_snakes.webp",
+      "key": "mitsuki_shadow_snakes",
+      "char": "mitsuki",
+      "width": 72,
+      "height": 76,
+      "bytes": 1996,
+      "source": "mitsuki:27[x>=90]",
+      "for_kinds": [
+        "hiddenShadowSnakes"
+      ],
+      "desc": "格27右側三條蒼白潛影蛇手竄出"
+    },
+    "mitsuki_snake_lightning.webp": {
+      "filename": "mitsuki_snake_lightning.webp",
+      "key": "mitsuki_snake_lightning",
+      "char": "mitsuki",
+      "width": 78,
+      "height": 56,
+      "bytes": 1798,
+      "source": "mitsuki:35[x>=86]",
+      "for_kinds": [
+        "mitsukiSnakeLightning"
+      ],
+      "desc": "格35右側薄荷綠雷遁蛇雷奔竄電光"
+    },
+    "mitsuki_wind_gust.webp": {
+      "filename": "mitsuki_wind_gust.webp",
+      "key": "mitsuki_wind_gust",
+      "char": "mitsuki",
+      "width": 68,
+      "height": 94,
+      "bytes": 2570,
+      "source": "mitsuki:26[x>=94]",
+      "for_kinds": [
+        "mitsukiWindScythe"
+      ],
+      "desc": "格26右側青藍放射狀風遁鐮鼬風刃"
+    },
+    "momoshiki_crimson_orb.webp": {
+      "filename": "momoshiki_crimson_orb.webp",
+      "key": "momoshiki_crimson_orb",
+      "char": "momoshiki",
+      "width": 160,
+      "height": 100,
+      "bytes": 5058,
+      "source": "momoshiki:43",
+      "for_kinds": [
+        "momoTakamimusubi"
+      ],
+      "desc": "格43純特效脈動赤紅高皇產靈神能量巨球"
+    },
+    "momoshiki_inukai_hounds.webp": {
+      "filename": "momoshiki_inukai_hounds.webp",
+      "key": "momoshiki_inukai_hounds",
+      "char": "momoshiki",
+      "width": 160,
+      "height": 104,
+      "bytes": 8704,
+      "source": "momoshiki:30",
+      "for_kinds": [
+        "momoInukaiTakeru"
+      ],
+      "desc": "格30純特效犬飼健命赤紅熔岩獵犬群衝鋒"
+    },
+    "momoshiki_orb_burst.webp": {
+      "filename": "momoshiki_orb_burst.webp",
+      "key": "momoshiki_orb_burst",
+      "char": "momoshiki",
+      "width": 160,
+      "height": 108,
+      "bytes": 9432,
+      "source": "momoshiki:44",
+      "for_kinds": [
+        "momoTakamimusubi"
+      ],
+      "desc": "格44純特效赤紅能量球放射狀大爆破"
+    },
+    "momoshiki_phoenix.webp": {
+      "filename": "momoshiki_phoenix.webp",
+      "key": "momoshiki_phoenix",
+      "char": "momoshiki",
+      "width": 148,
+      "height": 120,
+      "bytes": 5640,
+      "source": "momoshiki:34",
+      "for_kinds": [
+        "momoPhoenix"
+      ],
+      "desc": "格34純特效展翅烈焰赤紅鳳凰（雉狩）俯衝"
     },
     "mushroom_blast_hd.webp": {
       "filename": "mushroom_blast_hd.webp",
@@ -322,7 +3217,458 @@
       "bytes": 5452,
       "category": "fire",
       "orientation": "up",
-      "source": "tobirama:45"
+      "source": "tobirama:45",
+      "v131_preserved": true
+    },
+    "naruto_kid_rasengan_hit.webp": {
+      "filename": "naruto_kid_rasengan_hit.webp",
+      "key": "naruto_kid_rasengan_hit",
+      "char": "naruto_kid",
+      "width": 50,
+      "height": 102,
+      "bytes": 2048,
+      "source": "naruto_kid:39[x>=108]",
+      "for_kinds": [
+        "kidRasengan",
+        "upRasengan"
+      ],
+      "desc": "格39右側亮藍螺旋丸衝刺衝擊波"
+    },
+    "naruto_kid_vermilion_rasengan.webp": {
+      "filename": "naruto_kid_vermilion_rasengan.webp",
+      "key": "naruto_kid_vermilion_rasengan",
+      "char": "naruto_kid",
+      "width": 60,
+      "height": 116,
+      "bytes": 2780,
+      "source": "naruto_kid:45[x>=100]",
+      "for_kinds": [
+        "vermilionRasengan"
+      ],
+      "desc": "格45右側巨大螺旋赤紅朱色螺旋丸"
+    },
+    "naruto_rasen_burst.webp": {
+      "filename": "naruto_rasen_burst.webp",
+      "key": "naruto_rasen_burst",
+      "char": "naruto",
+      "width": 156,
+      "height": 110,
+      "bytes": 6386,
+      "source": "naruto:38",
+      "for_kinds": [
+        "rasenBarrage",
+        "odamaRasengan"
+      ],
+      "desc": "格38地面青藍螺旋連丸爆裂衝擊波"
+    },
+    "naruto_rasengan_thrust.webp": {
+      "filename": "naruto_rasengan_thrust.webp",
+      "key": "naruto_rasengan_thrust",
+      "char": "naruto",
+      "width": 52,
+      "height": 78,
+      "bytes": 1454,
+      "source": "naruto:29[x>=102]",
+      "for_kinds": [
+        "odamaRasengan",
+        "upRasengan"
+      ],
+      "desc": "格29右側耀眼青藍螺旋丸衝刺貫穿氣錐"
+    },
+    "naruto_rasenshuriken.webp": {
+      "filename": "naruto_rasenshuriken.webp",
+      "key": "naruto_rasenshuriken",
+      "char": "naruto",
+      "width": 116,
+      "height": 114,
+      "bytes": 3562,
+      "source": "naruto:44",
+      "for_kinds": [
+        "rasenshuriken"
+      ],
+      "desc": "格44純特效高速旋轉青白四葉風遁螺旋手裏劍"
+    },
+    "naruto_shuriken_detonate.webp": {
+      "filename": "naruto_shuriken_detonate.webp",
+      "key": "naruto_shuriken_detonate",
+      "char": "naruto",
+      "width": 132,
+      "height": 108,
+      "bytes": 4506,
+      "source": "naruto:45",
+      "for_kinds": [
+        "rasenshuriken"
+      ],
+      "desc": "格45純特效螺旋手裏劍白藍圓頂大爆破"
+    },
+    "neji_air_palm.webp": {
+      "filename": "neji_air_palm.webp",
+      "key": "neji_air_palm",
+      "char": "neji",
+      "width": 160,
+      "height": 124,
+      "bytes": 4586,
+      "source": "neji:30",
+      "for_kinds": [
+        "airPalmWave",
+        "mountainCrusher"
+      ],
+      "desc": "格30純特效巨型青白放射狀八卦空掌/破山擊衝擊波"
+    },
+    "neji_kaiten_dome.webp": {
+      "filename": "neji_kaiten_dome.webp",
+      "key": "neji_kaiten_dome",
+      "char": "neji",
+      "width": 60,
+      "height": 118,
+      "bytes": 2188,
+      "source": "neji:29[x>=98]",
+      "for_kinds": [
+        "kaitenSpin"
+      ],
+      "desc": "格36青白發光球形八卦掌回天旋轉護罩"
+    },
+    "neji_kid_64palms_burst.webp": {
+      "filename": "neji_kid_64palms_burst.webp",
+      "key": "neji_kid_64palms_burst",
+      "char": "neji_kid",
+      "width": 70,
+      "height": 102,
+      "bytes": 2660,
+      "source": "neji_kid:44[x>=92]",
+      "for_kinds": [
+        "eightTrigrams64"
+      ],
+      "desc": "格44右側六十四掌終結青藍扇形氣爆"
+    },
+    "neji_kid_air_palm.webp": {
+      "filename": "neji_kid_air_palm.webp",
+      "key": "neji_kid_air_palm",
+      "char": "neji_kid",
+      "width": 62,
+      "height": 98,
+      "bytes": 2034,
+      "source": "neji_kid:30[x>=98]",
+      "for_kinds": [
+        "airPalmWave"
+      ],
+      "desc": "格30右側寬幅亮藍柔拳空掌衝擊波"
+    },
+    "neji_kid_kaiten.webp": {
+      "filename": "neji_kid_kaiten.webp",
+      "key": "neji_kid_kaiten",
+      "char": "neji_kid",
+      "width": 54,
+      "height": 80,
+      "bytes": 1680,
+      "source": "neji_kid:28[x>=94]",
+      "for_kinds": [
+        "kaitenSpin"
+      ],
+      "desc": "格36亮藍層疊旋轉八卦掌回天球體"
+    },
+    "neji_trigram_burst.webp": {
+      "filename": "neji_trigram_burst.webp",
+      "key": "neji_trigram_burst",
+      "char": "neji",
+      "width": 66,
+      "height": 102,
+      "bytes": 2260,
+      "source": "neji:45[x>=92]",
+      "for_kinds": [
+        "eightTrigrams128"
+      ],
+      "desc": "格45右側耀眼青藍百二十八掌終結氣爆"
+    },
+    "obito_bomb_blast.webp": {
+      "filename": "obito_bomb_blast.webp",
+      "key": "obito_bomb_blast",
+      "char": "obito",
+      "width": 82,
+      "height": 106,
+      "bytes": 4850,
+      "source": "obito:36[x>=84]",
+      "for_kinds": [
+        "bombBlastDance",
+        "grandFireball"
+      ],
+      "desc": "格36右側巨型螺旋橘紅爆風亂舞火焰渦流"
+    },
+    "obito_kamui_swirl.webp": {
+      "filename": "obito_kamui_swirl.webp",
+      "key": "obito_kamui_swirl",
+      "char": "obito",
+      "width": 80,
+      "height": 76,
+      "bytes": 3100,
+      "source": "obito:27",
+      "for_kinds": [
+        "kamuiPhaseStrike"
+      ],
+      "desc": "格27純特效黑白神威空間傳送漩渦"
+    },
+    "obito_kamui_ult.webp": {
+      "filename": "obito_kamui_ult.webp",
+      "key": "obito_kamui_ult",
+      "char": "obito",
+      "width": 100,
+      "height": 106,
+      "bytes": 3854,
+      "source": "obito:46",
+      "for_kinds": [
+        "kamuiWarp"
+      ],
+      "desc": "格46純特效巨型赤黑神威吞噬漩渦"
+    },
+    "obito_kid_dragon_flame.webp": {
+      "filename": "obito_kid_dragon_flame.webp",
+      "key": "obito_kid_dragon_flame",
+      "char": "obito_kid",
+      "width": 84,
+      "height": 94,
+      "bytes": 3248,
+      "source": "obito_kid:44[x>=82]",
+      "for_kinds": [
+        "dragonFlameJutsu"
+      ],
+      "desc": "格44右側張口咆哮的烈焰火龍噴射流"
+    },
+    "obito_kid_fireball.webp": {
+      "filename": "obito_kid_fireball.webp",
+      "key": "obito_kid_fireball",
+      "char": "obito_kid",
+      "width": 80,
+      "height": 86,
+      "bytes": 2658,
+      "source": "obito_kid:31[x>=84]",
+      "for_kinds": [
+        "grandFireball"
+      ],
+      "desc": "格31右側碩大燃燒橘紅豪火球"
+    },
+    "obito_kid_phoenix_shuriken.webp": {
+      "filename": "obito_kid_phoenix_shuriken.webp",
+      "key": "obito_kid_phoenix_shuriken",
+      "char": "obito_kid",
+      "width": 66,
+      "height": 100,
+      "bytes": 2534,
+      "source": "obito_kid:36[x>=90]",
+      "for_kinds": [
+        "phoenixFlowerShuriken"
+      ],
+      "desc": "格36右側扇形飛射的燃燒鳳仙花火焰手裏劍"
+    },
+    "obito_wood_sprigs.webp": {
+      "filename": "obito_wood_sprigs.webp",
+      "key": "obito_wood_sprigs",
+      "char": "obito",
+      "width": 74,
+      "height": 96,
+      "bytes": 2532,
+      "source": "obito:42[x>=88]",
+      "for_kinds": [
+        "woodCuttingSprigs"
+      ],
+      "desc": "格42右側破土而出的尖銳木遁插木枝群"
+    },
+    "onoki_dust_beam.webp": {
+      "filename": "onoki_dust_beam.webp",
+      "key": "onoki_dust_beam",
+      "char": "onoki",
+      "width": 86,
+      "height": 122,
+      "bytes": 2092,
+      "source": "onoki:43[x>=80]",
+      "for_kinds": [
+        "dustBeam"
+      ],
+      "desc": "格43右側耀眼白青塵遁分解雷射光束"
+    },
+    "onoki_dust_cube.webp": {
+      "filename": "onoki_dust_cube.webp",
+      "key": "onoki_dust_cube",
+      "char": "onoki",
+      "width": 78,
+      "height": 84,
+      "bytes": 1752,
+      "source": "onoki:39[x>=80]",
+      "for_kinds": [
+        "dustCubeTrap",
+        "dustDetachmentCube"
+      ],
+      "desc": "格39右側巨大半透明發光白青塵遁立方體"
+    },
+    "onoki_dust_pillars.webp": {
+      "filename": "onoki_dust_pillars.webp",
+      "key": "onoki_dust_pillars",
+      "char": "onoki",
+      "width": 156,
+      "height": 130,
+      "bytes": 6124,
+      "source": "onoki:45",
+      "for_kinds": [
+        "dustDetachmentCube"
+      ],
+      "desc": "格45純特效雙道垂直衝天白青塵遁光柱"
+    },
+    "onoki_earth_pillar.webp": {
+      "filename": "onoki_earth_pillar.webp",
+      "key": "onoki_earth_pillar",
+      "char": "onoki",
+      "width": 116,
+      "height": 114,
+      "bytes": 2660,
+      "source": "onoki:21",
+      "for_kinds": [
+        "mudWallGuard",
+        "lightBoulderFist"
+      ],
+      "desc": "格21純特效拔地而起的尖銳土岩柱"
+    },
+    "orochimaru_eight_hydra.webp": {
+      "filename": "orochimaru_eight_hydra.webp",
+      "key": "orochimaru_eight_hydra",
+      "char": "orochimaru",
+      "width": 140,
+      "height": 122,
+      "bytes": 5348,
+      "source": "orochimaru:41",
+      "for_kinds": [
+        "eightBranchesHydra"
+      ],
+      "desc": "格41純特效八岐之術多頭巨型白蛇神"
+    },
+    "orochimaru_kusanagi_wave.webp": {
+      "filename": "orochimaru_kusanagi_wave.webp",
+      "key": "orochimaru_kusanagi_wave",
+      "char": "orochimaru",
+      "width": 82,
+      "height": 84,
+      "bytes": 3852,
+      "source": "orochimaru:37[x>=84]",
+      "for_kinds": [
+        "kusanagiExtend"
+      ],
+      "desc": "格37右側貼地奔湧且口銜草薙劍的萬蛇羅之陣"
+    },
+    "orochimaru_manda.webp": {
+      "filename": "orochimaru_manda.webp",
+      "key": "orochimaru_manda",
+      "char": "orochimaru",
+      "width": 160,
+      "height": 112,
+      "bytes": 11338,
+      "source": "orochimaru:43",
+      "for_kinds": [
+        "mandaStrike"
+      ],
+      "desc": "格43純特效巨型深紫萬蛇與紫色音爆咆哮"
+    },
+    "orochimaru_shadow_snakes.webp": {
+      "filename": "orochimaru_shadow_snakes.webp",
+      "key": "orochimaru_shadow_snakes",
+      "char": "orochimaru",
+      "width": 76,
+      "height": 84,
+      "bytes": 2426,
+      "source": "orochimaru:29[x>=84]",
+      "for_kinds": [
+        "hiddenShadowSnakes"
+      ],
+      "desc": "格29右側湧出的密集潛影多蛇手蛇群"
+    },
+    "pain_almighty_push.webp": {
+      "filename": "pain_almighty_push.webp",
+      "key": "pain_almighty_push",
+      "char": "pain",
+      "width": 58,
+      "height": 126,
+      "bytes": 2454,
+      "source": "pain:31[x>=108]",
+      "for_kinds": [
+        "almightyPush",
+        "airAlmightyPush"
+      ],
+      "desc": "神羅天征白光球形斥力衝擊波"
+    },
+    "pain_almighty_ring.webp": {
+      "filename": "pain_almighty_ring.webp",
+      "key": "pain_almighty_ring",
+      "char": "pain",
+      "width": 42,
+      "height": 94,
+      "bytes": 1232,
+      "source": "pain:29[x>=106]",
+      "for_kinds": [
+        "airAlmightyPush"
+      ],
+      "desc": "佩恩神羅天征空中斥力光環"
+    },
+    "pain_asura_missiles.webp": {
+      "filename": "pain_asura_missiles.webp",
+      "key": "pain_asura_missiles",
+      "char": "pain",
+      "width": 82,
+      "height": 88,
+      "bytes": 2552,
+      "source": "pain:39[x>=80]",
+      "for_kinds": [
+        "asuraMissileSalvo"
+      ],
+      "desc": "修羅道多發導彈齊射火焰軌跡"
+    },
+    "pain_cerberus.webp": {
+      "filename": "pain_cerberus.webp",
+      "key": "pain_cerberus",
+      "char": "pain",
+      "width": 160,
+      "height": 106,
+      "bytes": 4924,
+      "source": "pain:34",
+      "for_kinds": [
+        "asuraMissileSalvo"
+      ],
+      "desc": "畜生道通靈分裂地獄犬純獨立特效格"
+    },
+    "pain_chibaku_core.webp": {
+      "filename": "pain_chibaku_core.webp",
+      "key": "pain_chibaku_core",
+      "char": "pain",
+      "width": 142,
+      "height": 128,
+      "bytes": 5626,
+      "source": "pain:42",
+      "for_kinds": [
+        "chibakuCore"
+      ],
+      "desc": "地爆天星紫黑重力核心與漂浮碎石純獨立格"
+    },
+    "pain_chibaku_meteor.webp": {
+      "filename": "pain_chibaku_meteor.webp",
+      "key": "pain_chibaku_meteor",
+      "char": "pain",
+      "width": 136,
+      "height": 118,
+      "bytes": 4426,
+      "source": "pain:45",
+      "for_kinds": [
+        "chibakuCore"
+      ],
+      "desc": "地爆天星巨大碎岩球體純獨立格"
+    },
+    "pain_universal_pull.webp": {
+      "filename": "pain_universal_pull.webp",
+      "key": "pain_universal_pull",
+      "char": "pain",
+      "width": 68,
+      "height": 88,
+      "bytes": 1840,
+      "source": "pain:26[x>=84]",
+      "for_kinds": [
+        "universalPull"
+      ],
+      "desc": "佩恩前方紫白色三重引力波環(萬象天引專屬，絕不可跨角借神威)"
     },
     "paper_storm_hd.webp": {
       "filename": "paper_storm_hd.webp",
@@ -332,7 +3678,49 @@
       "bytes": 4594,
       "category": "wind",
       "orientation": "radial",
-      "source": "konan:46[papers_only]"
+      "source": "konan:46[papers_only]",
+      "v131_preserved": true
+    },
+    "raikage_guillotine_pillars.webp": {
+      "filename": "raikage_guillotine_pillars.webp",
+      "key": "raikage_guillotine_pillars",
+      "char": "raikage",
+      "width": 90,
+      "height": 62,
+      "bytes": 2094,
+      "source": "raikage:37[0,0,160,68]",
+      "for_kinds": [
+        "guillotineDrop",
+        "airGuillotineDrop"
+      ],
+      "desc": "義雷沉怒雷斧落地轟出雙道藍白雷電柱"
+    },
+    "raikage_lariat_bolt.webp": {
+      "filename": "raikage_lariat_bolt.webp",
+      "key": "raikage_lariat_bolt",
+      "char": "raikage",
+      "width": 48,
+      "height": 94,
+      "bytes": 2618,
+      "source": "raikage:29[x>=118]",
+      "for_kinds": [
+        "lightningLariat",
+        "lightningElbow"
+      ],
+      "desc": "雷犁熱刀/重流暴前方巨型藍白雷電拳光束"
+    },
+    "raikage_liger_bomb.webp": {
+      "filename": "raikage_liger_bomb.webp",
+      "key": "raikage_liger_bomb",
+      "char": "raikage",
+      "width": 124,
+      "height": 66,
+      "bytes": 2866,
+      "source": "raikage:44[0,0,160,72]",
+      "for_kinds": [
+        "ligerBomb"
+      ],
+      "desc": "雷我爆彈巨型藍白雷柱與碎石爆裂"
     },
     "rasengan_hd.webp": {
       "filename": "rasengan_hd.webp",
@@ -342,7 +3730,8 @@
       "bytes": 8520,
       "category": "orb",
       "orientation": "radial",
-      "source": "hokage_naruto:31"
+      "source": "hokage_naruto:31",
+      "v131_preserved": true
     },
     "rasenshuriken_hd.webp": {
       "filename": "rasenshuriken_hd.webp",
@@ -352,7 +3741,435 @@
       "bytes": 9408,
       "category": "orb",
       "orientation": "radial",
-      "source": "sage_naruto:44"
+      "source": "sage_naruto:44",
+      "v131_preserved": true
+    },
+    "rinne_sasuke_amaterasu.webp": {
+      "filename": "rinne_sasuke_amaterasu.webp",
+      "key": "rinne_sasuke_amaterasu",
+      "char": "rinne_sasuke",
+      "width": 64,
+      "height": 110,
+      "bytes": 2428,
+      "source": "rinne_sasuke:37[x>=92]",
+      "for_kinds": [
+        "amaterasuFlames"
+      ],
+      "desc": "角色前方獨立燃燒的黑紫天照火柱"
+    },
+    "rinne_sasuke_indras_arrow.webp": {
+      "filename": "rinne_sasuke_indras_arrow.webp",
+      "key": "rinne_sasuke_indras_arrow",
+      "char": "rinne_sasuke",
+      "width": 82,
+      "height": 64,
+      "bytes": 2374,
+      "source": "rinne_sasuke:45[x>=84]",
+      "for_kinds": [
+        "indrasArrow"
+      ],
+      "desc": "因陀羅之矢超巨型藍白雷電光箭"
+    },
+    "rinne_sasuke_kagutsuchi.webp": {
+      "filename": "rinne_sasuke_kagutsuchi.webp",
+      "key": "rinne_sasuke_kagutsuchi",
+      "char": "rinne_sasuke",
+      "width": 72,
+      "height": 106,
+      "bytes": 3062,
+      "source": "rinne_sasuke:30[x>=90]",
+      "for_kinds": [
+        "kagutsuchiSpikes",
+        "airKagutsuchiArrow"
+      ],
+      "desc": "炎遁加具土命紫黑雷炎星爆"
+    },
+    "rinne_sasuke_susanoo_wings.webp": {
+      "filename": "rinne_sasuke_susanoo_wings.webp",
+      "key": "rinne_sasuke_susanoo_wings",
+      "char": "rinne_sasuke",
+      "width": 154,
+      "height": 126,
+      "bytes": 7070,
+      "source": "rinne_sasuke:42",
+      "for_kinds": [
+        "indrasArrow"
+      ],
+      "desc": "完全體須佐能乎展翼蓄力拉弓獨立格"
+    },
+    "rocklee_gate_aura.webp": {
+      "filename": "rocklee_gate_aura.webp",
+      "key": "rocklee_gate_aura",
+      "char": "rocklee",
+      "width": 66,
+      "height": 86,
+      "bytes": 1962,
+      "source": "rocklee:37[x>=84]",
+      "for_kinds": [
+        "drunkenFistFlurry",
+        "gateSteamAura"
+      ],
+      "desc": "八門遁甲開啟綠色蒸氣光焰"
+    },
+    "rocklee_hurricane_arc.webp": {
+      "filename": "rocklee_hurricane_arc.webp",
+      "key": "rocklee_hurricane_arc",
+      "char": "rocklee",
+      "width": 30,
+      "height": 74,
+      "bytes": 976,
+      "source": "rocklee:27[x>=114]",
+      "for_kinds": [
+        "leafHurricane",
+        "leafRisingWind"
+      ],
+      "desc": "木葉旋風青綠色巨型腿氣弧光"
+    },
+    "rocklee_kid_hidden_lotus.webp": {
+      "filename": "rocklee_kid_hidden_lotus.webp",
+      "key": "rocklee_kid_hidden_lotus",
+      "char": "rocklee_kid",
+      "width": 76,
+      "height": 122,
+      "bytes": 3042,
+      "source": "rocklee_kid:45[x>=74]",
+      "for_kinds": [
+        "hiddenLotus"
+      ],
+      "desc": "裡蓮華落地綠色衝擊波大爆發"
+    },
+    "rocklee_kid_hurricane.webp": {
+      "filename": "rocklee_kid_hurricane.webp",
+      "key": "rocklee_kid_hurricane",
+      "char": "rocklee_kid",
+      "width": 38,
+      "height": 76,
+      "bytes": 1146,
+      "source": "rocklee_kid:26[x>=112]",
+      "for_kinds": [
+        "leafHurricane",
+        "leafRisingWind"
+      ],
+      "desc": "木葉旋風綠色圓弧腿風"
+    },
+    "rocklee_kid_primary_lotus.webp": {
+      "filename": "rocklee_kid_primary_lotus.webp",
+      "key": "rocklee_kid_primary_lotus",
+      "char": "rocklee_kid",
+      "width": 56,
+      "height": 104,
+      "bytes": 2036,
+      "source": "rocklee_kid:43[x>=96]",
+      "for_kinds": [
+        "primaryLotus",
+        "airPrimaryLotusKid"
+      ],
+      "desc": "表蓮華倒立旋轉綠色龍捲風撞地"
+    },
+    "rocklee_peacock_burst.webp": {
+      "filename": "rocklee_peacock_burst.webp",
+      "key": "rocklee_peacock_burst",
+      "char": "rocklee",
+      "width": 62,
+      "height": 116,
+      "bytes": 2324,
+      "source": "rocklee:45[x>=90]",
+      "for_kinds": [
+        "gate6PeacockRush"
+      ],
+      "desc": "朝孔雀烈焰下砸爆裂衝擊"
+    },
+    "rocklee_peacock_flurry.webp": {
+      "filename": "rocklee_peacock_flurry.webp",
+      "key": "rocklee_peacock_flurry",
+      "char": "rocklee",
+      "width": 60,
+      "height": 108,
+      "bytes": 2544,
+      "source": "rocklee:44[x>=86]",
+      "for_kinds": [
+        "gate6PeacockRush"
+      ],
+      "desc": "朝孔雀高速火焰旋風拳氣"
+    },
+    "sage_hashirama_buddha.webp": {
+      "filename": "sage_hashirama_buddha.webp",
+      "key": "sage_hashirama_buddha",
+      "char": "sage_hashirama",
+      "width": 160,
+      "height": 122,
+      "bytes": 7234,
+      "source": "sage_hashirama:45",
+      "for_kinds": [
+        "buddhaHands"
+      ],
+      "desc": "仙法・木遁・真數千手頂上化佛純獨立格"
+    },
+    "sage_hashirama_deep_forest.webp": {
+      "filename": "sage_hashirama_deep_forest.webp",
+      "key": "sage_hashirama_deep_forest",
+      "char": "sage_hashirama",
+      "width": 152,
+      "height": 118,
+      "bytes": 7304,
+      "source": "sage_hashirama:39",
+      "for_kinds": [
+        "deepForestBloom"
+      ],
+      "desc": "木遁・樹界降誕巨木森林湧出純獨立格"
+    },
+    "sage_hashirama_deity_gate.webp": {
+      "filename": "sage_hashirama_deity_gate.webp",
+      "key": "sage_hashirama_deity_gate",
+      "char": "sage_hashirama",
+      "width": 142,
+      "height": 122,
+      "bytes": 4660,
+      "source": "sage_hashirama:35",
+      "for_kinds": [
+        "deityGates",
+        "airDeityGates"
+      ],
+      "desc": "仙法・明神門紅色巨大鳥居鎮壓純獨立格"
+    },
+    "sage_hashirama_wood_dragon.webp": {
+      "filename": "sage_hashirama_wood_dragon.webp",
+      "key": "sage_hashirama_wood_dragon",
+      "char": "sage_hashirama",
+      "width": 146,
+      "height": 108,
+      "bytes": 5302,
+      "source": "sage_hashirama:28",
+      "for_kinds": [
+        "woodDragon"
+      ],
+      "desc": "木遁・木龍之術純獨立巨木飛龍格"
+    },
+    "sage_hashirama_wood_golem.webp": {
+      "filename": "sage_hashirama_wood_golem.webp",
+      "key": "sage_hashirama_wood_golem",
+      "char": "sage_hashirama",
+      "width": 160,
+      "height": 114,
+      "bytes": 9144,
+      "source": "sage_hashirama:30",
+      "for_kinds": [
+        "woodGolemPunch"
+      ],
+      "desc": "木遁・木人之術巨像重拳轟擊純獨立格"
+    },
+    "sage_naruto_frog_kata.webp": {
+      "filename": "sage_naruto_frog_kata.webp",
+      "key": "sage_naruto_frog_kata",
+      "char": "sage_naruto",
+      "width": 60,
+      "height": 102,
+      "bytes": 1716,
+      "source": "sage_naruto:34[x>=94]",
+      "for_kinds": [
+        "frogKataPalm"
+      ],
+      "desc": "蛙組手自然能量金色衝擊氣環"
+    },
+    "sage_naruto_gamabunta.webp": {
+      "filename": "sage_naruto_gamabunta.webp",
+      "key": "sage_naruto_gamabunta",
+      "char": "sage_naruto",
+      "width": 146,
+      "height": 122,
+      "bytes": 4714,
+      "source": "sage_naruto:38",
+      "for_kinds": [
+        "gamabuntaOilFlame"
+      ],
+      "desc": "通靈蛤蟆文太持太刀煙霧登場純獨立格"
+    },
+    "sage_naruto_rasengan.webp": {
+      "filename": "sage_naruto_rasengan.webp",
+      "key": "sage_naruto_rasengan",
+      "char": "sage_naruto",
+      "width": 76,
+      "height": 100,
+      "bytes": 2702,
+      "source": "sage_naruto:28[x>=86]",
+      "for_kinds": [
+        "sageDoubleRasen",
+        "upRasengan"
+      ],
+      "desc": "仙法・超大玉螺旋丸藍白漩渦光球"
+    },
+    "sage_naruto_rasenshuriken.webp": {
+      "filename": "sage_naruto_rasenshuriken.webp",
+      "key": "sage_naruto_rasenshuriken",
+      "char": "sage_naruto",
+      "width": 130,
+      "height": 124,
+      "bytes": 5668,
+      "source": "sage_naruto:44",
+      "for_kinds": [
+        "sageRasenShuriken",
+        "airSageRasenShuriken"
+      ],
+      "desc": "仙法・風遁螺旋手裡劍巨型四翼光輪純獨立格"
+    },
+    "sai_ink_bird.webp": {
+      "filename": "sai_ink_bird.webp",
+      "key": "sai_ink_bird",
+      "char": "sai",
+      "width": 102,
+      "height": 120,
+      "bytes": 3606,
+      "source": "sai:29",
+      "for_kinds": [
+        "inkBirdStrike"
+      ],
+      "desc": "超獸偽畫展翅墨鳥純獨立手繪格"
+    },
+    "sai_ink_bomb_birds.webp": {
+      "filename": "sai_ink_bomb_birds.webp",
+      "key": "sai_ink_bomb_birds",
+      "char": "sai",
+      "width": 146,
+      "height": 106,
+      "bytes": 4052,
+      "source": "sai:38",
+      "for_kinds": [
+        "airInkBombBirds",
+        "inkBirdStrike"
+      ],
+      "desc": "掛載起爆符俯衝的墨鳥純獨立格"
+    },
+    "sai_ink_lions.webp": {
+      "filename": "sai_ink_lions.webp",
+      "key": "sai_ink_lions",
+      "char": "sai",
+      "width": 160,
+      "height": 106,
+      "bytes": 8616,
+      "source": "sai:28",
+      "for_kinds": [
+        "inkLionRush"
+      ],
+      "desc": "超獸偽畫奔跑墨獅群純獨立手繪格"
+    },
+    "sai_ink_snakes.webp": {
+      "filename": "sai_ink_snakes.webp",
+      "key": "sai_ink_snakes",
+      "char": "sai",
+      "width": 104,
+      "height": 98,
+      "bytes": 3042,
+      "source": "sai:34[x>=58]",
+      "for_kinds": [
+        "inkSnakeBind"
+      ],
+      "desc": "超獸偽畫墨蛇群纏繞純獨立手繪格(專屬佐井，不可借萬蛇)"
+    },
+    "sai_ink_tiger.webp": {
+      "filename": "sai_ink_tiger.webp",
+      "key": "sai_ink_tiger",
+      "char": "sai",
+      "width": 158,
+      "height": 110,
+      "bytes": 6320,
+      "source": "sai:43",
+      "for_kinds": [
+        "inkTigerSeal"
+      ],
+      "desc": "超獸偽畫・虎視眈彈巨型撲殺墨虎純獨立格"
+    },
+    "sai_seal_scroll.webp": {
+      "filename": "sai_seal_scroll.webp",
+      "key": "sai_seal_scroll",
+      "char": "sai",
+      "width": 124,
+      "height": 114,
+      "bytes": 5236,
+      "source": "sai:45",
+      "for_kinds": [
+        "inkGodsScroll"
+      ],
+      "desc": "墨神封印卷軸純獨立格"
+    },
+    "sakura_crater.webp": {
+      "filename": "sakura_crater.webp",
+      "key": "sakura_crater",
+      "char": "sakura",
+      "width": 160,
+      "height": 74,
+      "bytes": 6804,
+      "source": "sakura:45",
+      "for_kinds": [
+        "cherryGroundShatter"
+      ],
+      "desc": "怪力轟擊地面大裂坑純獨立格"
+    },
+    "sakura_ground_shatter.webp": {
+      "filename": "sakura_ground_shatter.webp",
+      "key": "sakura_ground_shatter",
+      "char": "sakura",
+      "width": 160,
+      "height": 82,
+      "bytes": 6122,
+      "source": "sakura:29",
+      "for_kinds": [
+        "cherryGroundShatter",
+        "airCherryDiveSlam"
+      ],
+      "desc": "櫻花衝粉紅地裂碎石衝擊波純獨立格"
+    },
+    "sakura_hundred_healings.webp": {
+      "filename": "sakura_hundred_healings.webp",
+      "key": "sakura_hundred_healings",
+      "char": "sakura",
+      "width": 34,
+      "height": 50,
+      "bytes": 682,
+      "source": "sakura:32[94,40,140,96]",
+      "for_kinds": [
+        "hundredHealingsBurst"
+      ],
+      "desc": "百豪之術翠綠查克拉全身爆發"
+    },
+    "sakura_impact_pillar.webp": {
+      "filename": "sakura_impact_pillar.webp",
+      "key": "sakura_impact_pillar",
+      "char": "sakura",
+      "width": 160,
+      "height": 124,
+      "bytes": 12298,
+      "source": "sakura:44",
+      "for_kinds": [
+        "cherryBlossomImpactUlt"
+      ],
+      "desc": "櫻花衝終極巨型粉紅碎岩衝擊柱純獨立格"
+    },
+    "sakura_kid_blossom_crest.webp": {
+      "filename": "sakura_kid_blossom_crest.webp",
+      "key": "sakura_kid_blossom_crest",
+      "char": "sakura_kid",
+      "width": 148,
+      "height": 122,
+      "bytes": 6220,
+      "source": "sakura_kid:45",
+      "for_kinds": [
+        "innerSakuraBarrageUlt"
+      ],
+      "desc": "巨型粉紅櫻花紋章奧義純獨立格"
+    },
+    "sakura_kid_bomb_exp.webp": {
+      "filename": "sakura_kid_bomb_exp.webp",
+      "key": "sakura_kid_bomb_exp",
+      "char": "sakura_kid",
+      "width": 128,
+      "height": 112,
+      "bytes": 4632,
+      "source": "sakura_kid:31",
+      "for_kinds": [
+        "logDecoyExplosion",
+        "airKunaiBombDrop"
+      ],
+      "desc": "起爆符火焰大爆破純獨立格"
     },
     "sand_wave_hd.webp": {
       "filename": "sand_wave_hd.webp",
@@ -362,7 +4179,258 @@
       "bytes": 6600,
       "category": "earth",
       "orientation": "right",
-      "source": "gaara:37"
+      "source": "gaara:37",
+      "v131_preserved": true
+    },
+    "sarada_chidori_burst.webp": {
+      "filename": "sarada_chidori_burst.webp",
+      "key": "sarada_chidori_burst",
+      "char": "sarada",
+      "width": 142,
+      "height": 124,
+      "bytes": 6206,
+      "source": "sarada:45",
+      "for_kinds": [
+        "saradaChidoriBurst"
+      ],
+      "desc": "千鳥終極藍白雷電星芒大爆發純獨立格"
+    },
+    "sarada_fireball.webp": {
+      "filename": "sarada_fireball.webp",
+      "key": "sarada_fireball",
+      "char": "sarada",
+      "width": 74,
+      "height": 82,
+      "bytes": 2132,
+      "source": "sarada:26[x>=84]",
+      "for_kinds": [
+        "saradaFireball",
+        "airSaradaFireball"
+      ],
+      "desc": "火遁豪火球熾烈火球"
+    },
+    "sarada_lightning_ball.webp": {
+      "filename": "sarada_lightning_ball.webp",
+      "key": "sarada_lightning_ball",
+      "char": "sarada",
+      "width": 76,
+      "height": 86,
+      "bytes": 2660,
+      "source": "sarada:38[x>=88]",
+      "for_kinds": [
+        "saradaChidoriBurst"
+      ],
+      "desc": "雷遁雷球金藍電網衝擊"
+    },
+    "sarada_shannaro_slam.webp": {
+      "filename": "sarada_shannaro_slam.webp",
+      "key": "sarada_shannaro_slam",
+      "char": "sarada",
+      "width": 76,
+      "height": 74,
+      "bytes": 2570,
+      "source": "sarada:44[x>=90]",
+      "for_kinds": [
+        "saradaShannaroSlam"
+      ],
+      "desc": "櫻花衝砸地粉紅衝擊波與碎石"
+    },
+    "sasori_flamethrower.webp": {
+      "filename": "sasori_flamethrower.webp",
+      "key": "sasori_flamethrower",
+      "char": "sasori",
+      "width": 76,
+      "height": 56,
+      "bytes": 1604,
+      "source": "sasori:27[x>=84]",
+      "for_kinds": [
+        "hirukoTailWhip"
+      ],
+      "desc": "掌心機關火炎放射器烈焰噴射光束"
+    },
+    "sasori_hundred_puppets.webp": {
+      "filename": "sasori_hundred_puppets.webp",
+      "key": "sasori_hundred_puppets",
+      "char": "sasori",
+      "width": 160,
+      "height": 112,
+      "bytes": 9830,
+      "source": "sasori:45",
+      "for_kinds": [
+        "hundredPuppetsUlt"
+      ],
+      "desc": "赤秘技・百機操演紅袍傀儡大軍純獨立格"
+    },
+    "sasori_iron_drizzle.webp": {
+      "filename": "sasori_iron_drizzle.webp",
+      "key": "sasori_iron_drizzle",
+      "char": "sasori",
+      "width": 80,
+      "height": 104,
+      "bytes": 5640,
+      "source": "sasori:36[x>=86]",
+      "for_kinds": [
+        "ironSandDrizzle",
+        "airIronSandRain"
+      ],
+      "desc": "三代風影砂鐵時雨黑針齊射"
+    },
+    "sasori_iron_pyramid.webp": {
+      "filename": "sasori_iron_pyramid.webp",
+      "key": "sasori_iron_pyramid",
+      "char": "sasori",
+      "width": 160,
+      "height": 122,
+      "bytes": 6476,
+      "source": "sasori:39",
+      "for_kinds": [
+        "ironPyramid"
+      ],
+      "desc": "砂鐵結襲巨型黑色金字塔純獨立格"
+    },
+    "sasori_water_jet.webp": {
+      "filename": "sasori_water_jet.webp",
+      "key": "sasori_water_jet",
+      "char": "sasori",
+      "width": 76,
+      "height": 48,
+      "bytes": 1174,
+      "source": "sasori:30[x>=84]",
+      "for_kinds": [
+        "hirukoTailWhip"
+      ],
+      "desc": "掌心機關高壓水柱切割光束"
+    },
+    "sasuke_chidori_spear.webp": {
+      "filename": "sasuke_chidori_spear.webp",
+      "key": "sasuke_chidori_spear",
+      "char": "sasuke",
+      "width": 84,
+      "height": 50,
+      "bytes": 2488,
+      "source": "sasuke:42[x>=82]",
+      "for_kinds": [
+        "chidoriSpear",
+        "airChidoriSpear"
+      ],
+      "desc": "千鳥銳槍極長藍白雷電光槍"
+    },
+    "sasuke_chidori_stream.webp": {
+      "filename": "sasuke_chidori_stream.webp",
+      "key": "sasuke_chidori_stream",
+      "char": "sasuke",
+      "width": 60,
+      "height": 94,
+      "bytes": 2426,
+      "source": "sasuke:30[x>=88]",
+      "for_kinds": [
+        "chidoriStream"
+      ],
+      "desc": "千鳥流全方位藍白雷電網爆發"
+    },
+    "sasuke_chidori_thrust.webp": {
+      "filename": "sasuke_chidori_thrust.webp",
+      "key": "sasuke_chidori_thrust",
+      "char": "sasuke",
+      "width": 60,
+      "height": 102,
+      "bytes": 2332,
+      "source": "sasuke:29[x>=106]",
+      "for_kinds": [
+        "chidoriThrust"
+      ],
+      "desc": "千鳥連人突刺巨型藍白雷電光流"
+    },
+    "sasuke_fireball.webp": {
+      "filename": "sasuke_fireball.webp",
+      "key": "sasuke_fireball",
+      "char": "sasuke",
+      "width": 66,
+      "height": 54,
+      "bytes": 1392,
+      "source": "sasuke:33[x>=90]",
+      "for_kinds": [
+        "grandFireball"
+      ],
+      "desc": "火遁豪火球熾烈火球"
+    },
+    "sasuke_kid_chidori_burst.webp": {
+      "filename": "sasuke_kid_chidori_burst.webp",
+      "key": "sasuke_kid_chidori_burst",
+      "char": "sasuke_kid",
+      "width": 160,
+      "height": 100,
+      "bytes": 10128,
+      "source": "sasuke_kid:45",
+      "for_kinds": [
+        "chidoriThrust"
+      ],
+      "desc": "千鳥雷電大爆裂星芒純獨立格"
+    },
+    "sasuke_kid_chidori_thrust.webp": {
+      "filename": "sasuke_kid_chidori_thrust.webp",
+      "key": "sasuke_kid_chidori_thrust",
+      "char": "sasuke_kid",
+      "width": 48,
+      "height": 84,
+      "bytes": 1618,
+      "source": "sasuke_kid:44[x>=104]",
+      "for_kinds": [
+        "chidoriThrust"
+      ],
+      "desc": "少年佐助千鳥連人藍白雷電突刺"
+    },
+    "sasuke_kid_fireball.webp": {
+      "filename": "sasuke_kid_fireball.webp",
+      "key": "sasuke_kid_fireball",
+      "char": "sasuke_kid",
+      "width": 84,
+      "height": 80,
+      "bytes": 2358,
+      "source": "sasuke_kid:25[x>=82]",
+      "for_kinds": [
+        "grandFireball"
+      ],
+      "desc": "豪火球熾烈火球"
+    },
+    "sasuke_kid_fuma_shuriken.webp": {
+      "filename": "sasuke_kid_fuma_shuriken.webp",
+      "key": "sasuke_kid_fuma_shuriken",
+      "char": "sasuke_kid",
+      "width": 82,
+      "height": 78,
+      "bytes": 3680,
+      "source": "sasuke_kid:34[x>=84]",
+      "for_kinds": [
+        "kunaiBarrage"
+      ],
+      "desc": "風魔手裡劍巨型四刃飛盤"
+    },
+    "sasuke_kid_phoenix_fire.webp": {
+      "filename": "sasuke_kid_phoenix_fire.webp",
+      "key": "sasuke_kid_phoenix_fire",
+      "char": "sasuke_kid",
+      "width": 68,
+      "height": 118,
+      "bytes": 3078,
+      "source": "sasuke_kid:28[x>=90]",
+      "for_kinds": [
+        "dragonFlameJutsu"
+      ],
+      "desc": "鳳仙火之術多發火焰彈齊射"
+    },
+    "sasuke_kirin.webp": {
+      "filename": "sasuke_kirin.webp",
+      "key": "sasuke_kirin",
+      "char": "sasuke",
+      "width": 128,
+      "height": 42,
+      "bytes": 2242,
+      "source": "sasuke:45[cyan,0,0,160,44]",
+      "for_kinds": [
+        "kirinStrike"
+      ],
+      "desc": "雷遁・麒麟藍白雷龍天降"
     },
     "shark_hd.webp": {
       "filename": "shark_hd.webp",
@@ -372,7 +4440,275 @@
       "bytes": 7950,
       "category": "summon",
       "orientation": "right",
-      "source": "kisame:30"
+      "source": "kisame:30",
+      "v131_preserved": true
+    },
+    "shikamaru_bomb_blast.webp": {
+      "filename": "shikamaru_bomb_blast.webp",
+      "key": "shikamaru_bomb_blast",
+      "char": "shikamaru",
+      "width": 160,
+      "height": 126,
+      "bytes": 6076,
+      "source": "shikamaru:45",
+      "for_kinds": [
+        "paperBombTrap",
+        "shadowPitfallUlt",
+        "airPaperBombDrop"
+      ],
+      "desc": "起爆符連環爆破巨型火球純獨立格"
+    },
+    "shikamaru_kid_kunai_exp.webp": {
+      "filename": "shikamaru_kid_kunai_exp.webp",
+      "key": "shikamaru_kid_kunai_exp",
+      "char": "shikamaru_kid",
+      "width": 64,
+      "height": 86,
+      "bytes": 2162,
+      "source": "shikamaru_kid:34[x>=90]",
+      "for_kinds": [
+        "paperBombTrap",
+        "airPaperBombKunai"
+      ],
+      "desc": "起爆符苦無火花爆裂"
+    },
+    "shikamaru_kid_pitfall_exp.webp": {
+      "filename": "shikamaru_kid_pitfall_exp.webp",
+      "key": "shikamaru_kid_pitfall_exp",
+      "char": "shikamaru_kid",
+      "width": 126,
+      "height": 96,
+      "bytes": 3922,
+      "source": "shikamaru_kid:44",
+      "for_kinds": [
+        "shadowPitfallUlt"
+      ],
+      "desc": "起爆符陷阱地爆純獨立格"
+    },
+    "shikamaru_kid_shadow_crawl.webp": {
+      "filename": "shikamaru_kid_shadow_crawl.webp",
+      "key": "shikamaru_kid_shadow_crawl",
+      "char": "shikamaru_kid",
+      "width": 152,
+      "height": 42,
+      "bytes": 2642,
+      "source": "shikamaru_kid:27[0,102,160,144]",
+      "for_kinds": [
+        "shadowPossession"
+      ],
+      "desc": "影子模仿術地面黑色影流延伸"
+    },
+    "shikamaru_kid_shadow_strangle.webp": {
+      "filename": "shikamaru_kid_shadow_strangle.webp",
+      "key": "shikamaru_kid_shadow_strangle",
+      "char": "shikamaru_kid",
+      "width": 70,
+      "height": 56,
+      "bytes": 1494,
+      "source": "shikamaru_kid:29[x>=88]",
+      "for_kinds": [
+        "shadowStrangle"
+      ],
+      "desc": "影子絞首術黑色影觸手前伸纏繞"
+    },
+    "shikamaru_shadow_hand.webp": {
+      "filename": "shikamaru_shadow_hand.webp",
+      "key": "shikamaru_shadow_hand",
+      "char": "shikamaru",
+      "width": 62,
+      "height": 64,
+      "bytes": 1092,
+      "source": "shikamaru:35[x>=98]",
+      "for_kinds": [
+        "shadowStrangle"
+      ],
+      "desc": "影子絞首術黑色巨影爪前抓"
+    },
+    "shikamaru_shadow_needles.webp": {
+      "filename": "shikamaru_shadow_needles.webp",
+      "key": "shikamaru_shadow_needles",
+      "char": "shikamaru",
+      "width": 70,
+      "height": 64,
+      "bytes": 1224,
+      "source": "shikamaru:29[x>=88]",
+      "for_kinds": [
+        "shadowSewing"
+      ],
+      "desc": "影縫之術多道黑色影針前刺"
+    },
+    "shikamaru_shadow_spikes.webp": {
+      "filename": "shikamaru_shadow_spikes.webp",
+      "key": "shikamaru_shadow_spikes",
+      "char": "shikamaru",
+      "width": 130,
+      "height": 98,
+      "bytes": 3282,
+      "source": "shikamaru:27",
+      "for_kinds": [
+        "shadowSewing"
+      ],
+      "desc": "影縫之術黑色影刺從地面刺出純獨立格"
+    },
+    "shino_beetle_burst.webp": {
+      "filename": "shino_beetle_burst.webp",
+      "key": "shino_beetle_burst",
+      "char": "shino",
+      "width": 138,
+      "height": 124,
+      "bytes": 6214,
+      "source": "shino:45",
+      "for_kinds": [
+        "beetleSphere",
+        "insectJamming"
+      ],
+      "desc": "紫黑寄壞蟲光球大爆發純獨立格"
+    },
+    "shino_beetle_sphere.webp": {
+      "filename": "shino_beetle_sphere.webp",
+      "key": "shino_beetle_sphere",
+      "char": "shino",
+      "width": 122,
+      "height": 112,
+      "bytes": 4680,
+      "source": "shino:30",
+      "for_kinds": [
+        "beetleSphere",
+        "airKikaichuDive"
+      ],
+      "desc": "秘術・蟲玉巨型紫黑寄壞蟲球純獨立格"
+    },
+    "shino_giant_tornado.webp": {
+      "filename": "shino_giant_tornado.webp",
+      "key": "shino_giant_tornado",
+      "char": "shino",
+      "width": 160,
+      "height": 130,
+      "bytes": 5732,
+      "source": "shino:43",
+      "for_kinds": [
+        "parasiteSpindle"
+      ],
+      "desc": "巨型紫黑寄壞蟲暴風龍捲純獨立格"
+    },
+    "shino_insect_tornado.webp": {
+      "filename": "shino_insect_tornado.webp",
+      "key": "shino_insect_tornado",
+      "char": "shino",
+      "width": 126,
+      "height": 122,
+      "bytes": 5560,
+      "source": "shino:38",
+      "for_kinds": [
+        "parasiteSpindle"
+      ],
+      "desc": "寄壞蟲紫黑龍捲風純獨立格"
+    },
+    "shino_kid_beetle_burst.webp": {
+      "filename": "shino_kid_beetle_burst.webp",
+      "key": "shino_kid_beetle_burst",
+      "char": "shino_kid",
+      "width": 120,
+      "height": 114,
+      "bytes": 5264,
+      "source": "shino_kid:45",
+      "for_kinds": [
+        "beetleSphere"
+      ],
+      "desc": "蟲玉紫黑雷電大爆發純獨立格"
+    },
+    "shino_kid_beetle_orb.webp": {
+      "filename": "shino_kid_beetle_orb.webp",
+      "key": "shino_kid_beetle_orb",
+      "char": "shino_kid",
+      "width": 122,
+      "height": 108,
+      "bytes": 4768,
+      "source": "shino_kid:44",
+      "for_kinds": [
+        "beetleSphere",
+        "airKikaichuOrbKid"
+      ],
+      "desc": "秘術・蟲玉帶電紫黑巨球純獨立格"
+    },
+    "shino_kid_swarm.webp": {
+      "filename": "shino_kid_swarm.webp",
+      "key": "shino_kid_swarm",
+      "char": "shino_kid",
+      "width": 74,
+      "height": 62,
+      "bytes": 2108,
+      "source": "shino_kid:28[x>=86]",
+      "for_kinds": [
+        "kikaichuSwarm"
+      ],
+      "desc": "寄壞蟲群前衝蟲潮"
+    },
+    "shino_kid_tornado.webp": {
+      "filename": "shino_kid_tornado.webp",
+      "key": "shino_kid_tornado",
+      "char": "shino_kid",
+      "width": 114,
+      "height": 122,
+      "bytes": 4874,
+      "source": "shino_kid:37",
+      "for_kinds": [
+        "parasiteSpindle"
+      ],
+      "desc": "少年志乃紫黑蟲龍捲純獨立格"
+    },
+    "shisui_halo_flame.webp": {
+      "filename": "shisui_halo_flame.webp",
+      "key": "shisui_halo_flame",
+      "char": "shisui",
+      "width": 138,
+      "height": 60,
+      "bytes": 2420,
+      "source": "shisui:29",
+      "for_kinds": [
+        "haloDanceFlame",
+        "airHaloDance"
+      ],
+      "desc": "宇智波流・日暈舞熾烈火炎斬波純獨立格"
+    },
+    "shisui_kotoamatsukami.webp": {
+      "filename": "shisui_kotoamatsukami.webp",
+      "key": "shisui_kotoamatsukami",
+      "char": "shisui",
+      "width": 108,
+      "height": 94,
+      "bytes": 3076,
+      "source": "shisui:33",
+      "for_kinds": [
+        "kotoamatsukamiRing"
+      ],
+      "desc": "別天神萬花筒寫輪眼紅光幻術波紋"
+    },
+    "shisui_susanoo_burst.webp": {
+      "filename": "shisui_susanoo_burst.webp",
+      "key": "shisui_susanoo_burst",
+      "char": "shisui",
+      "width": 92,
+      "height": 126,
+      "bytes": 3096,
+      "source": "shisui:45[x>=72]",
+      "for_kinds": [
+        "shisuiSusanooDrill"
+      ],
+      "desc": "綠色須佐能乎翠綠槍光大爆發"
+    },
+    "shisui_susanoo_needles.webp": {
+      "filename": "shisui_susanoo_needles.webp",
+      "key": "shisui_susanoo_needles",
+      "char": "shisui",
+      "width": 92,
+      "height": 120,
+      "bytes": 3796,
+      "source": "shisui:44[x>=72]",
+      "for_kinds": [
+        "shisuiSusanooDrill"
+      ],
+      "desc": "綠色須佐能乎・九十九查克拉針雨齊射"
     },
     "shuriken_storm_hd.webp": {
       "filename": "shuriken_storm_hd.webp",
@@ -382,7 +4718,140 @@
       "bytes": 14042,
       "category": "projectile",
       "orientation": "radial",
-      "source": "hiruzen:38"
+      "source": "hiruzen:38",
+      "v131_preserved": true
+    },
+    "sixpaths_lava_pillar.webp": {
+      "filename": "sixpaths_lava_pillar.webp",
+      "key": "sixpaths_lava_pillar",
+      "char": "sixpaths_naruto",
+      "width": 132,
+      "height": 120,
+      "bytes": 4856,
+      "source": "sixpaths_naruto:31",
+      "for_kinds": [
+        "lavaRasenShuriken"
+      ],
+      "desc": "熔遁螺旋手裡劍命中後熔岩火柱大爆發純獨立格"
+    },
+    "sixpaths_lava_shuriken.webp": {
+      "filename": "sixpaths_lava_shuriken.webp",
+      "key": "sixpaths_lava_shuriken",
+      "char": "sixpaths_naruto",
+      "width": 148,
+      "height": 54,
+      "bytes": 2836,
+      "source": "sixpaths_naruto:28",
+      "for_kinds": [
+        "lavaRasenShuriken"
+      ],
+      "desc": "仙法・熔遁螺旋手裡劍旋轉熔岩飛盤純獨立格"
+    },
+    "sixpaths_magnet_rasen.webp": {
+      "filename": "sixpaths_magnet_rasen.webp",
+      "key": "sixpaths_magnet_rasen",
+      "char": "sixpaths_naruto",
+      "width": 72,
+      "height": 66,
+      "bytes": 1778,
+      "source": "sixpaths_naruto:43[x>=90]",
+      "for_kinds": [
+        "magnetRasen"
+      ],
+      "desc": "六道鳴人磁遁彩紋螺旋丸"
+    },
+    "sixpaths_nuke_blast.webp": {
+      "filename": "sixpaths_nuke_blast.webp",
+      "key": "sixpaths_nuke_blast",
+      "char": "sixpaths_naruto",
+      "width": 140,
+      "height": 124,
+      "bytes": 6228,
+      "source": "sixpaths_naruto:44",
+      "for_kinds": [
+        "sixPathsUltraShuriken"
+      ],
+      "desc": "六道超大玉核爆烈焰球純獨立格"
+    },
+    "sixpaths_truth_orbs.webp": {
+      "filename": "sixpaths_truth_orbs.webp",
+      "key": "sixpaths_truth_orbs",
+      "char": "sixpaths_naruto",
+      "width": 64,
+      "height": 76,
+      "bytes": 1620,
+      "source": "sixpaths_naruto:38[x>=92]",
+      "for_kinds": [
+        "truthSeekerOrb",
+        "airTruthSeekerBarrage"
+      ],
+      "desc": "黑色求道玉連發射擊"
+    },
+    "sixpaths_ultra_shuriken.webp": {
+      "filename": "sixpaths_ultra_shuriken.webp",
+      "key": "sixpaths_ultra_shuriken",
+      "char": "sixpaths_naruto",
+      "width": 124,
+      "height": 120,
+      "bytes": 5696,
+      "source": "sixpaths_naruto:42",
+      "for_kinds": [
+        "sixPathsUltraShuriken"
+      ],
+      "desc": "六道・超大玉螺旋手裡劍雙色巨輪純獨立格"
+    },
+    "sixtails_bijuudama_beam.webp": {
+      "filename": "sixtails_bijuudama_beam.webp",
+      "key": "sixtails_bijuudama_beam",
+      "char": "sixtails_naruto",
+      "width": 74,
+      "height": 92,
+      "bytes": 4314,
+      "source": "sixtails_naruto:44[x>=92]",
+      "for_kinds": [
+        "sixTailsBijuudamaUlt"
+      ],
+      "desc": "超巨型血紅尾獸玉雷射光束砲"
+    },
+    "sixtails_bone_slam.webp": {
+      "filename": "sixtails_bone_slam.webp",
+      "key": "sixtails_bone_slam",
+      "char": "sixtails_naruto",
+      "width": 52,
+      "height": 100,
+      "bytes": 2212,
+      "source": "sixtails_naruto:26[x>=108]",
+      "for_kinds": [
+        "sixTailsBoneSlam"
+      ],
+      "desc": "骨鎧砸地血紅查克拉地裂波"
+    },
+    "sixtails_claw_slash.webp": {
+      "filename": "sixtails_claw_slash.webp",
+      "key": "sixtails_claw_slash",
+      "char": "sixtails_naruto",
+      "width": 38,
+      "height": 94,
+      "bytes": 1558,
+      "source": "sixtails_naruto:18[x>=112]",
+      "for_kinds": [
+        "sixTailsClaw"
+      ],
+      "desc": "六尾血紅查克拉巨爪斬弧"
+    },
+    "sixtails_orb_shot.webp": {
+      "filename": "sixtails_orb_shot.webp",
+      "key": "sixtails_orb_shot",
+      "char": "sixtails_naruto",
+      "width": 64,
+      "height": 52,
+      "bytes": 1396,
+      "source": "sixtails_naruto:37[x>=96]",
+      "for_kinds": [
+        "sixTailsOrb",
+        "airSixTailsOrb"
+      ],
+      "desc": "口噴黑紅高密度尾獸玉飛彈"
     },
     "slash_blue_hd.webp": {
       "filename": "slash_blue_hd.webp",
@@ -392,7 +4861,8 @@
       "bytes": 4224,
       "category": "slash",
       "orientation": "right",
-      "source": "slash_cyan_hd->blue"
+      "source": "slash_cyan_hd->blue",
+      "v131_preserved": true
     },
     "slash_crimson_hd.webp": {
       "filename": "slash_crimson_hd.webp",
@@ -402,7 +4872,8 @@
       "bytes": 4250,
       "category": "slash",
       "orientation": "right",
-      "source": "slash_cyan_hd->crimson"
+      "source": "slash_cyan_hd->crimson",
+      "v131_preserved": true
     },
     "slash_cyan_hd.webp": {
       "filename": "slash_cyan_hd.webp",
@@ -412,7 +4883,8 @@
       "bytes": 4648,
       "category": "slash",
       "orientation": "right",
-      "source": "existing_hd:slash_cyan"
+      "source": "existing_hd:slash_cyan",
+      "v131_preserved": true
     },
     "slash_fire_hd.webp": {
       "filename": "slash_fire_hd.webp",
@@ -422,7 +4894,8 @@
       "bytes": 4344,
       "category": "slash",
       "orientation": "right",
-      "source": "slash_cyan_hd->fire"
+      "source": "slash_cyan_hd->fire",
+      "v131_preserved": true
     },
     "slash_gold_hd.webp": {
       "filename": "slash_gold_hd.webp",
@@ -432,7 +4905,8 @@
       "bytes": 4206,
       "category": "slash",
       "orientation": "right",
-      "source": "slash_cyan_hd->gold"
+      "source": "slash_cyan_hd->gold",
+      "v131_preserved": true
     },
     "slash_violet_hd.webp": {
       "filename": "slash_violet_hd.webp",
@@ -442,7 +4916,8 @@
       "bytes": 4288,
       "category": "slash",
       "orientation": "right",
-      "source": "slash_cyan_hd->violet"
+      "source": "slash_cyan_hd->violet",
+      "v131_preserved": true
     },
     "slash_wind_hd.webp": {
       "filename": "slash_wind_hd.webp",
@@ -452,7 +4927,8 @@
       "bytes": 4160,
       "category": "slash",
       "orientation": "right",
-      "source": "slash_cyan_hd->wind"
+      "source": "slash_cyan_hd->wind",
+      "v131_preserved": true
     },
     "smoke_hd.webp": {
       "filename": "smoke_hd.webp",
@@ -462,7 +4938,8 @@
       "bytes": 4834,
       "category": "smoke",
       "orientation": "radial",
-      "source": "hokage_naruto:46"
+      "source": "hokage_naruto:46",
+      "v131_preserved": true
     },
     "snake_hd.webp": {
       "filename": "snake_hd.webp",
@@ -472,7 +4949,327 @@
       "bytes": 4152,
       "category": "summon",
       "orientation": "right",
-      "source": "orochimaru:42"
+      "source": "orochimaru:42",
+      "v131_preserved": true
+    },
+    "suigetsu_demon_shark.webp": {
+      "filename": "suigetsu_demon_shark.webp",
+      "key": "suigetsu_demon_shark",
+      "char": "suigetsu",
+      "width": 160,
+      "height": 120,
+      "bytes": 10330,
+      "source": "suigetsu:43",
+      "for_kinds": [
+        "waterDemonWave"
+      ],
+      "desc": "水遁巨型水魔鯊魚張口撲咬純獨立格"
+    },
+    "suigetsu_splash.webp": {
+      "filename": "suigetsu_splash.webp",
+      "key": "suigetsu_splash",
+      "char": "suigetsu",
+      "width": 126,
+      "height": 106,
+      "bytes": 3624,
+      "source": "suigetsu:44",
+      "for_kinds": [
+        "waterBlobGuard"
+      ],
+      "desc": "水柱噴濺純獨立格"
+    },
+    "suigetsu_sword_wave.webp": {
+      "filename": "suigetsu_sword_wave.webp",
+      "key": "suigetsu_sword_wave",
+      "char": "suigetsu",
+      "width": 52,
+      "height": 106,
+      "bytes": 2070,
+      "source": "suigetsu:30[x>=102]",
+      "for_kinds": [
+        "waterGreatSword",
+        "airWaterGreatSword"
+      ],
+      "desc": "水刃斬首大刀巨大水弧斬波"
+    },
+    "suigetsu_water_gun.webp": {
+      "filename": "suigetsu_water_gun.webp",
+      "key": "suigetsu_water_gun",
+      "char": "suigetsu",
+      "width": 68,
+      "height": 62,
+      "bytes": 1180,
+      "source": "suigetsu:27[x>=92]",
+      "for_kinds": [
+        "waterGunShot"
+      ],
+      "desc": "水鐵砲高壓藍白水彈光束"
+    },
+    "suigetsu_water_wave.webp": {
+      "filename": "suigetsu_water_wave.webp",
+      "key": "suigetsu_water_wave",
+      "char": "suigetsu",
+      "width": 160,
+      "height": 98,
+      "bytes": 6890,
+      "source": "suigetsu:34",
+      "for_kinds": [
+        "hydrificationDash"
+      ],
+      "desc": "水化洶湧藍白巨浪純獨立格"
+    },
+    "taka_sasuke_amaterasu.webp": {
+      "filename": "taka_sasuke_amaterasu.webp",
+      "key": "taka_sasuke_amaterasu",
+      "char": "taka_sasuke",
+      "width": 72,
+      "height": 126,
+      "bytes": 3376,
+      "source": "taka_sasuke:31[x>=88]",
+      "for_kinds": [
+        "amaterasuFlames"
+      ],
+      "desc": "天照紫黑烈焰升騰火柱"
+    },
+    "taka_sasuke_chidori_blade.webp": {
+      "filename": "taka_sasuke_chidori_blade.webp",
+      "key": "taka_sasuke_chidori_blade",
+      "char": "taka_sasuke",
+      "width": 54,
+      "height": 54,
+      "bytes": 1172,
+      "source": "taka_sasuke:20[x>=106]",
+      "for_kinds": [
+        "susanooRibSlash"
+      ],
+      "desc": "千鳥刃藍白雷電劍氣突刺"
+    },
+    "taka_sasuke_flame_arrow.webp": {
+      "filename": "taka_sasuke_flame_arrow.webp",
+      "key": "taka_sasuke_flame_arrow",
+      "char": "taka_sasuke",
+      "width": 84,
+      "height": 106,
+      "bytes": 4082,
+      "source": "taka_sasuke:44[x>=82]",
+      "for_kinds": [
+        "susanooFlameArrow",
+        "airSusanooArrow"
+      ],
+      "desc": "須佐能乎炎箭紫白超高速光箭"
+    },
+    "taka_sasuke_kagutsuchi.webp": {
+      "filename": "taka_sasuke_kagutsuchi.webp",
+      "key": "taka_sasuke_kagutsuchi",
+      "char": "taka_sasuke",
+      "width": 68,
+      "height": 100,
+      "bytes": 2522,
+      "source": "taka_sasuke:39[x>=88]",
+      "for_kinds": [
+        "kagutsuchiSpikes"
+      ],
+      "desc": "炎遁加具土命紫黑月牙炎刃"
+    },
+    "taka_sasuke_susanoo_bow.webp": {
+      "filename": "taka_sasuke_susanoo_bow.webp",
+      "key": "taka_sasuke_susanoo_bow",
+      "char": "taka_sasuke",
+      "width": 64,
+      "height": 112,
+      "bytes": 1748,
+      "source": "taka_sasuke:42[x>=86]",
+      "for_kinds": [
+        "susanooFlameArrow"
+      ],
+      "desc": "紫色須佐能乎半身拉弓蓄箭"
+    },
+    "temari_crescent_wind.webp": {
+      "filename": "temari_crescent_wind.webp",
+      "key": "temari_crescent_wind",
+      "char": "temari",
+      "width": 48,
+      "height": 96,
+      "bytes": 1482,
+      "source": "temari:19[x>=102]",
+      "for_kinds": [
+        "windScytheFan"
+      ],
+      "desc": "三星鐵扇揮出青綠月牙風刃"
+    },
+    "temari_kamatari.webp": {
+      "filename": "temari_kamatari.webp",
+      "key": "temari_kamatari",
+      "char": "temari",
+      "width": 114,
+      "height": 124,
+      "bytes": 5522,
+      "source": "temari:45",
+      "for_kinds": [
+        "weaselKamaitachi"
+      ],
+      "desc": "通靈鐮多利斬斬舞暴風龍捲純獨立格"
+    },
+    "temari_triple_wind.webp": {
+      "filename": "temari_triple_wind.webp",
+      "key": "temari_triple_wind",
+      "char": "temari",
+      "width": 60,
+      "height": 98,
+      "bytes": 2318,
+      "source": "temari:29[x>=98]",
+      "for_kinds": [
+        "windScytheFan",
+        "airWindScythe"
+      ],
+      "desc": "風遁・大鎌鼬三連風刃波"
+    },
+    "temari_wind_net.webp": {
+      "filename": "temari_wind_net.webp",
+      "key": "temari_wind_net",
+      "char": "temari",
+      "width": 70,
+      "height": 106,
+      "bytes": 3174,
+      "source": "temari:28[x>=84]",
+      "for_kinds": [
+        "windNetGust"
+      ],
+      "desc": "風遁・掛網青綠格網風刃"
+    },
+    "temari_wind_tornado.webp": {
+      "filename": "temari_wind_tornado.webp",
+      "key": "temari_wind_tornado",
+      "char": "temari",
+      "width": 148,
+      "height": 112,
+      "bytes": 5196,
+      "source": "temari:39",
+      "for_kinds": [
+        "windSeaDragon"
+      ],
+      "desc": "巨型青綠風遁龍捲風純獨立格"
+    },
+    "tenten_bashosen_beam.webp": {
+      "filename": "tenten_bashosen_beam.webp",
+      "key": "tenten_bashosen_beam",
+      "char": "tenten",
+      "width": 80,
+      "height": 106,
+      "bytes": 5032,
+      "source": "tenten:37[x>=86]",
+      "for_kinds": [
+        "bashosenElemental"
+      ],
+      "desc": "芭蕉扇水火元素轟擊衝擊波"
+    },
+    "tenten_bashosen_fire.webp": {
+      "filename": "tenten_bashosen_fire.webp",
+      "key": "tenten_bashosen_fire",
+      "char": "tenten",
+      "width": 70,
+      "height": 120,
+      "bytes": 3408,
+      "source": "tenten:35[x>=86]",
+      "for_kinds": [
+        "bashosenElemental"
+      ],
+      "desc": "芭蕉扇火之卷烈焰大弧波"
+    },
+    "tenten_bomb_blast.webp": {
+      "filename": "tenten_bomb_blast.webp",
+      "key": "tenten_bomb_blast",
+      "char": "tenten",
+      "width": 146,
+      "height": 124,
+      "bytes": 5968,
+      "source": "tenten:45",
+      "for_kinds": [
+        "paperBombTrap",
+        "twinDragonScrolls"
+      ],
+      "desc": "忍具起爆火焰大爆發純獨立格"
+    },
+    "tenten_kid_chain_spin.webp": {
+      "filename": "tenten_kid_chain_spin.webp",
+      "key": "tenten_kid_chain_spin",
+      "char": "tenten_kid",
+      "width": 60,
+      "height": 98,
+      "bytes": 1960,
+      "source": "tenten_kid:34[x>=88]",
+      "for_kinds": [
+        "chainSickleSpin"
+      ],
+      "desc": "鎖鐮高速大迴旋白色鐵鍊刀光"
+    },
+    "tenten_kid_paper_bombs.webp": {
+      "filename": "tenten_kid_paper_bombs.webp",
+      "key": "tenten_kid_paper_bombs",
+      "char": "tenten_kid",
+      "width": 50,
+      "height": 100,
+      "bytes": 2418,
+      "source": "tenten_kid:36[x>=94]",
+      "for_kinds": [
+        "paperBombTrap"
+      ],
+      "desc": "起爆符散射飛舞特效"
+    },
+    "tenten_kid_twin_scrolls.webp": {
+      "filename": "tenten_kid_twin_scrolls.webp",
+      "key": "tenten_kid_twin_scrolls",
+      "char": "tenten_kid",
+      "width": 70,
+      "height": 116,
+      "bytes": 2272,
+      "source": "tenten_kid:44[x>=96]",
+      "for_kinds": [
+        "twinDragonScrolls"
+      ],
+      "desc": "雙升龍苦無刀劍全向射出"
+    },
+    "tenten_kid_weapon_storm.webp": {
+      "filename": "tenten_kid_weapon_storm.webp",
+      "key": "tenten_kid_weapon_storm",
+      "char": "tenten_kid",
+      "width": 70,
+      "height": 118,
+      "bytes": 5586,
+      "source": "tenten_kid:45[x>=96]",
+      "for_kinds": [
+        "kunaiFanRain",
+        "airKunaiFanKid"
+      ],
+      "desc": "操具・天鎖災漫天暗器齊射"
+    },
+    "tenten_shuriken_fan.webp": {
+      "filename": "tenten_shuriken_fan.webp",
+      "key": "tenten_shuriken_fan",
+      "char": "tenten",
+      "width": 70,
+      "height": 96,
+      "bytes": 2076,
+      "source": "tenten:27[x>=90]",
+      "for_kinds": [
+        "kunaiFanRain",
+        "airKunaiRain"
+      ],
+      "desc": "手裡劍密集齊射特效"
+    },
+    "tenten_weapon_barrage.webp": {
+      "filename": "tenten_weapon_barrage.webp",
+      "key": "tenten_weapon_barrage",
+      "char": "tenten",
+      "width": 72,
+      "height": 116,
+      "bytes": 2626,
+      "source": "tenten:29[x>=90]",
+      "for_kinds": [
+        "kunaiFanRain",
+        "twinDragonScrolls"
+      ],
+      "desc": "苦無刀劍忍具密集射出"
     },
     "toad_hd.webp": {
       "filename": "toad_hd.webp",
@@ -482,7 +5279,141 @@
       "bytes": 7622,
       "category": "summon",
       "orientation": "up",
-      "source": "sage_naruto:38"
+      "source": "sage_naruto:38",
+      "v131_preserved": true
+    },
+    "tobirama_ftg_flash.webp": {
+      "filename": "tobirama_ftg_flash.webp",
+      "key": "tobirama_ftg_flash",
+      "char": "tobirama",
+      "width": 110,
+      "height": 118,
+      "bytes": 2634,
+      "source": "tobirama:33",
+      "for_kinds": [
+        "ftgMutualSlash",
+        "ftgSlice"
+      ],
+      "desc": "飛雷神之術青藍瞬移光影純獨立格"
+    },
+    "tobirama_tandem_blast.webp": {
+      "filename": "tobirama_tandem_blast.webp",
+      "key": "tobirama_tandem_blast",
+      "char": "tobirama",
+      "width": 146,
+      "height": 122,
+      "bytes": 5618,
+      "source": "tobirama:44",
+      "for_kinds": [
+        "tandemPaperBombs"
+      ],
+      "desc": "互乘起爆符紅橙大爆破純獨立格"
+    },
+    "tobirama_tandem_nuke.webp": {
+      "filename": "tobirama_tandem_nuke.webp",
+      "key": "tobirama_tandem_nuke",
+      "char": "tobirama",
+      "width": 140,
+      "height": 124,
+      "bytes": 4994,
+      "source": "tobirama:45",
+      "for_kinds": [
+        "tandemPaperBombs"
+      ],
+      "desc": "互乘起爆符蘑菇雲終極核爆純獨立格"
+    },
+    "tobirama_water_dragon.webp": {
+      "filename": "tobirama_water_dragon.webp",
+      "key": "tobirama_water_dragon",
+      "char": "tobirama",
+      "width": 160,
+      "height": 96,
+      "bytes": 8178,
+      "source": "tobirama:28",
+      "for_kinds": [
+        "waterDragonBullet"
+      ],
+      "desc": "水遁・水龍彈巨型奔騰水龍純獨立格"
+    },
+    "tobirama_water_severing.webp": {
+      "filename": "tobirama_water_severing.webp",
+      "key": "tobirama_water_severing",
+      "char": "tobirama",
+      "width": 72,
+      "height": 70,
+      "bytes": 1880,
+      "source": "tobirama:31[x>=84]",
+      "for_kinds": [
+        "waterSeveringWave",
+        "airWaterSeveringWave"
+      ],
+      "desc": "水遁・水斷波高壓細長藍白水光束"
+    },
+    "tobirama_water_wall.webp": {
+      "filename": "tobirama_water_wall.webp",
+      "key": "tobirama_water_wall",
+      "char": "tobirama",
+      "width": 118,
+      "height": 106,
+      "bytes": 4348,
+      "source": "tobirama:46",
+      "for_kinds": [
+        "waterDragonWall"
+      ],
+      "desc": "水陣壁藍白水柱噴濺純獨立格"
+    },
+    "toneri_golden_wheel.webp": {
+      "filename": "toneri_golden_wheel.webp",
+      "key": "toneri_golden_wheel",
+      "char": "toneri",
+      "width": 70,
+      "height": 126,
+      "bytes": 2212,
+      "source": "toneri:45[x>=84]",
+      "for_kinds": [
+        "goldenWheelSlice"
+      ],
+      "desc": "金輪轉生爆超巨型金色月牙光劍斬"
+    },
+    "toneri_orb_burst.webp": {
+      "filename": "toneri_orb_burst.webp",
+      "key": "toneri_orb_burst",
+      "char": "toneri",
+      "width": 78,
+      "height": 104,
+      "bytes": 2918,
+      "source": "toneri:37[x>=84]",
+      "for_kinds": [
+        "tenseiganOrbs"
+      ],
+      "desc": "轉生眼求道玉青綠能量星爆"
+    },
+    "toneri_silver_wheel.webp": {
+      "filename": "toneri_silver_wheel.webp",
+      "key": "toneri_silver_wheel",
+      "char": "toneri",
+      "width": 160,
+      "height": 126,
+      "bytes": 6718,
+      "source": "toneri:31",
+      "for_kinds": [
+        "silverWheelRebirth",
+        "airSilverWheel"
+      ],
+      "desc": "銀輪轉生爆巨型青綠圓錐暴風龍捲純獨立格"
+    },
+    "toneri_tenseigan_shield.webp": {
+      "filename": "toneri_tenseigan_shield.webp",
+      "key": "toneri_tenseigan_shield",
+      "char": "toneri",
+      "width": 92,
+      "height": 96,
+      "bytes": 1914,
+      "source": "toneri:46",
+      "for_kinds": [
+        "tenseiganOrbs"
+      ],
+      "desc": "轉生眼青綠護盾能量爆發"
     },
     "tso_orb_hd.webp": {
       "filename": "tso_orb_hd.webp",
@@ -492,7 +5423,221 @@
       "bytes": 8772,
       "category": "orb",
       "orientation": "radial",
-      "source": "kaguya:45"
+      "source": "kaguya:45",
+      "v131_preserved": true
+    },
+    "tsunade_ground_burst.webp": {
+      "filename": "tsunade_ground_burst.webp",
+      "key": "tsunade_ground_burst",
+      "char": "tsunade",
+      "width": 56,
+      "height": 80,
+      "bytes": 1664,
+      "source": "tsunade:37[x>=96]",
+      "for_kinds": [
+        "heavenlyKick"
+      ],
+      "desc": "怪力重劈金色地裂大爆發"
+    },
+    "tsunade_heavenly_kick.webp": {
+      "filename": "tsunade_heavenly_kick.webp",
+      "key": "tsunade_heavenly_kick",
+      "char": "tsunade",
+      "width": 160,
+      "height": 50,
+      "bytes": 3292,
+      "source": "tsunade:28[0,94,160,144]",
+      "for_kinds": [
+        "heavenlyKick",
+        "airHeavenlyKick"
+      ],
+      "desc": "痛天腳金光碎岩地裂衝擊波"
+    },
+    "tsunade_katsuyu.webp": {
+      "filename": "tsunade_katsuyu.webp",
+      "key": "tsunade_katsuyu",
+      "char": "tsunade",
+      "width": 96,
+      "height": 116,
+      "bytes": 3612,
+      "source": "tsunade:41[katsuyu]",
+      "for_kinds": [
+        "katsuyuSummonUlt",
+        "katsuyuAcid"
+      ],
+      "desc": "通靈之術・巨型蛞蝓純獨立格"
+    },
+    "tsunade_mitotic_regen.webp": {
+      "filename": "tsunade_mitotic_regen.webp",
+      "key": "tsunade_mitotic_regen",
+      "char": "tsunade",
+      "width": 56,
+      "height": 112,
+      "bytes": 3178,
+      "source": "tsunade:43[x>=110]",
+      "for_kinds": [
+        "mitoticRegen"
+      ],
+      "desc": "創造再生・百豪之術翠綠治癒光焰"
+    },
+    "tsunade_nerve_scramble.webp": {
+      "filename": "tsunade_nerve_scramble.webp",
+      "key": "tsunade_nerve_scramble",
+      "char": "tsunade",
+      "width": 50,
+      "height": 86,
+      "bytes": 1552,
+      "source": "tsunade:38[x>=96]",
+      "for_kinds": [
+        "nerveScrambleStrike"
+      ],
+      "desc": "亂身衝青藍雷電查克拉弧光"
+    },
+    "valley_madara_fire_sea.webp": {
+      "filename": "valley_madara_fire_sea.webp",
+      "key": "valley_madara_fire_sea",
+      "char": "valley_madara",
+      "width": 160,
+      "height": 104,
+      "bytes": 9358,
+      "source": "valley_madara:28",
+      "for_kinds": [
+        "majesticDestroyerFlame",
+        "airDestroyerFlame"
+      ],
+      "desc": "火遁・豪火滅卻滔天烈焰火海純獨立格"
+    },
+    "valley_madara_meteor_impact.webp": {
+      "filename": "valley_madara_meteor_impact.webp",
+      "key": "valley_madara_meteor_impact",
+      "char": "valley_madara",
+      "width": 124,
+      "height": 74,
+      "bytes": 3194,
+      "source": "valley_madara:44",
+      "for_kinds": [
+        "twinMeteors"
+      ],
+      "desc": "隕石落地金塵大爆炸衝擊波純獨立格"
+    },
+    "valley_madara_perfect_susanoo.webp": {
+      "filename": "valley_madara_perfect_susanoo.webp",
+      "key": "valley_madara_perfect_susanoo",
+      "char": "valley_madara",
+      "width": 150,
+      "height": 124,
+      "bytes": 7288,
+      "source": "valley_madara:45",
+      "for_kinds": [
+        "majesticAttireKurama"
+      ],
+      "desc": "完全體藍色須佐能乎威嚴巨像純獨立格"
+    },
+    "valley_madara_susanoo_slash.webp": {
+      "filename": "valley_madara_susanoo_slash.webp",
+      "key": "valley_madara_susanoo_slash",
+      "char": "valley_madara",
+      "width": 160,
+      "height": 124,
+      "bytes": 9060,
+      "source": "valley_madara:37",
+      "for_kinds": [
+        "susanooTwinSlash"
+      ],
+      "desc": "藍色須佐能乎巨劍揮斬純獨立格"
+    },
+    "valley_madara_twin_meteors.webp": {
+      "filename": "valley_madara_twin_meteors.webp",
+      "key": "valley_madara_twin_meteors",
+      "char": "valley_madara",
+      "width": 52,
+      "height": 62,
+      "bytes": 1388,
+      "source": "valley_madara:42[100,0,160,68]",
+      "for_kinds": [
+        "twinMeteors"
+      ],
+      "desc": "天礙震星雙顆燃燒巨型隕石"
+    },
+    "war_obito_bomb_burst.webp": {
+      "filename": "war_obito_bomb_burst.webp",
+      "key": "war_obito_bomb_burst",
+      "char": "war_obito",
+      "width": 122,
+      "height": 106,
+      "bytes": 5054,
+      "source": "war_obito:31",
+      "for_kinds": [
+        "bombBlastDance"
+      ],
+      "desc": "爆風亂舞火焰大爆發純獨立格"
+    },
+    "war_obito_bomb_spiral.webp": {
+      "filename": "war_obito_bomb_spiral.webp",
+      "key": "war_obito_bomb_spiral",
+      "char": "war_obito",
+      "width": 160,
+      "height": 102,
+      "bytes": 7204,
+      "source": "war_obito:30",
+      "for_kinds": [
+        "bombBlastDance",
+        "airBombBlastDance"
+      ],
+      "desc": "火遁・爆風亂舞巨型螺旋火龍捲純獨立格"
+    },
+    "war_obito_gedo_chains.webp": {
+      "filename": "war_obito_gedo_chains.webp",
+      "key": "war_obito_gedo_chains",
+      "char": "war_obito",
+      "width": 74,
+      "height": 74,
+      "bytes": 2726,
+      "source": "war_obito:36[x>=84]",
+      "for_kinds": [
+        "gedoChainBind"
+      ],
+      "desc": "外道魔像紫光查克拉鎖鏈束縛"
+    },
+    "war_obito_gunbai_reflect.webp": {
+      "filename": "war_obito_gunbai_reflect.webp",
+      "key": "war_obito_gunbai_reflect",
+      "char": "war_obito",
+      "width": 74,
+      "height": 124,
+      "bytes": 3178,
+      "source": "war_obito:38[x>=88]",
+      "for_kinds": [
+        "gunbaiReflect"
+      ],
+      "desc": "宇智波反彈團扇粉紫巨型衝擊波"
+    },
+    "war_obito_kamui_vortex.webp": {
+      "filename": "war_obito_kamui_vortex.webp",
+      "key": "war_obito_kamui_vortex",
+      "char": "war_obito",
+      "width": 84,
+      "height": 82,
+      "bytes": 2744,
+      "source": "war_obito:26",
+      "for_kinds": [
+        "kamuiPhaseStrike",
+        "kamuiWarp"
+      ],
+      "desc": "神威黑灰時空漩渦純獨立格"
+    },
+    "war_obito_tentails_cataclysm.webp": {
+      "filename": "war_obito_tentails_cataclysm.webp",
+      "key": "war_obito_tentails_cataclysm",
+      "char": "war_obito",
+      "width": 118,
+      "height": 130,
+      "bytes": 5322,
+      "source": "war_obito:43",
+      "for_kinds": [
+        "tenTailsCataclysm"
+      ],
+      "desc": "十尾天災雙道紅白毀滅雷電天柱純獨立格"
     },
     "water_beam_hd.webp": {
       "filename": "water_beam_hd.webp",
@@ -502,7 +5647,8 @@
       "bytes": 5086,
       "category": "beam",
       "orientation": "right",
-      "source": "neji:30"
+      "source": "neji:30",
+      "v131_preserved": true
     },
     "water_hd.webp": {
       "filename": "water_hd.webp",
@@ -512,7 +5658,8 @@
       "bytes": 9394,
       "category": "water",
       "orientation": "up",
-      "source": "existing_hd:water"
+      "source": "existing_hd:water",
+      "v131_preserved": true
     },
     "water_splash_hd.webp": {
       "filename": "water_splash_hd.webp",
@@ -522,7 +5669,8 @@
       "bytes": 9212,
       "category": "water",
       "orientation": "up",
-      "source": "kisame:45"
+      "source": "kisame:45",
+      "v131_preserved": true
     },
     "wind_hd.webp": {
       "filename": "wind_hd.webp",
@@ -532,7 +5680,8 @@
       "bytes": 7554,
       "category": "wind",
       "orientation": "up",
-      "source": "temari:39"
+      "source": "temari:39",
+      "v131_preserved": true
     },
     "wolf_lightning_hd.webp": {
       "filename": "wolf_lightning_hd.webp",
@@ -542,7 +5691,8 @@
       "bytes": 8908,
       "category": "lightning",
       "orientation": "right",
-      "source": "kakashi:35"
+      "source": "kakashi:35",
+      "v131_preserved": true
     },
     "wood_spike_hd.webp": {
       "filename": "wood_spike_hd.webp",
@@ -552,7 +5702,8 @@
       "bytes": 6742,
       "category": "wood",
       "orientation": "up",
-      "source": "sage_hashirama:38"
+      "source": "sage_hashirama:38",
+      "v131_preserved": true
     }
   }
 }

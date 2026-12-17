@@ -19,15 +19,14 @@ TAIL_GLUE = r"""
   (function () {
     const V = window.VFX_V12;
     if (!V) return;
-    if (window.V12 && typeof window.V12.preload === 'function') {
-      try { window.V12.preload('vfx_hd/'); } catch (e) {}
-    } else if (typeof V.preloadHd === 'function') {
+    if (typeof V.preloadHd === 'function') {
       try { V.preloadHd(); } catch (e) {}
     }
     if (typeof drawCustomProjectiles === 'function') {
       const _dcp = drawCustomProjectiles;
       drawCustomProjectiles = function (c, p, tk) {
-        if (p && !(p.telegraph > 0) && V.drawProjectile(c, p, tk)) return true;
+        const fOwner = (p && typeof battle !== 'undefined' && battle) ? (p.owner === 1 ? battle.p1 : battle.p2) : null;
+        if (p && !(p.telegraph > 0) && V.drawProjectile(c, p, tk, fOwner)) return true;
         return _dcp.apply(this, arguments);
       };
     }

@@ -1174,6 +1174,8 @@
           if (p.telegraph > 0) o.tg = p.telegraph;
           if (p.followOwner && p.followOwner.slot) o.fo = p.followOwner.slot;
           if (p.explodeRadius) o.er = Math.round(p.explodeRadius);
+          if (p.isBeam) o.bm = 1;
+          if (p.dir) o.dr = p.dir;
           return o;
         })
       };
@@ -1441,7 +1443,7 @@
         // Generate silky local afterimages on Guest during dash / high-speed / combo / awakened movement
         const highSpeedState = (
           f.state === 'dash' || f.state === 'fwdAtk' || f.state === 'airDownAtk' ||
-          f.state === 'super' || f.state === 'downSuper' || f.state === 'subSpec' ||
+          f.state === 'super' || f.state === 'upSuper' || f.state === 'downSuper' || f.state === 'airSuper' || f.state === 'subSpec' ||
           f.state === 'upAtk' || f.state === 'upAtk2' || f.state === 'upAtk3' ||
           f.state === 'downAtk2' || f.state === 'downAtk3' || f.state === 'airAtk2' || f.state === 'airAtk3'
         );
@@ -1503,7 +1505,9 @@
         unblockable: !!p.ub,
         telegraph: p.tg || 0,
         followOwner: p.fo === 1 ? battle.p1 : (p.fo === 2 ? battle.p2 : null),
-        explodeRadius: p.er || 0
+        explodeRadius: p.er || 0,
+        isBeam: !!p.bm,
+        dir: p.dr || 0
       }));
 
       // Sync assists

@@ -1,0 +1,1250 @@
+{
+  "total_forms": 96,
+  "total_styled_kinds": 379,
+  "new_ai_kinds_count": 65,
+  "new_ai_kinds": {
+    "adultAirKagutsuchi": [
+      "sword",
+      "black"
+    ],
+    "anbuAirRaikiriDive": [
+      "bolt",
+      "lightning"
+    ],
+    "ashuraAirWindOrbs": [
+      "orb",
+      "chakra"
+    ],
+    "asumaAirHienCross": [
+      "crescent",
+      "wind"
+    ],
+    "baryonAirMeteorJab": [
+      "fist",
+      "kurama"
+    ],
+    "borutoAirVanishingRasen": [
+      "orb",
+      "chakra"
+    ],
+    "chojiAirBoulderDrop": [
+      "disc",
+      "earth"
+    ],
+    "chojiKidAirSpikyDrop": [
+      "disc",
+      "steel"
+    ],
+    "cm2AirOnyxMeteor": [
+      "bolt",
+      "dark"
+    ],
+    "deidaraAirClayBombing": [
+      "bird",
+      "gold"
+    ],
+    "dmsAirKamuiShuriken": [
+      "star",
+      "dark"
+    ],
+    "edoItachiAirYasaka": [
+      "star",
+      "kurama"
+    ],
+    "edoMinatoAirRaijinDrop": [
+      "orb",
+      "gold"
+    ],
+    "edoNagatoAirMissile": [
+      "rain",
+      "fire"
+    ],
+    "gaaraAirSandHail": [
+      "rain",
+      "sand"
+    ],
+    "gaaraKidAirSandShuriken": [
+      "shard",
+      "sand"
+    ],
+    "gate6LeeAirLotus": [
+      "vortex",
+      "green"
+    ],
+    "guyAirDynamicEntry": [
+      "fist",
+      "green"
+    ],
+    "guyGate8AirSekizoDive": [
+      "fist",
+      "blood"
+    ],
+    "hakuAirSenbonRain": [
+      "rain",
+      "ice"
+    ],
+    "hashiramaAirDeityGate": [
+      "wall",
+      "red"
+    ],
+    "hidanAirScytheCleave": [
+      "crescent",
+      "blood"
+    ],
+    "hinataAirVacuumPalm": [
+      "ring",
+      "purple"
+    ],
+    "hinataKidAirSpinPalms": [
+      "vortex",
+      "purple"
+    ],
+    "hiruzenAirShurikenClone": [
+      "star",
+      "steel"
+    ],
+    "hokageAirRasenshuriken": [
+      "star",
+      "kurama"
+    ],
+    "indraAirLightningRain": [
+      "rain",
+      "purple"
+    ],
+    "inoAirPetalStorm": [
+      "leaves",
+      "pink"
+    ],
+    "inoKidAirMindPulse": [
+      "ring",
+      "pink"
+    ],
+    "isshikiAirCubeDrop": [
+      "wall",
+      "black"
+    ],
+    "itachiAirPhoenixFlower": [
+      "flame",
+      "fire"
+    ],
+    "jiraiyaAirMassiveRasen": [
+      "orb",
+      "chakra"
+    ],
+    "airAlmightyPush": [
+      "ring",
+      "chakra"
+    ],
+    "airGuillotineDrop": [
+      "gwave",
+      "lightning"
+    ],
+    "airKagutsuchiArrow": [
+      "flame",
+      "black"
+    ],
+    "airPrimaryLotus": [
+      "vortex",
+      "wind"
+    ],
+    "airPrimaryLotusKid": [
+      "vortex",
+      "wind"
+    ],
+    "airDeityGates": [
+      "wall",
+      "red"
+    ],
+    "airSageRasenShuriken": [
+      "star",
+      "gold"
+    ],
+    "airInkBombBirds": [
+      "bird",
+      "ink"
+    ],
+    "airCherryDiveSlam": [
+      "fist",
+      "pink"
+    ],
+    "airKunaiBombDrop": [
+      "tag",
+      "fire"
+    ],
+    "airSaradaFireball": [
+      "flame",
+      "fire"
+    ],
+    "airIronSandRain": [
+      "rain",
+      "black"
+    ],
+    "airChidoriSpear": [
+      "beam",
+      "lightning"
+    ],
+    "airLionBarrage": [
+      "burst",
+      "steel"
+    ],
+    "airPaperBombDrop": [
+      "tag",
+      "fire"
+    ],
+    "airPaperBombKunai": [
+      "tag",
+      "fire"
+    ],
+    "airKikaichuDive": [
+      "swarm",
+      "dark"
+    ],
+    "airKikaichuOrbKid": [
+      "orb",
+      "dark"
+    ],
+    "airHaloDance": [
+      "flame",
+      "fire"
+    ],
+    "airTruthSeekerBarrage": [
+      "orb",
+      "black"
+    ],
+    "airSixTailsOrb": [
+      "orb",
+      "blood"
+    ],
+    "airWaterGreatSword": [
+      "sword",
+      "water"
+    ],
+    "airSusanooArrow": [
+      "beam",
+      "purple"
+    ],
+    "airWindScythe": [
+      "crescent",
+      "wind"
+    ],
+    "airKunaiRain": [
+      "rain",
+      "steel"
+    ],
+    "airKunaiFanKid": [
+      "rain",
+      "steel"
+    ],
+    "airWaterSeveringWave": [
+      "beam",
+      "water"
+    ],
+    "airSilverWheel": [
+      "vortex",
+      "green"
+    ],
+    "airHeavenlyKick": [
+      "column",
+      "gold"
+    ],
+    "airDestroyerFlame": [
+      "flame",
+      "fire"
+    ],
+    "airBombBlastDance": [
+      "vortex",
+      "fire"
+    ],
+    "yamatoAirWoodDrop": [
+      "wall",
+      "wood"
+    ],
+    "zabuzaAirExecutionCleave": [
+      "sword",
+      "mist"
+    ]
+  },
+  "per_form_ai": {
+    "naruto_kid": [
+      "kidRasengan",
+      "dv",
+      {
+        "w": 132,
+        "h": 122,
+        "ex": 130
+      }
+    ],
+    "naruto_kid*": [
+      "kyuubiRoarWave",
+      "dr",
+      {
+        "w": 175,
+        "h": 175,
+        "ex": 185,
+        "col": "#fbbf24"
+      }
+    ],
+    "naruto": [
+      "odamaRasengan",
+      "dv",
+      {
+        "w": 152,
+        "h": 144,
+        "ex": 160
+      }
+    ],
+    "naruto*": [
+      "kcmPlanetaryRasen",
+      "dv",
+      {
+        "w": 168,
+        "h": 156,
+        "ex": 175
+      }
+    ],
+    "sage_naruto": [
+      "airSageRasenShuriken",
+      "sh",
+      {
+        "w": 180,
+        "h": 170,
+        "spd": 15,
+        "ex": 210
+      }
+    ],
+    "sage_naruto*": [
+      "airSixTailsOrb",
+      "sh",
+      {
+        "w": 124,
+        "h": 120,
+        "spd": 14.5,
+        "ex": 165
+      }
+    ],
+    "sixpaths_naruto": [
+      "airTruthSeekerBarrage",
+      "sh",
+      {
+        "n": 3,
+        "sy": 26,
+        "w": 72,
+        "h": 72,
+        "spd": 15,
+        "dm": 0.52
+      }
+    ],
+    "hokage_naruto": [
+      "hokageAirRasenshuriken",
+      "sh",
+      {
+        "w": 168,
+        "h": 158,
+        "spd": 15.5,
+        "ex": 195
+      }
+    ],
+    "hokage_naruto*": [
+      "baryonAirMeteorJab",
+      "dv",
+      {
+        "w": 162,
+        "h": 120,
+        "dc": 36,
+        "gb": 1
+      }
+    ],
+    "sasuke_kid": [
+      "airLionBarrage",
+      "dv",
+      {
+        "w": 155,
+        "h": 130,
+        "md": 7,
+        "ex": 135
+      }
+    ],
+    "sasuke_kid*": [
+      "cm2AirOnyxMeteor",
+      "dv",
+      {
+        "w": 172,
+        "h": 136,
+        "ex": 170
+      }
+    ],
+    "sasuke": [
+      "airChidoriSpear",
+      "bm",
+      {
+        "w": 320,
+        "h": 64,
+        "life": 20,
+        "md": 6
+      }
+    ],
+    "sasuke*": [
+      "airSusanooArrow",
+      "sh",
+      {
+        "w": 165,
+        "h": 92,
+        "spd": 18,
+        "ex": 150
+      }
+    ],
+    "rinne_sasuke": [
+      "airKagutsuchiArrow",
+      "sh",
+      {
+        "w": 150,
+        "h": 115,
+        "spd": 16,
+        "ex": 130
+      }
+    ],
+    "adult_sasuke": [
+      "adultAirKagutsuchi",
+      "dv",
+      {
+        "w": 164,
+        "h": 124,
+        "md": 7
+      }
+    ],
+    "guy": [
+      "guyAirDynamicEntry",
+      "dv",
+      {
+        "w": 156,
+        "h": 116,
+        "gb": 1,
+        "ds": 22
+      }
+    ],
+    "guy*": [
+      "guyGate8AirSekizoDive",
+      "dv",
+      {
+        "w": 184,
+        "h": 146,
+        "gb": 1,
+        "ex": 185
+      }
+    ],
+    "rocklee": [
+      "airPrimaryLotus",
+      "dv",
+      {
+        "w": 162,
+        "h": 140,
+        "md": 7,
+        "ex": 145
+      }
+    ],
+    "rocklee*": [
+      "gate6LeeAirLotus",
+      "dv",
+      {
+        "w": 164,
+        "h": 138,
+        "md": 7,
+        "gb": 1
+      }
+    ],
+    "rocklee_kid": [
+      "airPrimaryLotusKid",
+      "dv",
+      {
+        "w": 155,
+        "h": 135,
+        "md": 7,
+        "ex": 140
+      }
+    ],
+    "sakura": [
+      "airCherryDiveSlam",
+      "dv",
+      {
+        "w": 175,
+        "h": 140,
+        "gb": 1,
+        "ex": 165
+      }
+    ],
+    "sakura_kid": [
+      "airKunaiBombDrop",
+      "rn",
+      {
+        "n": 4,
+        "sx": 48,
+        "w": 56,
+        "h": 64,
+        "ex": 100,
+        "dm": 0.41
+      }
+    ],
+    "tsunade": [
+      "airHeavenlyKick",
+      "dv",
+      {
+        "w": 185,
+        "h": 150,
+        "gb": 1,
+        "ex": 180
+      }
+    ],
+    "hinata": [
+      "hinataAirVacuumPalm",
+      "sh",
+      {
+        "w": 106,
+        "h": 88,
+        "spd": 14,
+        "dc": 22
+      }
+    ],
+    "hinata_kid": [
+      "hinataKidAirSpinPalms",
+      "dv",
+      {
+        "w": 148,
+        "h": 132,
+        "dc": 28,
+        "md": 7
+      }
+    ],
+    "neji": [
+      "airPalmWave",
+      "sh",
+      {
+        "w": 120,
+        "h": 92,
+        "spd": 14.5,
+        "dc": 26
+      }
+    ],
+    "neji_kid": [
+      "kaitenSpin",
+      "dv",
+      {
+        "w": 152,
+        "h": 134,
+        "dc": 30,
+        "md": 7
+      }
+    ],
+    "kiba": [
+      "fangOverFang",
+      "dv",
+      {
+        "w": 148,
+        "h": 112,
+        "md": 7
+      }
+    ],
+    "kiba_kid": [
+      "fangOverFang",
+      "dv",
+      {
+        "w": 140,
+        "h": 104,
+        "md": 7
+      }
+    ],
+    "shino": [
+      "airKikaichuDive",
+      "sh",
+      {
+        "w": 128,
+        "h": 115,
+        "spd": 11.5,
+        "hom": 0.16,
+        "dc": 36
+      }
+    ],
+    "shino_kid": [
+      "airKikaichuOrbKid",
+      "sh",
+      {
+        "w": 118,
+        "h": 110,
+        "spd": 10.5,
+        "hom": 0.15,
+        "dc": 32
+      }
+    ],
+    "shikamaru": [
+      "airPaperBombDrop",
+      "rn",
+      {
+        "n": 4,
+        "sx": 50,
+        "w": 60,
+        "h": 66,
+        "ex": 115,
+        "dm": 0.41
+      }
+    ],
+    "shikamaru_kid": [
+      "airPaperBombKunai",
+      "sh",
+      {
+        "n": 3,
+        "sp": 1.2,
+        "w": 56,
+        "h": 42,
+        "spd": 14,
+        "ex": 95,
+        "dm": 0.55
+      }
+    ],
+    "choji": [
+      "chojiAirBoulderDrop",
+      "dv",
+      {
+        "w": 156,
+        "h": 148,
+        "gb": 1,
+        "ex": 155
+      }
+    ],
+    "choji_kid": [
+      "chojiKidAirSpikyDrop",
+      "dv",
+      {
+        "w": 148,
+        "h": 140,
+        "gb": 1,
+        "ex": 145
+      }
+    ],
+    "ino": [
+      "inoAirPetalStorm",
+      "sh",
+      {
+        "n": 4,
+        "sp": 1.4,
+        "w": 62,
+        "h": 48,
+        "spd": 14.5,
+        "dm": 0.44
+      }
+    ],
+    "ino_kid": [
+      "inoKidAirMindPulse",
+      "sh",
+      {
+        "w": 118,
+        "h": 96,
+        "spd": 14,
+        "fz": 42
+      }
+    ],
+    "tenten": [
+      "airKunaiRain",
+      "rn",
+      {
+        "n": 6,
+        "sx": 46,
+        "w": 48,
+        "h": 72,
+        "dm": 0.35
+      }
+    ],
+    "tenten_kid": [
+      "airKunaiFanKid",
+      "rn",
+      {
+        "n": 5,
+        "sx": 48,
+        "w": 46,
+        "h": 68,
+        "dm": 0.38
+      }
+    ],
+    "sai": [
+      "airInkBombBirds",
+      "rn",
+      {
+        "n": 4,
+        "sx": 54,
+        "w": 72,
+        "h": 64,
+        "ex": 105,
+        "dm": 0.41
+      }
+    ],
+    "kakashi": [
+      "raikiriDash",
+      "dv",
+      {
+        "w": 152,
+        "h": 114,
+        "ds": 20
+      }
+    ],
+    "kakashi*": [
+      "dmsAirKamuiShuriken",
+      "sh",
+      {
+        "n": 3,
+        "sp": 1.4,
+        "w": 88,
+        "h": 88,
+        "spd": 16,
+        "dm": 0.5
+      }
+    ],
+    "anbu_kakashi": [
+      "anbuAirRaikiriDive",
+      "dv",
+      {
+        "w": 156,
+        "h": 118,
+        "md": 7
+      }
+    ],
+    "kakashi_kid": [
+      "chidoriThrust",
+      "dv",
+      {
+        "w": 150,
+        "h": 116,
+        "ds": 22
+      }
+    ],
+    "obito_kid": [
+      "phoenixFlowerShuriken",
+      "rn",
+      {
+        "n": 5,
+        "sx": 52,
+        "w": 60,
+        "h": 60,
+        "dm": 0.42
+      }
+    ],
+    "asuma": [
+      "asumaAirHienCross",
+      "dv",
+      {
+        "w": 152,
+        "h": 118,
+        "md": 7
+      }
+    ],
+    "yamato": [
+      "yamatoAirWoodDrop",
+      "dr",
+      {
+        "w": 176,
+        "h": 164,
+        "ex": 155,
+        "fz": 36
+      }
+    ],
+    "jiraiya": [
+      "jiraiyaAirMassiveRasen",
+      "dv",
+      {
+        "w": 176,
+        "h": 168,
+        "ex": 190,
+        "gb": 1
+      }
+    ],
+    "orochimaru": [
+      "hiddenShadowSnakes",
+      "sh",
+      {
+        "w": 136,
+        "h": 82,
+        "spd": 14.5
+      }
+    ],
+    "gaara": [
+      "gaaraAirSandHail",
+      "rn",
+      {
+        "n": 6,
+        "sx": 46,
+        "w": 52,
+        "h": 64,
+        "dm": 0.36
+      }
+    ],
+    "gaara_kid": [
+      "gaaraKidAirSandShuriken",
+      "sh",
+      {
+        "n": 3,
+        "sp": 1.3,
+        "w": 56,
+        "h": 44,
+        "spd": 14.5,
+        "dm": 0.48
+      }
+    ],
+    "temari": [
+      "airWindScythe",
+      "sh",
+      {
+        "n": 2,
+        "sp": 1.3,
+        "w": 115,
+        "h": 88,
+        "spd": 15.5
+      }
+    ],
+    "kankuro": [
+      "puppetPoisonDarts",
+      "rn",
+      {
+        "n": 6,
+        "sx": 46,
+        "w": 46,
+        "h": 68,
+        "dm": 0.36
+      }
+    ],
+    "suigetsu": [
+      "airWaterGreatSword",
+      "dv",
+      {
+        "w": 168,
+        "h": 132,
+        "gb": 1,
+        "ex": 140
+      }
+    ],
+    "zabuza": [
+      "zabuzaAirExecutionCleave",
+      "dv",
+      {
+        "ds": 16,
+        "w": 174,
+        "h": 130,
+        "ex": 135,
+        "gb": 1
+      }
+    ],
+    "haku": [
+      "hakuAirSenbonRain",
+      "rn",
+      {
+        "n": 6,
+        "sx": 46,
+        "w": 46,
+        "h": 74,
+        "dm": 0.36
+      }
+    ],
+    "kimimaro": [
+      "camelliaBoneSword",
+      "dv",
+      {
+        "w": 152,
+        "h": 118,
+        "gb": 1
+      }
+    ],
+    "killerbee": [
+      "acrobatSevenBlades",
+      "dv",
+      {
+        "w": 152,
+        "h": 120,
+        "md": 7
+      }
+    ],
+    "shisui": [
+      "airHaloDance",
+      "sh",
+      {
+        "w": 138,
+        "h": 96,
+        "spd": 15.5,
+        "ex": 120
+      }
+    ],
+    "kabuto": [
+      "sageWhiteRage",
+      "dr",
+      {
+        "w": 168,
+        "h": 168,
+        "fz": 46,
+        "ex": 165
+      }
+    ],
+    "itachi": [
+      "itachiAirPhoenixFlower",
+      "sh",
+      {
+        "n": 3,
+        "sp": 1.4,
+        "w": 76,
+        "h": 62,
+        "spd": 15,
+        "dm": 0.48
+      }
+    ],
+    "itachi*": [
+      "edoItachiAirYasaka",
+      "sh",
+      {
+        "n": 3,
+        "sp": 1.4,
+        "w": 88,
+        "h": 88,
+        "spd": 15.5,
+        "dm": 0.52
+      }
+    ],
+    "pain": [
+      "airAlmightyPush",
+      "dv",
+      {
+        "w": 190,
+        "h": 160,
+        "gb": 1,
+        "ex": 150
+      }
+    ],
+    "pain*": [
+      "edoNagatoAirMissile",
+      "rn",
+      {
+        "n": 5,
+        "sx": 54,
+        "w": 64,
+        "h": 72,
+        "dm": 0.42,
+        "ex": 95
+      }
+    ],
+    "konan": [
+      "paperShuriken",
+      "rn",
+      {
+        "n": 5,
+        "sx": 50,
+        "w": 56,
+        "h": 56,
+        "dm": 0.42
+      }
+    ],
+    "deidara": [
+      "deidaraAirClayBombing",
+      "rn",
+      {
+        "n": 4,
+        "sx": 54,
+        "w": 68,
+        "h": 54,
+        "dm": 0.42,
+        "ex": 105
+      }
+    ],
+    "kisame": [
+      "samehadaDrain",
+      "dv",
+      {
+        "w": 164,
+        "h": 132,
+        "dc": 35,
+        "gb": 1
+      }
+    ],
+    "obito": [
+      "bombBlastDance",
+      "sh",
+      {
+        "w": 176,
+        "h": 148,
+        "spd": 13.5,
+        "md": 7
+      }
+    ],
+    "obito*": [
+      "airBombBlastDance",
+      "sh",
+      {
+        "w": 165,
+        "h": 125,
+        "spd": 14.5,
+        "ex": 150
+      }
+    ],
+    "hidan": [
+      "hidanAirScytheCleave",
+      "dv",
+      {
+        "w": 164,
+        "h": 132,
+        "md": 7
+      }
+    ],
+    "kakuzu": [
+      "searingMigraine",
+      "dr",
+      {
+        "w": 165,
+        "h": 145,
+        "ex": 155
+      }
+    ],
+    "sasori": [
+      "airIronSandRain",
+      "rn",
+      {
+        "n": 6,
+        "sx": 48,
+        "w": 48,
+        "h": 76,
+        "dm": 0.38
+      }
+    ],
+    "hashirama": [
+      "hashiramaAirDeityGate",
+      "dr",
+      {
+        "w": 176,
+        "h": 172,
+        "fz": 46,
+        "ex": 180
+      }
+    ],
+    "hashirama*": [
+      "airDeityGates",
+      "dr",
+      {
+        "w": 175,
+        "h": 165,
+        "fz": 48,
+        "ex": 175
+      }
+    ],
+    "tobirama": [
+      "airWaterSeveringWave",
+      "bm",
+      {
+        "w": 300,
+        "h": 44,
+        "life": 16,
+        "md": 6
+      }
+    ],
+    "hiruzen": [
+      "hiruzenAirShurikenClone",
+      "rn",
+      {
+        "n": 6,
+        "sx": 46,
+        "w": 52,
+        "h": 52,
+        "dm": 0.36
+      }
+    ],
+    "minato": [
+      "raijinRasengan",
+      "dv",
+      {
+        "w": 164,
+        "h": 142,
+        "ex": 165
+      }
+    ],
+    "minato*": [
+      "edoMinatoAirRaijinDrop",
+      "dv",
+      {
+        "w": 164,
+        "h": 146,
+        "ex": 170
+      }
+    ],
+    "raikage": [
+      "airGuillotineDrop",
+      "dv",
+      {
+        "w": 185,
+        "h": 150,
+        "gb": 1,
+        "ex": 175
+      }
+    ],
+    "onoki": [
+      "dustBeam",
+      "bm",
+      {
+        "w": 360,
+        "h": 84,
+        "md": 7
+      }
+    ],
+    "mei": [
+      "lavaMonsterGlob",
+      "rn",
+      {
+        "n": 4,
+        "sx": 56,
+        "w": 68,
+        "h": 64,
+        "dm": 0.45
+      }
+    ],
+    "madara": [
+      "twinMeteors",
+      "dr",
+      {
+        "w": 180,
+        "h": 180,
+        "ex": 200
+      }
+    ],
+    "madara*": [
+      "airDestroyerFlame",
+      "sh",
+      {
+        "w": 185,
+        "h": 145,
+        "spd": 14,
+        "ex": 175
+      }
+    ],
+    "juubidara": [
+      "truthSeekerOrb",
+      "dr",
+      {
+        "n": 2,
+        "sx": 72,
+        "w": 110,
+        "h": 110,
+        "ex": 150
+      }
+    ],
+    "juubito": [
+      "nunobokoSword",
+      "dv",
+      {
+        "w": 176,
+        "h": 138,
+        "gb": 1
+      }
+    ],
+    "kaguya": [
+      "allKillingAshBones",
+      "rn",
+      {
+        "n": 5,
+        "sx": 54,
+        "w": 56,
+        "h": 72,
+        "dm": 0.42
+      }
+    ],
+    "toneri": [
+      "airSilverWheel",
+      "sh",
+      {
+        "w": 190,
+        "h": 160,
+        "spd": 15,
+        "md": 7
+      }
+    ],
+    "indra": [
+      "indraAirLightningRain",
+      "rn",
+      {
+        "n": 5,
+        "sx": 56,
+        "w": 68,
+        "h": 90,
+        "dm": 0.44
+      }
+    ],
+    "ashura": [
+      "ashuraAirWindOrbs",
+      "sh",
+      {
+        "n": 3,
+        "sp": 1.4,
+        "w": 96,
+        "h": 96,
+        "spd": 15,
+        "dm": 0.52
+      }
+    ],
+    "momoshiki": [
+      "momoTakamimusubi",
+      "dr",
+      {
+        "w": 185,
+        "h": 185,
+        "ex": 205
+      }
+    ],
+    "isshiki": [
+      "isshikiAirCubeDrop",
+      "dr",
+      {
+        "w": 168,
+        "h": 168,
+        "ex": 185,
+        "gb": 1
+      }
+    ],
+    "boruto": [
+      "borutoAirVanishingRasen",
+      "sh",
+      {
+        "w": 92,
+        "h": 92,
+        "spd": 14.5,
+        "ex": 110
+      }
+    ],
+    "boruto*": [
+      "karmaRasen",
+      "dv",
+      {
+        "w": 182,
+        "h": 168,
+        "ex": 190
+      }
+    ],
+    "kawaki": [
+      "kawakiArmBlade",
+      "dv",
+      {
+        "w": 156,
+        "h": 124,
+        "gb": 1
+      }
+    ],
+    "sarada": [
+      "airSaradaFireball",
+      "sh",
+      {
+        "w": 125,
+        "h": 105,
+        "spd": 14,
+        "ex": 125
+      }
+    ],
+    "mitsuki": [
+      "mitsukiWindScythe",
+      "sh",
+      {
+        "n": 2,
+        "sp": 1.2,
+        "w": 102,
+        "h": 76,
+        "spd": 15
+      }
+    ]
+  }
+}

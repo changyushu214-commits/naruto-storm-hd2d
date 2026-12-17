@@ -375,6 +375,40 @@ EXPLICIT_OVERRIDES = {
     },
 }
 
+# Explicit canon aerial super (airSuper / AI) names for the 5 non-48f forms
+# plus disambiguated aerial variants for forms whose all94.json AI.jp_name
+# matched an existing ground move slot.
+AIR_SUPER_OVERRIDES = {
+    # 5 forms not in all94.json
+    'yamato': '木遁・大樹林墜撃!!',
+    'zabuza': '断刀・首斬り空墜斬!!',
+    'ems_sasuke': '炎遁・天照空墜撃!!',
+    'guy_gate6': '朝孔雀・空中乱打!!',
+    'guy_gate7': '昼虎・天墜衝!!',
+    # Disambiguated from super/upSuper/downSuper
+    'rocklee': '空中・表蓮華!!',
+    'rocklee_kid': '空中・表蓮華!!',
+    'sage_hashirama': '仙法・明神門・天降!!',
+    'sage_naruto': '仙法・螺旋手裏剣・空投!!',
+    'sarada': '火遁・豪火球・空襲!!',
+    'sasori': '砂鉄時雨・天降!!',
+    'sasuke_kid': '獅子連弾・空墜!!',
+    'shino_kid': '秘術・蟲玉・空降!!',
+    'toneri': '銀輪転生爆・天墜!!',
+    'tsunade': '痛天脚・空墜!!',
+    # Disambiguated from spec/upSpec/subSpec
+    'guy': '空襲・ダイナミックエントリー!!',
+    'itachi': '火遁・鳳仙花爪紅・空!!',
+    'kankuro': '傀儡・毒針雨・空襲!!',
+    'rinne_sasuke': '炎遁・加具土命・天墜!!',
+    'sasuke': '千鳥鋭槍・空貫!!',
+    'tobirama': '水遁・水断波・空斬!!',
+    'valley_madara': '火遁・豪火滅却・天降!!',
+    'war_obito': '火遁・爆風乱舞・空襲!!',
+}
+
+ALL94_JSON = ROOT / 'work' / '_v132_audit' / 'all94.json'
+
 SLOT_MAP = {
     'U': 'spec',
     'WU': 'upSpec',
@@ -383,8 +417,9 @@ SLOT_MAP = {
     'WI': 'upSuper',
     'SI': 'downSuper',
 }
-SLOT_ORDER = ['spec', 'upSpec', 'subSpec', 'super', 'upSuper', 'downSuper']
-SUPER_SLOTS = {'super', 'upSuper', 'downSuper'}
+GROUND_SLOTS = ['spec', 'upSpec', 'subSpec', 'super', 'upSuper', 'downSuper']
+SLOT_ORDER = ['spec', 'upSpec', 'subSpec', 'super', 'upSuper', 'downSuper', 'airSuper']
+SUPER_SLOTS = {'super', 'upSuper', 'downSuper', 'airSuper'}
 DISAMBIG_SUFFIX = {
     'spec': '・壱',
     'upSpec': '・昇',
@@ -392,6 +427,7 @@ DISAMBIG_SUFFIX = {
     'super': '・真',
     'upSuper': '・天',
     'downSuper': '・極',
+    'airSuper': '・空',
 }
 
 def main():
@@ -401,6 +437,8 @@ def main():
     aw_map = {}
     for m in re.finditer(r"^\s*([a-z0-9_]+)\s*:\s*\{[^}]*aw:\s*'([^']+)'", eng_txt, re.M):
         aw_map[m.group(1)] = m.group(2)
+
+    all94 = json.loads(ALL94_JSON.read_text(encoding='utf-8')) if ALL94_JSON.exists() else {}
 
     # Parse moves_audit_v12.md
     audit = {}
@@ -424,13 +462,13 @@ def main():
         entry = {}
         src = audit.get(cid, {})
         ov = EXPLICIT_OVERRIDES.get(cid, {})
-        for s in SLOT_ORDER:
+        for s in GROUND_SLOTS:
             if s in ov:
                 entry[s] = ov[s]
             else:
                 base = src.get(s, '忍術')
                 entry[s] = (base + '!!') if s in SUPER_SLOTS and not base.endswith('!') else base
-        # Guarantee all 6 slots have DISTINCT Japanese names; process supers FIRST so iconic super names stay clean
+        # Guarantee all 6 ground slots have DISTINCT Japanese names; process supers FIRST so iconic super names stay clean
         seen = set()
         for s in ['super', 'upSuper', 'downSuper', 'spec', 'upSpec', 'subSpec']:
             raw = entry[s]
@@ -440,13 +478,27 @@ def main():
                 entry[s] = (norm2 + '!!') if s in SUPER_SLOTS else norm2
                 norm = norm2
             seen.add(norm)
+        # Populate airSuper (AI) from AIR_SUPER_OVERRIDES or all94.json moves_physics.AI.jp_name
+        ai_raw = AIR_SUPER_OVERRIDES.get(cid)
+        if not ai_raw and cid in all94:
+            ai_raw = all94[cid].get('moves_physics', {}).get('AI', {}).get('jp_name', '')
+        if not ai_raw:
+            ai_raw = entry['super'].rstrip('!！') + '・空!!'
+        if not ai_raw.endswith('!') and not ai_raw.endswith('！'):
+            ai_raw = ai_raw + '!!'
+        ai_norm = ai_raw.rstrip('!！')
+        if ai_norm in seen:
+            ai_norm = ai_norm + DISAMBIG_SUFFIX['airSuper']
+            ai_raw = ai_norm + '!!'
+        seen.add(ai_norm)
+        entry['airSuper'] = ai_raw
         entry['awaken'] = aw_map.get(cid, '覚醒!!')
-        assert len({entry[s].rstrip('!！') for s in SLOT_ORDER}) == 6, f'Duplicate slot names for {cid}: {entry}'
+        assert len({entry[s].rstrip('!！') for s in SLOT_ORDER}) == 7, f'Duplicate slot names for {cid}: {entry}'
         jp_moves[cid] = entry
 
     js = (
-        '// Auto-generated from work/team6_audit/moves_audit_v12.md by work/team11_audio/build_jp_moves.py\n'
-        '// 6 DISTINCT canon Japanese move names (spec/upSpec/subSpec/super/upSuper/downSuper) + awaken for all 99 forms.\n'
+        '// Auto-generated from work/team6_audit/moves_audit_v12.md + work/_v132_audit/all94.json by work/team11_audio/build_jp_moves.py\n'
+        '// 7 DISTINCT canon Japanese move names (spec/upSpec/subSpec/super/upSuper/downSuper/airSuper) + awaken for all 99 forms.\n'
         'window.V12_JP_MOVES=' + json.dumps(jp_moves, ensure_ascii=False, separators=(',', ':')) + ';\n'
     )
     OUT_JS.write_text(js, encoding='utf-8')

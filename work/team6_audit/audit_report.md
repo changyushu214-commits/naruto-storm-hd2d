@@ -1,7 +1,7 @@
 # 全角色 100% 差異化與絲滑手感總審計報告 (`final` — **PASS**)
 
-- 審計時間：`2026-12-16T22:29:22.239357+00:00`
-- 目標檔案：`/home/antigravity/work/team4_integration/_build/v12_single.html`（**28.371 MB**）
+- 審計時間：`2026-12-17T04:47:23.802830+00:00`
+- 目標檔案：`/home/antigravity/work/team4_integration/_build/v12_single.html`（**30.534 MB**）
 - JS 語法檢查：`PASS`
 
 ## 六大審計閘門總覽
@@ -13,7 +13,7 @@
 | 3. 全角色招式／音效差異化＆零通用 Fallback | ✅ PASS | 獨立度 100.0%, 非鳴人so6p=0, SFX=23/21 | 0 |
 | 4. 普攻／小招／大招攻擊範圍分級＆預警 | ✅ PASS | 72~162px (短16/中25/長39) | 0 |
 | 5. 鐵律檢核（零中文戰場／同視窗大招／擊殺終結奧義） | ✅ PASS | 中文戰場字=0, isUlt傳遞=4, 覺醒換圖=True | 0 |
-| 6. 超級絲滑手感模組整合與體積控管 | ✅ PASS | 28.371 MB | 0 |
+| 6. 超級絲滑手感模組整合與體積控管 | ✅ PASS | 30.534 MB | 0 |
 
 ### 1. 精靈圖 100% 獨立與 8 幀動作品質 — `PASS`
 - ✅ 全部項目 100% 通過，零缺陷！
@@ -32,7 +32,7 @@
 
 ### 6. 超級絲滑手感模組整合與體積控管 — `PASS`
 **Warnings：**
-- ⚠️ HTML file size 28.371 MB exceeds ideal 2.2 MB budget
+- ⚠️ HTML file size 30.534 MB exceeds ideal 2.2 MB budget
 
 ## 攻擊範圍分級統計
 - 普攻距離：`72px` ～ `162px`（差距 `90px`）

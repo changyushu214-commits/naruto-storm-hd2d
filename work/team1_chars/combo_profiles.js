@@ -523,7 +523,119 @@
     kawaki: { arch: 'shinobi_ninjutsu', reach: 116, hitH: 84, spdM: 1.08, vfxSheet: 'boruto', vfxCell: 1, heavySheet: 'boruto', heavyCell: 3, sfxHit: 'heavy', arcColor: '#e11d48', hook: 'gentle_drain' },
     sarada: { arch: 'expansion_tank', reach: 86, hitH: 80, spdM: 1.06, vfxSheet: 'impact_storm', vfxCell: 5, heavySheet: 'impact_storm', heavyCell: 3, sfxHit: 'chidori', arcColor: '#ef4444', hook: 'expansion_slam' },
     mitsuki: { arch: 'shinobi_ninjutsu', reach: 142, hitH: 84, spdM: 1.08, vfxSheet: 'impact_storm', vfxCell: 5, heavySheet: 'gates_weapon', heavyCell: 0, sfxHit: 'chidori', arcColor: '#2dd4bf', hook: 'chidori_arc' },
+    danzo: { arch: 'uchiha_blade', reach: 114, hitH: 84, spdM: 1.04, vfxSheet: 'gates_weapon', vfxCell: 2, heavySheet: 'impact_storm', heavyCell: 2, sfxHit: 'slash', arcColor: '#38bdf8', hook: 'katon_spark' },
+    danzo_izanagi: { arch: 'uchiha_blade', reach: 122, hitH: 88, spdM: 1.10, vfxSheet: 'impact_storm', vfxCell: 2, heavySheet: 'impact_storm', heavyCell: 5, sfxHit: 'sharingan', arcColor: '#a855f7', hook: 'katon_spark' },
   };
+
+  // ============================================================================
+  // ALL 94 ATLAS48 + 4 LEGACY FORMS (98 TOTAL) ROW-2 EXCLUSIVE J BEHAVIOR TABLE
+  // Derived from visual audit (all94.json): ranged_proj, puppet_attack,
+  // chain_whip, long_melee, roll_charge/beast_rush, and standard melee.
+  // ============================================================================
+  const CHAR_ROW2_BEHAVIOR = {
+    adult_sasuke: {"type":"long_melee","style":"melee_blade","reach":115},
+    anbu_kakashi: {"type":"long_melee","style":"melee_blade","reach":115},
+    ashura: {"type":"long_melee","style":"melee_blade","reach":125},
+    asuma: {"type":"melee","style":"melee_blade","reach":95},
+    baryon: {"type":"melee","style":"melee_brawl","reach":100},
+    boruto: {"type":"melee","style":"melee_brawl","reach":88},
+    choji: {"type":"melee","style":"roll_charge","reach":96,"rushBoost":1.18},
+    choji_kid: {"type":"melee","style":"roll_charge","reach":88,"rushBoost":1.18},
+    cm2_sasuke: {"type":"melee","style":"beast_rush","reach":108,"rushBoost":1.15},
+    deidara: {"type":"ranged_proj","style":"ranged_throw","reach":112,"projKind":"clayBird","projSpd":13.5,"projW":44,"projH":34,"projLife":30,"projEx":54,"projColor":"#fbbf24","projSfx":"paper_bomb","projManga":"\u30dc\u30f3\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","airAtk","airAtk2"]},
+    dms_kakashi: {"type":"melee","style":"melee_blade","reach":105},
+    edo_itachi: {"type":"melee","style":"melee_blade","reach":102},
+    edo_minato: {"type":"melee","style":"melee_blade","reach":110},
+    edo_nagato: {"type":"long_melee","style":"melee_brawl","reach":115},
+    gaara: {"type":"chain_whip","style":"puppet_remote","reach":134,"extReach":162,"projKind":"sandShuriken","projSpd":14.5,"projW":78,"projH":56,"projLife":20,"projColor":"#d97706","projSfx":"sand_wave","projManga":"\u30b6\u30b6\u30c3!!","pullIn":0.24,"projMoves":["atk2","atk3","atk4","fwdAtk","downAtk","airAtk"]},
+    gaara_kid: {"type":"chain_whip","style":"puppet_remote","reach":126,"extReach":152,"projKind":"sandShuriken","projSpd":14.0,"projW":72,"projH":52,"projLife":18,"projColor":"#d97706","projSfx":"sand_wave","projManga":"\u30b6\u30b6\u30c3!!","pullIn":0.22,"projMoves":["atk2","atk3","atk4","fwdAtk","downAtk","airAtk"]},
+    gate6_lee: {"type":"melee","style":"melee_brawl","reach":100,"rushBoost":1.15},
+    guy: {"type":"melee","style":"melee_brawl","reach":102,"rushBoost":1.15},
+    guy_gate8: {"type":"melee","style":"melee_brawl","reach":112,"rushBoost":1.15},
+    haku: {"type":"ranged_proj","style":"ranged_throw","reach":108,"projKind":"iceSenbonRain","projSpd":16.5,"projW":38,"projH":18,"projLife":28,"projCount":2,"projColor":"#7dd3fc","projSfx":"kunai_ring","projManga":"\u30b7\u30e5\u30d1\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","downAtk","airAtk","airAtk2"]},
+    hashirama: {"type":"long_melee","style":"melee_blade","reach":120},
+    hidan: {"type":"chain_whip","style":"chain_long","reach":118,"extReach":152,"projKind":"tripleScytheThrow","projSpd":15.0,"projW":78,"projH":50,"projLife":20,"projColor":"#dc2626","projSfx":"slash","projManga":"\u30ae\u30e9\u30c3!!","pullIn":0.22,"projMoves":["atk3","atk4","fwdAtk","downAtk","airAtk2"]},
+    hinata: {"type":"melee","style":"chakra_palm","reach":92},
+    hinata_kid: {"type":"melee","style":"chakra_palm","reach":86},
+    hiruzen: {"type":"long_melee","style":"melee_blade","reach":135},
+    hokage_naruto: {"type":"melee","style":"melee_brawl","reach":98},
+    indra: {"type":"long_melee","style":"melee_blade","reach":118},
+    ino: {"type":"ranged_proj","style":"ranged_throw","reach":108,"projKind":"flowerPetalShuriken","projSpd":14.2,"projW":42,"projH":30,"projLife":28,"projCount":2,"projColor":"#f472b6","projSfx":"kunai_ring","projManga":"\u30d2\u30e5\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","airAtk"]},
+    ino_kid: {"type":"ranged_proj","style":"ranged_throw","reach":102,"projKind":"flowerPetalShuriken","projSpd":13.8,"projW":38,"projH":28,"projLife":26,"projColor":"#f472b6","projSfx":"kunai_ring","projManga":"\u30d2\u30e5\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","airAtk"]},
+    isshiki: {"type":"long_melee","style":"melee_blade","reach":112},
+    itachi: {"type":"melee","style":"melee_blade","reach":98},
+    jiraiya: {"type":"melee","style":"melee_brawl","reach":104},
+    juubidara: {"type":"long_melee","style":"melee_blade","reach":118},
+    juubito: {"type":"long_melee","style":"melee_blade","reach":118},
+    kabuto: {"type":"melee","style":"melee_blade","reach":96},
+    kaguya: {"type":"ranged_proj","style":"chakra_palm","reach":130,"projKind":"eightyGodsVacuum","projFinisherKind":"allKillingAshBones","projSpd":14.8,"projW":58,"projH":48,"projLife":26,"projColor":"#e879f9","projSfx":"byakugan","projManga":"\u30c9\u30a9\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","downAtk","airAtk","airAtk2"]},
+    kakashi: {"type":"melee","style":"melee_brawl","reach":92},
+    kakashi_kid: {"type":"melee","style":"melee_blade","reach":98},
+    kakuzu: {"type":"chain_whip","style":"chain_long","reach":118,"extReach":154,"projKind":"earthSpearFist","projSpd":15.0,"projW":82,"projH":50,"projLife":18,"projColor":"#10b981","projSfx":"heavy","projManga":"\u30ba\u30c9\u30f3!!","pullIn":0.2,"projMoves":["atk3","atk4","fwdAtk","downAtk"]},
+    kankuro: {"type":"puppet_attack","style":"puppet_remote","reach":178,"projKind":"puppetPoisonDarts","projSpd":14.5,"projW":76,"projH":54,"projLife":20,"projColor":"#a855f7","projSfx":"kunai_ring","projManga":"\u30ac\u30b7\u30e3\u30c3!","puppetRange":178,"projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","downAtk","airAtk","airAtk2"]},
+    karma_boruto: {"type":"melee","style":"melee_brawl","reach":94},
+    kawaki: {"type":"long_melee","style":"melee_blade","reach":116},
+    kcm_naruto: {"type":"melee","style":"melee_brawl","reach":100},
+    kiba: {"type":"melee","style":"beast_rush","reach":102,"rushBoost":1.15},
+    kiba_kid: {"type":"melee","style":"beast_rush","reach":96,"rushBoost":1.15},
+    killerbee: {"type":"melee","style":"melee_blade","reach":108},
+    kimimaro: {"type":"long_melee","style":"melee_blade","reach":110},
+    kisame: {"type":"long_melee","style":"melee_blade","reach":126},
+    konan: {"type":"ranged_proj","style":"ranged_throw","reach":145,"projKind":"paperShuriken","projSpd":15.5,"projW":38,"projH":34,"projLife":30,"projCount":2,"projColor":"#e0f2fe","projSfx":"kunai_ring","projManga":"\u30b7\u30e5\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","airAtk","airAtk2"]},
+    kurama_naruto: {"type":"melee","style":"beast_rush","reach":106,"rushBoost":1.15},
+    madara: {"type":"long_melee","style":"melee_blade","reach":122},
+    mei: {"type":"melee","style":"melee_brawl","reach":98},
+    minato: {"type":"melee","style":"melee_blade","reach":98},
+    mitsuki: {"type":"melee","style":"melee_brawl","reach":96},
+    momoshiki: {"type":"long_melee","style":"melee_blade","reach":114},
+    naruto: {"type":"melee","style":"melee_brawl","reach":92},
+    naruto_kid: {"type":"melee","style":"melee_brawl","reach":88},
+    neji: {"type":"melee","style":"chakra_palm","reach":96},
+    neji_kid: {"type":"melee","style":"chakra_palm","reach":90},
+    obito: {"type":"chain_whip","style":"chain_long","reach":116,"extReach":148,"projKind":"gedoChainBind","projSpd":14.5,"projW":86,"projH":44,"projLife":16,"projColor":"#f97316","projSfx":"slash","projManga":"\u30b8\u30e3\u30e9\u30c3!!","pullIn":0.24,"projMoves":["atk3","atk4","fwdAtk","downAtk"]},
+    obito_kid: {"type":"melee","style":"melee_brawl","reach":88},
+    onoki: {"type":"melee","style":"melee_brawl","reach":102},
+    orochimaru: {"type":"long_melee","style":"melee_blade","reach":122},
+    pain: {"type":"melee","style":"melee_blade","reach":94},
+    raikage: {"type":"melee","style":"melee_brawl","reach":96,"rushBoost":1.15},
+    rinne_sasuke: {"type":"long_melee","style":"melee_blade","reach":108},
+    rocklee: {"type":"melee","style":"melee_brawl","reach":88,"rushBoost":1.15},
+    rocklee_kid: {"type":"melee","style":"melee_brawl","reach":82,"rushBoost":1.15},
+    sage_hashirama: {"type":"long_melee","style":"chakra_palm","reach":108},
+    sage_naruto: {"type":"melee","style":"chakra_palm","reach":94},
+    sai: {"type":"ranged_proj","style":"ranged_throw","reach":116,"projKind":"inkBirdStrike","projSpd":14.5,"projW":56,"projH":40,"projLife":28,"projColor":"#94a3b8","projSfx":"scroll_summon","projManga":"\u30b9\u30d0\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","airAtk","airAtk2"]},
+    sakura: {"type":"melee","style":"melee_brawl","reach":90},
+    sakura_kid: {"type":"melee","style":"melee_brawl","reach":80},
+    sarada: {"type":"melee","style":"melee_brawl","reach":88},
+    sasori: {"type":"puppet_attack","style":"puppet_remote","reach":170,"projKind":"puppetPoisonDarts","projFinisherKind":"hirukoTailWhip","projSpd":15.2,"projW":78,"projH":50,"projLife":20,"projColor":"#f43f5e","projSfx":"kunai_ring","projManga":"\u30b6\u30b7\u30e5\u30c3!","puppetRange":170,"projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","downAtk","airAtk","airAtk2"]},
+    sasuke: {"type":"long_melee","style":"melee_blade","reach":106},
+    sasuke_kid: {"type":"melee","style":"melee_brawl","reach":86},
+    shikamaru: {"type":"melee","style":"melee_blade","reach":92},
+    shikamaru_kid: {"type":"melee","style":"melee_brawl","reach":86},
+    shino: {"type":"ranged_proj","style":"ranged_throw","reach":122,"projKind":"kikaichuSwarm","projSpd":12.0,"projW":52,"projH":44,"projLife":32,"projHom":0.08,"projDrain":10,"projColor":"#7c3aed","projSfx":"bug_swarm","projManga":"\u30d6\u30a5\u30f3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","downAtk","airAtk","airAtk2"]},
+    shino_kid: {"type":"ranged_proj","style":"ranged_throw","reach":114,"projKind":"kikaichuSwarm","projSpd":11.5,"projW":48,"projH":40,"projLife":30,"projHom":0.08,"projDrain":8,"projColor":"#7c3aed","projSfx":"bug_swarm","projManga":"\u30d6\u30a5\u30f3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","downAtk","airAtk","airAtk2"]},
+    shisui: {"type":"long_melee","style":"melee_blade","reach":105},
+    sixpaths_naruto: {"type":"long_melee","style":"melee_blade","reach":108},
+    sixtails_naruto: {"type":"long_melee","style":"beast_rush","reach":116,"rushBoost":1.15},
+    suigetsu: {"type":"long_melee","style":"melee_blade","reach":116},
+    taka_sasuke: {"type":"long_melee","style":"melee_blade","reach":108},
+    temari: {"type":"ranged_proj","style":"ranged_throw","reach":130,"projKind":"windScytheFan","projSpd":14.5,"projW":64,"projH":50,"projLife":24,"projPierce":true,"projColor":"#2dd4bf","projSfx":"swing","projManga":"\u30d3\u30e5\u30a9\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","airAtk","airAtk2"]},
+    tenten: {"type":"ranged_proj","style":"ranged_throw","reach":132,"projKind":"kunaiFanRain","projSpd":15.5,"projW":34,"projH":18,"projLife":28,"projCount":2,"projColor":"#f97316","projSfx":"kunai_ring","projManga":"\u30ad\u30f3\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","downAtk","airAtk","airAtk2"]},
+    tenten_kid: {"type":"ranged_proj","style":"ranged_throw","reach":126,"projKind":"kunaiFanRain","projSpd":15.0,"projW":32,"projH":16,"projLife":28,"projCount":2,"projColor":"#f472b6","projSfx":"kunai_ring","projManga":"\u30ad\u30f3\u30c3!","projMoves":["atk1","atk2","atk3","atk4","fwdAtk","upAtk","downAtk","airAtk","airAtk2"]},
+    tobirama: {"type":"long_melee","style":"melee_blade","reach":106},
+    toneri: {"type":"long_melee","style":"chakra_palm","reach":115},
+    tsunade: {"type":"melee","style":"melee_brawl","reach":92},
+    valley_madara: {"type":"long_melee","style":"melee_blade","reach":118},
+    war_obito: {"type":"chain_whip","style":"chain_long","reach":122,"extReach":156,"projKind":"gedoChainBind","projSpd":15.5,"projW":92,"projH":46,"projLife":18,"projColor":"#a855f7","projSfx":"slash","projManga":"\u30b8\u30e3\u30e9\u30c3!!","pullIn":0.24,"projMoves":["atk3","atk4","fwdAtk","downAtk","airAtk2"]},
+    yamato: {"type":"long_melee","style":"melee_blade","reach":130},
+    zabuza: {"type":"long_melee","style":"melee_blade","reach":134},
+    danzo: {"type":"long_melee","style":"melee_blade","reach":114},
+    danzo_izanagi: {"type":"long_melee","style":"melee_blade","reach":122},
+  };
+
+  function getRow2Behavior(activeId, fallbackId) {
+    return CHAR_ROW2_BEHAVIOR[activeId] || (fallbackId && CHAR_ROW2_BEHAVIOR[fallbackId]) || null;
+  }
 
   // ============================================================================
   // AUTHENTIC ULTIMATE NINJA STORM AWAKENED COMBO MUTATION SYSTEM (#22)
@@ -780,14 +892,21 @@
     };
     const archetype = COMBO_ARCHETYPES[tuning.arch] || COMBO_ARCHETYPES.shinobi_ninjutsu;
     const awkMut = awakened ? getAwakenedMutation(id, archetype.id) : null;
+    const row2 = getRow2Behavior(id, charId);
+    const effReach = row2
+      ? (row2.type === 'puppet_attack'
+          ? Math.max(tuning.reach, row2.puppetRange || row2.reach || 170)
+          : (row2.type === 'long_melee' ? Math.max(tuning.reach, row2.reach || tuning.reach) : tuning.reach))
+      : tuning.reach;
     return {
       charId: id,
       archetypeId: archetype.id,
       archetype,
       tuning,
+      row2,
       awakened: !!awakened,
       awakenMutation: awkMut,
-      meleeReach: tuning.reach + (awkMut ? awkMut.reachBonus : 0),
+      meleeReach: effReach + (awkMut ? awkMut.reachBonus : 0),
       meleeH: tuning.hitH + (awkMut ? awkMut.hitHBonus : 0),
       arcColor: (awkMut && awkMut.arcColor) || tuning.arcColor || archetype.arcColor,
       afterimageColor: (awkMut && awkMut.arcColor) || tuning.arcColor || archetype.afterimageColor,
@@ -812,9 +931,23 @@
     const base = prof.archetype.moves[norm] || prof.archetype.moves.atk1;
     const t = prof.tuning;
 
-    // Character-differentiated reach (76..165px) + authentic Awakened range expansion (no double-scaling!)
+    const r2 = getRow2Behavior(activeId, f && f.def ? f.def.id : null);
+    // Character-differentiated reach (76..185px) from CHAR_ROW2_BEHAVIOR + CHAR_TUNING + Awakened bonus
     const stateReachRatio = MOVE_REACH_RATIO[norm] || 1.0;
-    const finalReach = Math.round(t.reach * stateReachRatio + (awkMut ? awkMut.reachBonus : 0));
+    let baseCharReach = t.reach;
+    if (r2) {
+      if (r2.type === 'puppet_attack') {
+        baseCharReach = Math.max(t.reach, r2.puppetRange || r2.reach || 172);
+      } else if (r2.type === 'chain_whip') {
+        const isExtendedChain = (norm === 'atk3' || norm === 'atk4' || norm === 'fwdAtk' || norm === 'downAtk' || norm === 'downAtk2' || norm === 'downAtk3');
+        baseCharReach = isExtendedChain
+          ? Math.max(t.reach, r2.extReach || 148)
+          : Math.min(Math.max(t.reach, r2.reach || 116), (r2.reach || 120) + 12);
+      } else if (r2.type === 'long_melee' || r2.type === 'ranged_proj') {
+        baseCharReach = Math.max(t.reach, r2.reach || t.reach);
+      }
+    }
+    const finalReach = Math.round(baseCharReach * stateReachRatio + (awkMut ? awkMut.reachBonus : 0));
     const finalHitH = Math.round(Math.max(base.hitH, t.hitH) + (awkMut ? awkMut.hitHBonus : 0));
 
     // Speed & frame calculation (Awakened forms speed up dramatically!)
@@ -828,7 +961,7 @@
     }
     const uniqueHitFrames = Array.from(new Set(hitFrames)).sort((a, b) => b - a);
 
-    // VFX & SFX mutate visibly in Awakening!
+    // VFX & SFX mutate visibly in Awakening; long_melee weapons get wider slash arcs
     const isHeavy = base.heavy || norm === 'atk4' || norm === 'upAtk3' || norm === 'downAtk3' || norm === 'airAtk3' || norm === 'airDownAtk';
     const vfxSheet = awkMut
       ? (isHeavy ? awkMut.heavySheet : awkMut.vfxSheet)
@@ -836,31 +969,51 @@
     const vfxCell = awkMut
       ? (isHeavy ? awkMut.heavyCell : awkMut.vfxCell)
       : (isHeavy ? (t.heavyCell ?? base.vfx.cell) : (t.vfxCell ?? base.vfx.cell));
-    const vfxSize = Math.round(Math.max(base.vfx.size, finalReach * (isHeavy ? 1.36 : 1.14)) * (awk ? 1.12 : 1.0));
+    const bladeArcMult = (r2 && (r2.type === 'long_melee' || r2.type === 'chain_whip' || r2.type === 'puppet_attack')) ? 1.12 : 1.0;
+    const vfxSize = Math.round(Math.max(base.vfx.size, finalReach * (isHeavy ? 1.36 : 1.14)) * bladeArcMult * (awk ? 1.12 : 1.0));
+
+    // Forward lunge & rush momentum scaling (roll_charge / beast_rush / long_melee / fwdAtk)
+    let vxMult = (t.spdM || 1.0) * (awkMut ? awkMut.spdMult : 1.0);
+    if (r2 && r2.rushBoost && (norm === 'fwdAtk' || norm === 'atk3' || norm === 'atk4')) {
+      vxMult *= r2.rushBoost;
+    } else if (r2 && r2.type === 'long_melee' && (norm === 'fwdAtk' || norm === 'atk3' || norm === 'atk4')) {
+      vxMult *= 1.08;
+    }
+    const finalVx = +(Math.max(norm === 'fwdAtk' ? 15.2 : 0, base.vx * vxMult)).toFixed(2);
+
+    // Universal directional J guarantees: upAtk launches + jump-cancel, downAtk sweeps/bounces
+    const isUpLaunch = norm === 'upAtk' || norm === 'upAtk2' || norm === 'upAtk3';
+    const finalVy = norm === 'upAtk' ? Math.min(base.vy, -8.8) : base.vy;
+    const finalKbY = norm === 'upAtk'
+      ? Math.min(base.kbY, -12.6)
+      : (norm === 'downAtk' ? Math.min(base.kbY, -6.5) : (norm === 'downAtk3' ? Math.min(base.kbY, -11.4) : base.kbY));
 
     return {
       moveState: norm,
       archetypeId: prof.archetypeId,
       charId: activeId,
+      row2Type: r2 ? r2.type : 'melee',
+      row2Style: r2 ? r2.style : 'melee_brawl',
       isAwakenedMutated: awk,
       awakenVariantId: awkMut ? awkMut.variant : null,
       dur,
       hitFrame: uniqueHitFrames[0],
       hitFrames: uniqueHitFrames,
-      vx: +(base.vx * (t.spdM || 1.0) * (awkMut ? awkMut.spdMult : 1.0)).toFixed(2),
-      vy: base.vy,
+      vx: finalVx,
+      vy: finalVy,
       rampage: base.rampage,
       reach: finalReach,
       hitH: finalHitH,
       dmg: Math.round(base.dmg * (awkMut ? awkMut.dmgMult : 1.0)),
       kbX: +(base.kbX * (awk ? 1.12 : 1.0)).toFixed(2),
-      kbY: base.kbY,
+      kbY: finalKbY,
       hitstun: base.hitstun + (awk ? 3 : 0),
       heavy: isHeavy,
       knockdown: base.knockdown,
-      guardBreak: base.guardBreak || !!(awkMut && awkMut.guardBreakFinisher && isHeavy),
-      launch: base.launch,
-      slam: base.slam,
+      guardBreak: base.guardBreak || norm === 'downAtk' || norm === 'downAtk3' || !!(awkMut && awkMut.guardBreakFinisher && isHeavy),
+      launch: base.launch || isUpLaunch,
+      canJumpCancelOnHit: norm === 'upAtk' || norm === 'upAtk2',
+      slam: base.slam || norm === 'downAtk3',
       invuln: (base.invuln || 0) + (awk && norm === 'fwdAtk' ? 4 : 0),
       drainChakra: (awkMut && awkMut.drainChakra) || base.drainChakra || (prof.hook === 'gentle_drain' ? 14 : 0),
       drainAwaken: (awkMut && awkMut.drainAwaken) || 0,
@@ -895,13 +1048,147 @@
   // ============================================================================
   // SIGNATURE SPECIAL COMBO HOOKS (Base + Awakened Mutated Hooks, Zero Chinese!)
   // ============================================================================
+  // Per-character Row-2 J attack physics hook (ranged_proj, puppet_attack, chain_whip, rush momentum, upAtk jump-cancel)
+  function runRow2BehaviorHook(f, opp, norm, activeId, prof, helpers) {
+    const r2 = getRow2Behavior(activeId, f && f.def ? f.def.id : null);
+    const { playSfx, pushProj, spawnVfx, spawnPart, spawnManga, col } = helpers;
+    const dir = f.facing || 1;
+    const WW = helpers.WORLD_W || 1280;
+
+    // 1. Universal directional J guarantees: upAtk opens jump-cancel air combo; fwdAtk & rushBoost keep lunge momentum
+    if (norm === 'upAtk' || norm === 'upAtk2') {
+      f.canJumpCancelOnHit = true;
+    }
+    if (norm === 'fwdAtk' || (r2 && r2.rushBoost && (norm === 'atk3' || norm === 'atk4'))) {
+      f.moveDrag = Math.max(f.moveDrag || 0, (r2 && r2.rushBoost) ? 0.95 : 0.93);
+      f.dashMomentumTimer = Math.max(f.dashMomentumTimer || 0, (r2 && r2.rushBoost) ? 11 : 8);
+    }
+
+    if (!r2 || !r2.projKind || !Array.isArray(r2.projMoves) || !r2.projMoves.includes(norm)) {
+      return false;
+    }
+
+    const isAir = norm === 'airAtk' || norm === 'airAtk2' || norm === 'airAtk3';
+    const isFinisher = norm === 'atk4' || norm === 'fwdAtk';
+    const kind = (isFinisher || norm === 'downAtk') && r2.projFinisherKind ? r2.projFinisherKind : r2.projKind;
+    const pCol = r2.projColor || col;
+
+    // 2. Ranged J projectile characters (Deidara, Tenten, Temari, Konan, Shino, Sai, Ino, Haku, Kaguya)
+    if (r2.type === 'ranged_proj') {
+      const spd = r2.projSpd || 14;
+      const baseDmg = norm === 'atk4' ? 28 : (norm === 'fwdAtk' ? 24 : (norm === 'atk3' ? 22 : (norm === 'atk2' || isAir ? 18 : 16)));
+      const count = (norm === 'atk4' && r2.projCount) ? Math.min(3, r2.projCount + 1) : ((norm === 'atk3' || norm === 'fwdAtk' || isAir) && r2.projCount ? r2.projCount : 1);
+      const perDmg = Math.max(10, Math.round(baseDmg / (count > 1 ? (1 + (count - 1) * 0.45) : 1)));
+      let vx = dir * spd;
+      let vy = 0;
+      if (isAir) {
+        const dx = Math.max(70, Math.abs((opp ? opp.x : f.x + dir * 180) - f.x));
+        const dy = ((opp ? opp.y : 472) - 46) - (f.y - 50);
+        const ang = Math.atan2(Math.max(18, Math.min(240, dy)), dx);
+        vx = dir * Math.max(spd * 0.78, Math.cos(ang) * spd);
+        vy = Math.max(2.6, Math.min(spd * 0.55, Math.sin(ang) * spd));
+      } else if (norm === 'upAtk') {
+        vx = dir * (spd * 0.85);
+        vy = -5.2;
+      }
+      const startY = norm === 'downAtk' ? (f.y - 28) : (f.y - 50);
+      playSfx(r2.projSfx || 'kunai_ring');
+      if (isFinisher || norm === 'atk3') {
+        spawnManga(f.x + dir * 48, f.y - 90, r2.projManga || 'シュッ!', pCol, 20);
+      }
+      for (let i = 0; i < count; i++) {
+        const k = i - (count - 1) * 0.5;
+        pushProj({
+          owner: f.slot, kind, charId: activeId, isBasicProj: true,
+          x: f.x + dir * (40 + i * 8), y: startY + k * 12,
+          vx, vy: vy + k * 0.95, dir, dirHint: dir,
+          w: r2.projW || 40, h: r2.projH || 28,
+          dmg: perDmg,
+          kbX: norm === 'atk4' ? 9.5 : (norm === 'fwdAtk' ? 7.5 : 4.2),
+          kbY: norm === 'upAtk' ? -8.5 : (norm === 'atk4' ? -5.5 : -2.2),
+          hitstun: isFinisher ? 22 : 17,
+          color: pCol, life: r2.projLife || 28,
+          heavy: isFinisher,
+          pierce: !!r2.projPierce,
+          explodeRadius: (r2.projEx && (isFinisher || norm === 'atk3' || norm === 'atk1' || norm === 'atk2')) ? r2.projEx : 0,
+          homing: r2.projHom || 0,
+          drainChakra: r2.projDrain || 0,
+        });
+      }
+      return true;
+    }
+
+    // 3. Puppet remote J characters (Kankuro, Sasori): 165-185px puppet slash + dart strikes
+    if (r2.type === 'puppet_attack') {
+      const pRange = r2.puppetRange || r2.reach || 172;
+      const dist = isFinisher ? pRange : Math.round(pRange * 0.78);
+      const px = Math.max(48, Math.min(WW - 48, f.x + dir * dist));
+      const py = norm === 'upAtk' ? (f.y - 84) : (norm === 'downAtk' ? (f.y - 26) : (f.y - 48));
+      playSfx(r2.projSfx || 'kunai_ring');
+      spawnVfx('gates_weapon', 5, px, py, isFinisher ? 142 : 112, 11, { flipX: dir < 0 });
+      spawnPart(px, py, 8, pCol, 5.5, 3.5, 0.04, 16);
+      if (isFinisher || norm === 'atk3') {
+        spawnManga(px, py - 46, r2.projManga || 'ガシャッ!', pCol, 22);
+      }
+      const firesDart = norm === 'atk3' || norm === 'atk4' || norm === 'fwdAtk' || isAir;
+      pushProj({
+        owner: f.slot, kind, charId: activeId, isBasicProj: true,
+        x: firesDart ? (f.x + dir * Math.round(dist * 0.55)) : px,
+        y: py,
+        vx: firesDart ? dir * (r2.projSpd || 14.5) : dir * 3.0,
+        vy: isAir ? 3.8 : (norm === 'upAtk' ? -3.5 : 0),
+        dir, dirHint: dir,
+        w: r2.projW || 78, h: r2.projH || 54,
+        dmg: isFinisher ? 26 : 18,
+        kbX: norm === 'atk4' ? 10.5 : (norm === 'fwdAtk' ? 8.0 : 4.5),
+        kbY: norm === 'upAtk' ? -9.5 : (isFinisher ? -5.5 : -2.6),
+        hitstun: isFinisher ? 24 : 18,
+        color: pCol, life: firesDart ? (r2.projLife || 20) : 10,
+        heavy: isFinisher, pierce: !firesDart || norm === 'atk4',
+      });
+      return true;
+    }
+
+    // 4. Chain / Sickle / Sand-Spear mid-long J characters (Hidan, Obito, War Obito, Kakuzu, Gaara, Gaara Kid)
+    if (r2.type === 'chain_whip') {
+      const extDist = Math.round((r2.extReach || 150) * (isFinisher ? 0.92 : 0.78));
+      const exX = Math.max(48, Math.min(WW - 48, f.x + dir * extDist));
+      const exY = norm === 'downAtk' ? (f.y - 28) : (f.y - 46);
+      playSfx(r2.projSfx || 'slash');
+      spawnPart(exX, exY, 10, pCol, 5.5, 4, 0.08, 18);
+      if (isFinisher || norm === 'atk3') {
+        spawnManga(exX, exY - 46, r2.projManga || 'ジャラッ!!', pCol, 22);
+      }
+      // Gentle chain/sand hook pull-in on atk3 / fwdAtk
+      if ((norm === 'atk3' || norm === 'fwdAtk') && opp && Math.abs(opp.x - exX) < 105 && (opp.invuln || 0) <= 0 && opp.state !== 'guard') {
+        opp.x += (f.x + dir * 92 - opp.x) * (r2.pullIn || 0.22);
+      }
+      pushProj({
+        owner: f.slot, kind, charId: activeId, isBasicProj: true,
+        x: exX, y: exY,
+        vx: dir * (isFinisher ? (r2.projSpd || 14.5) * 0.55 : 4.2),
+        vy: isAir ? 3.5 : 0,
+        dir, dirHint: dir,
+        w: r2.projW || 84, h: r2.projH || 50,
+        dmg: isFinisher ? 26 : 20,
+        kbX: norm === 'atk4' ? 10.0 : 5.2,
+        kbY: norm === 'downAtk' ? -6.2 : -4.2,
+        hitstun: isFinisher ? 24 : 20,
+        color: pCol, life: r2.projLife || 18,
+        heavy: isFinisher, pierce: true,
+      });
+      return true;
+    }
+
+    return false;
+  }
+
   function executeSpecialComboHook(f, opp, moveState, helpers) {
     if (!f || !opp) return false;
     const norm = normalizeMoveState(moveState);
     const activeId = getActiveFormId(f);
     const prof = getComboProfile(activeId, !!f.awakened);
     const hook = prof.hook;
-    if (!hook) return false;
 
     const h = helpers || {};
     const battleObj = h.battle || (root && root.battle) || null;
@@ -913,6 +1200,12 @@
     const col = f.awakened ? (f.def.awakenColor || prof.arcColor) : (f.def.themeColor || prof.arcColor);
     const playSfx = (k) => { if (sfxObj && typeof sfxObj.play === 'function') sfxObj.play(k); };
     const pushProj = (p) => { if (battleObj && Array.isArray(battleObj.projectiles)) battleObj.projectiles.push(p); };
+
+    const didRow2Proj = runRow2BehaviorHook(f, opp, norm, activeId, prof, {
+      playSfx, pushProj, spawnVfx, spawnCrack, spawnPart, spawnManga, col,
+      WORLD_W: h.WORLD_W || (root && root.WORLD_W) || 1280,
+    });
+    if (!hook) return didRow2Proj;
 
     // ==================== AWAKENED MUTATED COMBO HOOKS (#22) ====================
     if (f.awakened) {
@@ -1258,7 +1551,7 @@
     }
 
     // 5. Tenten / Kid Tenten / Temari / Kankuro / Sasori / Haku / Sai / Hidan: combo launches kunai/steel projectiles!
-    if (hook === 'kunai_barrage' && (norm === 'atk2' || norm === 'atk3' || norm === 'atk4' || norm === 'airAtk2')) {
+    if (!didRow2Proj && hook === 'kunai_barrage' && (norm === 'atk2' || norm === 'atk3' || norm === 'atk4' || norm === 'airAtk2')) {
       playSfx('kunai_ring');
       const count = norm === 'atk4' ? 3 : 2;
       spawnVfx('gates_weapon', 5, f.x + f.facing * 42, f.y - 48, 112, 11, { flipX: f.facing < 0 });
@@ -1275,7 +1568,7 @@
     }
 
     // 6. Gaara / Kid Gaara: atk3 / atk4 / fwdAtk extends golden Sand Hand claw & pulls opponent into range!
-    if (hook === 'sand_grab' && (norm === 'atk3' || norm === 'atk4' || norm === 'fwdAtk' || norm === 'downAtk2')) {
+    if (!didRow2Proj && hook === 'sand_grab' && (norm === 'atk3' || norm === 'atk4' || norm === 'fwdAtk' || norm === 'downAtk2')) {
       playSfx('sand_wave');
       const reachX = f.x + f.facing * 124;
       spawnVfx('beast_bug', 7, reachX, f.y - 44, 152, 14, { flipX: f.facing < 0 });
@@ -1319,7 +1612,7 @@
     }
 
     // 9. Ino / Kid Ino / Konan / Deidara / Kid Sakura: Explosive flower/paper-bomb petal burst!
-    if (hook === 'flower_burst' && (norm === 'atk4' || norm === 'downAtk2' || norm === 'upAtk3')) {
+    if (!didRow2Proj && hook === 'flower_burst' && (norm === 'atk4' || norm === 'downAtk2' || norm === 'upAtk3')) {
       playSfx('paper_bomb');
       const bx = f.x + f.facing * 76;
       spawnVfx('hyuga_shadow', 7, bx, f.y - 48, 138, 14);
@@ -1382,7 +1675,7 @@
       return true;
     }
 
-    return false;
+    return didRow2Proj;
   }
 
   // Helper to compute subtle BvN / Little Fighter magnetic approach impulse toward opponent
@@ -1399,6 +1692,8 @@
     AWAKEN_RULES,
     COMBO_ARCHETYPES,
     CHAR_TUNING,
+    CHAR_ROW2_BEHAVIOR,
+    getRow2Behavior,
     AWAKENED_COMBO_MUTATIONS,
     ARCHETYPE_AWAKENED_MUTATION,
     getActiveFormId,
@@ -1416,6 +1711,8 @@
   if (root) {
     root.COMBO_PROFILES_MODULE = api;
     root.COMBO_ARCHETYPES = COMBO_ARCHETYPES;
+    root.CHAR_ROW2_BEHAVIOR = CHAR_ROW2_BEHAVIOR;
+    root.getRow2Behavior = getRow2Behavior;
     root.AWAKEN_RULES = AWAKEN_RULES;
     root.AWAKENED_COMBO_MUTATIONS = AWAKENED_COMBO_MUTATIONS;
     root.getComboProfile = getComboProfile;

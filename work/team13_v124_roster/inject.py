@@ -239,11 +239,13 @@ TAIL_GLUE_JS = r"""
                 const targetSide = isOnlineLive ? (net.role === 'guest' ? 2 : 1) : appState.pickTarget;
                 if (targetSide === 1) {
                   appState.p1Team[slot] = idx;
+                  if (typeof selectKb !== 'undefined' && selectKb && selectKb.p1) { selectKb.p1.zone = 'roster'; selectKb.p1.idx = 17; selectKb.p1.moved = false; }
                   if (isOnlineLive) { if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; appState.pickTarget = 1; }
                   else if (!isTurns) appState.pickTarget = 2;
                   else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; if (appState.activeTeamSlot === 0) appState.pickTarget = 2; }
                 } else {
                   appState.p2Team[slot] = idx;
+                  if (typeof selectKb !== 'undefined' && selectKb && selectKb.p2) { selectKb.p2.zone = 'roster'; selectKb.p2.idx = 17; selectKb.p2.moved = false; }
                   if (isOnlineLive) { if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; appState.pickTarget = 2; }
                   else if (!isTurns) appState.pickTarget = 1;
                   else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; if (appState.activeTeamSlot === 0) appState.pickTarget = 1; }
@@ -397,7 +399,7 @@ TAIL_GLUE_JS = r"""
     if (typeof updateCustomProjectileMotion === 'function') {
       const _v124_motion = updateCustomProjectileMotion;
       updateCustomProjectileMotion = function (p, atk, def) {
-        if (R.updateCustomV124Motion(p, atk, def)) return true;
+        if (R.updateCustomV124Motion(p, atk, def)) return { skipHit: false, handledPos: true };
         return _v124_motion.apply(this, arguments);
       };
     }

@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Generate compact V12_REG entries in vfx_anim_v12.js from work/team6_audit/vfx_kinds_v12.json."""
-import json, pathlib
+"""Generate v13.2 V12_KINDS, HD_PART_KEYS, CHAR_VFX_HD, and clean SIGNATURE_HD blocks in vfx_anim_v12.js."""
+import json, pathlib, re
 
-WORK = pathlib.Path('/home/antigravity/changyushu214-commits/naruto-storm-hd2d/work')
+REPO = pathlib.Path('/home/antigravity/changyushu214-commits/naruto-storm-hd2d')
+WORK = REPO / 'work'
+AUDIT = pathlib.Path('/home/antigravity/work/_v132_audit')
 KINDS_JSON = WORK / 'team6_audit/vfx_kinds_v12.json'
+V12_DATA_JS = WORK / 'team6_audit/v12_data.js'
+AI_KINDS_JSON = AUDIT / 'ai_kinds_v132.json'
+CHAR_VFX_MAP_JSON = AUDIT / 'char_vfx_hd_map.json'
 VFX_JS = WORK / 'team9_vfx/vfx_anim_v12.js'
 
 PAL_MAP = {
@@ -24,6 +29,7 @@ SHAPE_MAP = {
     'star': 'spark', 'sword': 'slash', 'tag': 'burst', 'vortex': 'eyes',
     'wall': 'column',
 }
+
 
 def pick_entry(k, spec):
     sh = spec.get('shape', 'orb')
@@ -54,45 +60,62 @@ def pick_entry(k, spec):
     dur = 22 if shape in ('slash', 'spark') else (40 if shape in ('burst', 'beam') else 50)
     return [shape, el, r, dur]
 
+
+def replace_block(js, start_m, end_m, body):
+    assert start_m in js and end_m in js, f'Missing markers: {start_m} .. {end_m}'
+    a = js.index(start_m)
+    b = js.index(end_m) + len(end_m)
+    return js[:a] + start_m + '\n' + body + '\n' + end_m + js[b:]
+
+
+# 1) Build merged V12_KINDS from vfx_kinds_v12.json + ai_kinds_v132.json + v12_data.js V12_KIND_STYLE
 data = json.loads(KINDS_JSON.read_text(encoding='utf-8'))
+if AI_KINDS_JSON.is_file():
+    ai_raw = json.loads(AI_KINDS_JSON.read_text(encoding='utf-8'))
+    new_ai = ai_raw.get('new_ai_kinds', ai_raw)
+    for k, pair in new_ai.items():
+        if k not in data and isinstance(pair, list) and len(pair) >= 2:
+            data[k] = {'shape': pair[0], 'palette': pair[1], 'look': ''}
+if V12_DATA_JS.is_file():
+    m = re.search(r'Object\.assign\(V12_KIND_STYLE,\s*(\{.*?\})\);', V12_DATA_JS.read_text(encoding='utf-8'))
+    if m:
+        ks = json.loads(m.group(1))
+        for k, pair in ks.items():
+            if k not in data and isinstance(pair, list) and len(pair) >= 2:
+                data[k] = {'shape': pair[0], 'palette': pair[1], 'look': ''}
+
 table = {k: pick_entry(k, v) for k, v in sorted(data.items())}
 blob = json.dumps(table, separators=(',', ':'))
 
 js = VFX_JS.read_text(encoding='utf-8')
-# Add 'bird' silhouette to S.summon if not present
-if "an === 'bird'" not in js:
-    target = "} else if (an === 'wolf') {"
-    bird_code = """} else if (an === 'bird') {
-      c.moveTo(-R * .9, -R * .45 + wob * 8); c.quadraticCurveTo(-R * .2, -R * .95 - wob * 10, R * .35, -R * .5);
-      c.lineTo(R * .95, -R * .42); c.lineTo(R * .45, -R * .22); c.quadraticCurveTo(-R * .1, -R * .05 + wob * 6, -R * .85, -R * .25); c.closePath(); c.fill(); c.stroke();
-      c.beginPath(); c.moveTo(-R * .15, -R * .5); c.quadraticCurveTo(-R * .45, -R * 1.15 - wob * 12, R * .15, -R * .85); c.stroke();
-      c.fillStyle = P[0]; c.beginPath(); c.arc(R * .58, -R * .44, 2.5, 0, TAU); c.fill();
-    } else if (an === 'wolf') {"""
-    assert target in js
-    js = js.replace(target, bird_code, 1)
-
-# Insert/replace V12_KINDS registration block right before `function resolve(kind)`
-start_m = '  // __V12_KINDS_BEGIN__'
-end_m = '  // __V12_KINDS_END__'
-reg_block = (
-    start_m + '\n'
-    + '  var V12_KINDS = ' + blob + ';\n'
-    + '  Object.keys(V12_KINDS).forEach(function (k) {\n'
-    + '    if (D[k]) return;\n'
-    + '    var v = V12_KINDS[k], ex = { rim: 1, trail: v[0] === "orb" ? 1 : 0 };\n'
-    + '    if (v[4]) ex.animal = v[4];\n'
-    + '    def(k, v[0], v[1], v[2], v[3], ex);\n'
-    + '  });\n'
-    + end_m
+# Replace V12_KINDS block
+v12_body = (
+    '  var V12_KINDS = ' + blob + ';\n'
+    '  Object.keys(V12_KINDS).forEach(function (k) {\n'
+    '    if (D[k]) return;\n'
+    '    var v = V12_KINDS[k], ex = { rim: 1, trail: v[0] === "orb" ? 1 : 0 };\n'
+    '    if (v[4]) ex.animal = v[4];\n'
+    '    def(k, v[0], v[1], v[2], v[3], ex);\n'
+    '  });'
 )
-if start_m in js and end_m in js:
-    a = js.index(start_m)
-    b = js.index(end_m) + len(end_m)
-    js = js[:a] + reg_block + js[b:]
-else:
-    anchor = '  function resolve(kind)'
-    assert anchor in js
-    js = js.replace(anchor, reg_block + '\n\n' + anchor, 1)
+js = replace_block(js, '  // __V12_KINDS_BEGIN__', '  // __V12_KINDS_END__', v12_body)
+
+# 2) Inject HD_PART_KEYS, CHAR_VFX_HD, and clean SIGNATURE_HD from char_vfx_hd_map.json
+if CHAR_VFX_MAP_JSON.is_file():
+    cmap = json.loads(CHAR_VFX_MAP_JSON.read_text(encoding='utf-8'))
+    hd_keys = sorted(cmap['hd_part_keys'])
+    sig_clean = dict(sorted(cmap['signature_hd_clean'].items()))
+    char_hd = dict(sorted(cmap['char_vfx_hd'].items()))
+
+    hd_body = '  var HD_PART_KEYS = ' + json.dumps(hd_keys, separators=(',', ':')) + ';'
+    char_body = '  var CHAR_VFX_HD = ' + json.dumps(char_hd, separators=(',', ':')) + ';'
+    sig_body = '  var SIGNATURE_HD = ' + json.dumps(sig_clean, separators=(',', ':')) + ';'
+
+    js = replace_block(js, '  // __HD_PART_KEYS_BEGIN__', '  // __HD_PART_KEYS_END__', hd_body)
+    js = replace_block(js, '  // __CHAR_VFX_HD_BEGIN__', '  // __CHAR_VFX_HD_END__', char_body)
+    js = replace_block(js, '  // __SIGNATURE_HD_BEGIN__', '  // __SIGNATURE_HD_END__', sig_body)
+    print(f'Injected {len(hd_keys)} HD_PART_KEYS, {len(char_hd)} CHAR_VFX_HD, {len(sig_clean)} clean SIGNATURE_HD')
 
 VFX_JS.write_text(js, encoding='utf-8')
-print(f'Registered {len(table)} v12 kinds into {VFX_JS.name} ({len(js)} bytes)')
+print(f'Registered {len(table)} V12_KINDS into {VFX_JS.name} ({len(js)} bytes)')
+

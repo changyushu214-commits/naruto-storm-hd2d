@@ -264,6 +264,11 @@
   P('si_w', 5, { y: 3, sy: 0.86, sx: 1.1, t: 5, af: 7 });
   P('si_c', 4, { x: 5, y: -22, r: -14, sy: 1.1, sx: 0.92, t: -5, af: -9, ab: -9 });
   P('si_s', 6, { x: 10, y: 6, r: 14, sx: 1.24, sy: 0.8, t: 6, af: -8, ab: -10 });
+  // Air Super (air I): aerial gather -> hover charge -> steep dive/bombardment release -> aerial follow-through
+  P('ai_w', 4, { x: -4, y: -6, r: -14, sy: 1.08, sx: 0.94, t: -5, h: -3, af: 8, ab: -8 });
+  P('ai_c', 6, { x: -2, y: -10, r: -8, sy: 0.96, sx: 1.06, t: -4, h: -2, af: 10, ab: -10 });
+  P('ai_s', 6, { x: 18, y: 6, r: 28, sx: 1.24, sy: 0.86, t: 8, h: -4, af: -10, ab: -10, lf: -8, lb: 9 });
+  P('ai_h', 4, { x: 10, y: 2, r: 12, sx: 1.08, sy: 0.96, t: 3, af: -6 });
   // victory poses (v12.2: 100% intact full-body cells 0/5/2/4 ONLY, ZERO cell 6 clutter, ZERO limb rotation!)
   P('v_turn', 0, { sy: 0.98, sx: 1.02 });
   P('v_crouch', 5, { sy: 0.91, sx: 1.06, y: 2 });
@@ -314,6 +319,7 @@
     super: [W(0, 'idle_a'), W(0.12, 'i_w', 'out'), W(0.26, 'i_w', 'sine', 'k'), W(0.5, 'i_c', 'sine', 'kg'), W(0.6, 'i_s', 'expo', 'sag'), W(0.8, 'i_s', 'lin', 'ag'), W(0.9, 'i_h', 'io', 'g'), W(1, 'idle_a')],
     upSuper: [W(0, 'idle_a'), W(0.12, 'wi_w', 'out'), W(0.26, 'wi_w', 'sine', 'k'), W(0.48, 'wi_c', 'sine', 'kg'), W(0.6, 'wi_s', 'expo', 'sag'), W(0.82, 'wi_s', 'lin', 'sag'), W(1, 'jump_apex', 'io')],
     downSuper: [W(0, 'idle_a'), W(0.12, 'si_w', 'out'), W(0.26, 'si_w', 'sine', 'k'), W(0.48, 'si_c', 'out', 'kg'), W(0.6, 'si_s', 'expo', 'sag'), W(0.82, 'si_s', 'lin', 'ag'), W(1, 'idle_a', 'io')],
+    airSuper: [W(0, 'jump_apex'), W(0.12, 'ai_w', 'out'), W(0.26, 'ai_w', 'sine', 'k'), W(0.48, 'ai_c', 'sine', 'kg'), W(0.6, 'ai_s', 'expo', 'sag'), W(0.84, 'ai_s', 'lin', 'sag'), W(0.93, 'ai_h', 'io', 'g'), W(1, 'fall', 'io')],
     awaken: [W(0, 'idle_a'), W(0.25, 'aw_crouch', 'out', 'k'), W(0.55, 'aw_crouch', 'sine', 'kg'), W(0.7, 'aw_burst', 'expo', 'ag'), W(0.85, 'aw_burst', 'lin', 'g'), W(1, 'aw_hold', 'io', 'g')],
     hurt: [W(0, 'hurt_a'), W(0.35, 'hurt_a', 'lin', 'k'), W(1, 'hurt_b', 'out')],
     knockdown: [W(0, 'kd_fly'), W(0.3, 'kd_ground', 'in'), W(0.36, 'kd_ground', 'lin', 'k'), W(0.82, 'kd_ground', 'lin'), W(1, 'kd_rise', 'out')],
@@ -515,6 +521,7 @@
     upSuper: [74, -126, 70, 22, -84, 10, -1],
     subSpec: [-120, 88, 56, 18, -32, 12, 1],
     downSuper: [-132, 96, 66, 22, -34, 14, 1],
+    airSuper: [-144, 102, 72, 24, -44, 14, 1],
   };
 
   // Clone / summon super users (trigger anime smoke puff on super/subSpec entry)
@@ -731,7 +738,7 @@
     if (f.state !== m.st || f.stateTimer !== m.timer || f.animTick !== m.tick) {
       const curDur = f.stateDur > 0 ? f.stateDur : 0;
       if (f.state !== m.st) {
-        if ((m.st === 'fall' || m.st === 'jump' || m.st === 'airDownAtk') && (f.state === 'idle' || f.state === 'walk')) m.land = 9;
+        if ((m.st === 'fall' || m.st === 'jump' || m.st === 'airDownAtk' || m.st === 'airSpec' || m.st === 'airSuper') && (f.state === 'idle' || f.state === 'walk')) m.land = 9;
         // Brief visual follow-through hold (~7f) when returning cleanly to idle after a 48f special/super
         if (SPECIAL_STATES[m.st] && f.state === 'idle' && m.last && m.last.is48 && m.last.c >= 24 && Math.abs(f.vx || 0) < 0.25 && Math.abs(f.vy || 0) < 0.25) {
           m.holdFrames = 7;
@@ -900,7 +907,7 @@
     let sc = 0;
     if (st === 'dash') sc = 0.95;
     else if (st === 'awaken') sc = 1.25;
-    else if (st === 'super' || st === 'upSuper' || st === 'downSuper' || st === 'subSpec') {
+    else if (st === 'super' || st === 'upSuper' || st === 'downSuper' || st === 'airSuper' || st === 'subSpec') {
       const kinds = ((f.def && f.def.iKind) || '') + ' ' + ((f.def && f.def.uKind) || '');
       if (SMOKE_SUPER_FORMS[id] || SMOKE_KIND_RE.test(kinds)) sc = 1.15;
     }
@@ -1239,6 +1246,30 @@
         ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(x1, ly); ctx.stroke();
       }
       ctx.restore();
+    } else if (st === 'airSuper' && sp >= 0.48 && sp <= 0.90) {
+      const t = (sp - 0.48) / 0.42;
+      const fade = t < 0.16 ? t / 0.16 : Math.max(0, 1 - (t - 0.16) / 0.84);
+      ctx.save();
+      ctx.scale(facing, 1);
+      // Aerial super downward-diagonal speedlines + shockwave ring
+      for (let i = -2; i <= 2; i++) {
+        const ox = i * 15 * scale;
+        ctx.strokeStyle = i === 0 ? fxCore : fxCol;
+        ctx.lineWidth = (i === 0 ? 3.8 : 2.5) * scale;
+        ctx.globalAlpha = alpha * fade * (i === 0 ? 0.95 : 0.8);
+        ctx.beginPath();
+        ctx.moveTo(ox - 40 * scale, -138 * scale);
+        ctx.lineTo(ox + 34 * scale, -8 * scale);
+        ctx.stroke();
+      }
+      const rx = (28 + t * 52) * scale, ry = (12 + t * 18) * scale;
+      ctx.strokeStyle = fxCore;
+      ctx.lineWidth = 2.4 * scale;
+      ctx.globalAlpha = alpha * fade * 0.88;
+      ctx.beginPath();
+      ctx.ellipse(8 * scale, -44 * scale, rx, ry, 0.38, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
     } else {
       drawDirectionalMeleeFX(ctx, st, sp, scale, facing, alpha, fxCol, fxCore, fs.ink || '#111827');
     }
@@ -1516,6 +1547,23 @@
       frame = pickSeqWeighted(seq, p);
       if (p >= 0.5 && p <= 0.84) y = 3;
       fx = p < 0.26 ? 'k' : (p < 0.5 ? 'kg' : (p < 0.84 ? 'sag' : 'g'));
+    } else if (st === 'airSuper') {
+      const mv = f48 && f48.moves;
+      const seq = (mv && (mv.AI || mv.I || mv.WI)) || SEQ48_ROW4;
+      frame = pickSeqWeighted(seq, p);
+      if (p < 0.26) {
+        const k = E.out(p / 0.26);
+        y = -6 * k; r = -8 * k; fx = 'k';
+      } else if (p < 0.48) {
+        const k = Math.sin(((p - 0.26) / 0.22) * Math.PI);
+        y = -6 - 4 * k; r = -5; sx = 1.03; sy = 0.97; fx = 'kg';
+      } else if (p <= 0.86) {
+        const k = Math.sin(Math.min(1, (p - 0.48) / 0.38) * Math.PI);
+        x = 14 * k; y = 6 * k; r = 12 * k; sx = 1 + 0.08 * k; sy = 1 - 0.05 * k; fx = 'sag';
+      } else {
+        const k = 1 - (p - 0.86) / 0.14;
+        x = 4 * k; r = 4 * k; fx = 'g';
+      }
     } else if (st === 'awaken') {
       const mv = f48 && f48.moves;
       const seq = (mv && mv.awaken) || SEQ48_AWAKEN;
@@ -1805,7 +1853,7 @@
   };
 
   // Expose choreography phase for VFX_V12 hand-anchored charge / lunge-wrap syncing
-  const SPECIAL_STATES = { spec: 1, upSpec: 1, subSpec: 1, airSpec: 1, super: 1, upSuper: 1, downSuper: 1 };
+  const SPECIAL_STATES = { spec: 1, upSpec: 1, subSpec: 1, airSpec: 1, super: 1, upSuper: 1, downSuper: 1, airSuper: 1 };
   A.getPhase = function (f) {
     if (!f) return null;
     const st = f.state || 'idle';

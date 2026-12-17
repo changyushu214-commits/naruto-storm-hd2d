@@ -413,6 +413,50 @@ def build_html(assets_json_str: str):
     transition: all 0.12s; white-space: nowrap;
   }
   .rival-btn:hover { background: linear-gradient(135deg, #ea580c, #dc2626); border-color: #fff; color: #fff; transform: translateY(-1px); }
+  /* ===== DUAL-PLAYER KEYBOARD SELECT CURSORS (1P ORANGE-GOLD / 2P CYAN-RED) ===== */
+  .kb-cur-p1 {
+    position: relative; z-index: 8 !important;
+    outline: 2.5px solid #fb923c !important;
+    outline-offset: -1px;
+    box-shadow: 0 0 0 2px #fde047, 0 0 14px rgba(251,146,60,0.95) !important;
+    transform: scale(1.05);
+  }
+  .kb-cur-p2 {
+    position: relative; z-index: 8 !important;
+    outline: 2.5px solid #22d3ee !important;
+    outline-offset: -1px;
+    box-shadow: 0 0 0 2px #f43f5e, 0 0 14px rgba(34,211,238,0.92) !important;
+    transform: scale(1.05);
+  }
+  .kb-cur-both {
+    position: relative; z-index: 9 !important;
+    outline: 2.5px solid #fde047 !important;
+    outline-offset: -1px;
+    box-shadow: -3px 0 0 1px #fb923c, 3px 0 0 1px #22d3ee, 0 0 16px rgba(250,204,21,0.95) !important;
+    transform: scale(1.06);
+  }
+  .kb-cur-wrap {
+    position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); z-index: 12;
+    display: flex; gap: 2px; align-items: center; pointer-events: none; white-space: nowrap;
+  }
+  .kb-cur-tag {
+    font-size: 8px; font-weight: 900; line-height: 1.2; padding: 0 3.5px; border-radius: 2px;
+    border: 1px solid #090d16; box-shadow: 0 1px 4px rgba(0,0,0,0.92); letter-spacing: 0.2px;
+  }
+  .kb-cur-tag.p1 { background: linear-gradient(180deg, #fde047, #f97316); color: #090d16; }
+  .kb-cur-tag.p2 { background: linear-gradient(180deg, #67e8f9, #e11d48); color: #ffffff; }
+  .sel-kb-hint {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+    padding: 3px 10px; margin-top: 2px; border-radius: 6px;
+    background: rgba(9,13,24,0.88); border: 1px solid rgba(148,163,184,0.36);
+    font-size: 10.5px; font-weight: 800; color: #e2e8f0; line-height: 1.3;
+  }
+  .sel-kb-hint .kh-p1 { color: #fdba74; }
+  .sel-kb-hint .kh-p2 { color: #67e8f9; }
+  .sel-kb-hint kbd {
+    display: inline-block; padding: 0 4px; margin: 0 1px; border-radius: 3px;
+    background: #1e293b; border: 1px solid #64748b; color: #fef08a; font-size: 9.5px; font-weight: 900;
+  }
 """
     html = must_replace(html, '</style>', extra_css + '</style>', 'extra CSS')
 
@@ -420,7 +464,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         '<span>火影忍者：曉之決戰 × 博人傳（85人全時代）</span>',
-        '<span>火影忍者：終極風暴 HD-2D（80人獨立造型＋16覺醒換圖）</span>',
+        '<span>火影忍者：終極風暴 HD-2D（81人獨立造型＋16覺醒換圖）</span>',
         'topbar brand'
     )
     html = must_replace(
@@ -535,6 +579,25 @@ def build_html(assets_json_str: str):
     )
     html = must_replace(
         html,
+        """    <div class="stage-bar">
+      <span style="font-size:10.5px;font-weight:900;color:#fde047;white-space:nowrap;">場地</span>
+      <div id="stageGrid" class="stage-strip"></div>
+    </div>
+  </div>""",
+        """    <div class="stage-bar">
+      <span style="font-size:10.5px;font-weight:900;color:#fde047;white-space:nowrap;">場地</span>
+      <div id="stageGrid" class="stage-strip"></div>
+    </div>
+    <div id="selectKbHint" class="sel-kb-hint">
+      <span class="kh-p1">1P: <kbd>WASD</kbd>移動 / <kbd>J</kbd>確認 / <kbd>K</kbd>返回</span>
+      <span style="color:#64748b;">｜</span>
+      <span class="kh-p2">2P: <kbd>方向鍵</kbd>移動 / <kbd>Num1</kbd>(或<kbd>1</kbd>)確認 / <kbd>Num2</kbd>(或<kbd>2</kbd>)返回</span>
+    </div>
+  </div>""",
+        'selectScreen keyboard hint footer'
+    )
+    html = must_replace(
+        html,
         '※ 雙方連線成功後會自動跳入 85 人選角畫面；若所在網路封鎖連線，可切換上方「手動邀請碼」。',
         '※ 雙方連線成功後會自動跳入 80 人全時代選角大廳（支援線上 1V1 / 3V3 領隊切換）；若所在網路封鎖連線，可切換上方「手動邀請碼」。',
         'online modal subtitle'
@@ -542,7 +605,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         '三向奧義：<kbd>I</kbd>(1氣) ／ <kbd>W+I</kbd>(1.5氣) ／ <b><kbd>S+I</kbd>(2氣・5段動畫真奧義!)</b><br>\n          援護：<kbd>O</kbd> ／ 長按蓄氣或滿條覺醒：<kbd>H</kbd>（或 <kbd>J+K</kbd>）',
-        '三向奧義：<kbd>I</kbd>(1氣) ／ <kbd>W+I</kbd>(1.5氣) ／ <b><kbd>S+I</kbd>(2氣・同視窗真奧義，擊殺觸發終結奧義!)</b><br>\n          援護：<kbd>O</kbd> ／ 覺醒換圖變身：<kbd>H</kbd>（血量&lt;40% 集氣×1.75；覺醒中 <kbd>I</kbd> 為覺醒爆發技）<br>\n          <b>3v3 領隊切換</b>：<kbd>Q</kbd>/<kbd>E</kbd>（連段中換人突襲斬！）｜ <b>完美格擋</b>：受擊前7幀按 <kbd>S</kbd> ｜ <b>查克拉空中追擊</b>：擊飛後按 <kbd>L</kbd>',
+        '四向奧義：<kbd>I</kbd>(1氣) ／ <kbd>W+I</kbd>(1.5氣) ／ <kbd>空中I</kbd>(1氣) ／ <b><kbd>S+I</kbd>(2氣・同視窗真奧義，擊殺觸發終結奧義!)</b><br>\n          援護：<kbd>O</kbd> ／ 覺醒換圖變身：<kbd>H</kbd>（血量&lt;40% 集氣×1.75；覺醒完整支援四向奧義！）<br>\n          <b>3v3 領隊切換</b>：<kbd>Q</kbd>/<kbd>E</kbd>（連段中換人突襲斬！）｜ <b>完美格擋</b>：受擊前7幀按 <kbd>S</kbd> ｜ <b>查克拉空中追擊</b>：擊飛後按 <kbd>L</kbd>',
         'controls 1P'
     )
     html = must_replace(
@@ -747,7 +810,31 @@ def build_html(assets_json_str: str):
 
     # -------------------------------------------------------------------------
     # 6. KEYS & GAMEPAD: ADD 3V3 LEADER SWITCH (1P Q/E, 2P 7/9/[/], GP RS L/R)
+    #    + DUAL-PLAYER SELECT SCREEN KEYBOARD HOOK
     # -------------------------------------------------------------------------
+    html = must_replace(
+        html,
+        """  window.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (PREVENT.has(e.code) || PREVENT.has(e.key)) { if (appState.screen === 'battle') e.preventDefault(); }
+    if (!keysDown.has(e.code)) justPressed.add(e.code);
+    keysDown.add(e.code);
+    if (e.code === 'Escape' && appState.screen === 'battle') togglePause();
+  });""",
+        """  window.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (PREVENT.has(e.code) || PREVENT.has(e.key)) { if (appState.screen === 'battle' || appState.screen === 'select') e.preventDefault(); }
+    if (appState.screen === 'select' && typeof handleSelectKeydown === 'function') {
+      if (handleSelectKeydown(e)) return;
+    }
+    if (!keysDown.has(e.code)) justPressed.add(e.code);
+    keysDown.add(e.code);
+    if (e.code === 'Escape' && appState.screen === 'battle') togglePause();
+  });""",
+        'keydown select-screen dual keyboard hook'
+    )
     html = must_replace(
         html,
         "const P1_KEYS = { left:['KeyA'], right:['KeyD'], up:['KeyW'], down:['KeyS'], atk:['KeyJ'], jump:['KeyK'], dash:['KeyL'], spec:['KeyU'], sup:['KeyI'], assist:['KeyO'], awakenHold:['KeyH'] };",
@@ -791,7 +878,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0\n    };",
-        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, airComboUsed: false, airHoverUsed: false, airAtkCd: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,\n      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false, moveFeed: null, lastExchangeTag: '',\n      comboLinkStep: 0, comboLinkTimer: 0, dirLinkState: '', dirLinkTimer: 0\n    };",
+        "      visSx: 1, visSy: 1, visRot: 0, visOx: 0, visOy: 0, lastPose: 0, ghostPose: 0, ghostAlpha: 0,\n      guardFrames: 0, multiHitDone: {}, chaseTarget: null, coyoteTimer: 0,\n      guardMeter: 100, guardRegenDelay: 0, shieldFlash: 0, dashCd: 0, airDashesUsed: 0, airDash: false, airTime: 0, airComboUsed: false, airHoverUsed: false, airAtkCd: 0, fastFall: false, ffReq: false, prevDownHeld: false, noChakraFlash: 0,\n      comboTaken: 0, hurtGraceTimer: 0, whiffPenaltyApplied: false, moveFeed: null, lastExchangeTag: '',\n      comboLinkStep: 0, comboLinkTimer: 0, dirLinkState: '', dirLinkTimer: 0,\n      dashMomentumTimer: 0, moveDrag: 0, airDownHold: false, airDownLanded: false\n    };",
         'createFighter extra fields'
     )
     new_start_match = """  function isGimmicksActive() {
@@ -1004,10 +1091,9 @@ def build_html(assets_json_str: str):
       if (dist > 290) { const r = Math.random(); if (r < 0.40 * aggro) ai.aiAction = 'spec'; else if (r < 0.62 * aggro) ai.aiAction = 'dashIn'; else ai.aiAction = 'approach'; }
       else if (dist > idealMelee) {
         const r = Math.random();
-        if (ai.awakened && ai.energy >= 100 && r < 0.36 * aggro) ai.aiAction = 'super';
-        else if (!ai.awakened && ai.energy >= 200 && lv >= 4 && r < 0.14 * aggro) ai.aiAction = 'downSuper';
-        else if (!ai.awakened && ai.energy >= 150 && r < 0.26 * aggro) ai.aiAction = 'upSuper';
-        else if (ai.energy >= 100 && r < 0.40 * aggro) ai.aiAction = 'super';
+        if (ai.energy >= 200 && lv >= 4 && r < (ai.awakened ? 0.22 : 0.14) * aggro) ai.aiAction = 'downSuper';
+        else if (ai.energy >= 150 && r < (ai.awakened ? 0.34 : 0.26) * aggro) ai.aiAction = 'upSuper';
+        else if (ai.energy >= 100 && r < (ai.awakened ? 0.48 : 0.40) * aggro) ai.aiAction = 'super';
         else if (r < 0.65 * aggro) ai.aiAction = Math.random() < 0.5 ? 'fwdAtk' : 'subSpec';
         else ai.aiAction = 'approach';
       } else {
@@ -1103,7 +1189,7 @@ def build_html(assets_json_str: str):
     const hasArmor = !options.heavy && !options.guardBreak && !options.unblockable && !options.isUlt
       && (typeof hasAwakenSuperArmor === 'function' ? hasAwakenSuperArmor(defender) : false);
     // V12.3 COUNTER / PUNISH detection (+12% bonus damage + Move Feed highlight)
-    const defAttacking = ['atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3','downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3','airDownAtk','spec','upSpec','subSpec','airSpec','super','upSuper','downSuper'].includes(defender.state);
+    const defAttacking = ['atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3','downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3','airDownAtk','spec','upSpec','subSpec','airSpec','super','upSuper','downSuper','airSuper'].includes(defender.state);
     const isCounter = !hasArmor && defAttacking && !defender.hitChecked;
     const isPunish = !hasArmor && defAttacking && !!defender.hitChecked && !defender.hitConnected;
     // V12.2 Anti-Infinite Combo Protection: track comboTaken, damage scaling, hitstun decay, and hit-5+ hard knockdown
@@ -1162,7 +1248,7 @@ def build_html(assets_json_str: str):
       if (nextComboTaken >= 4) {
         effHitstun = Math.max(12, Math.round(hitstun * Math.max(0.55, 1 - (nextComboTaken - 3) * 0.15)));
       }
-      const isComboEnder = !!(options.heavyEnder || options.isComboEnder || options.downwardKnockdown || options.isUlt || ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(attacker.state));
+      const isComboEnder = !!(options.heavyEnder || options.isComboEnder || options.downwardKnockdown || options.isUlt || ['atk4','upAtk3','downAtk3','airAtk3'].includes(attacker.state));
       const forceImmediateKD = (!options.multiHitUlt && nextComboTaken >= V12_TUNING.ANTI_INFINITE_KNOCKDOWN_HIT)
         || !!(options.isUlt && !options.multiHitUlt)
         || !!options.hardKnockdown;
@@ -1251,6 +1337,11 @@ def build_html(assets_json_str: str):
     f.whiffPenaltyApplied = false;
     f.subReactTimer = 0;
     f.fastFall = false;
+    f.dashMomentumTimer = 0;
+    f.moveDrag = 0;
+    f.airDownHold = false;
+    f.airDownLanded = false;
+    f.canJumpCancelOnHit = false;
     f.visSx = 1.18; f.visSy = 0.86;
   }
   function spawnCustomSubVfx(f) {
@@ -1360,7 +1451,14 @@ def build_html(assets_json_str: str):
         """  function fireSpecial(f, opp, mode) {
     const d = f.def, awk = f.awakened, col = awk ? d.awakenColor : d.themeColor;
     const preLen = battle.projectiles.length;
+    const keepLunge = () => {
+      if (Math.abs(f.vx) >= 8.5 && !f.moveDrag) {
+        f.moveDrag = 0.96;
+        f.dashMomentumTimer = Math.max(f.dashMomentumTimer || 0, Math.min(20, Math.max(10, f.stateTimer || 14)));
+      }
+    };
     if (awk && typeof fireAwakenedSpecial === 'function' && fireAwakenedSpecial(f, opp, mode)) {
+      keepLunge();
       v12StripHoming(preLen);
       if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) {
         for (let i = preLen; i < battle.projectiles.length; i++) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'special');
@@ -1368,6 +1466,7 @@ def build_html(assets_json_str: str):
       return;
     }
     if (typeof fireCustomSpecials === 'function' && fireCustomSpecials(f, opp, mode)) {
+      keepLunge();
       v12StripHoming(preLen);
       if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) {
         for (let i = preLen; i < battle.projectiles.length; i++) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'special');
@@ -1380,23 +1479,33 @@ def build_html(assets_json_str: str):
     html = must_replace(html, "spawnText(f.x, f.y - 110, '萬象天引！', '#c084fc', 16);", "spawnMangaSfx(f.x, f.y - 110, 'ゴゴゴ!!', '#c084fc', 26);", 'clean 萬象天引 spawnText')
     html = must_replace(html, "spawnText(f.x, f.y - 110, `治癒 +${heal}`, '#4ade80', 16);", "spawnParticles(f.x, f.y - 48, 18, '#4ade80', 6, 4.5, -0.08, 26);", 'clean 治癒 spawnText')
 
-    # Hook fireSuper: awakened exclusive burst action + custom ultimates + Team Bond Synergy + guarantee isUlt:true + telegraph rings!
+    # Hook fireSuper: awakened 4-way supers + custom ultimates + Team Bond Synergy + guarantee isUlt:true + momentum preservation!
     html = must_replace(
         html,
         "  function fireSuper(f, opp, mode) {\n    const d = f.def, awk = f.awakened, col = awk ? d.awakenColor : d.themeColor, id = d.id;",
         """  function fireSuper(f, opp, mode) {
     const d = f.def, awk = f.awakened, col = awk ? d.awakenColor : d.themeColor, id = d.id;
     const preLen = battle.projectiles.length;
-    // Storm Authentic Rule (#22): While awakened, I/W+I/S+I fires Awakened Exclusive Burst Action!
-    if (awk && typeof fireAwakenedAction === 'function' && fireAwakenedAction(f, opp, mode)) {
-      for (let i = preLen; i < battle.projectiles.length; i++) battle.projectiles[i].isUlt = true;
-      v12StripHoming(preLen); v12PostSuper(f, opp, mode, preLen);
-      return;
-    }
+    const keepSupLunge = () => {
+      if (Math.abs(f.vx) >= 8.5 && !f.moveDrag) {
+        f.moveDrag = 0.96;
+        f.dashMomentumTimer = Math.max(f.dashMomentumTimer || 0, Math.min(22, Math.max(12, f.stateTimer || 16)));
+      }
+    };
     if (mode === 'down' && battle.isTurns) {
       triggerTeamBondUltimateAssist(battle, f, opp, { sfx, spawnVfxBurst, spawnParticles, spawnMangaSfx, WORLD_W, GROUND_Y });
     }
+    if (awk && typeof fireAwakenedAction === 'function' && fireAwakenedAction(f, opp, mode)) {
+      keepSupLunge();
+      for (let i = preLen; i < battle.projectiles.length; i++) {
+        battle.projectiles[i].isUlt = true;
+        if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'ult');
+      }
+      v12StripHoming(preLen); v12PostSuper(f, opp, mode, preLen);
+      return;
+    }
     if (typeof fireCustomUltimates === 'function' && fireCustomUltimates(f, opp, mode)) {
+      keepSupLunge();
       for (let i = preLen; i < battle.projectiles.length; i++) {
         battle.projectiles[i].isUlt = true;
         if (SILKY_MOD && SILKY_MOD.applyRangeToProjectile) SILKY_MOD.applyRangeToProjectile(f, battle.projectiles[i], 'ult');
@@ -1673,12 +1782,16 @@ def build_html(assets_json_str: str):
     if (f.state === 'hurt' && useBuf('dash') && f.subGauge >= 100 && f.hp > 0) { performSubstitution(f, opp, inp); return; }
 
     const isMeleeState = ['atk1','atk2','atk3','atk4','fwdAtk','upAtk','upAtk2','upAtk3','downAtk','downAtk2','downAtk3','airAtk','airAtk2','airAtk3'].includes(f.state);
+    const isAirDownLandedHit = (f.state === 'airDownAtk' && onGround && f.hitConnected);
     const isSpecState = ['spec','upSpec','subSpec','airSpec'].includes(f.state);
-    const canHitCancel = (isMeleeState && f.hitConnected);
+    const canHitCancel = (isMeleeState && f.hitConnected) || isAirDownLandedHit;
     const canSuperCancel = (isSpecState && f.hitConnected);
     const isBaseCanAct = ['idle', 'walk', 'jump', 'fall', 'guard', 'charge'].includes(f.state);
     const canSubReact = !isBaseCanAct && ((f.subReactTimer || 0) > 0) && (isMeleeState || isSpecState);
     const canAct = isBaseCanAct || canSubReact;
+    if (f.state === 'airDownAtk') {
+      f.airDownHold = !onGround && !!inp.down;
+    }
     // V13 Frame-1 instant turning whenever actionable (including A+J, A+U, A+I, A+K, A+S guard & anti-sub reaction!)
     if (canAct && dirInput !== 0) f.facing = dirInput;
     const moveSpd = f.def.speed * ((ROLE_META[f.def.role]||ROLE_META.ninjutsu).spdM) * (f.awakened ? 1.24 : 1.0) * (f.freezeTimer > 0 ? 0.35 : 1.0);
@@ -1690,6 +1803,7 @@ def build_html(assets_json_str: str):
       const spec = (COMBO_MOD && COMBO_MOD.getComboMoveSpec) ? COMBO_MOD.getComboMoveSpec(f, moveState) : null;
       const dur = spec ? spec.dur : fallbackDur;
       startAttack(f, moveState, dur, 0);
+      if (moveState === 'airDownAtk') f.airDownHold = !!inp.down;
       f.vx = f.facing * (spec ? spec.vx : defaultVx);
       if (moveState === 'airAtk') {
         // V12.3 Air hover cap: light upward stall (-1.5) at most ONCE per jump
@@ -1711,7 +1825,8 @@ def build_html(assets_json_str: str):
 
     if (canAct || canHitCancel || canSuperCancel) {
       const sCost = 200, wCost = 150, nCost = 100;
-      const reqSupCost = f.awakened ? nCost : (inp.down ? sCost : (inp.up ? wCost : nCost));
+      const supState = !onGround ? 'airSuper' : (inp.down ? 'downSuper' : (inp.up ? 'upSuper' : 'super'));
+      const reqSupCost = supState === 'downSuper' ? sCost : (supState === 'upSuper' ? wCost : nCost);
       if (f.buf.sup > 0 && f.energy < reqSupCost) {
         // Insufficient chakra: clear buffer immediately so it never blocks spec/atk/move!
         f.buf.sup = 0; f.noChakraFlash = 10;
@@ -1720,33 +1835,29 @@ def build_html(assets_json_str: str):
       else if (f.buf.sup > 0 && f.energy >= reqSupCost) {
         if (dirInput !== 0) f.facing = dirInput;
         const _airSupVx = (!onGround && holdingFwd) ? (f.facing * 5) : 0;
-        if (f.awakened) {
-          if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
-          useBuf('sup'); f.energy -= nCost; f.supersUsed++;
-          startAttack(f, 'super', 26, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('awaken');
-          setMoveHint(f, '覺醒專屬爆發技！');
-          if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
-          triggerCutIn(f, f.def.moves.awkI || f.def.moves.i, f.def.awakenedName || f.def.name, f.def.awakenColor);
-        } else if (inp.down) {
-          if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
-          useBuf('sup'); f.energy -= sCost; f.supersUsed++;
-          startAttack(f, 'downSuper', 32, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('awaken');
-          setMoveHint(f, 'S+I 同視窗真奧義！');
-          if (window.SUPER_FLASH) SUPER_FLASH(f, 'downSuper');
-          triggerCutIn(f, f.def.moves.si, f.def.name, f.def.themeColor);
-        } else if (inp.up) {
-          useBuf('sup'); f.energy -= wCost; f.supersUsed++;
-          startAttack(f, 'upSuper', 30, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('super');
-          setMoveHint(f, 'W+I 對空奧義');
-          if (window.SUPER_FLASH) SUPER_FLASH(f, 'upSuper');
-          triggerCutIn(f, f.def.moves.wi, f.def.name, f.def.themeColor);
-        } else {
-          useBuf('sup'); f.energy -= nCost; f.supersUsed++;
-          startAttack(f, 'super', 28, 0); f.invuln = 0; f.vx = _airSupVx; if (!onGround) f.vy = Math.min(f.vy, 0.4); sfx.play('super');
-          setMoveHint(f, !onGround ? '空中 I 奧義' : 'I 招牌奧義');
-          if (window.SUPER_FLASH) SUPER_FLASH(f, 'super');
-          triggerCutIn(f, f.def.moves.i, f.def.name, f.def.themeColor);
-        }
+        if ((canHitCancel || canSuperCancel) && f.slot === 1) completeTut('cancel');
+        useBuf('sup'); f.energy -= reqSupCost; f.supersUsed++;
+        const supDur = supState === 'downSuper' ? 32 : (supState === 'upSuper' ? 30 : (supState === 'airSuper' ? 28 : (f.awakened ? 26 : 28)));
+        startAttack(f, supState, supDur, 0);
+        f.invuln = 0; f.vx = _airSupVx;
+        if (!onGround) f.vy = Math.min(f.vy, supState === 'airSuper' ? 0.3 : 0.4);
+        sfx.play((supState === 'downSuper' || f.awakened) ? 'awaken' : 'super');
+        const hintMap = {
+          airSuper: f.awakened ? '覺醒・空中 I 奧義！' : '空中 I 奧義',
+          downSuper: f.awakened ? '覺醒・S+I 真奧義！' : 'S+I 同視窗真奧義！',
+          upSuper: f.awakened ? '覺醒・W+I 對空奧義！' : 'W+I 對空奧義',
+          super: f.awakened ? '覺醒・I 招牌奧義！' : 'I 招牌奧義'
+        };
+        setMoveHint(f, hintMap[supState] || 'I 招牌奧義');
+        if (window.SUPER_FLASH) SUPER_FLASH(f, supState);
+        const fbMove = supState === 'downSuper' ? (f.def.moves.si || f.def.moves.i)
+          : (supState === 'upSuper' ? (f.def.moves.wi || f.def.moves.i)
+          : (supState === 'airSuper' ? (f.def.moves.ai || (f.awakened ? f.def.moves.awkI : null) || f.def.moves.i)
+          : (f.awakened ? (f.def.moves.awkI || f.def.moves.i) : f.def.moves.i)));
+        const cutMove = f.awakened ? (v12GetMoveNameJP(f, supState) || fbMove) : fbMove;
+        const cutSpeaker = f.awakened ? (f.def.awakenedName || f.def.name) : f.def.name;
+        const cutCol = f.awakened ? (f.def.awakenColor || f.def.themeColor) : f.def.themeColor;
+        triggerCutIn(f, cutMove, cutSpeaker, cutCol);
       }
       else if (!canSuperCancel && f.buf.spec > 0 && (onGround || !f.airComboUsed)) {
         if (dirInput !== 0) f.facing = dirInput;
@@ -1763,7 +1874,7 @@ def build_html(assets_json_str: str):
           startAttack(f, 'subSpec', 22, 0);
           v12PushMoveFeed(f, v12GetMoveNameJP(f, 'subSpec'), 'S+U', col);
         } else {
-          startAttack(f, 'spec', 20, 0); f.vx *= 0.2;
+          startAttack(f, 'spec', 20, 0); f.vx *= 0.45;
           v12PushMoveFeed(f, v12GetMoveNameJP(f, 'spec'), 'U', col);
         }
       }
@@ -1780,10 +1891,10 @@ def build_html(assets_json_str: str):
           if (SILKY_MOD && SILKY_MOD.triggerDashCancelBurst) SILKY_MOD.triggerDashCancelBurst(battle, f, dDir, sfx);
         }
       }
-      else if (canHitCancel && ['upAtk','upAtk2','upAtk3'].includes(f.state) && useBuf('jump') && f.jumpsLeft > 0) {
-        f.vy = -f.def.jumpPower * 0.96; f.jumpsLeft--; f.state = 'jump'; f.visSx = 0.82; f.visSy = 1.24; sfx.play('jump');
+      else if (((canHitCancel && ['upAtk','upAtk2','upAtk3'].includes(f.state)) || ((canHitCancel || canSuperCancel) && f.canJumpCancelOnHit)) && useBuf('jump') && f.jumpsLeft > 0) {
+        f.vy = -f.def.jumpPower * 0.96; f.jumpsLeft--; f.state = 'jump'; f.canJumpCancelOnHit = false; f.visSx = 0.82; f.visSy = 1.24; sfx.play('jump');
       }
-      else if (canHitCancel && ['fwdAtk','upAtk','upAtk2','downAtk','downAtk2','airAtk','airAtk2'].includes(f.state) && useBuf('atk')) {
+      else if (canHitCancel && ['fwdAtk','upAtk','upAtk2','downAtk','downAtk2','airAtk','airAtk2','airDownAtk'].includes(f.state) && useBuf('atk')) {
         if (f.slot === 1) completeTut('cancel');
         if (f.state === 'upAtk') {
           if (inp.down) launchMove('downAtk2', 16, 0, 9, 8);
@@ -1803,6 +1914,10 @@ def build_html(assets_json_str: str):
         } else if (f.state === 'airAtk2') {
           if (inp.down) launchMove('airDownAtk', 20, 0, 6.5, 16.5);
           else launchMove('airAtk3', 20, 0, 7.5, 0);
+        } else if (f.state === 'airDownAtk') {
+          if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6);
+          else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
+          else { launchMove('atk1', 13, 0, 4.2, null); f.comboStep = 1; }
         } else if (f.state === 'fwdAtk') {
           if (inp.up) launchMove('upAtk', 18, 0, 5.5, -8.6);
           else if (inp.down) launchMove('downAtk', 17, 0, 10.5, null);
@@ -1957,10 +2072,18 @@ def build_html(assets_json_str: str):
         const spec = (COMBO_MOD && COMBO_MOD.getComboMoveSpec) ? COMBO_MOD.getComboMoveSpec(f, f.state) : null;
         const elapsed = Math.max(0, f.stateDur - f.stateTimer);
         const hitFrames = (spec && Array.isArray(spec.hitFrames) && spec.hitFrames.length) ? spec.hitFrames : [Math.max(3, Math.floor(f.stateDur * 0.36))];
-        const forceSlam = (f.state === 'airDownAtk' && f.y >= GROUND_Y - 6 && !f.hitChecked);
+        const airDownOnSurface = (f.state === 'airDownAtk' && (f.y >= GROUND_Y - 6 || f.onPlatform));
+        const forceSlam = airDownOnSurface && !f.airDownLanded && !f.hitConnected;
+        if (airDownOnSurface && !f.airDownLanded) {
+          f.airDownLanded = true;
+          f.airDownHold = false;
+          if (f.hitConnected) {
+            spawnGroundCrack(f.x + f.facing * 32, f.y, 145, f.awakened ? f.def.awakenColor : f.def.themeColor);
+          }
+        }
         for (let hi = 0; hi < hitFrames.length; hi++) {
           const hf = hitFrames[hi];
-          if ((elapsed === hf || (forceSlam && hi === 0)) && !f.multiHitDone[hi]) {
+          if ((elapsed === hf && !f.multiHitDone[hi]) || (forceSlam && hi === 0)) {
             f.multiHitDone[hi] = true;
             f.hitChecked = true;
             const reachObj = (SILKY_MOD && SILKY_MOD.getFighterReach) ? SILKY_MOD.getFighterReach(f, f.state) : { rx: (spec ? spec.reach : 100), ry: (spec ? spec.hitH : 82) };
@@ -1968,24 +2091,27 @@ def build_html(assets_json_str: str):
             const ry = Math.round(reachObj.ry || (spec ? spec.hitH : 82));
             const perHitDmg = Math.max(12, Math.round((spec ? spec.dmg : 42) / hitFrames.length));
             const isFinisher = (hi === hitFrames.length - 1);
+            const isAirDown = (f.state === 'airDownAtk');
             const heavy = isFinisher && !!(spec ? spec.heavy : ['atk4','fwdAtk','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state));
-            const isComboEnder = isFinisher && ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(f.state);
-            const downwardKnockdown = isFinisher && (f.state === 'airAtk3' || f.state === 'airDownAtk');
-            const meleeHitstun = v12GetMeleeHitstun(f.state, spec ? spec.hitstun : 22);
+            const isComboEnder = isFinisher && ['atk4','upAtk3','downAtk3','airAtk3'].includes(f.state);
+            const downwardKnockdown = isFinisher && (f.state === 'airAtk3');
+            const meleeHitstun = isAirDown ? Math.max(30, v12GetMeleeHitstun(f.state, spec ? spec.hitstun : 30)) : v12GetMeleeHitstun(f.state, spec ? spec.hitstun : 22);
+            const hitKbX = isAirDown ? 3.8 : (isFinisher ? (spec ? spec.kbX : 7) : 2.2);
+            const hitKbY = isAirDown ? -7.2 : (isFinisher ? (spec ? spec.kbY : -4) : -1.8);
             f.visOx = f.facing * (heavy ? 22 : 12);
             if (hi === 0 && SILKY_MOD && SILKY_MOD.spawnWeaponArc) SILKY_MOD.spawnWeaponArc(battle, f, f.state, rx, ry);
             if (spec && spec.vfxSheet) {
               spawnVfxBurst(spec.vfxSheet, spec.vfxCell || 0, f.x + f.facing * (rx * 0.52), f.y - 46, Math.round(rx * 1.15), heavy ? 14 : 10, { flipX: f.facing < 0, rot: spec.vfxRot || 0 });
             }
-            if (heavy && ['atk4','downAtk','downAtk3','airDownAtk'].includes(f.state)) {
+            if ((heavy && ['atk4','downAtk','downAtk3'].includes(f.state)) || (isAirDown && (airDownOnSurface || heavy))) {
               spawnGroundCrack(f.x + f.facing * (rx * 0.45), f.y, Math.min(185, rx + 24), f.awakened ? f.def.awakenColor : f.def.themeColor);
             }
             if (hi === 0 && COMBO_MOD && COMBO_MOD.executeSpecialComboHook) {
               COMBO_MOD.executeSpecialComboHook(f, opp, f.state, { battle, sfx, spawnVfxBurst, spawnGroundCrack, spawnParticles, spawnMangaSfx, checkMeleeHit, applyHit, WORLD_W, GROUND_Y });
             }
             checkMeleeHit(f, opp, rx, ry, perHitDmg,
-              isFinisher ? (spec ? spec.kbX : 7) : 2.2,
-              isFinisher ? (spec ? spec.kbY : -4) : -1.8,
+              hitKbX,
+              hitKbY,
               meleeHitstun, heavy, {
                 isComboEnder,
                 downwardKnockdown,
@@ -2007,15 +2133,20 @@ def build_html(assets_json_str: str):
         else if (f.state === 'super' && f.stateTimer <= Math.min(22, Math.floor(f.stateDur * 0.72))) { f.hitChecked = true; fireSuper(f, opp, 'neutral'); }
         else if (f.state === 'upSuper' && f.stateTimer <= 22) { f.hitChecked = true; fireSuper(f, opp, 'up'); }
         else if (f.state === 'downSuper' && f.stateTimer <= 24) { f.hitChecked = true; fireSuper(f, opp, 'down'); }
+        else if (f.state === 'airSuper' && f.stateTimer <= 20) { f.hitChecked = true; fireSuper(f, opp, 'air'); }
       }
       if (f.state === 'dash') { f.vx *= V12_TUNING.DASH_DECAY; if (f.airDash) f.vy = 0; }
       else if (f.state === 'fwdAtk') f.vx *= 0.91;
       else if (f.state === 'hurt') f.vx *= onGround ? 0.84 : 0.97;
       else if (f.state === 'knockdown') f.vx *= onGround ? 0.76 : 0.94;
+      else if (f.moveDrag > 0 && ((f.dashMomentumTimer || 0) > 0 || ['spec','upSpec','subSpec','airSpec','super','upSuper','downSuper','airSuper'].includes(f.state))) {
+        f.vx *= f.moveDrag;
+      }
+      else if (f.state === 'airSuper') f.vx *= 0.93;
       else if (f.state !== 'super' && f.state !== 'upSuper' && f.state !== 'downSuper') f.vx *= 0.82;
       else f.vx *= 0.92;
-      if (!onGround && !f.hitChecked && (f.state === 'super' || f.state === 'upSuper' || f.state === 'downSuper')) {
-        f.vy = Math.min(f.vy, 0.4);
+      if (!onGround && !f.hitChecked && (f.state === 'super' || f.state === 'upSuper' || f.state === 'downSuper' || f.state === 'airSuper')) {
+        f.vy = Math.min(f.vy, f.state === 'airSuper' ? 0.3 : 0.4);
       }
       if (f.state === 'hurt' && f.pendingKnockdown && onGround && f.vy > 3.5) {
         f.state = 'knockdown';
@@ -2054,6 +2185,10 @@ def build_html(assets_json_str: str):
             f.pendingKnockdown = false;
           }
           if (f.state === 'dash') f.airDash = false;
+          f.moveDrag = 0;
+          f.dashMomentumTimer = 0;
+          f.airDownHold = false;
+          f.airDownLanded = false;
           // Post-recovery combo link memory for shadowboxing/whiff chains (!f.hitConnected)
           // (only after full recovery/whiff penalty finishes -> preserves V12.2 whiff rule & hit-reset anti-infinite behavior!)
           if (!f.hitConnected && (f.state === 'atk1' || f.state === 'fwdAtk')) { f.comboLinkStep = 1; f.comboLinkTimer = 26; f.dirLinkState = ''; f.dirLinkTimer = 0; }
@@ -2074,14 +2209,15 @@ def build_html(assets_json_str: str):
     html = replace_block(html, '  function updateFighter(f, opp) {', '  function applyPhysicsAndPlatforms(f) {', new_update_fighter, 'updateFighter')
 
     # -------------------------------------------------------------------------
-    # 15. UPGRADE applyPhysicsAndPlatforms (skip broken pillars), updateAssists (3v3 bench + bond ult),
-    #     updateProjectiles (custom motion + clashes + telegraph delay + FIX isUlt!!), explodeProjectile (FIX isUlt!!)
+    # 15. UPGRADE applyPhysicsAndPlatforms (skip broken pillars + airDownHold drop-through),
+    #     updateAssists (3v3 bench + bond ult), updateProjectiles (custom motion + beams + grav + sky-drops + clashes + isUlt),
+    #     explodeProjectile (isUlt)
     # -------------------------------------------------------------------------
     html = must_replace(
         html,
         "      for (const pl of battle.stage.platforms) {\n        if (f.x >= pl.x - 16 && f.x <= pl.x + pl.w + 16 && f.prevY <= pl.y + 8 && f.y >= pl.y) {",
-        "      for (const pl of battle.stage.platforms) {\n        if (pl.broken || pl.x < -500) continue;\n        if (f.x >= pl.x - 16 && f.x <= pl.x + pl.w + 16 && f.prevY <= pl.y + 8 && f.y >= pl.y) {",
-        'applyPhysicsAndPlatforms skip broken pillars'
+        "      for (const pl of battle.stage.platforms) {\n        if (pl.broken || pl.x < -500) continue;\n        if (f.state === 'airDownAtk' && f.airDownHold) continue;\n        if (f.x >= pl.x - 16 && f.x <= pl.x + pl.w + 16 && f.prevY <= pl.y + 8 && f.y >= pl.y) {",
+        'applyPhysicsAndPlatforms skip broken pillars & airDownHold'
     )
     html = must_replace(
         html,
@@ -2105,21 +2241,50 @@ def build_html(assets_json_str: str):
         continue;
       }
       const atk = p.owner === 1 ? battle.p1 : battle.p2, def = p.owner === 1 ? battle.p2 : battle.p1;
-      if (typeof updateCustomProjectileMotion === 'function' && updateCustomProjectileMotion(p, atk, def)) {
-        // custom homing/bouncing motion applied
-      } else if (p.followOwner) { p.x = p.followOwner.x + p.followOwner.facing * p.offsetX; p.y = p.followOwner.y + p.offsetY; }
-      else { p.x += p.vx; p.y += p.vy; if (p.gravity) p.vy += p.gravity; }
+      const cm = (typeof updateCustomProjectileMotion === 'function') ? updateCustomProjectileMotion(p, atk, def) : null;
+      if (cm && cm.skipHit) {
+        if (p.life <= 0) battle.projectiles.splice(i, 1);
+        continue;
+      }
+      if (!(cm && cm.handledPos)) {
+        if (p.followOwner) {
+          p.x = p.followOwner.x + p.followOwner.facing * (p.offsetX || 0);
+          p.y = p.followOwner.y + (p.offsetY || 0);
+        } else {
+          p.x += (p.vx || 0);
+          p.y += (p.vy || 0);
+          const g = p.gravity || p.grav || 0;
+          if (g) p.vy = (p.vy || 0) + g;
+          if (p.bounce && p.y >= GROUND_Y - (p.h || 60) * 0.35 && p.vy > 0) {
+            p.y = GROUND_Y - (p.h || 60) * 0.35;
+            p.vy = -Math.max(6.5, Math.abs(p.vy) * 0.78);
+            battle.shake = Math.max(battle.shake, 7);
+            spawnGroundCrack(p.x, GROUND_Y, 95, p.color);
+            sfx.play('boulder_roll');
+          }
+        }
+      }
       if (p.hitTick > 0) p.hitTick--;
-      if (p.life % 2 === 0 && p.kind !== 'vanishRasengan') battle.particles.push({ x: p.x + (Math.random() - 0.5) * p.w * 0.4, y: p.y + (Math.random() - 0.5) * p.h * 0.4, vx: -p.vx * 0.14 + (Math.random() - 0.5) * 1.5, vy: (Math.random() - 0.5) * 1.5, color: p.color, size: 3.5 + Math.random() * 3.5, gravity: 0, life: 14, maxLife: 14, kind: 'spark' });
+      if (p.life % 2 === 0 && p.kind !== 'vanishRasengan') battle.particles.push({ x: p.x + (Math.random() - 0.5) * p.w * 0.4, y: p.y + (Math.random() - 0.5) * p.h * 0.4, vx: -(p.vx || 0) * 0.14 + (Math.random() - 0.5) * 1.5, vy: (Math.random() - 0.5) * 1.5, color: p.color, size: 3.5 + Math.random() * 3.5, gravity: 0, life: 14, maxLife: 14, kind: 'spark' });
       const hit = Math.abs(def.x - p.x) < (p.w * 0.5 + def.w * 0.48) && Math.abs((def.y - 46) - p.y) < (p.h * 0.5 + def.h * 0.48);
       if (hit && (!p.hasHit || (p.multiHitCd && !p.hitTick))) {
         p.hasHit = true; if (p.multiHitCd) p.hitTick = p.multiHitCd;
-        const hd = p.multiHitCd ? Math.round(p.dmg * 0.34) : p.dmg, dir = p.vx !== 0 ? Math.sign(p.vx) : (def.x >= atk.x ? 1 : -1);
-        applyHit(atk, def, hd, p.kbX, p.kbY, p.hitstun, { heavy: !!p.heavy, heavyEnder: !!(p.heavy && !p.multiHitCd), dir, color: p.color, chip: true, unblockable: !!p.unblockable, freeze: p.freeze || 0, burn: p.burn || 0, drainChakra: p.drainChakra || 0, isUlt: !!p.isUlt, multiHitUlt: !!(p.isUlt && p.multiHitCd) });
+        const hd = p.multiHitCd ? Math.round(p.dmg * 0.34) : p.dmg;
+        const dir = p.dir || (p.vx !== 0 ? Math.sign(p.vx) : (def.x >= atk.x ? 1 : -1));
+        applyHit(atk, def, hd, p.kbX, p.kbY, p.hitstun, { heavy: !!p.heavy, heavyEnder: !!(p.heavy && !p.multiHitCd), dir, color: p.color, chip: true, unblockable: !!p.unblockable, guardBreak: !!p.guardBreak, freeze: p.freeze || 0, burn: p.burn || 0, drainChakra: p.drainChakra || 0, isUlt: !!p.isUlt, multiHitUlt: !!(p.isUlt && p.multiHitCd) });
         if (p.explodeRadius) { explodeProjectile(p, atk, def, false); p.life = 0; } else if (!p.pierce) p.life = 0;
       }
-      if (p.y >= GROUND_Y && p.explodeRadius && p.life > 0) { explodeProjectile(p, atk, def, true); p.life = 0; }
-      if (p.life <= 0 || p.x < -180 || p.x > WORLD_W + 180) battle.projectiles.splice(i, 1);
+      if (p.y >= GROUND_Y && p.life > 0 && !p.followOwner && !p.bounce) {
+        if (p.explodeRadius) {
+          explodeProjectile(p, atk, def, true);
+          p.life = 0;
+        } else if ((p.vy || 0) > 0) {
+          spawnParticles(p.x, GROUND_Y - 4, 10, p.color || '#fde047', 4.5, 4, 0.08, 16);
+          p.life = 0;
+        }
+      }
+      const halfW = (p.w || 0) * 0.5;
+      if (p.life <= 0 || (p.x + halfW) < -220 || (p.x - halfW) > WORLD_W + 220 || p.y > GROUND_Y + 140) battle.projectiles.splice(i, 1);
     }
     // Storm 3 Projectile / Beam Clash!
     if (typeof resolveProjectileClashes === 'function') resolveProjectileClashes(battle);
@@ -2141,7 +2306,7 @@ def build_html(assets_json_str: str):
     html = must_replace(
         html,
         "applyHit(atk, def, dmg, kbX, kbY, hs, { heavy, knockdown: heavy && kbX > 10, ...extra });",
-        "applyHit(atk, def, dmg, kbX, kbY, hs, { heavy, heavyEnder: ['atk4','upAtk3','downAtk3','airAtk3','airDownAtk'].includes(atk.state), ...extra });",
+        "applyHit(atk, def, dmg, kbX, kbY, hs, { heavy, heavyEnder: ['atk4','upAtk3','downAtk3','airAtk3'].includes(atk.state), ...extra });",
         'v12.7 checkMeleeHit no instant knockdown on single heavy'
     )
 
@@ -2154,6 +2319,12 @@ def build_html(assets_json_str: str):
         "  function updateCamera() {\n    const midX =",
         "  function updateCamera() {\n    if (v12VictoryCamera()) return;\n    const midX =",
         'updateCamera victory hook'
+    )
+    html = must_replace(
+        html,
+        "      case 'super': case 'upSuper': case 'downSuper':",
+        "      case 'super': case 'upSuper': case 'downSuper': case 'airSuper':",
+        'getSpritePoseIndex airSuper'
     )
     html = must_replace(
         html,
@@ -2395,10 +2566,286 @@ def build_html(assets_json_str: str):
     #     Tiny Era Color Dot + Awaken Star, Cute Pixel-Portrait Assist Tiles, Instant Hover Preview
     #     with Side-by-Side Portrait + Dynamic 768x96/400x44 Live Animated Combat Sprite!)
     # -------------------------------------------------------------------------
-    new_select_ui = """  function getPreviewIndices() {
+    new_select_ui = """  const selectKb = {
+    p1: { zone: 'roster', idx: 1, slot: 0, moved: false },
+    p2: { zone: 'roster', idx: 2, slot: 0, moved: false }
+  };
+  const SELECT_RULE_IDS = ['ruleGimmickBtn', 'ruleTimeBtn', 'ruleHpBtn', 'ruleRoundsBtn'];
+  function getSelectTotalPages() {
+    return (CHARACTERS.length === 81) ? 5 : Math.max(1, Math.ceil(CHARACTERS.length / 16));
+  }
+  function getSelectPageCellCount(page) {
+    if (page === 4 && CHARACTERS.length === 81) return 18;
+    const start = page * 16;
+    return 1 + Math.min(16, Math.max(0, CHARACTERS.length - start));
+  }
+  function getSelectCharIdxFromCell(page, cellIdx) {
+    if (cellIdx <= 0) return -1;
+    const ci = page * 16 + (cellIdx - 1);
+    return (ci >= 0 && ci < CHARACTERS.length) ? ci : -1;
+  }
+  function getSelectCursorEl(cur) {
+    if (!cur) return null;
+    if (cur.zone === 'roster') {
+      const grid = document.getElementById('rosterGrid');
+      if (!grid || !grid.children.length) return null;
+      const maxCell = Math.min(grid.children.length - 1, getSelectPageCellCount(appState.rosterPage) - 1);
+      const ci = Math.max(0, Math.min(maxCell, cur.idx));
+      cur.idx = ci;
+      const el = grid.children[ci];
+      return (el && !el.classList.contains('p-empty-slot')) ? el : null;
+    }
+    if (cur.zone === 'assist') {
+      const aGrid = document.getElementById('assistGrid');
+      if (!aGrid || !aGrid.children.length) return null;
+      cur.idx = Math.max(0, Math.min(aGrid.children.length - 1, cur.idx));
+      return aGrid.children[cur.idx] || null;
+    }
+    if (cur.zone === 'stage') {
+      const sGrid = document.getElementById('stageGrid');
+      if (!sGrid || !sGrid.children.length) return null;
+      cur.idx = Math.max(0, Math.min(sGrid.children.length - 1, cur.idx));
+      return sGrid.children[cur.idx] || null;
+    }
+    if (cur.zone === 'rules') {
+      cur.idx = Math.max(0, Math.min(SELECT_RULE_IDS.length - 1, cur.idx));
+      return document.getElementById(SELECT_RULE_IDS[cur.idx]);
+    }
+    if (cur.zone === 'start') {
+      return document.getElementById('startBattleBtn');
+    }
+    return null;
+  }
+  function syncSelectCursorDOM(scrollTargetSide) {
+    const root = document.getElementById('selectScreen');
+    if (!root) return;
+    root.querySelectorAll('.kb-cur-p1, .kb-cur-p2, .kb-cur-both').forEach(el => {
+      el.classList.remove('kb-cur-p1', 'kb-cur-p2', 'kb-cur-both');
+    });
+    root.querySelectorAll('.kb-cur-wrap').forEach(el => el.remove());
+    if (appState.screen !== 'select') return;
+    const el1 = getSelectCursorEl(selectKb.p1);
+    const el2 = getSelectCursorEl(selectKb.p2);
+    const addBadge = (el, both, side) => {
+      const wrap = document.createElement('span');
+      wrap.className = 'kb-cur-wrap';
+      if (both) {
+        wrap.innerHTML = '<span class="kb-cur-tag p1">1P</span><span class="kb-cur-tag p2">2P</span>';
+      } else {
+        wrap.innerHTML = side === 1 ? '<span class="kb-cur-tag p1">1P</span>' : '<span class="kb-cur-tag p2">2P</span>';
+      }
+      el.appendChild(wrap);
+    };
+    if (el1 && el2 && el1 === el2) {
+      el1.classList.add('kb-cur-both');
+      addBadge(el1, true, 1);
+    } else {
+      if (el1) { el1.classList.add('kb-cur-p1'); addBadge(el1, false, 1); }
+      if (el2) { el2.classList.add('kb-cur-p2'); addBadge(el2, false, 2); }
+    }
+    const scrollEl = scrollTargetSide === 1 ? el1 : (scrollTargetSide === 2 ? el2 : null);
+    if (scrollEl && typeof scrollEl.scrollIntoView === 'function') {
+      try { scrollEl.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    }
+  }
+  function handleSelectKeydown(e) {
+    if (appState.screen !== 'select') return false;
+    const modalIds = ['onlineModal', 'controlsModal', 'resultScreen'];
+    for (let i = 0; i < modalIds.length; i++) {
+      const m = document.getElementById(modalIds[i]);
+      if (m && m.classList.contains('show')) return false;
+    }
+    const code = e.code;
+    let side = 0, act = '';
+    if (code === 'KeyW') { side = 1; act = 'up'; }
+    else if (code === 'KeyS') { side = 1; act = 'down'; }
+    else if (code === 'KeyA') { side = 1; act = 'left'; }
+    else if (code === 'KeyD') { side = 1; act = 'right'; }
+    else if (code === 'KeyJ') { side = 1; act = 'confirm'; }
+    else if (code === 'KeyK') { side = 1; act = 'cancel'; }
+    else if (code === 'ArrowUp') { side = 2; act = 'up'; }
+    else if (code === 'ArrowDown') { side = 2; act = 'down'; }
+    else if (code === 'ArrowLeft') { side = 2; act = 'left'; }
+    else if (code === 'ArrowRight') { side = 2; act = 'right'; }
+    else if (code === 'Numpad1' || code === 'Digit1') { side = 2; act = 'confirm'; }
+    else if (code === 'Numpad2' || code === 'Digit2') { side = 2; act = 'cancel'; }
+    else return false;
+
+    e.preventDefault();
+    appState.hoverCharIdx = -1;
+    const cur = side === 1 ? selectKb.p1 : selectKb.p2;
+    const other = side === 1 ? selectKb.p2 : selectKb.p1;
+    cur.moved = true;
     const isTurns = appState.mode === 'turns' || (appState.mode === 'online' && !!appState.onlineIsTurns);
-    let c1Idx = appState.p1Team[isTurns && appState.pickTarget === 1 ? appState.activeTeamSlot : 0] || 0;
-    let c2Idx = appState.p2Team[isTurns && appState.pickTarget === 2 ? appState.activeTeamSlot : 0] || 0;
+    const isOnlineLive = (appState.mode === 'online' && typeof net !== 'undefined' && net.connected);
+    const targetSide = isOnlineLive ? (net.role === 'guest' ? 2 : 1) : side;
+    const totalPages = getSelectTotalPages();
+    const cols = 6;
+    let pageChanged = false;
+
+    if (act === 'left' || act === 'right' || act === 'up' || act === 'down') {
+      try { sfx.play('select'); } catch (err) {}
+      if (cur.zone === 'roster') {
+        const cellCount = getSelectPageCellCount(appState.rosterPage);
+        cur.idx = Math.max(0, Math.min(cellCount - 1, cur.idx));
+        const row = Math.floor(cur.idx / cols);
+        const col = cur.idx % cols;
+        const maxRow = Math.floor((cellCount - 1) / cols);
+        if (act === 'left') {
+          if (col > 0) cur.idx--;
+          else {
+            appState.rosterPage = (appState.rosterPage + totalPages - 1) % totalPages;
+            const prevCount = getSelectPageCellCount(appState.rosterPage);
+            cur.idx = Math.min(prevCount - 1, row * cols + (cols - 1));
+            pageChanged = true;
+          }
+        } else if (act === 'right') {
+          const rowEnd = Math.min(cellCount - 1, row * cols + (cols - 1));
+          if (cur.idx < rowEnd) cur.idx++;
+          else {
+            appState.rosterPage = (appState.rosterPage + 1) % totalPages;
+            const nextCount = getSelectPageCellCount(appState.rosterPage);
+            cur.idx = Math.min(nextCount - 1, row * cols);
+            pageChanged = true;
+          }
+        } else if (act === 'up') {
+          if (row > 0) cur.idx -= cols;
+        } else if (act === 'down') {
+          if (row < maxRow) {
+            cur.idx = Math.min(cellCount - 1, cur.idx + cols);
+          } else {
+            cur.zone = 'assist';
+            cur.idx = Math.max(0, Math.min(ASSISTS.length - 1, targetSide === 1 ? appState.p1AssistIdx : appState.p2AssistIdx));
+          }
+        }
+        if (pageChanged && other.zone === 'roster') {
+          other.idx = Math.min(getSelectPageCellCount(appState.rosterPage) - 1, other.idx);
+        }
+        const previewCi = cur.zone === 'roster' ? getSelectCharIdxFromCell(appState.rosterPage, cur.idx) : -1;
+        if (previewCi >= 0 && CHARACTERS[previewCi]) preloadCharForms([CHARACTERS[previewCi]]);
+      } else if (cur.zone === 'assist') {
+        const aLen = Math.max(1, ASSISTS.length);
+        if (act === 'left') cur.idx = (cur.idx + aLen - 1) % aLen;
+        else if (act === 'right') cur.idx = (cur.idx + 1) % aLen;
+        else if (act === 'up') {
+          cur.zone = 'roster';
+          const cc = getSelectPageCellCount(appState.rosterPage);
+          const bottomStart = Math.floor((cc - 1) / cols) * cols;
+          cur.idx = Math.min(cc - 1, bottomStart + Math.min(cols - 1, cur.idx));
+        } else if (act === 'down') {
+          cur.zone = 'stage';
+          cur.idx = Math.max(0, Math.min(STAGES.length, (appState.stageIdx < 0 ? 0 : appState.stageIdx + 1)));
+        }
+      } else if (cur.zone === 'stage') {
+        const sLen = STAGES.length + 1;
+        if (act === 'left') cur.idx = (cur.idx + sLen - 1) % sLen;
+        else if (act === 'right') cur.idx = (cur.idx + 1) % sLen;
+        else if (act === 'up') {
+          cur.zone = 'assist';
+          cur.idx = Math.max(0, Math.min(ASSISTS.length - 1, targetSide === 1 ? appState.p1AssistIdx : appState.p2AssistIdx));
+        } else if (act === 'down') {
+          cur.zone = side === 1 ? 'rules' : 'start';
+          cur.idx = 0;
+        }
+      } else if (cur.zone === 'rules') {
+        const rLen = SELECT_RULE_IDS.length;
+        if (act === 'left') cur.idx = (cur.idx + rLen - 1) % rLen;
+        else if (act === 'right') cur.idx = (cur.idx + 1) % rLen;
+        else if (act === 'up') {
+          cur.zone = 'stage';
+          cur.idx = Math.max(0, Math.min(STAGES.length, (appState.stageIdx < 0 ? 0 : appState.stageIdx + 1)));
+        } else if (act === 'down') {
+          cur.zone = 'start';
+          cur.idx = 0;
+        }
+      } else if (cur.zone === 'start') {
+        if (act === 'up') {
+          cur.zone = side === 1 ? 'rules' : 'stage';
+          cur.idx = cur.zone === 'stage' ? Math.max(0, Math.min(STAGES.length, (appState.stageIdx < 0 ? 0 : appState.stageIdx + 1))) : 0;
+        }
+      }
+      if (pageChanged) renderSelectUI();
+      else { updateSidePreviewText(); syncSelectCursorDOM(side); }
+      return true;
+    }
+
+    if (act === 'confirm') {
+      if (cur.zone === 'roster') {
+        try { sfx.play('select'); } catch (err) {}
+        const slot = isTurns ? cur.slot : 0;
+        let pickIdx = -1;
+        if (cur.idx === 0) {
+          pickIdx = Math.floor(Math.random() * CHARACTERS.length);
+          appState.rosterPage = Math.min(totalPages - 1, Math.floor(pickIdx / 16));
+        } else {
+          pickIdx = getSelectCharIdxFromCell(appState.rosterPage, cur.idx);
+        }
+        if (pickIdx >= 0) {
+          if (targetSide === 1) appState.p1Team[slot] = pickIdx;
+          else appState.p2Team[slot] = pickIdx;
+          appState.pickTarget = targetSide;
+          if (isTurns) {
+            cur.slot = (cur.slot + 1) % 3;
+            appState.activeTeamSlot = cur.slot;
+          }
+          if (isOnlineLive && netApi) netApi.sendSelectSync();
+          renderSelectUI();
+        }
+      } else if (cur.zone === 'assist') {
+        try { sfx.play('select'); } catch (err) {}
+        if (targetSide === 1) appState.p1AssistIdx = cur.idx;
+        else appState.p2AssistIdx = cur.idx;
+        if (isOnlineLive && netApi) netApi.sendSelectSync();
+        renderSelectUI();
+      } else if (cur.zone === 'stage') {
+        try { sfx.play('select'); } catch (err) {}
+        appState.stageIdx = cur.idx - 1;
+        if (appState.stageIdx >= 0 && ASSETS && STAGES[appState.stageIdx]) {
+          document.getElementById('selectScreen').style.backgroundImage = `url(${ASSETS.stages[STAGES[appState.stageIdx].id]})`;
+        }
+        if (isOnlineLive && netApi) netApi.sendSelectSync();
+        renderSelectUI();
+      } else if (cur.zone === 'rules') {
+        const rb = document.getElementById(SELECT_RULE_IDS[cur.idx]);
+        if (rb) rb.click();
+      } else if (cur.zone === 'start') {
+        const sb = document.getElementById('startBattleBtn');
+        if (sb) sb.click();
+      }
+      return true;
+    }
+
+    if (act === 'cancel') {
+      try { sfx.play('select'); } catch (err) {}
+      if (cur.zone !== 'roster') {
+        cur.zone = 'roster';
+        cur.idx = Math.min(getSelectPageCellCount(appState.rosterPage) - 1, side === 1 ? 1 : 2);
+        updateSidePreviewText();
+        syncSelectCursorDOM(side);
+      } else if (isTurns && cur.slot > 0) {
+        cur.slot--;
+        appState.pickTarget = targetSide;
+        appState.activeTeamSlot = cur.slot;
+        renderSelectUI();
+      } else if (!isOnlineLive) {
+        setScreen('title');
+      }
+      return true;
+    }
+    return false;
+  }
+  function getPreviewIndices() {
+    const isTurns = appState.mode === 'turns' || (appState.mode === 'online' && !!appState.onlineIsTurns);
+    let c1Idx = appState.p1Team[isTurns ? (selectKb.p1.moved ? selectKb.p1.slot : (appState.pickTarget === 1 ? appState.activeTeamSlot : 0)) : 0] || 0;
+    let c2Idx = appState.p2Team[isTurns ? (selectKb.p2.moved ? selectKb.p2.slot : (appState.pickTarget === 2 ? appState.activeTeamSlot : 0)) : 0] || 0;
+    if (selectKb.p1.moved && selectKb.p1.zone === 'roster') {
+      const k1 = getSelectCharIdxFromCell(appState.rosterPage, selectKb.p1.idx);
+      if (k1 >= 0) c1Idx = k1;
+    }
+    if (selectKb.p2.moved && selectKb.p2.zone === 'roster') {
+      const k2 = getSelectCharIdxFromCell(appState.rosterPage, selectKb.p2.idx);
+      if (k2 >= 0) c2Idx = k2;
+    }
     if (appState.hoverCharIdx >= 0 && appState.hoverCharIdx < CHARACTERS.length) {
       if (appState.pickTarget === 1) c1Idx = appState.hoverCharIdx;
       else c2Idx = appState.hoverCharIdx;
@@ -2450,7 +2897,7 @@ def build_html(assets_json_str: str):
           const d = document.createElement('div');
           d.className = 'team-pill' + (appState.pickTarget === target && appState.activeTeamSlot === sIdx ? ' active-slot' : '');
           d.textContent = `${sIdx + 1}.${ch.shortName}`;
-          d.onclick = () => { sfx.play('select'); appState.pickTarget = target; appState.activeTeamSlot = sIdx; renderSelectUI(); };
+          d.onclick = () => { sfx.play('select'); appState.pickTarget = target; appState.activeTeamSlot = sIdx; (target === 1 ? selectKb.p1 : selectKb.p2).slot = sIdx; renderSelectUI(); };
           el.appendChild(d);
         });
         const bEl = document.getElementById(bondEl);
@@ -2462,6 +2909,7 @@ def build_html(assets_json_str: str):
       });
     } else {
       appState.activeTeamSlot = 0;
+      selectKb.p1.slot = 0; selectKb.p2.slot = 0;
       ['p1BondBadge','p2BondBadge'].forEach(id => { const bEl = document.getElementById(id); if (bEl) { bEl.textContent = ''; bEl.classList.remove('show'); } });
     }
     for (let p = 0; p < totalPages; p++) { const tb = document.getElementById('pgTab' + p); if (tb) tb.classList.toggle('active', appState.rosterPage === p); }
@@ -2483,14 +2931,14 @@ def build_html(assets_json_str: str):
       if (targetSide === 1) {
         appState.p1Team[slot] = rIdx;
         if (!isOnlineLive && !isTurns) appState.pickTarget = 2;
-        else if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3;
+        else if (isTurns) { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; selectKb.p1.slot = appState.activeTeamSlot; }
       } else {
         appState.p2Team[slot] = rIdx;
         if (!isOnlineLive && !isTurns) appState.pickTarget = 1;
-        else if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3;
+        else if (isTurns) { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; selectKb.p2.slot = appState.activeTeamSlot; }
       }
       if (isOnlineLive) appState.pickTarget = targetSide;
-      appState.rosterPage = Math.floor(rIdx / pgSize);
+      appState.rosterPage = Math.min(getSelectTotalPages() - 1, Math.floor(rIdx / pgSize));
       if (isOnlineLive && netApi) netApi.sendSelectSync();
       renderSelectUI();
     };
@@ -2502,6 +2950,7 @@ def build_html(assets_json_str: str):
     const eraStyles = (ROSTER_MOD && ROSTER_MOD.ERA_BADGE_STYLE) || {};
     for (let idx = startIdx; idx < endIdx; idx++) {
       const ch = CHARACTERS[idx];
+      const cellNum = 1 + (idx - startIdx);
       const card = document.createElement('div');
       const is1 = isTurns ? appState.p1Team.includes(idx) : appState.p1Team[0] === idx;
       const is2 = isTurns ? appState.p2Team.includes(idx) : appState.p2Team[0] === idx;
@@ -2527,14 +2976,16 @@ def build_html(assets_json_str: str):
         const targetSide = isOnlineLive ? (net.role === 'guest' ? 2 : 1) : appState.pickTarget;
         if (targetSide === 1) {
           appState.p1Team[slot] = idx;
-          if (isOnlineLive) { if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; appState.pickTarget = 1; }
+          selectKb.p1.zone = 'roster'; selectKb.p1.idx = cellNum; selectKb.p1.moved = false;
+          if (isOnlineLive) { if (isTurns) { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; selectKb.p1.slot = appState.activeTeamSlot; } appState.pickTarget = 1; }
           else if (!isTurns) appState.pickTarget = 2;
-          else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; if (appState.activeTeamSlot === 0) appState.pickTarget = 2; }
+          else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; selectKb.p1.slot = appState.activeTeamSlot; if (appState.activeTeamSlot === 0) appState.pickTarget = 2; }
         } else {
           appState.p2Team[slot] = idx;
-          if (isOnlineLive) { if (isTurns) appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; appState.pickTarget = 2; }
+          selectKb.p2.zone = 'roster'; selectKb.p2.idx = cellNum; selectKb.p2.moved = false;
+          if (isOnlineLive) { if (isTurns) { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; selectKb.p2.slot = appState.activeTeamSlot; } appState.pickTarget = 2; }
           else if (!isTurns) appState.pickTarget = 1;
-          else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; if (appState.activeTeamSlot === 0) appState.pickTarget = 1; }
+          else { appState.activeTeamSlot = (appState.activeTeamSlot + 1) % 3; selectKb.p2.slot = appState.activeTeamSlot; if (appState.activeTeamSlot === 0) appState.pickTarget = 1; }
         }
         if (isOnlineLive && netApi) netApi.sendSelectSync();
         renderSelectUI();
@@ -2616,6 +3067,8 @@ def build_html(assets_json_str: str):
       const rw = appState.roundsToWin || 2;
       rrBtn.textContent = rw === 1 ? '🏆1戰決勝' : (rw === 3 ? '🏆5戰3勝' : '🏆3戰2勝');
     }
+    syncSelectCursorDOM();
+    if (typeof Promise !== 'undefined') Promise.resolve().then(() => syncSelectCursorDOM());
   }
   function renderSelectPreviews(tick) {
     if (appState.screen !== 'select') return;
